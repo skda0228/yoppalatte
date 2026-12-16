@@ -722,7 +722,7 @@ def page(*, key, title, search, kicker, h1, sub, facts, toc, body, sources, page
 <style>{CSS}</style>
 </head>
 <body{var}>
-<!-- 이 파일은 src/build.py가 만든다. 내용은 src/ 안의 파일에서 고친다. -->
+<!-- 이 파일은 src/build.py가 생성. 내용은 src/ 안의 파일에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="{HOME or 'index.html'}"{' title="요빠라떼 첫 화면으로"' if HOME else ''}><i></i>SK YOPPARATTE LAB</a>
 <div class="sb-right"><nav class="sb-nav" aria-label="나라별 페이지">{nav}</nav>{cmp_}</div>
@@ -738,7 +738,7 @@ def page(*, key, title, search, kicker, h1, sub, facts, toc, body, sources, page
 <ol class="src">{src_h}</ol></section>
 {pager}
 <footer class="sitefoot"><span><b>SK YOPPARATTE LAB</b> 제작 · {STAMP} 작성</span>
-<span>지도·잔·병 그림은 직접 그린 그래픽이며, 어느 회사의 로고도 쓰지 않았다. 지도 바탕은 Natural Earth(퍼블릭 도메인), 산지 위치는 대략의 표시다.</span></footer>
+<span>지도·잔·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음. 지도 바탕은 Natural Earth(퍼블릭 도메인), 산지 위치는 대략의 표시.</span></footer>
 </div>
 </body>
 </html>

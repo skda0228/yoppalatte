@@ -27,8 +27,8 @@ def beer_art():
     k = 1.15
     slot = 42
     x0 = (W - slot * len(gl)) / 2
-    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="선반 위에 밝은 금빛부터 검은색까지 맥주잔 14개가 놓여 있고, '
-         f'아래 선반에는 라거, 에일, 자연발효를 뜻하는 나무통 3개가 누워 있다." xmlns="http://www.w3.org/2000/svg">']
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="선반 위에 밝은 금빛부터 검은색까지 맥주잔 14개, '
+         f'아래 선반에는 라거, 에일, 자연발효를 뜻하는 나무통 3개." xmlns="http://www.w3.org/2000/svg">']
     o.append(shelf(S1))
     for i, g in enumerate(gl):
         x = x0 + i * slot + (slot - 40 * k) / 2
@@ -95,8 +95,8 @@ def wine_art():
     k = 1.3
     slot = 58
     x0 = (W - slot * len(STRIP)) / 2
-    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="선반 위에 스파클링부터 주정강화까지 와인잔 10개가 놓여 있고, '
-         f'아래 선반에는 프랑스, 이탈리아, 스페인, 미국, 칠레, 아르헨티나, 그 외 나라를 뜻하는 병 7개가 서 있다." '
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="선반 위에 스파클링부터 주정강화까지 와인잔 10개, '
+         f'아래 선반에는 프랑스, 이탈리아, 스페인, 미국, 칠레, 아르헨티나, 그 외 나라를 뜻하는 병 7개." '
          f'xmlns="http://www.w3.org/2000/svg">']
     o.append(shelf(S1))
     for i, (kind, col, name) in enumerate(STRIP):
@@ -187,8 +187,8 @@ a{color:inherit}
 def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html'):
     key_beer = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('라거', LAGER), ('에일', ALE), ('자연발효', WILD)))
     key_wine = ''.join(f'<span><i style="--c:{CINFO[k]["c"]}"></i>{CINFO[k]["ko"]}</span>' for k, *_r in COUNTRIES)
-    search = ('요빠라떼(SK YOPPARATTE LAB)의 첫 화면이다. 맥주저장창고와 와인의 세계, 두 곳으로 들어가는 문이 나란히 있다. '
-              '선반 위의 잔과 나무통, 병 그림으로 각 사이트가 무엇을 담고 있는지 보여 준다. 술 지식 사이트의 대문, 시작 페이지.')
+    search = ('요빠라떼(SK YOPPARATTE LAB)의 첫 화면. 맥주저장창고와 와인의 세계, 두 곳으로 들어가는 문이 나란히 배치. '
+              '선반 위의 잔과 나무통, 병 그림으로 각 사이트가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.')
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -201,7 +201,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <style>{CSS}</style>
 </head>
 <body>
-<!-- 이 파일은 src/build.py가 만든다. 내용은 src/landing.py에서 고친다. -->
+<!-- 이 파일은 src/build.py가 생성. 내용은 src/landing.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="index.html"><i></i>SK YOPPARATTE LAB</a>
 <nav class="sb-nav" aria-label="바로가기"><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a></nav>
@@ -209,7 +209,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <div class="wrap">
 <header class="yhero">
 <div><p class="y-kicker">SK YOPPARATTE LAB · 주류학개론</p><h1><em style="--m:#F3C552">요빠</em><em style="--m:#E8AEBB">라떼</em></h1></div>
-<p class="sub">맥주와 와인을 <b>잔과 지도, 도표</b>로 정리해 둔 곳이다. 아래 두 문 가운데 하나로 들어간다.</p>
+<p class="sub">맥주와 와인을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 아래 두 문 가운데 하나로 입장.</p>
 </header>
 <main class="doors">
 <a class="door" href="{beer_href}" style="--dc:{AMBER_INK};--ds:{AMBER_SOFT};--dl:{AMBER_LINE}">
@@ -217,9 +217,9 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <div class="door-b">
 <p class="d-no">01 · BEER</p>
 <h2>맥주저장창고</h2>
-<p class="d-desc"><b>맥주의 세계</b>에서 시작한다. 라거·에일·자연발효 세 갈래 아래 14개 스타일과 세계의 브랜드를 잔 그림으로 정리했고, 한일 맥주 계보도와 수입맥주 원산지로 이어진다.</p>
+<p class="d-desc"><b>맥주의 세계</b>에서 시작. 라거·에일·자연발효 세 갈래 아래 14개 스타일과 세계의 브랜드를 잔 그림으로 정리, 한일 맥주 계보도와 수입맥주 원산지로 연결.</p>
 <dl class="d-facts"><div><dt>3<small>갈래</small></dt><dd>효모가 가른 줄기</dd></div><div><dt>14<small>스타일</small></dt><dd>색·쓴맛·도수 비교</dd></div><div><dt>41<small>곳</small></dt><dd>세계 주요 브랜드</dd></div></dl>
-<p class="d-key"><b>그림 읽기</b>잔 14개는 스타일, 통 3개는 갈래다.&ensp; {key_beer}</p>
+<p class="d-key"><b>그림 읽기</b>잔 14개는 스타일, 통 3개는 갈래.&ensp; {key_beer}</p>
 <p class="d-go"><span>맥주저장창고로 →</span></p>
 </div>
 </a>
@@ -228,15 +228,15 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <div class="door-b">
 <p class="d-no">02 · WINE</p>
 <h2>와인의 세계</h2>
-<p class="d-desc"><b>와인의 세계</b>에서 시작한다. 큰 갈래와 품종, 세계 지도, 등급과 라벨 읽는 법을 그림으로 정리했고, 프랑스부터 그 외 나라까지 일곱 나라 페이지로 이어진다.</p>
+<p class="d-desc"><b>와인의 세계</b>에서 시작. 큰 갈래와 품종, 세계 지도, 등급과 라벨 읽는 법을 그림으로 정리, 프랑스부터 그 외 나라까지 일곱 나라 페이지로 연결.</p>
 <dl class="d-facts"><div><dt>7<small>나라</small></dt><dd>나라마다 한 쪽씩</dd></div><div><dt>10<small>스타일</small></dt><dd>색과 무게로 비교</dd></div><div><dt>15<small>장</small></dt><dd>직접 그린 지도</dd></div></dl>
-<p class="d-key"><b>그림 읽기</b>잔 10개는 스타일, 병 7개는 나라다.&ensp; {key_wine}</p>
+<p class="d-key"><b>그림 읽기</b>잔 10개는 스타일, 병 7개는 나라.&ensp; {key_wine}</p>
 <p class="d-go"><span>와인의 세계로 →</span></p>
 </div>
 </a>
 </main>
 <footer class="sitefoot"><span><b>SK YOPPARATTE LAB</b> 제작 · {STAMP} 작성</span>
-<span>잔·나무통·병 그림은 직접 그린 그래픽이며, 어느 회사의 로고도 쓰지 않았다.</span></footer>
+<span>잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.</span></footer>
 </div>
 </body>
 </html>
