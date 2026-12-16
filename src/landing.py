@@ -1,11 +1,11 @@
-"""요빠라떼 — 첫 화면. 첫 카드 「술이란 무엇인가」 아래에 맥주저장창고와 와인의 세계로 들어가는 문 두 개.
+"""요빠라떼 — 첫 화면. 첫 카드 「술이란 무엇인가」 아래에 맥주저장창고, 와인의 세계, 위스키의 풍미, 니혼슈와 본격소주로 들어가는 문.
 그림은 모두 여기서 직접 그린 SVG다. 맥주잔 14개의 모양은 맥주 사이트 첫 화면의 잔 그림을 그대로 옮겨 둔 beer_glasses.json에서 읽는다."""
 import json, os
 from lib import FONTS, GEO, INK, COUNTRIES, CINFO, glass, RED, WHITE, ROSE, SPARK, FORT, SWEET
-import sul, whisky
+import sul, whisky, nihonshu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STAMP = '2026.12.16'
+STAMP = '2026.12.17'
 AMBER, AMBER_SOFT, AMBER_LINE, AMBER_INK = '#E9A320', '#FFF6DC', '#F0DFA8', '#7A5200'
 WINE, WINE_SOFT, WINE_LINE = '#7B1E3A', '#FBEEF0', '#EFD2D8'
 LAGER, ALE, WILD = '#2B5C9E', '#B4531F', '#8A3B78'
@@ -128,13 +128,17 @@ a{color:inherit}
 .sitebar-in{max-width:1240px;margin:0 auto;padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .sb-home{font-family:var(--mono);font-weight:700;font-size:.84rem;letter-spacing:.2em;text-decoration:none;color:var(--ink);white-space:nowrap}
 .sb-home i{display:inline-block;width:9px;height:9px;border-radius:50%;background:linear-gradient(90deg,#E9A320 50%,#7B1E3A 50%);margin-right:10px}
-.sb-nav{display:flex;gap:2px}
+.sb-nav{display:flex;gap:2px;overflow-x:auto;min-width:0}
 .sb-nav a{font-size:.88rem;font-weight:600;text-decoration:none;color:var(--ink-2);padding:7px 11px;border-radius:999px;white-space:nowrap}
 .sb-nav a:hover,.sb-nav a:focus-visible{background:#fff;color:var(--ink);outline:none;box-shadow:inset 0 0 0 1px var(--rule)}
 .yhero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 48px;align-items:end;padding:34px 0 30px}
 .y-kicker{font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--ink-3);margin:18px 0 10px}
 .yhero h1{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,9.5vw,6.6rem);letter-spacing:-.045em;line-height:1.08;white-space:nowrap}
 .yhero h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--m) 64%,var(--m) 92%,transparent 92%)}
+.y-ja{margin:10px 0 0;font-size:.86rem;line-height:1.6;color:var(--ink-3)}
+.y-ja b{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--ink-2);margin-right:6px}
+.y-ja span[lang]{margin-right:8px}
+.door h2 .d-aside{display:inline-block;margin-left:10px;font-family:var(--sans);font-size:.95rem;font-weight:600;letter-spacing:0;color:var(--ink-3);vertical-align:middle}
 .yhero .sub{margin:0 0 14px;font-size:1.08rem;color:var(--ink-2);max-width:30em}
 .yhero .sub b{color:var(--ink)}
 .doors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
@@ -151,6 +155,7 @@ a{color:inherit}
 .door.first .door-b{flex:9 1 0;min-width:0}
 .door.first .d-key{min-height:0}
 .door.first.last{margin:22px 0 0}
+.door.first.mid{margin:22px 0 0}
 .d-no{margin:0;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--dc)}
 .door h2{margin:6px 0 0;font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,3.5vw,2.75rem);letter-spacing:-.035em;line-height:1.15}
 .d-desc{margin:12px 0 0;font-size:1rem;color:var(--ink-2)}
@@ -194,7 +199,7 @@ a{color:inherit}
 '''
 
 
-def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html'):
+def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html'):
     """sul_href를 None으로 주면 첫 카드 없이 문 두 개만 있는 화면."""
     key_beer = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('라거', LAGER), ('에일', ALE), ('자연발효', WILD)))
     key_wine = ''.join(f'<span><i style="--c:{CINFO[k]["c"]}"></i>{CINFO[k]["ko"]}</span>' for k, *_r in COUNTRIES)
@@ -211,7 +216,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <div class="art">{sul.tree_mini()}</div>
 <div class="door-b">
 <p class="d-no">01 · 첫 번째 주제</p>
-<h2>술이란 무엇인가</h2>
+<h2>술이란 무엇인가<small class="d-aside">(정말 떨리고 즐겁지아니한가)</small></h2>
 <p class="d-desc"><b>당을 효모가 알코올로</b> 바꾸는 데서 출발. 재료의 향과 맛, 증류, 숙성, 병과 잔까지 다섯 단계로 뼈대를 정리, 곡식·과일·풀 세 줄기 아래 발효주와 증류주를 거꾸로 선 나무로 배치.</p>
 <dl class="d-facts"><div><dt>3<small>줄기</small></dt><dd>곡식·과일·풀</dd></div><div><dt>5<small>단계</small></dt><dd>당에서 한 잔까지</dd></div><div><dt>{sul.N_FERM + sul.N_DIST}<small>가지</small></dt><dd>나무에 단 술 이름</dd></div></dl>
 <p class="d-key"><b>그림 읽기</b>위가 뿌리, 아래가 잎. 옅은 잎은 발효주, 짙은 잎은 증류주.&ensp; {key_sul}</p>
@@ -226,6 +231,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
         sub = '맥주와 와인을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 아래 두 문 가운데 하나로 입장.'
         nav_sul = door_sul = ''
         whisky_href = None
+        nihonshu_href = None
         n_beer, n_wine = '01', '02'
         foot = '잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
     nav_whisky = door_whisky = ''
@@ -236,7 +242,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
         sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키로 연결.'
         foot = '나무·잔·나무통·병·증류기 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
         nav_whisky = f'<a href="{whisky_href}">위스키의 풍미</a>'
-        door_whisky = f'''<a class="door first last" href="{whisky_href}" style="--dc:{whisky.PC};--ds:{whisky.PS};--dl:{whisky.PL}">
+        door_whisky = f'''<a class="door first {'mid' if nihonshu_href else 'last'}" href="{whisky_href}" style="--dc:{whisky.PC};--ds:{whisky.PS};--dl:{whisky.PL}">
 <div class="art">{whisky.whisky_art()}</div>
 <div class="door-b">
 <p class="d-no">04 · WHISKY</p>
@@ -245,6 +251,26 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <dl class="d-facts"><div><dt>7<small>단계</small></dt><dd>곡물에서 병까지</dd></div><div><dt>5<small>산지</small></dt><dd>스코틀랜드 법의 지명</dd></div><div><dt>6<small>나라</small></dt><dd>나라별 규칙 비교</dd></div></dl>
 <p class="d-key"><b>그림 읽기</b>구리 증류기 둘, 쌓아 둔 통, 한 잔.&ensp; {key_wk}</p>
 <p class="d-go"><span>위스키의 풍미로 →</span></p>
+</div>
+</a>
+'''
+    nav_nh = door_nh = ''
+    if whisky_href and nihonshu_href:
+        title = '요빠라떼 — 술이란 무엇인가, 맥주저장창고, 와인의 세계, 위스키의 풍미, 니혼슈와 본격소주'
+        search = search.replace('위스키의 풍미로 들어가는 문이 배치.', '위스키의 풍미, 니혼슈와 본격소주로 들어가는 문이 배치. 요빠라떼는 일본어 酔っ払って(술에 취해서)에서 온 이름.')
+        sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키, 니혼슈와 본격소주로 연결.'
+        foot = '나무·잔·나무통·병·증류기·도쿠리 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
+        nav_nh = f'<a href="{nihonshu_href}">니혼슈·본격소주</a>'
+        key_nh = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('황국', nihonshu.KI), ('흑국', nihonshu.KURO), ('백국', nihonshu.SHIRO)))
+        door_nh = f'''<a class="door first last" href="{nihonshu_href}" style="--dc:{nihonshu.PC};--ds:{nihonshu.PS};--dl:{nihonshu.PL}">
+<div class="art">{nihonshu.nihonshu_art()}</div>
+<div class="door-b">
+<p class="d-no">05 · SAKE · SHOCHU</p>
+<h2>니혼슈와 본격소주</h2>
+<p class="d-desc">같은 <b>코지</b>에서 출발해 한쪽은 걸러 마시고 한쪽은 한 번 내려 마시는 일본의 두 술. 세 가지 곰팡이, 빚는 여덟 단계, 정미비율과 여덟 가지 이름, 산지 지도, 아와모리, 숫자와 마시는 법까지 정리.</p>
+<dl class="d-facts"><div><dt>22<small>%</small></dt><dd>청주의 상한(미만)</dd></div><div><dt>8<small>가지</small></dt><dd>특정명칭</dd></div><div><dt>28<small>건</small></dt><dd>지리적 표시</dd></div></dl>
+<p class="d-key"><b>그림 읽기</b>술병, 도쿠리와 잔, 검은 질그릇 주전자, 볏단.&ensp; {key_nh}</p>
+<p class="d-go"><span>니혼슈와 본격소주로 →</span></p>
 </div>
 </a>
 '''
@@ -263,11 +289,12 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/landing.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="index.html"><i></i>SK YOPPALATTE LAB</a>
-<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_whisky}</nav>
+<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_whisky}{nav_nh}</nav>
 </div></div>
 <div class="wrap">
 <header class="yhero">
-<div><p class="y-kicker">SK YOPPALATTE LAB · 주류학개론</p><h1><em style="--m:#F3C552">요빠</em><em style="--m:#E8AEBB">라떼</em></h1></div>
+<div><p class="y-kicker">SK YOPPALATTE LAB · 주류학개론</p><h1><em style="--m:#F3C552">요빠</em><em style="--m:#E8AEBB">라떼</em></h1>
+<p class="y-ja"><b lang="ja">酔っ払って</b><span lang="ja">よっぱらって</span>일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</p></div>
 <p class="sub">{sub}</p>
 </header>
 <main>
@@ -295,7 +322,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 </div>
 </a>
 </div>
-{door_whisky}</main>
+{door_whisky}{door_nh}</main>
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>{foot}</span></footer>
 </div>

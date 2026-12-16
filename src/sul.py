@@ -464,6 +464,7 @@ CSS = r'''
 .su-vs svg{display:block;height:84px;width:auto;margin:0 auto 8px}
 .su-vs b{display:block;font-size:.9rem}
 .su-vs span{display:block;font-size:.76rem;line-height:1.4;color:var(--ink-3)}
+.phero h1 .ph-aside{display:block;margin-top:8px;font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:0;color:var(--ink-3)}
 .su-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .su-next a{display:block;background:#fff;border:1px solid var(--rule);border-left:8px solid var(--c);border-radius:16px;padding:18px 22px 20px;text-decoration:none;min-width:0}
 .su-next a:hover,.su-next a:focus-visible{border-color:var(--c);outline:none;box-shadow:0 10px 26px rgba(23,25,27,.08)}
@@ -498,7 +499,7 @@ CSS = r'''
 '''
 
 
-def body_html(beer_href, wine_href, whisky_href=None):
+def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None):
     o = []
     # 01 한눈에
     o.append(sec('01', 'story', '한 줄로 줄인 술', '재료가 무엇이든 술이 되는 길은 하나. 당이 있어야 하고, 효모가 그 당을 알코올로 바꿔야 함. 나머지는 그 위에 쌓는 선택.'))
@@ -571,9 +572,10 @@ def body_html(beer_href, wine_href, whisky_href=None):
         f'<li style="--c:{c};--s:{s}"><b>{a}{f"<small>{a2}</small>" if a2 else ""}</b><i>증류<br>→</i>'
         f'<strong>{d}{f"<small>{d2}</small>" if d2 else ""}</strong></li>' for c, s, a, a2, d, d2 in pairs) + '</ul>'
     o.append('<div class="g2">' + chart('단식 증류기의 얼개', still_svg(), '솥 하나로 한 번씩 끓이는 방식',
-                                        '코냑, 몰트 위스키, 증류식 소주, 일본의 본격 쇼추가 이 방식. 한 번으로 끝내지 않고 거듭 증류하는 것이 보통. '
+                                        '코냑, 몰트 위스키, 증류식 소주, 일본의 본격 쇼추가 이 방식. 위스키와 코냑은 거듭 증류하는 것이 보통. '
                                         '스카치 몰트 위스키는 큰 솥(워시 스틸)과 작은 솥(스피릿 스틸)에서 두 번, 아일랜드 팟 스틸 위스키는 세 번이 전통. '
-                                        '코냑도 두 번, 테킬라는 두 번 이상.')
+                                        '코냑도 두 번, 테킬라는 두 번 이상. '
+                                        '반대로 일본의 본격 쇼추와 아와모리는 원료의 향과 풍미를 살리려 <b>1회 증류</b>(일본 정부 홍보, 국토교통성 해설).')
              + chart('발효한 것을 증류하면', ph, '왼쪽을 끓여 모으면 오른쪽', '증류는 새 재료를 더하는 일이 아니라 이미 만든 술을 농축하는 일.') + '</div>')
     o.append(chart('증류기의 두 가지', table(
         ['', '단식 증류기', '연속식 증류기'],
@@ -581,7 +583,9 @@ def body_html(beer_href, wine_href, whisky_href=None):
          ['결과', '도수는 덜 오르지만 재료의 향이 많이 남음', '도수가 높고 맛이 깨끗함'],
          ['대표 술', '코냑, 몰트 위스키, 증류식 소주, 본격 쇼추', '보드카, 블렌디드 위스키에 섞는 곡물 위스키, 주정, 갑류 쇼추'],
          ], minw=560), '어떤 증류기를 쓰느냐가 술의 성격을 결정',
-        '희석식 소주는 연속식 증류기로 뽑은 85% 이상의 주정을 물로 희석한 술. 증류식 소주는 단식 증류기로 한두 번 증류. 같은 소주라도 출발이 다름.'))
+        '희석식 소주는 연속식 증류기로 뽑은 85% 이상의 주정을 물로 희석한 술. 증류식 소주는 단식 증류기로 한두 번 증류. 같은 소주라도 출발이 다름. '
+        '일본도 같은 구분: 연속식 증류기로 뽑은 갑류(도수 36% 미만)와 연속식이 아닌 증류기로 뽑은 단식 증류 소주(45% 이하). '
+        '법의 기준은 증류 횟수가 아닌 증류기의 종류(일본 국세청).'))
 
     # 06 숙성
     o.append('</section>')
@@ -618,13 +622,15 @@ def body_html(beer_href, wine_href, whisky_href=None):
 
     # 08 이어지는 이야기
     o.append('</section>')
-    o.append(sec('08', 'next', '이어지는 이야기', f'나무의 가지 하나하나가 따로 풀어 갈 주제. 지금 열려 있는 가지는 {"셋" if whisky_href else "둘"}.'))
+    o.append(sec('08', 'next', '이어지는 이야기', f'나무의 가지 하나하나가 따로 풀어 갈 주제. 지금 열려 있는 가지는 {"넷" if whisky_href and nihonshu_href else "셋" if whisky_href else "둘"}.'))
     o.append(f'<div class="su-next"><a href="{beer_href}" style="--c:{GRAIN}"><p class="k">곡식 줄기 · 보리 가지의 발효주</p><h3>맥주저장창고</h3>'
              '<p>라거, 에일, 자연발효 세 갈래와 14개 스타일, 세계의 브랜드.</p></a>'
              f'<a href="{wine_href}" style="--c:{FRUIT}"><p class="k">과일 줄기 · 포도 가지의 발효주</p><h3>와인의 세계</h3>'
              '<p>큰 갈래와 품종, 만드는 법, 일곱 나라의 산지와 대표 와인.</p></a>'
              + (f'<a href="{whisky_href}" style="--c:#9C5B14"><p class="k">곡식 줄기 · 보리 가지의 증류주</p><h3>위스키의 풍미</h3>'
-                '<p>곡물, 피트, 증류기, 통, 기후와 시간. 한 잔의 향이 오는 길.</p></a>' if whisky_href else '') + '</div>')
+                '<p>곡물, 피트, 증류기, 통, 기후와 시간. 한 잔의 향이 오는 길.</p></a>' if whisky_href else '')
+             + (f'<a href="{nihonshu_href}" style="--c:#2F4B7C"><p class="k">곡식 줄기 · 쌀 가지의 발효주와 증류주</p><h3>니혼슈와 본격소주</h3>'
+                '<p>같은 코지에서 갈라진 두 술. 곰팡이, 빚는 단계, 정미비율, 산지 지도, 아와모리.</p></a>' if nihonshu_href else '') + '</div>')
     o.append('</section>')
     return ''.join(o)
 
@@ -638,6 +644,9 @@ SOURCES = [   # (제목, 주소) — 직접 열어 읽은 자료만 적는다.
     ('JETRO 게재 자료, Skills of Sake Making: 코지의 당화, 병행복발효, 발효만으로 약 20%', 'https://www.jetro.go.jp/ext_images/austria/Sake/SkillsOfSakeMaking.pdf'),
     ('JETRO, Shochu 101: 본격 쇼추와 갑류 쇼추, 아와모리', 'https://www.jetro.go.jp/en/discovershochu/shochu101.html'),
     ('경남신문 (2022.7.14): 희석식 소주와 증류식 소주의 차이, 주정', 'https://knnews.co.kr/news/articleView.php?idxno=1381205'),
+    ('일본 정부 홍보 Highlighting Japan (2025.3), 사쓰마 쇼추: 모로미를 1회 증류, 원료의 향과 풍미를 살리는 방법', 'https://www.gov-online.go.jp/hlj/ja/march_2025/march_2025-05.html'),
+    ('일본 국토교통성 다언어 해설, 아와모리의 제조 공정: 보통 한 번만 증류', 'https://www.mlit.go.jp/tagengo-db/R1-01305.html'),
+    ('일본 국세청 「酒のしおり」 2025, 주류의 품목 정의: 연속식 증류 소주(36도 미만)와 단식 증류 소주(45도 이하)', 'https://www.nta.go.jp/taxes/sake/shiori-gaikyo/shiori/2025/pdf/0009.pdf'),
     ('Frontiers in Microbiology (2022), 농향형 바이주의 고체 발효: 재료, 진흙 구덩이와 미생물', 'https://frontiersin.org/articles/10.3389/fmicb.2021.811788/full'),
     ('Frontiers in Microbiology (2022), Chinese Baijiu: 수수와 대곡', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9245514'),
     ('Frontiers in Microbiology (2020), 황주의 향 형성: 재료와 누룩, 도기 항아리 1~3년 저장', 'https://www.frontiersin.org/articles/10.3389/fmicb.2020.580247/full'),
@@ -660,7 +669,7 @@ TOC = [('story', '한 줄로 줄인 술', PC), ('tree', '술의 갈래 나무', 
        ('aging', '숙성', PC), ('serve', '병과 잔', PC), ('next', '이어지는 이야기', FRUIT)]
 
 
-def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', whisky_href=None):
+def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', whisky_href=None, nihonshu_href=None):
     search = ('술이란 무엇인가. 요빠라떼의 첫 번째 주제. 술은 당을 효모가 알코올로 바꾼 음료. 곡식은 녹말을 당으로 바꾸는 당화, 과일은 즙의 당을 바로 발효. '
               '발효, 증류, 숙성(오크통, 항아리, 구덩이), 병과 잔의 문화까지 다섯 단계. 술의 갈래를 곡식, 과일, 풀 세 줄기와 발효주, 증류주로 나눈 거꾸로 선 나무 그림.')
     facts = [('3', '줄기', '곡식 · 과일 · 풀'), ('2', '갈래', '발효주 · 증류주'), ('5', '단계', '당 · 발효 · 증류 · 숙성 · 한 잔'),
@@ -685,17 +694,17 @@ def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wi
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/sul.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="{home}" title="요빠라떼 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
-<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="index.html" aria-current="page">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{f'<a href="{whisky_href}">위스키의 풍미</a>' if whisky_href else ''}</nav>
+<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="index.html" aria-current="page">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{f'<a href="{whisky_href}">위스키의 풍미</a>' if whisky_href else ''}{f'<a href="{nihonshu_href}">니혼슈·본격소주</a>' if nihonshu_href else ''}</nav>
 <a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> 요빠라떼</a></div>
 </div></div>
 <div class="wrap">
 <header class="phero">
-<div><p class="ph-kicker"><a href="{home}">요빠라떼</a> · 주제 01</p><h1><em>술</em>이란 무엇인가</h1>
+<div><p class="ph-kicker"><a href="{home}">요빠라떼</a> · 주제 01</p><h1><em>술</em>이란 무엇인가<small class="ph-aside">(정말 떨리고 즐겁지아니한가)</small></h1>
 <p class="sub">재료도 나라도 달라 보이지만 뼈대는 하나. <b>당을 효모가 알코올로 바꾸고</b>, 재료가 향을, 숙성이 부드러움을, 병과 잔이 문화를 보탬. 맥주와 와인으로 들어가기 전에 보는 지도.</p></div>
 <dl class="ph-facts">{facts_h}</dl>
 </header>
 <nav class="toc" aria-label="이 페이지 차례">{toc_h}</nav>
-{body_html(beer_href, wine_href, whisky_href)}
+{body_html(beer_href, wine_href, whisky_href, nihonshu_href)}
 {src_sec}
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>나무·증류기·잔 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.</span></footer>
