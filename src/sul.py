@@ -571,7 +571,9 @@ def body_html(beer_href, wine_href):
         f'<li style="--c:{c};--s:{s}"><b>{a}{f"<small>{a2}</small>" if a2 else ""}</b><i>증류<br>→</i>'
         f'<strong>{d}{f"<small>{d2}</small>" if d2 else ""}</strong></li>' for c, s, a, a2, d, d2 in pairs) + '</ul>'
     o.append('<div class="g2">' + chart('단식 증류기의 얼개', still_svg(), '솥 하나로 한 번씩 끓이는 방식',
-                                        '코냑, 몰트 위스키, 증류식 소주, 일본의 본격 쇼추가 이 방식. 코냑은 두 번 증류, 테킬라도 두 번 이상 증류.')
+                                        '코냑, 몰트 위스키, 증류식 소주, 일본의 본격 쇼추가 이 방식. 한 번으로 끝내지 않고 거듭 증류하는 것이 보통. '
+                                        '스카치 몰트 위스키는 큰 솥(워시 스틸)과 작은 솥(스피릿 스틸)에서 두 번, 아일랜드 팟 스틸 위스키는 세 번이 전통. '
+                                        '코냑도 두 번, 테킬라는 두 번 이상.')
              + chart('발효한 것을 증류하면', ph, '왼쪽을 끓여 모으면 오른쪽', '증류는 새 재료를 더하는 일이 아니라 이미 만든 술을 농축하는 일.') + '</div>')
     o.append(chart('증류기의 두 가지', table(
         ['', '단식 증류기', '연속식 증류기'],
@@ -641,6 +643,8 @@ SOURCES = [   # (제목, 주소) — 직접 열어 읽은 자료만 적는다.
     ('WIPO, Liquid Gold from the Agave: 테킬라 만드는 순서, 풀케', 'https://www.wipo.int/en/web/ip-advantage/w/stories/liquid-gold-from-the-agave'),
     ('Regulation (EU) 2019/787 부속서 I: 럼, 위스키, 브랜디, 그라파, 사과와 배 증류주, 보드카, 진의 정의', 'https://www.legislation.gov.uk/eur/2019/787/annexes/adopted/data.pdf'),
     ('BNIC(코냑 사무국), 코냑의 두 번 증류', 'https://china.cognac.fr/en/knowhow.php?no=160'),
+    ('Scotch Whisky Technical File(2019, 영국 정부 게시): 몰트 스카치 위스키는 보통 두 번 증류(워시 스틸, 스피릿 스틸)', 'https://assets.publishing.service.gov.uk/media/5fd36667e90e07662ed92c85/Scotch_Whisky_Technical_File_-_June_2019.pdf'),
+    ('Irish Whiskey 제품 명세(영국 정부 게시): 아일랜드 위스키는 세 번 증류가 전통, 두 번 증류도 허용', 'https://assets.publishing.service.gov.uk/media/5fd34980d3bf7f305ffa7ed2/irish-whiskey-spec.pdf'),
     ('Scotch Whisky Association, FAQs: 위스키는 병 속에서 더 익지 않음', 'https://scotch-whisky.org.uk/discover/faqs'),
     ('Smithsonian Magazine (2014.6.30): 럼과 카샤사의 차이', 'https://www.smithsonianmag.com/arts-culture/you-know-rum-what-cachaca-180951700/'),
     ('San Diego Zoo, Sugarcane: 사탕수수는 볏과의 큰 풀, 줄기에 당분', 'https://animals.sandiegozoo.org/plants/sugarcane'),
