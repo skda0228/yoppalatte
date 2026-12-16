@@ -187,7 +187,7 @@ a{color:inherit}
 def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html'):
     key_beer = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('라거', LAGER), ('에일', ALE), ('자연발효', WILD)))
     key_wine = ''.join(f'<span><i style="--c:{CINFO[k]["c"]}"></i>{CINFO[k]["ko"]}</span>' for k, *_r in COUNTRIES)
-    search = ('요빠라떼(SK YOPPARATTE LAB)의 첫 화면. 맥주저장창고와 와인의 세계, 두 곳으로 들어가는 문이 나란히 배치. '
+    search = ('요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 맥주저장창고와 와인의 세계, 두 곳으로 들어가는 문이 나란히 배치. '
               '선반 위의 잔과 나무통, 병 그림으로 각 사이트가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.')
     return f'''<!DOCTYPE html>
 <html lang="ko">
@@ -203,12 +203,12 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <body>
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/landing.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
-<a class="sb-home" href="index.html"><i></i>SK YOPPARATTE LAB</a>
+<a class="sb-home" href="index.html"><i></i>SK YOPPALATTE LAB</a>
 <nav class="sb-nav" aria-label="바로가기"><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a></nav>
 </div></div>
 <div class="wrap">
 <header class="yhero">
-<div><p class="y-kicker">SK YOPPARATTE LAB · 주류학개론</p><h1><em style="--m:#F3C552">요빠</em><em style="--m:#E8AEBB">라떼</em></h1></div>
+<div><p class="y-kicker">SK YOPPALATTE LAB · 주류학개론</p><h1><em style="--m:#F3C552">요빠</em><em style="--m:#E8AEBB">라떼</em></h1></div>
 <p class="sub">맥주와 와인을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 아래 두 문 가운데 하나로 입장.</p>
 </header>
 <main class="doors">
@@ -235,7 +235,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 </div>
 </a>
 </main>
-<footer class="sitefoot"><span><b>SK YOPPARATTE LAB</b> 제작 · {STAMP} 작성</span>
+<footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.</span></footer>
 </div>
 </body>
