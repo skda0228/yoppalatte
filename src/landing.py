@@ -2,7 +2,7 @@
 그림은 모두 여기서 직접 그린 SVG다. 맥주잔 14개의 모양은 맥주 사이트 첫 화면의 잔 그림을 그대로 옮겨 둔 beer_glasses.json에서 읽는다."""
 import json, os
 from lib import FONTS, GEO, INK, COUNTRIES, CINFO, glass, RED, WHITE, ROSE, SPARK, FORT, SWEET
-import sul
+import sul, whisky
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAMP = '2026.12.16'
@@ -150,6 +150,7 @@ a{color:inherit}
 .door.first .art svg{width:100%}
 .door.first .door-b{flex:9 1 0;min-width:0}
 .door.first .d-key{min-height:0}
+.door.first.last{margin:22px 0 0}
 .d-no{margin:0;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--dc)}
 .door h2{margin:6px 0 0;font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,3.5vw,2.75rem);letter-spacing:-.035em;line-height:1.15}
 .d-desc{margin:12px 0 0;font-size:1rem;color:var(--ink-2)}
@@ -193,7 +194,7 @@ a{color:inherit}
 '''
 
 
-def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html'):
+def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html'):
     """sul_href를 None으로 주면 첫 카드 없이 문 두 개만 있는 화면."""
     key_beer = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('라거', LAGER), ('에일', ALE), ('자연발효', WILD)))
     key_wine = ''.join(f'<span><i style="--c:{CINFO[k]["c"]}"></i>{CINFO[k]["ko"]}</span>' for k, *_r in COUNTRIES)
@@ -224,8 +225,29 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
         title = '요빠라떼 — 맥주저장창고와 와인의 세계'
         sub = '맥주와 와인을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 아래 두 문 가운데 하나로 입장.'
         nav_sul = door_sul = ''
+        whisky_href = None
         n_beer, n_wine = '01', '02'
         foot = '잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
+    nav_whisky = door_whisky = ''
+    if whisky_href:
+        key_wk = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for sid, no, n, c, *_r in whisky.STAGES)
+        title = '요빠라떼 — 술이란 무엇인가, 맥주저장창고, 와인의 세계, 위스키의 풍미'
+        search = search.replace('맥주저장창고와 와인의 세계로 들어가는 문이 배치.', '맥주저장창고, 와인의 세계, 위스키의 풍미로 들어가는 문이 배치.')
+        sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키로 연결.'
+        foot = '나무·잔·나무통·병·증류기 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
+        nav_whisky = f'<a href="{whisky_href}">위스키의 풍미</a>'
+        door_whisky = f'''<a class="door first last" href="{whisky_href}" style="--dc:{whisky.PC};--ds:{whisky.PS};--dl:{whisky.PL}">
+<div class="art">{whisky.whisky_art()}</div>
+<div class="door-b">
+<p class="d-no">04 · WHISKY</p>
+<h2>위스키의 풍미</h2>
+<p class="d-desc">연기, 바닐라, 과일, 셰리의 향이 <b>어느 단계에서 오는지</b>를 따라가는 페이지. 곡물, 피트, 발효, 증류, 통, 기후와 시간, 병의 일곱 단계와 스코틀랜드 산지 지도, 나라별 규칙, 플레이버 휠로 정리.</p>
+<dl class="d-facts"><div><dt>7<small>단계</small></dt><dd>곡물에서 병까지</dd></div><div><dt>5<small>산지</small></dt><dd>스코틀랜드 법의 지명</dd></div><div><dt>6<small>나라</small></dt><dd>나라별 규칙 비교</dd></div></dl>
+<p class="d-key"><b>그림 읽기</b>구리 증류기 둘, 쌓아 둔 통, 한 잔.&ensp; {key_wk}</p>
+<p class="d-go"><span>위스키의 풍미로 →</span></p>
+</div>
+</a>
+'''
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -241,7 +263,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/landing.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="index.html"><i></i>SK YOPPALATTE LAB</a>
-<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a></nav>
+<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_whisky}</nav>
 </div></div>
 <div class="wrap">
 <header class="yhero">
@@ -273,7 +295,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 </div>
 </a>
 </div>
-</main>
+{door_whisky}</main>
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>{foot}</span></footer>
 </div>

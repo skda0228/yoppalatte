@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>요빠라떼 — 술이란 무엇인가, 맥주저장창고, 와인의 세계</title>
-<meta name="claude:search" content="요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 첫 번째 주제 술이란 무엇인가, 그 아래 맥주저장창고와 와인의 세계로 들어가는 문이 배치. 거꾸로 선 나무와 선반 위의 잔, 나무통, 병 그림으로 각 페이지가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.">
+<title>요빠라떼 — 술이란 무엇인가, 맥주저장창고, 와인의 세계, 위스키의 풍미</title>
+<meta name="claude:search" content="요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 첫 번째 주제 술이란 무엇인가, 그 아래 맥주저장창고, 와인의 세계, 위스키의 풍미로 들어가는 문이 배치. 거꾸로 선 나무와 선반 위의 잔, 나무통, 병 그림으로 각 페이지가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 첫 번째 주제 술이란 무엇인가, 그 아래 맥주저장창고와 와인의 세계로 들어가는 문이 배치. 거꾸로 선 나무와 선반 위의 잔, 나무통, 병 그림으로 각 페이지가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.">
+<meta name="description" content="요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 첫 번째 주제 술이란 무엇인가, 그 아래 맥주저장창고, 와인의 세계, 위스키의 풍미로 들어가는 문이 배치. 거꾸로 선 나무와 선반 위의 잔, 나무통, 병 그림으로 각 페이지가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ground:#F7F6F1;--ink:#17191B;--ink-2:#474E54;--ink-3:#868C93;--rule:#E2DFD6;
@@ -41,6 +41,7 @@ a{color:inherit}
 .door.first .art svg{width:100%}
 .door.first .door-b{flex:9 1 0;min-width:0}
 .door.first .d-key{min-height:0}
+.door.first.last{margin:22px 0 0}
 .d-no{margin:0;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--dc)}
 .door h2{margin:6px 0 0;font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,3.5vw,2.75rem);letter-spacing:-.035em;line-height:1.15}
 .d-desc{margin:12px 0 0;font-size:1rem;color:var(--ink-2)}
@@ -87,12 +88,12 @@ a{color:inherit}
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/landing.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="index.html"><i></i>SK YOPPALATTE LAB</a>
-<nav class="sb-nav" aria-label="바로가기"><a href="sul/index.html">술이란 무엇인가</a><a href="https://skda0228.github.io/beer/">맥주저장창고</a><a href="wine/index.html">와인의 세계</a></nav>
+<nav class="sb-nav" aria-label="바로가기"><a href="sul/index.html">술이란 무엇인가</a><a href="https://skda0228.github.io/beer/">맥주저장창고</a><a href="wine/index.html">와인의 세계</a><a href="whisky/index.html">위스키의 풍미</a></nav>
 </div></div>
 <div class="wrap">
 <header class="yhero">
 <div><p class="y-kicker">SK YOPPALATTE LAB · 주류학개론</p><h1><em style="--m:#F3C552">요빠</em><em style="--m:#E8AEBB">라떼</em></h1></div>
-<p class="sub">술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주와 와인으로 연결.</p>
+<p class="sub">술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키로 연결.</p>
 </header>
 <main>
 <a class="door first" href="sul/index.html" style="--dc:#9A4A22;--ds:#F9EEE6;--dl:#EED9C9">
@@ -130,9 +131,20 @@ a{color:inherit}
 </div>
 </a>
 </div>
+<a class="door first last" href="whisky/index.html" style="--dc:#9C5B14;--ds:#FAF0E1;--dl:#EED8B8">
+<div class="art"><svg viewBox="0 0 640 300" role="img" aria-label="구리 증류기 두 대와 쌓아 둔 나무통, 위스키가 담긴 잔 그림"><defs><linearGradient id="wkcu2" x1="0" x2="1"><stop offset="0" stop-color="#C87A43"/><stop offset=".55" stop-color="#E6A776"/><stop offset="1" stop-color="#C87A43"/></linearGradient></defs><line x1="10" y1="262" x2="630" y2="262" stroke="#7A4E2A" stroke-width="2"/><path d="M44,262 C36,210 53.199999999999996,188 81,178 L81,40 L99,40 L99,178 C126.80000000000001,188 144,210 136,262 Z" fill="#D99160" stroke="#8A4A22" stroke-width="1.5"/><path d="M99,46 Q130,32 160,66" fill="none" stroke="#8A4A22" stroke-width="5" stroke-linecap="round"/><path d="M144,262 C136,210 155.2,188 191,178 L191,92 L209,92 L209,178 C244.8,188 264,210 256,262 Z" fill="#D99160" stroke="#8A4A22" stroke-width="1.5"/><path d="M209,98 Q240,84 270,118" fill="none" stroke="#8A4A22" stroke-width="5" stroke-linecap="round"/><ellipse cx="340" cy="235" rx="37.0" ry="27.0" fill="#B7854F" stroke="#5A3410" stroke-width="1.4"/><ellipse cx="340" cy="235" rx="30.0" ry="21.0" fill="#C99A63" stroke="#5A3410" stroke-width=".8"/><ellipse cx="340" cy="235" rx="37.0" ry="27.0" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-opacity=".7"/><circle cx="340" cy="235" r="3" fill="#5A3410"/><ellipse cx="414" cy="235" rx="37.0" ry="27.0" fill="#B7854F" stroke="#5A3410" stroke-width="1.4"/><ellipse cx="414" cy="235" rx="30.0" ry="21.0" fill="#C99A63" stroke="#5A3410" stroke-width=".8"/><ellipse cx="414" cy="235" rx="37.0" ry="27.0" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-opacity=".7"/><circle cx="414" cy="235" r="3" fill="#5A3410"/><ellipse cx="488" cy="235" rx="37.0" ry="27.0" fill="#B7854F" stroke="#5A3410" stroke-width="1.4"/><ellipse cx="488" cy="235" rx="30.0" ry="21.0" fill="#C99A63" stroke="#5A3410" stroke-width=".8"/><ellipse cx="488" cy="235" rx="37.0" ry="27.0" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-opacity=".7"/><circle cx="488" cy="235" r="3" fill="#5A3410"/><ellipse cx="377" cy="182" rx="37.0" ry="27.0" fill="#B7854F" stroke="#5A3410" stroke-width="1.4"/><ellipse cx="377" cy="182" rx="30.0" ry="21.0" fill="#C99A63" stroke="#5A3410" stroke-width=".8"/><ellipse cx="377" cy="182" rx="37.0" ry="27.0" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-opacity=".7"/><circle cx="377" cy="182" r="3" fill="#5A3410"/><ellipse cx="451" cy="182" rx="37.0" ry="27.0" fill="#B7854F" stroke="#5A3410" stroke-width="1.4"/><ellipse cx="451" cy="182" rx="30.0" ry="21.0" fill="#C99A63" stroke="#5A3410" stroke-width=".8"/><ellipse cx="451" cy="182" rx="37.0" ry="27.0" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-opacity=".7"/><circle cx="451" cy="182" r="3" fill="#5A3410"/><ellipse cx="414" cy="129" rx="37.0" ry="27.0" fill="#B7854F" stroke="#5A3410" stroke-width="1.4"/><ellipse cx="414" cy="129" rx="30.0" ry="21.0" fill="#C99A63" stroke="#5A3410" stroke-width=".8"/><ellipse cx="414" cy="129" rx="37.0" ry="27.0" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-opacity=".7"/><circle cx="414" cy="129" r="3" fill="#5A3410"/><path d="M549,180 h52 l-4,76 q-.6,6 -6,6 h-32 q-5.4,0 -6,-6 z" fill="#fff" stroke="#17191B" stroke-width="1.6"/><path d="M551.5,222 h47 l-2,34 q-.6,6 -6,6 h-31 q-5.4,0 -6,-6 z" fill="#D08A2A"/><path d="M549,180 h52 l-4,76 q-.6,6 -6,6 h-32 q-5.4,0 -6,-6 z" fill="none" stroke="#17191B" stroke-width="1.6"/></svg></div>
+<div class="door-b">
+<p class="d-no">04 · WHISKY</p>
+<h2>위스키의 풍미</h2>
+<p class="d-desc">연기, 바닐라, 과일, 셰리의 향이 <b>어느 단계에서 오는지</b>를 따라가는 페이지. 곡물, 피트, 발효, 증류, 통, 기후와 시간, 병의 일곱 단계와 스코틀랜드 산지 지도, 나라별 규칙, 플레이버 휠로 정리.</p>
+<dl class="d-facts"><div><dt>7<small>단계</small></dt><dd>곡물에서 병까지</dd></div><div><dt>5<small>산지</small></dt><dd>스코틀랜드 법의 지명</dd></div><div><dt>6<small>나라</small></dt><dd>나라별 규칙 비교</dd></div></dl>
+<p class="d-key"><b>그림 읽기</b>구리 증류기 둘, 쌓아 둔 통, 한 잔.&ensp; <span><i style="--c:#A8701A"></i>곡물</span><span><i style="--c:#4F5D52"></i>피트</span><span><i style="--c:#B04A5A"></i>발효</span><span><i style="--c:#B4622D"></i>증류</span><span><i style="--c:#7A4E2A"></i>통</span><span><i style="--c:#2E6E8E"></i>기후와 시간</span><span><i style="--c:#5B4A8A"></i>병</span></p>
+<p class="d-go"><span>위스키의 풍미로 →</span></p>
+</div>
+</a>
 </main>
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · 2026.12.16 작성</span>
-<span>나무·잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.</span></footer>
+<span>나무·잔·나무통·병·증류기 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.</span></footer>
 </div>
 </body>
 </html>

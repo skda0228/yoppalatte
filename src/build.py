@@ -4,13 +4,14 @@
   index.html        요빠라떼 첫 화면 (landing.py)
   sul/index.html    술이란 무엇인가 (sul.py). 첫 화면의 첫 카드에서 연결
   wine/*.html       와인의 세계 8쪽 (hub.py와 나라별 모듈)
+  whisky/index.html 위스키의 풍미 (whisky.py). 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json
 
 맥주저장창고(맥주 사이트)는 다른 저장소에 있다. 맥주 주소를 안 주면 공개 맥주 사이트 주소를 쓴다.
 지도 좌표(geo.json)를 다시 만들려면 make_geo.py를 먼저 돌린다."""
 import importlib, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import lib, landing, sul
+import lib, landing, sul, whisky
 ROOT = os.path.dirname(HERE)
 BEER = 'https://skda0228.github.io/beer/'
 PAGES = [('index.html', 'hub'), ('france.html', 'france'), ('italy.html', 'italy'), ('spain.html', 'spain'), ('usa.html', 'usa'),
@@ -27,8 +28,10 @@ if __name__ == '__main__':
     beer = sys.argv[1] if len(sys.argv) > 1 else BEER
     os.makedirs(os.path.join(ROOT, 'wine'), exist_ok=True)
     os.makedirs(os.path.join(ROOT, 'sul'), exist_ok=True)
-    put('index.html', landing.build(beer_href=beer, wine_href='wine/index.html', sul_href='sul/index.html'))
-    put('sul/index.html', sul.build(home='../index.html', beer_href=beer, wine_href='../wine/index.html'))
+    os.makedirs(os.path.join(ROOT, 'whisky'), exist_ok=True)
+    put('index.html', landing.build(beer_href=beer, wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html'))
+    put('sul/index.html', sul.build(home='../index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html'))
+    put('whisky/index.html', whisky.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html'))
     lib.HOME = '../index.html'            # 와인 쪽 왼쪽 위 상표가 요빠라떼로 돌아간다
     for fn, mod in PAGES:
         put('wine/' + fn, importlib.import_module(mod).build())
