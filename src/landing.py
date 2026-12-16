@@ -2,7 +2,7 @@
 그림은 모두 여기서 직접 그린 SVG다. 맥주잔 14개의 모양은 맥주 사이트 첫 화면의 잔 그림을 그대로 옮겨 둔 beer_glasses.json에서 읽는다."""
 import json, os
 from lib import FONTS, GEO, INK, COUNTRIES, CINFO, glass, RED, WHITE, ROSE, SPARK, FORT, SWEET
-import sul, whisky, nihonshu
+import sul, whisky, nihonshu, baijiu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAMP = '2026.12.17'
@@ -199,7 +199,7 @@ a{color:inherit}
 '''
 
 
-def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html'):
+def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html', baijiu_href='baijiu/index.html'):
     """sul_href를 None으로 주면 첫 카드 없이 문 두 개만 있는 화면."""
     key_beer = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('라거', LAGER), ('에일', ALE), ('자연발효', WILD)))
     key_wine = ''.join(f'<span><i style="--c:{CINFO[k]["c"]}"></i>{CINFO[k]["ko"]}</span>' for k, *_r in COUNTRIES)
@@ -232,6 +232,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
         nav_sul = door_sul = ''
         whisky_href = None
         nihonshu_href = None
+        baijiu_href = None
         n_beer, n_wine = '01', '02'
         foot = '잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
     nav_whisky = door_whisky = ''
@@ -262,7 +263,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
         foot = '나무·잔·나무통·병·증류기·도쿠리 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
         nav_nh = f'<a href="{nihonshu_href}">니혼슈·본격소주</a>'
         key_nh = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('황국', nihonshu.KI), ('흑국', nihonshu.KURO), ('백국', nihonshu.SHIRO)))
-        door_nh = f'''<a class="door first last" href="{nihonshu_href}" style="--dc:{nihonshu.PC};--ds:{nihonshu.PS};--dl:{nihonshu.PL}">
+        door_nh = f'''<a class="door first {'mid' if baijiu_href else 'last'}" href="{nihonshu_href}" style="--dc:{nihonshu.PC};--ds:{nihonshu.PS};--dl:{nihonshu.PL}">
 <div class="art">{nihonshu.nihonshu_art()}</div>
 <div class="door-b">
 <p class="d-no">05 · SAKE · SHOCHU</p>
@@ -271,6 +272,26 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <dl class="d-facts"><div><dt>22<small>%</small></dt><dd>청주의 상한(미만)</dd></div><div><dt>8<small>가지</small></dt><dd>특정명칭</dd></div><div><dt>28<small>건</small></dt><dd>지리적 표시</dd></div></dl>
 <p class="d-key"><b>그림 읽기</b>술병, 도쿠리와 잔, 검은 질그릇 주전자, 볏단.&ensp; {key_nh}</p>
 <p class="d-go"><span>니혼슈와 본격소주로 →</span></p>
+</div>
+</a>
+'''
+    nav_bj = door_bj = ''
+    if whisky_href and nihonshu_href and baijiu_href:
+        title += ', 바이주'
+        search = search.replace('니혼슈와 본격소주로 들어가는 문이 배치.', '니혼슈와 본격소주, 바이주로 들어가는 문이 배치.')
+        sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키, 니혼슈와 본격소주, 바이주로 연결.'
+        foot = '나무·잔·나무통·병·증류기·도쿠리·시루·항아리 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
+        nav_bj = f'<a href="{baijiu_href}">바이주</a>'
+        key_bj = ''.join(f'<span><i style="--c:{baijiu.AR[k][2]}"></i>{baijiu.AR[k][0]}</span>' for k in ('jiang', 'nong', 'qing'))
+        door_bj = f'''<a class="door first last" href="{baijiu_href}" style="--dc:{baijiu.PC};--ds:{baijiu.PS};--dl:{baijiu.PL}">
+<div class="art">{baijiu.baijiu_art()}</div>
+<div class="door-b">
+<p class="d-no">06 · BAIJIU</p>
+<h2>바이주</h2>
+<p class="d-desc">곡물을 <b>곡(曲)으로 띄워 물에 풀지 않고</b> 발효해 시루로 내리는 중국의 증류주. 수수와 곡, 구덩이와 항아리, 시루 증류, 저장과 블렌딩, 열두 향형, 산지 지도, 규칙과 마시는 법까지 정리.</p>
+<dl class="d-facts"><div><dt>12<small>향형</small></dt><dd>모두 국가 표준 보유</dd></div><div><dt>7<small>번</small></dt><dd>장향의 한 해 술 받기</dd></div><div><dt>20<small>곳</small></dt><dd>지도에 찍은 술 회사</dd></div></dl>
+<p class="d-key"><b>그림 읽기</b>김이 오르는 시루, 도기 항아리 셋, 작은 잔.&ensp; {key_bj}</p>
+<p class="d-go"><span>바이주로 →</span></p>
 </div>
 </a>
 '''
@@ -289,7 +310,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/landing.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="index.html"><i></i>SK YOPPALATTE LAB</a>
-<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_whisky}{nav_nh}</nav>
+<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_whisky}{nav_nh}{nav_bj}</nav>
 </div></div>
 <div class="wrap">
 <header class="yhero">
@@ -322,7 +343,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 </div>
 </a>
 </div>
-{door_whisky}{door_nh}</main>
+{door_whisky}{door_nh}{door_bj}</main>
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>{foot}</span></footer>
 </div>

@@ -499,7 +499,7 @@ CSS = r'''
 '''
 
 
-def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None):
+def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu_href=None):
     o = []
     # 01 한눈에
     o.append(sec('01', 'story', '한 줄로 줄인 술', '재료가 무엇이든 술이 되는 길은 하나. 당이 있어야 하고, 효모가 그 당을 알코올로 바꿔야 함. 나머지는 그 위에 쌓는 선택.'))
@@ -622,7 +622,7 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None):
 
     # 08 이어지는 이야기
     o.append('</section>')
-    o.append(sec('08', 'next', '이어지는 이야기', f'나무의 가지 하나하나가 따로 풀어 갈 주제. 지금 열려 있는 가지는 {"넷" if whisky_href and nihonshu_href else "셋" if whisky_href else "둘"}.'))
+    o.append(sec('08', 'next', '이어지는 이야기', f'나무의 가지 하나하나가 따로 풀어 갈 주제. 지금 열려 있는 가지는 {"다섯" if whisky_href and nihonshu_href and baijiu_href else "넷" if whisky_href and nihonshu_href else "셋" if whisky_href else "둘"}.'))
     o.append(f'<div class="su-next"><a href="{beer_href}" style="--c:{GRAIN}"><p class="k">곡식 줄기 · 보리 가지의 발효주</p><h3>맥주저장창고</h3>'
              '<p>라거, 에일, 자연발효 세 갈래와 14개 스타일, 세계의 브랜드.</p></a>'
              f'<a href="{wine_href}" style="--c:{FRUIT}"><p class="k">과일 줄기 · 포도 가지의 발효주</p><h3>와인의 세계</h3>'
@@ -630,7 +630,9 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None):
              + (f'<a href="{whisky_href}" style="--c:#9C5B14"><p class="k">곡식 줄기 · 보리 가지의 증류주</p><h3>위스키의 풍미</h3>'
                 '<p>곡물, 피트, 증류기, 통, 기후와 시간. 한 잔의 향이 오는 길.</p></a>' if whisky_href else '')
              + (f'<a href="{nihonshu_href}" style="--c:#2F4B7C"><p class="k">곡식 줄기 · 쌀 가지의 발효주와 증류주</p><h3>니혼슈와 본격소주</h3>'
-                '<p>같은 코지에서 갈라진 두 술. 곰팡이, 빚는 단계, 정미비율, 산지 지도, 아와모리.</p></a>' if nihonshu_href else '') + '</div>')
+                '<p>같은 코지에서 갈라진 두 술. 곰팡이, 빚는 단계, 정미비율, 산지 지도, 아와모리.</p></a>' if nihonshu_href else '')
+             + (f'<a href="{baijiu_href}" style="--c:#A3352B"><p class="k">곡식 줄기 · 수수 가지의 증류주</p><h3>바이주</h3>'
+                '<p>곡을 띄우고 구덩이에 묻어 시루로 내리는 중국의 술. 열두 향형, 산지 지도, 규칙과 마시는 법.</p></a>' if baijiu_href else '') + '</div>')
     o.append('</section>')
     return ''.join(o)
 
@@ -669,7 +671,7 @@ TOC = [('story', '한 줄로 줄인 술', PC), ('tree', '술의 갈래 나무', 
        ('aging', '숙성', PC), ('serve', '병과 잔', PC), ('next', '이어지는 이야기', FRUIT)]
 
 
-def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', whisky_href=None, nihonshu_href=None):
+def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', whisky_href=None, nihonshu_href=None, baijiu_href=None):
     search = ('술이란 무엇인가. 요빠라떼의 첫 번째 주제. 술은 당을 효모가 알코올로 바꾼 음료. 곡식은 녹말을 당으로 바꾸는 당화, 과일은 즙의 당을 바로 발효. '
               '발효, 증류, 숙성(오크통, 항아리, 구덩이), 병과 잔의 문화까지 다섯 단계. 술의 갈래를 곡식, 과일, 풀 세 줄기와 발효주, 증류주로 나눈 거꾸로 선 나무 그림.')
     facts = [('3', '줄기', '곡식 · 과일 · 풀'), ('2', '갈래', '발효주 · 증류주'), ('5', '단계', '당 · 발효 · 증류 · 숙성 · 한 잔'),
@@ -694,7 +696,7 @@ def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wi
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/sul.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="{home}" title="요빠라떼 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
-<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="index.html" aria-current="page">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{f'<a href="{whisky_href}">위스키의 풍미</a>' if whisky_href else ''}{f'<a href="{nihonshu_href}">니혼슈·본격소주</a>' if nihonshu_href else ''}</nav>
+<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="index.html" aria-current="page">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{f'<a href="{whisky_href}">위스키의 풍미</a>' if whisky_href else ''}{f'<a href="{nihonshu_href}">니혼슈·본격소주</a>' if nihonshu_href else ''}{f'<a href="{baijiu_href}">바이주</a>' if baijiu_href else ''}</nav>
 <a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> 요빠라떼</a></div>
 </div></div>
 <div class="wrap">
@@ -704,7 +706,7 @@ def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wi
 <dl class="ph-facts">{facts_h}</dl>
 </header>
 <nav class="toc" aria-label="이 페이지 차례">{toc_h}</nav>
-{body_html(beer_href, wine_href, whisky_href, nihonshu_href)}
+{body_html(beer_href, wine_href, whisky_href, nihonshu_href, baijiu_href)}
 {src_sec}
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>나무·증류기·잔 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.</span></footer>

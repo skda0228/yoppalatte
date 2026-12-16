@@ -784,7 +784,7 @@ TOC = [('map', '한 잔까지', PC), ('grain', '곡물', GRAIN), ('peat', '피�
        ('bottle', '병', BOT), ('next', '이어지는 이야기', INK)]
 
 
-def build(home='../index.html', sul_href='../sul/index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', nihonshu_href=None):
+def build(home='../index.html', sul_href='../sul/index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', nihonshu_href=None, baijiu_href=None):
     search = ('위스키의 풍미. 요빠라떼 주제. 위스키의 향과 맛이 어디서 오는지: 곡물과 맥아, 피트와 페놀 ppm, 발효 시간, 증류기 모양과 구리, 증류 횟수와 컷, '
               '오크통(미국 화이트 오크, 유럽 오크, 미즈나라), 토스트와 차, 버번 통과 셰리 통, 통 크기, 천사의 몫과 기후, 스코틀랜드 다섯 산지 지도, '
               '스코틀랜드·아일랜드·미국·캐나다·일본·한국의 위스키 규칙, 플레이버 휠, 캐러멜 색소.')
@@ -810,7 +810,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/whisky.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="{home}" title="요빠라떼 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
-<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="{sul_href}">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a><a href="index.html" aria-current="page">위스키의 풍미</a>{f'<a href="{nihonshu_href}">니혼슈·본격소주</a>' if nihonshu_href else ''}</nav>
+<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="{sul_href}">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a><a href="index.html" aria-current="page">위스키의 풍미</a>{f'<a href="{nihonshu_href}">니혼슈·본격소주</a>' if nihonshu_href else ''}{f'<a href="{baijiu_href}">바이주</a>' if baijiu_href else ''}</nav>
 <a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> 요빠라떼</a></div>
 </div></div>
 <div class="wrap">

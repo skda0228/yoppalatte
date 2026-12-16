@@ -953,7 +953,7 @@ CSS = r'''
 
 
 def build(home='../index.html', sul_href='../sul/index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html',
-          whisky_href='../whisky/index.html'):
+          whisky_href='../whisky/index.html', baijiu_href=None):
     search = ('니혼슈와 본격소주. 요빠라떼 주제. 일본주(청주)와 본격소주, 아와모리: 주세법의 정의(청주 22% 미만, 단식 증류 소주 45% 이하), 코지 세 가지(황국, 흑국, 백국)와 구연산, '
               '니혼슈를 빚는 여덟 단계(정미, 코지, 주모, 삼단 담금, 모로미, 상조, 화입), 기모토·야마하이·속양, 정미비율과 특정명칭 여덟 가지(준마이, 긴조, 다이긴조, 혼조조), '
               '야마다니시키, 오마치, 미야미즈, 협회 효모, 니혼슈도와 감신 4단계, 온도 이름, 현별 제조량 지도와 양조장, 청주 지리적 표시 23건, '
@@ -982,7 +982,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/nihonshu.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="{home}" title="요빠라떼 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
-<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="{sul_href}">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a><a href="{whisky_href}">위스키의 풍미</a><a href="index.html" aria-current="page">니혼슈·본격소주</a></nav>
+<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="{sul_href}">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a><a href="{whisky_href}">위스키의 풍미</a><a href="index.html" aria-current="page">니혼슈·본격소주</a>{f'<a href="{baijiu_href}">바이주</a>' if baijiu_href else ''}</nav>
 <a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> 요빠라떼</a></div>
 </div></div>
 <div class="wrap">
