@@ -193,6 +193,36 @@ def stackrows(rows, maxv, unit='개월', legend=(), lw=None):
     return ''.join(o)
 
 
+def agerows(rows, maxv, lw=None, oak='오크통', total='출시까지', rest='그 밖(통·탱크·병)', none='규정 없음'):
+    """최소 숙성 기간. rows: (이름, 오크통 개월 | None, 전체 개월 | (막대용 개월, '칸에 적을 글') | None[, 덧말])
+    오크통 개월이 None이면 규정에 오크통 최소 기간이 없다는 뜻. 막대와 숫자 두 칸(오크통, 출시까지)을 함께 찍는다."""
+    D, L = 'var(--ag-d,#7B1E3A)', 'var(--ag-l,#D2A3AE)'
+    o = [f'<div class="share-l sr-leg"><span><b style="background:{D}"></b>{oak} 최소 기간</span>'
+         f'<span><b style="background:{L}"></b>{rest}</span>'
+         f'<span><b class="ag-no"></b>{oak} {none}</span></div>']
+    o.append(f'<ol class="ag"{f" style=--lw:{lw}" if lw else ""}>')
+    o.append(f'<li class="ag-h" aria-hidden="true"><span></span><span></span><span>{oak}</span><span>{total}</span></li>')
+    for r in rows:
+        name, ok, tot = r[0], r[1], r[2]
+        tail = r[3] if len(r) > 3 else ''
+        lab = None
+        if isinstance(tot, (tuple, list)):   # (막대 길이용 개월, 칸에 적을 글)
+            tot, lab = tot
+        span = tot if tot is not None else (ok or 0)
+        if ok:
+            bar = (f'<i class="o" style="width:{ok / maxv * 100:.2f}%">{num(ok)}</i>'
+                   + (f'<i class="r" style="width:{(span - ok) / maxv * 100:.2f}%"></i>' if span > ok else ''))
+            oakv = f'<span class="ag-o"><b>{num(ok)}</b>개월</span>'
+        else:
+            bar = f'<i class="n" style="width:{span / maxv * 100:.2f}%"></i>'
+            oakv = f'<span class="ag-o no">{none}</span>'
+        totv = lab if lab else (f'<b>{num(tot)}</b>개월' if tot is not None else '—')
+        o.append(f'<li><span class="ag-l">{name}{f"<small>{tail}</small>" if tail else ""}</span>'
+                 f'<span class="ag-t">{bar}</span>{oakv}<span class="ag-v">{totv}</span></li>')
+    o.append('</ol>')
+    return ''.join(o)
+
+
 def dotrows(rows):
     """rows: (이름, 개수, 색[, 덧말]) — 개수만큼 점을 찍는다."""
     o = ['<ol class="dg">']
@@ -276,20 +306,32 @@ def sec(no, sid, title, lead=''):
             + (f'<p class="sec-lead">{lead}</p>' if lead else ''))
 
 
+def winelist(wines, title='대표 와인'):
+    """wines: (이름, 원어 표기, 한 줄 설명) — 카드 안이나 본문에 넣는 대표 와인 목록."""
+    li = ''.join(f'<li><b>{w[0]}</b>{f"<i lang=und>{w[1]}</i>" if len(w) > 1 and w[1] else ""}'
+                 f'{f"<span>{w[2]}</span>" if len(w) > 2 and w[2] else ""}</li>' for w in wines)
+    return f'<div class="fc-w"><p class="fc-wh">{title}</p><ul>{li}</ul></div>'
+
+
 def cards(items, cols=3):
-    """items: dict(no, name, en, color, soft, line, spec=[(k,v)], desc, note, chips=[(글자, 링크)], icon)"""
+    """items: dict(no, name, en, color, soft, line, spec=[(k,v)], desc, note, chips=[(글자, 링크)], icon,
+    wines=[(이름, 원어 표기, 한 줄 설명)], wines_title, feat='띠에 적을 글', body='덧붙일 HTML')"""
     o = [f'<div class="fcards c{cols}">']
     for it in items:
         c, s = it['color'], it.get('soft', '#F3F1EA')
         spec = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in it.get('spec', []))
         chips = ''.join((f'<a href="{u}">{t}</a>' if u else f'<span>{t}</span>') for t, u in it.get('chips', []))
+        feat = it.get('feat')
         o.append(
-            f'<article class="fcard" style="--fc:{c};--fs:{s}"{" id=" + it["id"] if it.get("id") else ""}>'
-            f'<div class="fc-top">{it.get("icon", "")}<div><p class="fc-no">{it.get("no", "")}</p>'
+            f'<article class="fcard{" feat" if feat else ""}" style="--fc:{c};--fs:{s}"{" id=" + it["id"] if it.get("id") else ""}>'
+            + (f'<p class="fc-flag">{feat}</p>' if feat else '')
+            + f'<div class="fc-top">{it.get("icon", "")}<div><p class="fc-no">{it.get("no", "")}</p>'
             f'<h3>{it["name"]}</h3>{f"""<p class="fc-line">{it["line"]}</p>""" if it.get("line") else ""}</div></div>'
             + (f'<dl class="fc-spec n{len(it["spec"])}">{spec}</dl>' if spec else '')
             + (f'<p class="fc-desc">{it["desc"]}</p>' if it.get('desc') else '')
+            + (it.get('body', ''))
             + (f'<p class="fc-note">{it["note"]}</p>' if it.get('note') else '')
+            + (winelist(it['wines'], it.get('wines_title', '대표 와인')) if it.get('wines') else '')
             + (f'<div class="fc-chips">{chips}</div>' if chips else '')
             + '</article>')
     o.append('</div>')
@@ -499,6 +541,8 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .chart+.chart,.g2+.g2,.chart+.g2,.g2+.chart{margin-top:16px}
 .g2>.chart,.g3>.chart,.g4>.chart,.g2>div,.g3>div{margin-top:0}
+.stk{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+.g2>.stk>.chart{margin-top:0}
 .sec>*+.chart,.sec>*+.g2,.sec>*+.g3,.sec>*+.tbl-wrap,.sec>*+.fcards,.sec>*+.mapbox,.tbl-wrap+.chart,.chart+.tbl-wrap,.fcards+.chart,.chart+.fcards{margin-top:16px}
 .narrow{max-width:760px;margin-left:auto;margin-right:auto}
 .hb{list-style:none;margin:0;padding:0;display:grid;gap:7px}
@@ -510,6 +554,30 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .hb-t i:last-child{border-radius:0 4px 4px 0}
 .hb-v{font-family:var(--mono);font-weight:700;font-size:.8rem;white-space:nowrap;min-width:3.6em;text-align:right}
 .sr-leg{margin:0 0 10px}
+.ag{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ag li{display:grid;grid-template-columns:var(--lw,12em) minmax(0,1fr) 5.4em 5.4em;gap:10px;align-items:center;font-size:.88rem}
+.ag-h{font-family:var(--mono);font-size:.7rem!important;font-weight:700;letter-spacing:.06em;color:var(--ink-3);text-align:right}
+.ag-l{font-weight:600;line-height:1.3}
+.ag-l small{display:block;font-size:.74rem;font-weight:400;color:var(--ink-3)}
+.ag-t{height:18px;background:#F0EDE5;border-radius:4px;overflow:hidden;display:flex}
+.ag-t i{display:block;height:100%;min-width:2px;font-style:normal;font-family:var(--mono);font-size:.7rem;font-weight:700;line-height:18px;text-align:center;overflow:hidden}
+.ag-t i.o{background:var(--ag-d,#7B1E3A);color:#fff}
+.ag-t i.r{background:var(--ag-l,#D2A3AE)}
+.ag-t i.n,.ag-no{background:repeating-linear-gradient(135deg,#D2A3AE 0,#D2A3AE 4px,#F4E7EA 4px,#F4E7EA 8px)!important}
+.ag-t i:last-child{border-radius:0 4px 4px 0}
+.ag-o,.ag-v{font-family:var(--mono);font-size:.8rem;white-space:nowrap;text-align:right;color:var(--ink-2)}
+.ag-o b{color:var(--ag-d,#7B1E3A);font-size:.92rem}
+.ag-v b{color:var(--ink);font-size:.92rem}
+.ag-o.no{font-family:var(--sans);font-size:.76rem;font-weight:700;color:var(--ink-3)}
+.fc-w{margin:14px 0 0;border-top:1px dashed var(--rule);padding-top:12px}
+.fc-wh{margin:0 0 6px;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--fc,var(--ink-3))}
+.fc-w ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.fc-w li{font-size:.86rem;line-height:1.45;color:var(--ink-2);padding-left:12px;border-left:3px solid var(--fs,var(--rule))}
+.fc-w li b{color:var(--ink);font-weight:700;margin-right:6px}
+.fc-w li i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ink-3);margin-right:6px;white-space:nowrap}
+.fc-w li span{display:block}
+.fcard.feat{border:2px solid var(--fc);border-top-width:6px;background:linear-gradient(180deg,var(--fs) 0,#fff 150px);box-shadow:0 10px 28px rgba(23,25,27,.07)}
+.fc-flag{align-self:flex-start;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:var(--fc);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.02em}
 .dg{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .dg li{display:grid;grid-template-columns:var(--lw,8.5em) minmax(0,1fr) auto;gap:10px;align-items:start;font-size:.88rem}
 .dg-l{font-weight:600;line-height:1.3}
@@ -645,6 +713,9 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
 .kjc.kor h3{font-size:1.2rem;color:var(--ink)}
 .kjc.kor:hover{transform:none;border-color:var(--rule)}
 .kjc.kor .share{margin-top:14px}
+.kjc.kor .hb{margin-top:12px;gap:6px}
+.kjc.kor .hb li{gap:8px;font-size:.84rem}
+.kjc.kor .hb-v{min-width:2.8em}
 .cmp.heat td.h{border-left:1px solid #fff;font-size:.86rem}
 @media (max-width:1000px){
   header.phero{grid-template-columns:minmax(0,1fr)}
@@ -686,6 +757,10 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
   .mk,.mk.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .chart:has(>svg)::after{content:'옆으로 밀어서 보기 →';display:block;position:sticky;left:0;margin-top:6px;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--ink-3)}
   .hb li{grid-template-columns:var(--lw,6em) minmax(0,1fr) auto}
+  .ag li{grid-template-columns:minmax(0,1fr) 4.6em 4.6em;gap:4px 8px}
+  .ag li .ag-l{grid-column:1/4}
+  .ag-h span:first-child{display:none}
+  .ag-h span:nth-child(2){grid-column:1}
 }
 '''
 

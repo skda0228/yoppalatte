@@ -3,7 +3,7 @@ from lib import *
 
 C = CINFO['spain']['c']
 CS_ = CINFO['spain']['soft']
-
+# 브라우저에서는 결과가 같음. lib.py를 고치면 이 줄은 삭제.
 
 def region_map():
     R = [  # 번호, id, 이름, 색, 덧말
@@ -92,15 +92,21 @@ def build():
 
     # 02 숙성
     b.append(sec('02', 'aging', '숙성 기간이 곧 등급',
-                 '스페인 레드의 라벨에는 크리안사, 레세르바, 그란 레세르바를 표기. 얼마나 오래 숙성하고 그중 얼마를 오크통에서 보냈는지를 법으로 정한 말.'))
-    D, L = '#7B1E3A', '#D2A3AE'
-    ag = stackrows([
-        ('크리안사 · 전국 기준', [(6, D), (18, L)], ''), ('크리안사 · 리오하, 리베라 델 두에로', [(12, D), (12, L)], ''),
-        ('레세르바 · 전국 기준', [(12, D), (24, L)], ''), ('레세르바 · 리오하, 리베라 델 두에로', [(12, D), (24, L)], ''),
-        ('그란 레세르바 · 전국 기준', [(18, D), (42, L)], ''), ('그란 레세르바 · 리오하, 리베라 델 두에로', [(24, D), (36, L)], ''),
-    ], 60, legend=[('오크통 최소 기간', D), ('나머지(통·병)', L)], lw='17em')
+                 '스페인 레드의 라벨에는 크리안사, 레세르바, 그란 레세르바를 표기. 얼마나 오래 숙성하고 그중 얼마를 오크통에서 보냈는지를 알리는 말. '
+                 '전국 기준은 2003년 포도·와인법이 정했던 수치이고, 오늘날은 산지마다 자체 규정집이 기준.'))
+    # (이름, 오크통 최소 개월, 전체 개월, 덧말) — 2003년 법 3조, 리오하·리베라 델 두에로 규정집
+    ag = agerows([
+        ('크리안사', 6, 24, '2003년 법의 전국 기준'), ('크리안사', 12, 24, '리오하 · 리베라 델 두에로'),
+        ('레세르바', 12, 36, '2003년 법의 전국 기준'), ('레세르바', 12, 36, '리오하 · 리베라 델 두에로'),
+        ('그란 레세르바', 18, 60, '2003년 법의 전국 기준'), ('그란 레세르바', 24, 60, '리오하 · 리베라 델 두에로'),
+    ], 60, lw='10.5em', total='전체', rest='나머지(통·병)').replace('<span><b class="ag-no"></b>오크통 규정 없음</span>', '')
     b.append('<div class="g2">'
-             + chart('레드 와인의 최소 숙성', ag, '개월', '리오하는 레세르바에 병 숙성 6개월, 그란 레세르바에 병 숙성 24개월을 따로 요구. 화이트와 로사도는 기준이 더 짧음.')
+             + chart('레드 와인의 최소 숙성', ag, '오크통과 전체 · 개월',
+                     '전국 기준은 2003년 포도·와인법(Ley 24/2003) 3조가 정했던 수치. 스페인 관보(BOE)의 현행 통합본은 이 조항을 폐지(Derogado)로 표시하므로, '
+                     '지금은 산지마다 자체 규정집(pliego de condiciones)이 기준. '
+                     '오크통은 작은 통(barrica)이어야 하고 최대 용량은 2003년 법과 리베라 델 두에로가 330 L, 리오하는 약 225 L. 리오하 규정은 오크 조각 사용 금지. '
+                     '리오하는 레세르바에 병 숙성 6개월, 그란 레세르바에 병 숙성 24개월을 따로 요구하고, 크리안사는 2년 가운데 1년 이상 오크통. '
+                     '화이트와 로사도는 기준이 더 짧음.')
              + '<div>'
              + chart('라벨에서 읽는 법', '<ul class="terms"><li><b>Joven</b>숙성 규정 없이 바로 내는 어린 와인.</li>'
                      '<li><b>Roble</b>오크통을 잠깐 거쳤지만 크리안사 기준에는 미달.</li>'
@@ -108,7 +114,8 @@ def build():
                      '<li><b>Reserva</b>3년 숙성.</li>'
                      '<li><b>Gran Reserva</b>5년 숙성. 보통 작황이 뛰어난 해에만 생산.</li></ul>', '어린 것에서 오래된 것 순')
              + box('숙성 등급은 품질 등급이 아님', '오래 숙성했다는 뜻일 뿐. 요즘은 이 말을 쓰지 않고 밭이나 마을 이름을 앞세우는 생산자도 많음. '
-                   '리오하는 2017년부터 단일 포도밭(Viñedo Singular)과 마을 이름 표기 허용.')
+                   '리오하는 2017년에 단일 포도밭(Viñedo Singular) 범주를 신설하고 마을과 구역 이름 표기 규정을 정비. '
+                   '첫 84개 단일 포도밭은 2019년 7월 30일 농수산식품부가 인정.')
              + '</div></div></section>')
 
     # 03 산지
@@ -117,13 +124,23 @@ def build():
         dict(no='DOCA', name='리오하', color=C, soft=CS_, line='스페인의 대표 레드',
              spec=[('품종', '템프라니요, 가르나차'), ('면적', '6.6만 ha')],
              desc='에브로강을 따라 리오하 알타, 리오하 알라베사, 리오하 오리엔탈 세 구역으로 구분. 1991년 스페인의 첫 DOCa로 지정. '
-                  '미국산 오크통에서 오래 숙성한 바닐라 향이 전통 스타일.'),
+                  '미국산 오크통에서 오래 숙성한 바닐라 향이 전통 스타일.',
+             wines=[('마르케스 데 리스칼', 'Marqués de Riscal', '1858년 설립. 생산자 연표로는 1895년 보르도 박람회에서 프랑스 밖 와인으로 처음 명예상 수상'),
+                    ('비냐 톤도니아', 'R. López de Heredia Viña Tondonia', '1877년 아로에 세운 양조장. 에브로강 굽이의 100 ha 남짓한 밭, 2012 레세르바는 미국산 오크통 6년'),
+                    ('그란 레세르바 904', 'La Rioja Alta Gran Reserva 904', '1890년 아로 역 지구에서 다섯 가문이 설립. 1904년 레세르바에서 이어진 이름'),
+                    ('임페리알 그란 레세르바', 'Cune(CVNE) Imperial Gran Reserva', '1879년 설립. 2004년산이 2013년 와인 스펙테이터 올해의 와인')]),
         dict(no='DO', name='리베라 델 두에로', color=C, soft=CS_, line='고원의 진한 템프라니요',
              spec=[('품종', '틴토 피노 75% 이상'), ('지형', '두에로강 고원')],
-             desc='템프라니요를 여기서는 틴토 피노라 부름. 낮과 밤의 기온 차가 커서 리오하보다 색이 짙고 힘이 있음.'),
+             desc='템프라니요를 여기서는 틴토 피노라 부름. 낮과 밤의 기온 차가 커서 리오하보다 색이 짙고 힘이 있음.',
+             wines=[('베가 시실리아 우니코', 'Vega Sicilia Único', '틴토 피노에 카베르네 소비뇽. 보통 나무통 6년, 병 4년 뒤 출시'),
+                    ('핑구스', 'Pingus', '피터 시섹(Peter Sisseck)의 틴토 피노 100%. 첫 빈티지 1995'),
+                    ('알리온', 'Alión', '베가 시실리아의 두 번째 리베라 델 두에로 양조장. 1991년')]),
         dict(no='DOQ', name='프리오라트', color=C, soft=CS_, line='점판암 비탈',
              spec=[('품종', '가르나차, 카리녜나'), ('토양', '이코레야(점판암)')],
-             desc='카탈루냐의 가파른 계단식 밭. 오래된 나무에서 수확량이 적고 농축된 레드를 생산. 리오하와 함께 둘뿐인 최상위 등급 산지. 카탈루냐어로는 DOQ로 표기.'),
+             desc='카탈루냐의 가파른 계단식 밭. 오래된 나무에서 수확량이 적고 농축된 레드를 생산. 리오하와 함께 둘뿐인 최상위 등급 산지. 카탈루냐어로는 DOQ로 표기.',
+             wines_title='대표 와인 · 생산자',
+             wines=[('레르미타', 'Álvaro Palacios L’Ermita', '가르나차 중심. 첫 빈티지 1993, 그라탈롭스 근처 급경사 밭'),
+                    ('스칼라 데이', 'Scala Dei', '고지대 가르나차. 생산자 설명으로는 1194년부터 이어진 양조')]),
         dict(no='DO', name='리아스 바이샤스', color=WHITE, soft=SOFT[WHITE], line='대서양의 알바리뇨',
              spec=[('품종', '알바리뇨 97%'), ('면적', '4,848 ha')],
              desc='비가 많은 갈리시아 해안. 산도가 높고 짭짤한 느낌이 있어 해산물과 잘 맞는 화이트.'),
@@ -132,7 +149,8 @@ def build():
              desc='레드 산지에 둘러싸인 화이트 산지. 풀 향과 쌉쌀한 끝맛이 있는 산뜻한 화이트 생산.'),
         dict(no='DO', name='토로 · 비에르소', color=C, soft=CS_, line='북서부 내륙의 레드',
              spec=[('토로', '틴타 데 토로'), ('비에르소', '멘시아')],
-             desc='토로는 템프라니요의 지역형 품종으로 도수 높고 묵직한 레드 생산. 비에르소의 멘시아는 가볍고 화사한 향.'),
+             desc='토로는 템프라니요의 지역형 품종으로 도수 높고 묵직한 레드 생산. 비에르소의 멘시아는 가볍고 화사한 향.',
+             wines=[('핀티아', 'Pintia', '베가 시실리아가 토로에 세운 양조장. 2001년')]),
         dict(no='DO', name='라 만차 · 발데페냐스', color=C, soft=CS_, line='가장 넓은 산지',
              spec=[('라 만차 DO', '14.5만 ha'), ('품종', '아이렌, 센시벨')],
              desc='건조한 고원이라 포도나무를 띄엄띄엄 식재. 청포도 아이렌은 브랜디 원료로도 많이 사용. 센시벨은 템프라니요의 이곳 이름.'),
@@ -141,7 +159,9 @@ def build():
              desc='덥고 건조한 남동부. 모나스트렐은 프랑스의 무르베드르와 같은 품종으로 색이 짙고 묵직함. 보발은 이 지역 토착 품종.'),
         dict(no='DO', name='나바라 · 아라곤', color=C, soft=CS_, line='가르나차의 고향',
              spec=[('나바라', '로사도, 레드'), ('아라곤', '카리녜나, 캄포 데 보르하')],
-             desc='가르나차(그르나슈)는 아라곤에서 시작된 품종으로 봄. 오래된 나무의 가르나차로 만든 값 좋은 레드가 많음.'),
+             desc='가르나차(그르나슈)는 아라곤에서 시작된 품종으로 봄. 오래된 나무의 가르나차로 만든 값 좋은 레드가 많음.',
+             wines_title='대표 생산자',
+             wines=[('비냐스 델 베로', 'Viñas del Vero', '아라곤 소몬타노 DO. 1986년 설립, 곤살레스 비아스 소유')]),
     ]))
     b.append('</section>')
 
@@ -154,7 +174,16 @@ def build():
                      '레세르바 이상은 과르다 수페리오르로 묶어 부름. 파라헤 칼리피카도는 지정된 단일 구획의 포도로만 생산. 샴페인 논빈티지의 최소 기간은 15개월.')
              + chart('카바의 품종', share([('마카베오', 36.5, '#B9942A'), ('사렐로', 26, '#D0B458'), ('파레야다', 19.2, '#E3D08F'), ('그 밖', 18.3, '#B9BEC4')], d=1),
                      '포도밭 면적 % · 2025', '세 토착 청포도가 기본. 샤르도네와 피노 누아도 사용 가능. 등록 포도밭 3.7만 ha, 2025년 출하 1억 9,000만 병.')
-             + '</div></section>')
+             + '</div>')
+    b.append(chart('이름으로 기억할 와인', '<div class="g2">'
+                   + winelist([('코도르니우', 'Codorníu', '생산자 설명으로는 1872년 전통 방식으로 첫 카바 생산'),
+                               ('안나 데 코도르니우', 'Anna de Codorníu', '1984년 출시. 생산자 설명으로는 첫 샤르도네 카바')], '카바')
+                   + winelist([('마스 라 플라나', 'Familia Torres Mas La Plana', '페네데스 DO의 카베르네 소비뇽 레드. 첫 빈티지 1970')],
+                              '같은 페네데스의 레드')
+                   + '</div>', '페네데스 일대',
+                   '마스 라 플라나의 1970 빈티지는 그란 코로나스 에티케타 네그라(Gran Coronas Etiqueta Negra)라는 이름으로 출시. '
+                   '생산자 설명으로는 1979년 고 에 미요(Gault &amp; Millau)가 파리에서 연 와인 올림픽에서 우승.'))
+    b.append('</section>')
 
     # 05 셰리
     b.append(sec('05', 'sherry', '셰리: 강화하고 섞어서 숙성',
@@ -180,6 +209,17 @@ def build():
         [sw('#3A1C10', '페드로 히메네스(PX)'), '햇볕에 말린 포도로 양조', '매우 강한 단맛. 건포도, 무화과 향.', '페드로 히메네스'],
     ], minw=620))
     b.append('<p class="note">VOS는 평균 20년 이상, VORS는 평균 30년 이상 숙성한 셰리에 붙는 표시. 이웃한 몬티야 모릴레스도 같은 방식으로 만들지만 페드로 히메네스가 주품종.</p>')
+    b.append(chart('이름으로 기억할 셰리', '<div class="g2">'
+                   + winelist([('티오 페페', 'González Byass Tío Pepe', '헤레스의 피노. 팔로미노 피노 100%, 플로르 아래 평균 4~5년'),
+                               ('이노센테', 'Valdespino Inocente', '발데스피노의 피노. 호세 에스테베스(José Estévez) 그룹 소속')], '피노')
+                   + winelist([('라 히타나', 'La Gitana', '산루카르의 만사니야. 보데가스 이달고 라 히타나, 1792년 설립'),
+                               ('라 기타', 'La Guita', '호세 에스테베스 그룹의 만사니야'),
+                               ('루스타우', 'Bodegas Lustau', '헤레스의 양조장. 셰리 세 도시 모두에서 와인 숙성')], '만사니야와 여러 종류')
+                   + '</div>', '종류별 대표 상표',
+                   '티오 페페를 만드는 곤살레스 비아스(González Byass)는 1835년 설립. 라 히타나의 생산자 이름은 Bodegas Hidalgo-La Gitana. '
+                   '루스타우의 종류별 상표는 피노 하라나(JARANA), 아몬티야도 에스쿠아드리야(ESCUADRILLA), 팔로 코르타도 페닌술라(PENINSULA), '
+                   '올로로소 엠페라트리스 에우헤니아(EMPERATRIZ EUGENIA), 페드로 히메네스 산 에밀리오(SAN EMILIO). '
+                   '원산지 통제위원회 명단에는 산루카르의 바르바디요(Bodegas Barbadillo), 엘 푸에르토 데 산타 마리아의 오스보르네(Bodegas Osborne)도 등재.'))
     b.append('</section>')
 
     # 06 품종
@@ -211,11 +251,38 @@ def build():
         sources=[
             ('OIV, State of the World Wine Sector in 2025: 면적·생산·수출', 'https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf'),
             ('스페인 농수산식품부(MAPA): DOP·IGP 개수, 자치주별 면적, 품종별 면적(2024)', 'https://www.mapa.gob.es/'),
-            ('스페인 포도·와인법(Ley 24/2003): 크리안사·레세르바·그란 레세르바 기준', 'https://www.boe.es/'),
+            ('스페인 관보(BOE): 포도·와인법(Ley 24/2003) 현행 통합본. 숙성 기준을 담았던 3조는 폐지(Derogado)로 표시', 'https://www.boe.es/buscar/pdf/2003/BOE-A-2003-13864-consolidado.pdf'),
+            ('WIPO Lex 게재본: 포도·와인법(Ley 24/2003) 2003년 원문. 3조의 크리안사·레세르바·그란 레세르바 기준, 오크통 최대 330 L', 'https://www.wipo.int/wipolex/en/text/220887'),
             ('Consejo Regulador DOCa Rioja: 숙성 기준, 면적, 세 구역', 'https://www.riojawine.com/'),
             ('Consejo Regulador DO Ribera del Duero: 숙성 기준, 품종 비율', 'https://www.riberadelduero.es/'),
             ('DO Cava: 숙성 등급, 품종별 면적, 출하량(2025)', 'https://www.cava.wine/'),
             ('Consejo Regulador Jerez-Xérès-Sherry: 종류별 도수, 솔레라, VOS·VORS', 'https://www.sherry.wine/'),
             ('Consejo Regulador DO Rías Baixas: 면적, 알바리뇨 비율', 'https://doriasbaixas.com/'),
+            ('Consejo Regulador DOCa Rioja: 현행 규정집(크리안사·레세르바·그란 레세르바의 오크통과 병 숙성 기간)', 'https://riojawine.com/wp-content/uploads/2023/07/pliego-de-condiciones-de-la-doca-rioja-en-vigor.pdf'),
+            ('스페인 농수산식품부(MAPA): DOCa 리오하 규정집(오크통 약 225 L, 오크 조각 금지, 마을과 구역 이름 표기)', 'https://mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/pliegodecondicionesdocariojamodificado_tcm30-680343.pdf'),
+            ('Consejo Regulador DO Ribera del Duero: 규정집(크리안사 24개월 중 오크통 12개월, 레세르바 36개월 중 12개월)', 'https://riberadelduero.es/sites/default/files/2020-12/PLIEGO%20DE%20CONDICIONES%20DOP%20RIBERA%20DEL%20DUERO_DOUE%2006-03-20.pdf'),
+            ('스페인 농수산식품부(MAPA): DO 리베라 델 두에로 규정집 2023년판(그란 레세르바 60개월 중 오크통 24개월, 오크통 최대 330 L)', 'https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf'),
+            ('스페인 농수산식품부(MAPA) 보도자료: 리오하 단일 포도밭 84곳 인정(2019년 7월 30일), 2017년 범주 신설', 'https://www.mapa.gob.es/en/prensa/ultimas-noticias/detalle_noticias/-el-ministerio-de-agricultura--pesca-y-alimentacion-reconoce-84-vinedos-singulares-dentro-de-la-denominacion-de-origen-calificada-rioja-/3549f44d-726a-4cef-a9ef-113e3aaeb472'),
+            ('Consejo Regulador DOCa Rioja 소식지 96호(2017년 12월): 구역과 마을 이름 표기 정비, 단일 포도밭 표시', 'https://riojawine.com/wp-content/uploads/2018/09/boletin_Consejo_96.pdf'),
+            ('Marqués de Riscal: 연혁(1858년 설립, 1895년 보르도 박람회 명예상)', 'https://www.marquesderiscal.com/en/our-history'),
+            ('Decanter: 로페스 데 에레디아와 비냐 톤도니아(1877년 아로, 밭 100 ha 남짓, 미국산 오크통 6년)', 'https://www.decanter.com/premium/spanish-icons-lopez-de-heredia-vina-tondonia-550873'),
+            ('La Rioja Alta: 연혁(1890년 아로 역 지구, 그란 레세르바 904의 이름)', 'https://riojalta.com/history'),
+            ('Wine Spectator: 2013년 100대 와인 1위 쿠네 임페리알 그란 레세르바 2004(1879년 설립)', 'https://top100.winespectator.com/2013/wine/1-cune/'),
+            ('Vega Sicilia: 우니코 소개(나무통 6년, 병 4년)', 'https://www.temposvegasicilia.com/en/wine/234/unico'),
+            ('Vega Sicilia: 역사(토로의 핀티아, 알리온)', 'https://www.temposvegasicilia.com/en/presentation/history'),
+            ('Spanish Wine Lover: 베가 시실리아 계열 양조장(알리온 1991, 핀티아 2001)', 'https://spanishwinelover.com/108-winerie-bodegas'),
+            ('Decanter: 핑구스 1995(첫 빈티지, 틴토 피노 100%)', 'https://www.decanter.com/learn/wine-legend-pingus-1995-354163/'),
+            ('Decanter: 알바로 팔라시오스 레르미타 1993(첫 빈티지, 가르나차 중심)', 'https://www.decanter.com/wine-news/alvaro-palacios-lermita-1993-299678/'),
+            ('Cellers de Scala Dei: 프리오라트의 양조장 소개', 'https://cellersdescaladei.com/'),
+            ('González Byass: 계열 양조장 소개(비냐스 델 베로, 소몬타노 DO, 1986년 설립)', 'https://www.gonzalezbyass.com/es/bodegas-marcas'),
+            ('Raventós Codorníu: 역사(1872년 첫 카바, 1984년 안나 데 코도르니우)', 'https://raventoscodorniu.com/en/nuestra-historia/'),
+            ('Familia Torres: 마스 라 플라나(1970 빈티지, 1979년 파리 와인 올림픽)', 'https://www.torres.es/en/blog/wine-planet/familia-torres-red-wines-essential-classics'),
+            ('Familia Torres: 마스 라 플라나 와인 소개(페네데스 DO, 카베르네 소비뇽)', 'https://www.torres.es/en/wines/familia-torres/mas-la-plana'),
+            ('González Byass: 티오 페페(팔로미노 피노 100%, 플로르 아래 평균 4~5년)', 'https://www.gonzalezbyass.com/es/bodegas-marcas/tio-pepe-1'),
+            ('Consejo Regulador Jerez-Xérès-Sherry: 티오 페페 양조장 소개(1835년 설립)', 'https://www.sherry.wine/sherry-wine/bodegas/bodegas-tio-pepe'),
+            ('Consejo Regulador Jerez-Xérès-Sherry: 보데가스 이달고 라 히타나(만사니야 라 히타나, 1792년 설립)', 'https://www.sherry.wine/sherry-wine/bodegas/bodegas-hidalgo-la-gitana'),
+            ('Consejo Regulador Jerez-Xérès-Sherry: 보데가스 루스타우(세 도시의 숙성, 종류별 상표)', 'https://www.sherry.wine/sherry-wine/bodegas/bodegas-lustau'),
+            ('Consejo Regulador Jerez-Xérès-Sherry: 호세 에스테베스 그룹(발데스피노 이노센테, 라 기타)', 'https://www.sherry.wine/sherry-wine/bodegas/bodegas-real-tesoro-valdespino-y-bodegas-la-guita'),
+            ('Consejo Regulador Jerez-Xérès-Sherry: 양조장 명단(바르바디요, 오스보르네)', 'https://www.sherry.wine/sherry-wine/bodegas/bodegas-listing'),
         ],
         pager=country_pager('spain'))

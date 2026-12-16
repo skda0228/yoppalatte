@@ -137,6 +137,55 @@ def trend():
     return ''.join(o)
 
 
+# ── 소비량 ────────────────────────────────────────────────
+CN_C, UK_C = '#7B1E3A', '#6F757B'
+
+
+def cworld():
+    """세계 소비량 2020~2025 (OIV, 백만 hl). 막대는 0에서 시작."""
+    vs = [232, 234, 228, 220, 214, 208]
+    w, h, l, r, t, b = 640, 236, 16, 16, 40, 30
+    step, bw = (w - l - r) / 6, 72
+    X = lambda i: l + (i + .5) * step
+    Y = lambda v: t + (240 - v) / 240 * (h - t - b)
+    o = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="세계 와인 소비량 2020~2025년. 2억 3,200만 hl에서 2억 800만 hl로 감소.">']
+    # 2020년 높이를 끝까지 이은 점선(막대 뒤)과 줄어든 양
+    o.append(f'<line x1="{X(0):.1f}" x2="{X(5) + bw / 2:.1f}" y1="{Y(232):.1f}" y2="{Y(232):.1f}" stroke="{INK3}" stroke-dasharray="3 4"/>')
+    for i, v in enumerate(vs):
+        last = i == 5
+        o.append(f'<rect x="{X(i) - bw / 2:.1f}" y="{Y(v):.1f}" width="{bw}" height="{Y(0) - Y(v):.1f}" rx="3" fill="{RED if last else "#DCC3CA"}"/>')
+        o.append(T(X(i), Y(v) + 19, f'2억 {v * 100 - 20000:,}만', 11.5, 700, '#fff' if last else INK, 'middle', False))
+        o.append(T(X(i), h - 9, str(2020 + i), 10.5, 500, INK3, 'middle', False, MONO))
+    o.append(f'<line x1="{l}" x2="{w - r}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="{INK3}"/>')
+    o.append(T(X(5) + bw / 2, 20, '2020년보다 2,400만 hl 감소', 11.5, 700, RED, 'end', False))
+    o.append('</svg>')
+    return ''.join(o)
+
+
+def ctrend():
+    """주요 소비국의 소비량 2020~2025 (OIV, 백만 hl)."""
+    S = [('미국', KC['usa'], [34.1, 34.2, 35.5, 35.4, 33.3, 31.9], 0), ('프랑스', KC['france'], [23.2, 24.6, 24.4, 23.5, 22.7, 22.0], -2),
+         ('이탈리아', KC['italy'], [24.2, 24.2, 22.4, 21.8, 22.3, 20.2], 2), ('독일', OC, [19.8, 19.9, 19.4, 18.4, 18.6, 17.8], 3),
+         ('영국', UK_C, [13.7, 13.9, 13.1, 12.8, 12.6, 12.3], 0), ('중국', CN_C, [12.4, 10.5, 9.1, 6.8, 5.5, 4.8], 0)]
+    w, h, l, r, t, b = 640, 330, 44, 104, 16, 30
+    X = lambda i: l + i / 5 * (w - l - r)
+    Y = lambda v: t + (40 - v) / 40 * (h - t - b)
+    o = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="미국·프랑스·이탈리아·독일·영국·중국의 2020~2025년 와인 소비량 추이. 중국이 가장 크게 감소.">']
+    for v in range(0, 41, 10):
+        o.append(f'<line x1="{l}" x2="{w - r}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{RULE}"/>')
+        o.append(T(l - 8, Y(v) + 4, f'{v * 100:,}', 10.5, 500, INK3, 'end', False, MONO))
+    for i in range(6):
+        o.append(T(X(i), h - 9, str(2020 + i), 10.5, 500, INK3, 'middle', False, MONO))
+    for name, col, vs, dy in S:
+        pts = ' '.join(f'{X(i):.1f},{Y(v):.1f}' for i, v in enumerate(vs))
+        o.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>')
+        o += [f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="3.4" fill="#fff" stroke="{col}" stroke-width="2"/>' for i, v in enumerate(vs)]
+        o.append(T(X(5) + 10, Y(vs[-1]) + 4 + dy, f'{name} {vs[-1] * 100:,.0f}만', 12, 700, col, 'start', False))
+    o.append(T(l + 4, t + 8, '만 hl', 10.5, 500, INK3, 'start', False, MONO))
+    o.append('</svg>')
+    return ''.join(o)
+
+
 # ── 품종 ──────────────────────────────────────────────────
 def grape_map():
     reds = [('피노 누아', 2.0, 4.05), ('가메', 1.45, 3.75), ('산지오베제', 3.25, 4.35), ('네비올로', 4.2, 4.75), ('템프라니요', 3.3, 3.05),
@@ -330,9 +379,45 @@ def build():
              + chart('만드는 나라, 마시는 나라', dumbbell(), '2025 · 만 hl',
                      '스페인은 만든 것의 3분의 1만 자국에서 소비. 미국과 독일은 만드는 것보다 훨씬 많이 마시는 세계 최대 수입국.', 'sx')
              + chart('4대 생산국의 6년', trend(), '2020~2025',
-                     '세계 생산량은 2020년 2억 6,400만 hl에서 2025년 2억 2,700만 hl로 감소. 가뭄·서리·폭염과 소비 감소가 겹친 결과. '
-                     '세계 소비량은 2025년 2억 800만 hl.', 'sx')
-             + '</div></section>')
+                     '세계 생산량은 2020년 2억 6,400만 hl에서 2025년 2억 2,700만 hl로 감소. 가뭄·서리·폭염과 소비 감소가 겹친 결과.', 'sx')
+             + '</div>')
+
+    # 소비량: 1인당, 세계 추이, 주요 소비국 추이
+    PCX = {'포르투갈': '1위', '미국': '총량은 1위'}
+    pc = [('포르투갈', 62.0), ('프랑스', 39.7), ('이탈리아', 38.6), ('스위스', 30.7), ('오스트리아', 30.4), ('독일', 24.6), ('호주', 24.4),
+          ('스페인', 22.5), ('체코', 22.3), ('루마니아', 21.8), ('영국', 21.7), ('아르헨티나', 21.1), ('네덜란드', 19.1), ('미국', 11.3),
+          ('캐나다', 8.5), ('남아공', 8.5), ('러시아', 6.7), ('일본', 3.0), ('브라질', 2.6), ('중국', 0.4)]
+    b.append('<h3 class="sub-h" id="drink">누가 얼마나 마시나 <small>소비량 · OIV 2025</small></h3>')
+    b.append('<div class="g2">'
+             + chart('한 사람이 한 해에 마시는 양', hbar([(n, v, cc(n), PCX.get(n)) for n, v in pc], d=1, lw='6.4em', unit=' L'),
+                     '2025 · 15세 이상 1인당 L',
+                     '2025년 소비량이 200만 hl를 넘는 20개국의 OIV 집계. 포르투갈의 62 L는 750 mL 병으로 약 83병. '
+                     '미국은 총량 1위지만 1인당으로는 약 15병. 한국은 이 20개국에 들지 않아 아래 수입 통계로 따로 정리.')
+             + '<div class="stk">'
+             + chart('세계 소비량의 6년', cworld(), '2020~2025 · hl',
+                     '2018년 이후 14% 감소. 2025년 2억 800만 hl는 1957년 이후 가장 적은 양. '
+                     'OIV는 생활 방식과 세대의 변화, 물가 상승을 원인으로 설명.', 'sx')
+             + chart('주요 소비국의 6년', ctrend(), '2020~2025',
+                     '중국은 1,240만 hl에서 480만 hl로 감소, 2018년부터 이어진 내수 조정. '
+                     '그림 밖에서는 포르투갈이 560만 hl로 사상 최고, 일본이 330만 hl로 아시아 2위 시장, 아르헨티나는 5년 연속 감소.', 'sx')
+             + '</div></div>')
+
+    # 한국: 수입 통계로 본 소비
+    PALE = '#D3B4BC'
+    ktype = ''.join(f'<div class="sh-row" style="--lw:3.2em"><b>{y}</b><div>'
+                    + share([('레드', r, RED), ('화이트', wv, WHITE), ('그 밖', round(100 - r - wv, 2), GREY)], d=1) + '</div></div>'
+                    for y, r, wv in (('2020', 69.42, 19.37), ('2025', 51.49, 33.74)))
+    b.append('<h3 class="sub-h" id="korea-drink">한국은 얼마나 마시나 <small>수입 통계로 가늠 · 2025</small></h3>')
+    b.append('<div class="g3">'
+             + chart('수입액', hbar([('2021', 55981, PALE, '정점'), ('2024', 46211, PALE), ('2025', 43428, RED)], lw='3.6em', fmt=lambda v: f'{v:,}'),
+                     '만 달러', '2021년 5억 5,981만 달러를 정점으로 감소. 2025년은 2024년보다 6.0% 적은 4억 3,428만 달러.')
+             + chart('수입량', hbar([('2024', 52036, PALE), ('2025', 56634, RED)], lw='3.6em', fmt=lambda v: f'{v:,}'),
+                     '톤(t)', '값은 줄고 양은 8.8% 증가. 값싼 와인 쪽으로 소비가 옮겨 간 것으로 풀이됨. 2025년 양으로는 칠레(1만 1,283 t)가 1위, 스페인(9,915 t)이 2위.')
+             + chart('레드에서 화이트로', ktype, '수입 물량 비중 · %',
+                     '레드는 5년 사이 69%에서 51%로, 화이트는 19%에서 34%로 이동. 와인21 시장 분석(정휘웅)의 집계, "그 밖"은 100에서 둘을 뺀 값.')
+             + '</div>')
+    b.append('<p class="note">한국은 OIV 소비량 표(200만 hl 이상)에 없어 관세청 수출입무역통계로 가늠. 국산 와인은 제외한 수치. '
+             '어느 나라 와인을 사 오는지는 <a href="#countries">05 나라별 와인</a>의 「한국이 사 오는 와인」 참고.</p></section>')
 
     # 03 품종
     b.append(sec('04', 'grapes', '품종으로 읽기',
@@ -352,7 +437,7 @@ def build():
     b.append(sec('05', 'countries', '나라별 와인',
                  '산지 지도와 등급, 품종은 나라마다 따로 정리. 카드를 누르면 그 나라 페이지로 이동.'))
     kc = [
-        ('france', '지역 이름이 곧 스타일. 보르도·부르고뉴·샹파뉴가 세계 와인의 기준.', '3,610만', '74.0만', ['메를로', '피노 누아', '샤르도네']),
+        ('france', '지역 이름이 곧 스타일. 보르도·부르고뉴·샹파뉴가 세계 와인의 기준.', '3,610만', '74.0만', ['카베르네 소비뇽', '메를로', '피노 누아', '샤르도네']),
         ('italy', '생산량 세계 1위. 20개 주 모두에서 와인을 만들고 토착 품종이 유난히 많음.', '4,440만', '72.6만', ['산지오베제', '네비올로', '글레라']),
         ('spain', '포도밭이 세계에서 가장 넓음. 오크 숙성 기간으로 등급을 나누고, 셰리와 카바의 나라.', '2,870만', '91.9만', ['템프라니요', '아이렌', '가르나차']),
         ('usa', '세계에서 와인을 가장 많이 마시는 나라. 생산의 약 80%가 캘리포니아산.', '2,000만', '41.5만', ['카베르네 소비뇽', '샤르도네', '진판델']),
@@ -373,30 +458,35 @@ def build():
              f'<h3>그 외</h3></div>{globe}</div><p>독일 리슬링, 포르투갈 포트, 호주 쉬라즈, 뉴질랜드 소비뇽 블랑, 남아공 슈냉 블랑, 그리고 일본과 중국.</p>'
              f'<dl><div><dt>호주 생산</dt><dd>1,130만 hl</dd></div><div><dt>독일 생산</dt><dd>760만 hl</dd></div></dl>'
              f'<div class="tags"><span>리슬링</span><span>쉬라즈</span><span>고슈</span></div><span class="go">그 외 나라 보기 →</span></a>')
-    kor = share([('프랑스', 70.7, KC['france']), ('미국', 27.6, KC['usa']), ('이탈리아', 23.2, KC['italy']), ('칠레', 16.4, KC['chile']),
-                 ('뉴질랜드', 14.0, OC), ('스페인', 13.2, KC['spain']), ('그 밖', 19.1, GREY)], h=22, labels=False, d=1)
-    o.append(f'<div class="kjc kor" style="--fc:{INK};--fs:#F0EDE5"><div><span class="k">KOREA · 2026 상반기</span><h3>한국이 사 오는 와인</h3></div>'
-             f'<p>금액으로는 프랑스가 38%로 1위, 양으로는 스페인(630만 L)이 칠레(490만 L)를 추월.</p>{kor}'
-             f'<p class="note">수입액 백만 유로, 합계 1억 8,420만 유로·2,760만 L. 한국 무역통계를 스페인 와인협회(OIVE)가 분석한 수치(Vinetur 보도).</p></div>')
+    kraw = [('프랑스', 70.7, KC['france']), ('미국', 27.6, KC['usa']), ('이탈리아', 23.2, KC['italy']), ('칠레', 16.4, KC['chile']),
+            ('뉴질랜드', 14.0, OC), ('스페인', 13.2, KC['spain']), ('그 밖', 19.1, GREY)]  # 2026년 1~6월 수입액, 백만 유로
+    ktot = sum(v for _, v, _ in kraw)
+    kpct = [(nm, round(v / ktot * 100), c) for nm, v, c in kraw]
+    assert sum(p for _, p, _ in kpct) == 100
+    kor = hbar(kpct, lw='4.6em', unit='%', maxv=40)
+    o.append(f'<div class="kjc kor" style="--fc:{INK};--fs:#F0EDE5"><div><span class="k">KOREA · 2026년 1~6월</span><h3>한국이 사 오는 와인</h3></div>'
+             f'<p>수입한 와인 값을 100으로 놓았을 때 나라별 몫. 프랑스가 38%로 1위.</p>{kor}'
+             f'<p class="note">여섯 달 수입액 1억 8,420만 유로, 수입량 2,760만 L. 양으로는 스페인(630만 L)이 칠레(490만 L)를 앞섬. '
+             f'스페인 와인협회(OIVE)가 한국 무역통계를 분석한 수치라 금액이 유로(Vinetur 보도).</p></div>')
     o.append('</div>')
     b.append(''.join(o))
     rows = [
-        ('france', '3,610', '74.0', '2,200', '1,250 / 112', '메를로', 'AOP (AOC)', '산지 이름'),
-        ('italy', '4,440', '72.6', '2,020', '2,100 / 78', '산지오베제', 'DOCG', '산지 이름, 일부는 품종'),
-        ('spain', '2,870', '91.9', '940', '1,960 / 30', '템프라니요', 'DOCa', '산지 이름과 숙성 등급'),
-        ('usa', '2,000', '41.5', '3,190', '200 / 7.6', '카베르네 소비뇽', 'AVA (등급은 아님)', '품종 이름'),
+        ('france', '3,610', '74.0', '2,200 / 39.7', '1,250 / 112', '메를로', 'AOP (AOC)', '산지 이름'),
+        ('italy', '4,440', '72.6', '2,020 / 38.6', '2,100 / 78', '산지오베제', 'DOCG', '산지 이름, 일부는 품종'),
+        ('spain', '2,870', '91.9', '940 / 22.5', '1,960 / 30', '템프라니요', 'DOCa', '산지 이름과 숙성 등급'),
+        ('usa', '2,000', '41.5', '3,190 / 11.3', '200 / 7.6', '카베르네 소비뇽', 'AVA (등급은 아님)', '품종 이름'),
         ('chile', '840', '15.4', '—', '710 / 14', '카베르네 소비뇽', 'DO', '품종 이름'),
-        ('argentina', '1,080', '19.6', '750', '190 / 6.0', '말벡', 'DOC · IG', '품종 이름'),
+        ('argentina', '1,080', '19.6', '750 / 21.1', '190 / 6.0', '말벡', 'DOC · IG', '품종 이름'),
     ]
     tr = ''.join(f'<tr><th><a href="{CINFO[k]["file"]}" style="color:{CINFO[k]["c"]}">{CINFO[k]["ko"]}</a></th>'
                  f'<td class="n">{a}</td><td class="n">{bb}</td><td class="n">{c}</td><td class="n">{d}</td><td>{e}</td><td>{f}</td><td>{g}</td></tr>'
                  for k, a, bb, c, d, e, f, g in rows)
-    tr += (f'<tr><th><a href="others.html#germany" style="color:{OC}">독일</a></th><td class="n">760</td><td class="n">10.2</td><td class="n">1,780</td>'
+    tr += (f'<tr><th><a href="others.html#germany" style="color:{OC}">독일</a></th><td class="n">760</td><td class="n">10.2</td><td class="n">1,780 / 24.6</td>'
            f'<td class="n">300 / 9.9</td><td>리슬링</td><td>Prädikatswein</td><td>품종 이름과 당도 등급</td></tr>'
-           f'<tr><th><a href="others.html#australia" style="color:{OC}">호주</a></th><td class="n">1,130</td><td class="n">15.9</td><td class="n">530</td>'
+           f'<tr><th><a href="others.html#australia" style="color:{OC}">호주</a></th><td class="n">1,130</td><td class="n">15.9</td><td class="n">530 / 24.4</td>'
            f'<td class="n">610 / 13</td><td>쉬라즈</td><td>GI (지리적 표시)</td><td>품종 이름</td></tr>')
     b.append('<h3 class="sub-h">한눈에 비교 <small>2025년 · OIV 잠정치</small></h3><div class="tbl-wrap"><table class="cmp"><thead><tr><th>나라</th><th>생산 (만 hl)</th>'
-             '<th>포도밭 (만 ha)</th><th>소비 (만 hl)</th><th>수출 (만 hl / 억 유로)</th><th>가장 넓게 심은 양조용 품종</th><th>최상위 산지 표시</th><th>라벨 앞에 서는 것</th></tr></thead>'
+             '<th>포도밭 (만 ha)</th><th>소비 (만 hl / 1인당 L)</th><th>수출 (만 hl / 억 유로)</th><th>가장 넓게 심은 양조용 품종</th><th>최상위 산지 표시</th><th>라벨 앞에 서는 것</th></tr></thead>'
              f'<tbody>{tr}</tbody></table></div></section>')
 
     # 05 등급과 라벨
@@ -465,7 +555,7 @@ def build():
 
     return page(
         key='hub', title='와인의 세계 — 한 잔으로 읽는 와인 지도',
-        search='와인의 종류와 만드는 법, 세계 생산 지도, 주요 포도 품종, 나라별 등급과 라벨 읽는 법을 지도와 도표로 정리한 중심 페이지. '
+        search='와인의 종류와 만드는 법, 세계 생산 지도와 나라별 소비량, 주요 포도 품종, 나라별 등급과 라벨 읽는 법을 지도와 도표로 정리한 중심 페이지. '
                '프랑스, 이탈리아, 스페인, 미국, 칠레, 아르헨티나와 그 외 나라의 산지 페이지로 연결. 수치는 OIV 2025년 통계 기준.',
         kicker='주류학개론 · 와인 · 2026.12 기준',
         h1='한 잔으로 읽는<br><em>와인의 세계</em>',
@@ -481,6 +571,7 @@ def build():
         body=''.join(b),
         sources=[
             ('OIV, State of the World Wine Sector in 2025 (2026.5): 생산·소비·면적·수출입', 'https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf'),
+            ('OIV, State of the World Wine Sector in 2025 발표 자료 (2026.5): 1인당 소비량, 1957년 이후 최저', 'https://www.oiv.int/sites/default/files/2026-05/OIV_State_of_the_World_Wine_Sector_in_2025_PPT.pdf'),
             ('OIV, Distribution of the world’s grapevine varieties (2017): 품종별 면적', 'https://www.oiv.int/public/medias/5888/en-distribution-of-the-worlds-grapevine-varieties.pdf'),
             ('EU 위임규정 2019/33 부속서 III: 당도 표시 기준', 'https://eur-lex.europa.eu/eli/reg_del/2019/33/oj'),
             ('EU 규정 1308/2013: PDO·PGI 정의와 표시 기준', 'https://eur-lex.europa.eu/eli/reg/2013/1308/oj'),
@@ -495,6 +586,9 @@ def build():
             ('Wines of Germany(독일와인협회): 아이스바인과 귀부 와인', 'https://www.winesofgermany.com/our-wine/wine-tasting/wine-tasting/418/eiswein'),
             ('INAO · Federdoc · MAPA · IVV: 나라별 PDO·PGI 개수', 'https://www.inao.gouv.fr/'),
             ('Vinetur (2026.8), 한국 2026년 상반기 와인 수입 통계', 'https://www.vinetur.com/en/20260810105461/france-us-and-italy-command-two-thirds-of-south-koreas-wine-market-by-value.html'),
+            ('아시아경제 (2026.2): 관세청 수출입무역통계의 2025년 한국 와인 수입액·수입량', 'https://view.asiae.co.kr/en/article/2026013011294666500'),
+            ('아이뉴스24 (2026.3): 한국 와인 수입액의 2021년 정점과 2024·2025년 수치', 'https://www.inews24.com/view/1946265'),
+            ('와인21, 2025년 시장 요약과 2026년 한국 수입 와인 시장 전망 (정휘웅, 2026.1): 레드·화이트 물량 비중', 'https://www.wine21.com/11_news/news_view.html?Idx=20943'),
         ],
         pager=('<nav class="pager all" aria-label="나라별 페이지">'
                + ''.join(f'<a href="{CINFO[k]["file"]}" style="--fc:{CINFO[k]["c"]}"><small>나라별 {i:02d}</small><b>{CINFO[k]["ko"]} →</b></a>'

@@ -1,13 +1,15 @@
-"""요빠라떼 — 첫 화면. 맥주저장창고와 와인의 세계로 들어가는 문 두 개.
+"""요빠라떼 — 첫 화면. 첫 카드 「술이란 무엇인가」 아래에 맥주저장창고와 와인의 세계로 들어가는 문 두 개.
 그림은 모두 여기서 직접 그린 SVG다. 맥주잔 14개의 모양은 맥주 사이트 첫 화면의 잔 그림을 그대로 옮겨 둔 beer_glasses.json에서 읽는다."""
 import json, os
 from lib import FONTS, GEO, INK, COUNTRIES, CINFO, glass, RED, WHITE, ROSE, SPARK, FORT, SWEET
+import sul
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAMP = '2026.12.16'
 AMBER, AMBER_SOFT, AMBER_LINE, AMBER_INK = '#E9A320', '#FFF6DC', '#F0DFA8', '#7A5200'
 WINE, WINE_SOFT, WINE_LINE = '#7B1E3A', '#FBEEF0', '#EFD2D8'
 LAGER, ALE, WILD = '#2B5C9E', '#B4531F', '#8A3B78'
+SUL, SUL_SOFT, SUL_LINE = sul.PC, sul.PS, sul.PL
 
 W, H = 640, 300          # 그림 크기
 S1, S2 = 96, 268         # 윗선반, 아랫선반의 윗면 y
@@ -143,6 +145,11 @@ a{color:inherit}
 .door .art{background:var(--ds);border-bottom:1px solid var(--dl);padding:14px 10px 6px}
 .door .art svg{display:block;width:100%;height:auto}
 .door-b{padding:22px 26px 26px}
+.door.first{display:flex;align-items:stretch;margin-bottom:22px}
+.door.first .art{flex:11 1 0;min-width:0;border-bottom:0;border-right:1px solid var(--dl);padding:22px 18px 16px;display:flex;align-items:center}
+.door.first .art svg{width:100%}
+.door.first .door-b{flex:9 1 0;min-width:0}
+.door.first .d-key{min-height:0}
 .d-no{margin:0;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--dc)}
 .door h2{margin:6px 0 0;font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,3.5vw,2.75rem);letter-spacing:-.035em;line-height:1.15}
 .d-desc{margin:12px 0 0;font-size:1rem;color:var(--ink-2)}
@@ -171,11 +178,13 @@ a{color:inherit}
   .yhero{grid-template-columns:minmax(0,1fr);padding:22px 0 24px}
   .yhero .sub{margin:0}
   .doors{grid-template-columns:minmax(0,1fr)}
+  .door.first{display:block}
+  .door.first .art{display:block;border-right:0;border-bottom:1px solid var(--dl);padding:14px 10px 6px}
 }
 @media (max-width:640px){
   .wrap,.sitebar-in{padding-left:16px;padding-right:16px}
   .sb-nav{display:none}
-  .door .art{padding:10px 4px 2px}
+  .door .art,.door.first .art{padding:10px 4px 2px}
   .door-b{padding:18px 18px 22px}
   .d-facts div{padding:10px 10px 11px}
   .d-facts dt{font-size:1.45rem}
@@ -184,16 +193,44 @@ a{color:inherit}
 '''
 
 
-def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html'):
+def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html'):
+    """sul_href를 None으로 주면 첫 카드 없이 문 두 개만 있는 화면."""
     key_beer = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('라거', LAGER), ('에일', ALE), ('자연발효', WILD)))
     key_wine = ''.join(f'<span><i style="--c:{CINFO[k]["c"]}"></i>{CINFO[k]["ko"]}</span>' for k, *_r in COUNTRIES)
-    search = ('요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 맥주저장창고와 와인의 세계, 두 곳으로 들어가는 문이 나란히 배치. '
-              '선반 위의 잔과 나무통, 병 그림으로 각 사이트가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.')
+    key_sul = ''.join(f'<span><i style="--c:{b["color"]}"></i>{b["name"]}</span>' for b in sul.BOUGHS)
+    if sul_href:
+        search = ('요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 첫 번째 주제 술이란 무엇인가, 그 아래 맥주저장창고와 와인의 세계로 들어가는 문이 배치. '
+                  '거꾸로 선 나무와 선반 위의 잔, 나무통, 병 그림으로 각 페이지가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.')
+        title = '요빠라떼 — 술이란 무엇인가, 맥주저장창고, 와인의 세계'
+        sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주와 와인으로 연결.'
+        nav_sul = f'<a href="{sul_href}">술이란 무엇인가</a>'
+        n_beer, n_wine = '02', '03'
+        foot = '나무·잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
+        door_sul = f'''<a class="door first" href="{sul_href}" style="--dc:{SUL};--ds:{SUL_SOFT};--dl:{SUL_LINE}">
+<div class="art">{sul.tree_mini()}</div>
+<div class="door-b">
+<p class="d-no">01 · 첫 번째 주제</p>
+<h2>술이란 무엇인가</h2>
+<p class="d-desc"><b>당을 효모가 알코올로</b> 바꾸는 데서 출발. 재료의 향과 맛, 증류, 숙성, 병과 잔까지 다섯 단계로 뼈대를 정리, 곡식·과일·풀 세 줄기 아래 발효주와 증류주를 거꾸로 선 나무로 배치.</p>
+<dl class="d-facts"><div><dt>3<small>줄기</small></dt><dd>곡식·과일·풀</dd></div><div><dt>5<small>단계</small></dt><dd>당에서 한 잔까지</dd></div><div><dt>{sul.N_FERM + sul.N_DIST}<small>가지</small></dt><dd>나무에 단 술 이름</dd></div></dl>
+<p class="d-key"><b>그림 읽기</b>위가 뿌리, 아래가 잎. 옅은 잎은 발효주, 짙은 잎은 증류주.&ensp; {key_sul}</p>
+<p class="d-go"><span>술이란 무엇인가로 →</span></p>
+</div>
+</a>
+'''
+    else:
+        search = ('요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 맥주저장창고와 와인의 세계, 두 곳으로 들어가는 문이 나란히 배치. '
+                  '선반 위의 잔과 나무통, 병 그림으로 각 사이트가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.')
+        title = '요빠라떼 — 맥주저장창고와 와인의 세계'
+        sub = '맥주와 와인을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 아래 두 문 가운데 하나로 입장.'
+        nav_sul = door_sul = ''
+        n_beer, n_wine = '01', '02'
+        foot = '잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>요빠라떼 — 맥주저장창고와 와인의 세계</title>
+<title>{title}</title>
 <meta name="claude:search" content="{search}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{search}">
@@ -204,21 +241,22 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/landing.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="index.html"><i></i>SK YOPPALATTE LAB</a>
-<nav class="sb-nav" aria-label="바로가기"><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a></nav>
+<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a></nav>
 </div></div>
 <div class="wrap">
 <header class="yhero">
 <div><p class="y-kicker">SK YOPPALATTE LAB · 주류학개론</p><h1><em style="--m:#F3C552">요빠</em><em style="--m:#E8AEBB">라떼</em></h1></div>
-<p class="sub">맥주와 와인을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 아래 두 문 가운데 하나로 입장.</p>
+<p class="sub">{sub}</p>
 </header>
-<main class="doors">
+<main>
+{door_sul}<div class="doors">
 <a class="door" href="{beer_href}" style="--dc:{AMBER_INK};--ds:{AMBER_SOFT};--dl:{AMBER_LINE}">
 <div class="art">{beer_art()}</div>
 <div class="door-b">
-<p class="d-no">01 · BEER</p>
+<p class="d-no">{n_beer} · BEER</p>
 <h2>맥주저장창고</h2>
 <p class="d-desc"><b>맥주의 세계</b>에서 시작. 라거·에일·자연발효 세 갈래 아래 14개 스타일과 세계의 브랜드를 잔 그림으로 정리, 한일 맥주 계보도와 수입맥주 원산지로 연결.</p>
-<dl class="d-facts"><div><dt>3<small>갈래</small></dt><dd>효모가 가른 줄기</dd></div><div><dt>14<small>스타일</small></dt><dd>색·쓴맛·도수 비교</dd></div><div><dt>41<small>곳</small></dt><dd>세계 주요 브랜드</dd></div></dl>
+<dl class="d-facts"><div><dt>3<small>갈래</small></dt><dd>효모가 가른 줄기</dd></div><div><dt>14<small>스타일</small></dt><dd>색·쓴맛·도수 비교</dd></div><div><dt>44<small>곳</small></dt><dd>세계 주요 브랜드</dd></div></dl>
 <p class="d-key"><b>그림 읽기</b>잔 14개는 스타일, 통 3개는 갈래.&ensp; {key_beer}</p>
 <p class="d-go"><span>맥주저장창고로 →</span></p>
 </div>
@@ -226,7 +264,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <a class="door" href="{wine_href}" style="--dc:{WINE};--ds:{WINE_SOFT};--dl:{WINE_LINE}">
 <div class="art">{wine_art()}</div>
 <div class="door-b">
-<p class="d-no">02 · WINE</p>
+<p class="d-no">{n_wine} · WINE</p>
 <h2>와인의 세계</h2>
 <p class="d-desc"><b>와인의 세계</b>에서 시작. 큰 갈래와 품종, 세계 지도, 등급과 라벨 읽는 법을 그림으로 정리, 프랑스부터 그 외 나라까지 일곱 나라 페이지로 연결.</p>
 <dl class="d-facts"><div><dt>7<small>나라</small></dt><dd>나라마다 한 쪽씩</dd></div><div><dt>10<small>스타일</small></dt><dd>색과 무게로 비교</dd></div><div><dt>15<small>장</small></dt><dd>직접 그린 지도</dd></div></dl>
@@ -234,9 +272,10 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <p class="d-go"><span>와인의 세계로 →</span></p>
 </div>
 </a>
+</div>
 </main>
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
-<span>잔·나무통·병 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.</span></footer>
+<span>{foot}</span></footer>
 </div>
 </body>
 </html>

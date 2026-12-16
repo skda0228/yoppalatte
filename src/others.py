@@ -13,6 +13,11 @@ def grp(t, c, rows):
     return f'<div class="grp-b"><h3 class="grp" style="--c:{c}">{t}</h3>' + numlist(rows) + '</div>'
 
 
+def wines(c, ta, a, tb, b):
+    """나라별 대표 와인. 두 묶음(묶음 이름, 와인 목록)을 나란히 둔다."""
+    return chart('대표 와인', f'<div class="g2" style="--fc:{c}">' + winelist(a, ta) + winelist(b, tb) + '</div>')
+
+
 # ── 01 한눈에 ─────────────────────────────────────────────
 def overview():
     items = [('germany', 'germany', '독일', DE, '리슬링 · 당도로 나누는 등급'), ('portugal', 'portugal', '포르투갈', PT_, '포트와 마데이라 · 토착 품종'),
@@ -87,7 +92,16 @@ def germany():
                      '<li><b>halbtrocken</b>약간 단맛. 18 g 이하.</li>'
                      '<li><b>feinherb</b>법 규정은 없음. 반쯤 드라이한 맛에 사용.</li>'
                      '<li><b>Sekt</b>스파클링 와인.</li></ul>', '', '카비네트나 슈페틀레제에 trocken이 함께 적혀 있으면 달지 않음.')
-             + '</div></section>')
+             + '</div>')
+    b.append(wines(DE, '모젤', [
+        ('에곤 뮐러 샤르츠호프베르거', 'Egon Müller Scharzhofberger Riesling', '자르 지역 빌팅겐 · 샤르츠호프베르크 밭의 리슬링'),
+        ('요한 요셉 프륌 벨레너 존넨우어', 'Joh. Jos. Prüm Wehlener Sonnenuhr', '베른카스텔벨렌 · 1911년 설립, 리슬링'),
+    ], '그 밖의 산지', [
+        ('슐로스 요하니스베르크', 'Schloss Johannisberg', '리슬링 · 1775년 수확 허가가 늦어 슈페틀레제가 우연히 탄생'),
+        ('로베르트 바일 키드리히 그레펜베르크', 'Robert Weil Kiedrich Gräfenberg', '라인가우 키드리히 · VDP Grosse Lage 밭의 리슬링'),
+        ('켈러 G-막스', 'Keller G-Max', '라인헤센 플뢰르스하임달스하임 · 드라이 리슬링'),
+    ]))
+    b.append('</section>')
     return ''.join(b)
 
 
@@ -123,6 +137,14 @@ def portugal():
         ['<span class="sw" style="background:#7B1E3A"></span>LBV', '한 해의 포도 · 통에서 4~6년', '빈티지 포트의 성격을 더 싸고 빨리 마시게 한 것'],
         ['<span class="sw" style="background:#4A1023"></span>빈티지 Vintage', '좋은 해에만 · 통 2년쯤, 그 뒤 병에서 수십 년', '가장 진하고 수명이 긴 포트. 침전물이 있어 따라 내어 마심'],
     ], minw=620))
+    b.append(wines(PT_, '포트 · 마데이라', [
+        ('테일러스', "Taylor's", '포트 · 1692년 창업'),
+        ('킨타 두 노발 나시오날', 'Quinta do Noval Nacional', '접붙이지 않은 포도나무 구획에서 나는 빈티지 포트'),
+        ('블랜디스', "Blandy's", '마데이라 · 1811년 창업한 블랜디 가문의 회사'),
+    ], '레드 · 로제', [
+        ('바르카 벨랴', 'Casa Ferreirinha Barca-Velha', '도루의 레드 · 첫 빈티지 1952, 2015년산이 21번째 출시'),
+        ('마테우스 로제', 'Mateus Rosé', '소그라프(Sogrape) 창업자가 1942년에 만든 로제'),
+    ]))
     b.append('</section>')
     return ''.join(b)
 
@@ -154,7 +176,16 @@ def australia():
              + chart('수확한 포도의 품종', share(cr), '2025 · 157만 t 가운데 %', '시라즈는 프랑스 론의 시라와 같은 품종. 호주에서는 더 익은 과일 맛과 묵직한 몸집이 특징.')
              + chart('라벨에 적으려면', hbar([('품종', 85, AU), ('빈티지', 85, AU), ('산지(GI)', 85, AU)], unit='%', maxv=100, lw='6em'), '그 포도가 최소 몇 %인가',
                      '세 가지 모두 85%. 여러 산지의 포도를 섞어 품질을 고르게 맞추는 블렌딩이 흔함.')
-             + '</div></section>')
+             + '</div>')
+    b.append(wines(AU, '시라즈', [
+        ('펜폴즈 그랜지', 'Penfolds Grange', '1951년 맥스 슈버트가 첫 실험작 양조'),
+        ('헨쉬키 힐 오브 그레이스', 'Henschke Hill of Grace', '이든 밸리 · 첫 빈티지 1958, 1860년대에 심은 고목 포함'),
+    ], '화이트 · 그 밖', [
+        ('티렐스 배트 1 세미용', "Tyrrell's Vat 1 Semillon", '헌터 밸리 · 1963년 첫 생산'),
+        ('르윈 에스테이트 아트 시리즈 샤르도네', 'Leeuwin Estate Art Series Chardonnay', '마거릿 리버 · 첫 빈티지 1980'),
+        ('옐로우 테일', '[yellow tail]', '카셀라 패밀리 브랜즈가 2001년 출시'),
+    ]))
+    b.append('</section>')
     return ''.join(b)
 
 
@@ -180,7 +211,15 @@ def nz():
     b.append(nz_map())
     b.append('<div class="g3">' + tile('1973', '말버러의 시작', '이 해에 말버러에 포도를 본격적으로 심기 시작. 반세기 만에 나라의 간판 산지로 성장.', NZ)
              + tile('TASTE · 맛', '풀과 열대 과일', '서늘하고 해가 긴 기후에서 자몽, 패션프루트, 갓 벤 풀 향이 강함.', NZ)
-             + tile('CLOSURE · 마개', '스크루캡', '대부분의 병을 코르크 대신 돌려 따는 마개 사용.', NZ) + '</div></section>')
+             + tile('CLOSURE · 마개', '스크루캡', '대부분의 병을 코르크 대신 돌려 따는 마개 사용.', NZ) + '</div>')
+    b.append(wines(NZ, '소비뇽 블랑 · 샤르도네', [
+        ('클라우디 베이 소비뇽 블랑', 'Cloudy Bay Sauvignon Blanc', '말버러 · 첫 빈티지 1985'),
+        ('쿠뮤 리버', 'Kumeu River', '오클랜드 근처 쿠뮤 · 브라이코비치 가문의 샤르도네'),
+    ], '피노 누아 · 보르도식 블렌드', [
+        ('펠튼 로드', 'Felton Road', '센트럴 오타고 배넉번 · 피노 누아, 1991년 설립'),
+        ('테 마타 콜레인', 'Te Mata Estate Coleraine', '호크스 베이 · 보르도식 블렌드, 첫 시판 빈티지 1982'),
+    ]))
+    b.append('</section>')
     return ''.join(b)
 
 
@@ -213,7 +252,15 @@ def southafrica():
                      '1973년 도입', '라벨에 산지를 적으려면 그곳 포도 100%, 품종과 빈티지는 85% 이상이어야 함.')
              + '<div class="g3">' + tile('1659', '첫 와인', '네덜란드 동인도회사의 기항지 케이프에서 첫 포도 압착.', ZA)
              + tile('1925', '피노타주', '피노 누아와 생소의 교배로 탄생.', ZA) + tile('CAP CLASSIQUE', '캡 클라시크', '병 속에서 2차 발효한 스파클링의 이름.', ZA) + '</div>'
-             + '</div></div></section>')
+             + '</div></div>')
+    b.append(wines(ZA, '콘스탄시아 · 스와틀랜드', [
+        ('클라인 콘스탄시아 뱅 드 콩스탕스', 'Klein Constantia Vin de Constance', '뮈스카 드 프롱티냥 · 현대 첫 빈티지 1986, 1990년 부활'),
+        ('새디 패밀리 콜루멜라', 'The Sadie Family Wines Columella', '에벤 새디의 스와틀랜드 레드 · 화이트는 팔라디우스(Palladius)'),
+    ], '스텔렌보스', [
+        ('카논콥 폴 사우어', 'Kanonkop Paul Sauer', '보르도식 블렌드 · 첫 빈티지 1981'),
+        ('미어러스트 루비콘', 'Meerlust Rubicon', '카베르네 소비뇽·메를로 등 네 품종 블렌드 · 첫 빈티지 1980'),
+    ]))
+    b.append('</section>')
     return ''.join(b)
 
 
@@ -259,7 +306,15 @@ def japan():
                      '<li><b>지명</b>그 지역 포도를 85% 이상 쓰고 그곳에서 양조해야 산지 이름 표기 가능.</li>'
                      '<li><b>품종 · 연도</b>각각 85% 이상.</li></ul>', '2018년 10월 30일 시행')
              + box('덮개와 시렁', '비를 피하려고 포도송이에 종이 갓을 씌우고, 바람이 통하게 머리 위 높이의 시렁에 올려 재배. 야마나시 고슈 밭의 풍경.')
-             + '</div></div></section>')
+             + '</div></div>')
+    b.append(wines(JP, '야마나시', [
+        ('그레이스 와인 퀴베 미사와 아케노 고슈', 'Grace Wine Cuvée Misawa Akeno Koshu', '고슈 · 2013년산이 2014년 디캔터 대회 일본 첫 트로피'),
+        ('산토리 도미', 'Suntory 登美〈赤〉', '가이시 도미노오카 와이너리 · 산토리 일본 와인의 최상위 시리즈'),
+    ], '나가노 · 홋카이도', [
+        ('샤토 메르시앙 기쿄가하라 메를로', 'Château Mercian Kikyogahara Merlot', '나가노 시오지리 근처 · 1985년산이 류블랴나 대회 대금상'),
+        ('도멘 다카히코 나나쓰모리', 'Domaine Takahiko Nana-Tsu-Mori', '홋카이도 요이치의 피노 누아 · 2010년 소가 다카히코 설립'),
+    ]))
+    b.append('</section>')
     return ''.join(b)
 
 
@@ -289,7 +344,15 @@ def china():
     b.append('<div class="g2">'
              + chart('와인 생산량', hbar([('2020', 660, '#C98392'), ('2025', 220, CN)], lw='4em', fmt=lambda v: f'{v:,}'), '만 hl', '2025년 소비량은 480만 hl로, 마시는 양의 절반 이상을 수입. OIV 2025.')
              + box('겨울에 묻는 포도나무', '닝샤, 신장, 허베이 같은 북쪽 산지는 겨울이 몹시 춥고 건조. 가을에 가지를 눕혀 흙으로 덮고 봄에 다시 파냄. 일손이 많이 드는 까닭.')
-             + '</div></section>')
+             + '</div>')
+    b.append(wines(CN, '산둥', [
+        ('장위', 'Changyu', '옌타이 · 1892년 장비스(Cheong Fatt Tze) 설립'),
+        ('롱다이', 'Long Dai', '산둥반도 · 라피트(DBR)의 와이너리, 첫 빈티지 2017'),
+    ], '닝샤 · 윈난', [
+        ('허란칭쉐 자베이란', 'He Lan Qing Xue Jia Bei Lan', '닝샤의 카베르네 블렌드 · 2009년산이 2011년 디캔터 국제 트로피'),
+        ('아오윈', 'Ao Yun', '윈난 북부 2,200~2,600 m · 모엣 헤네시, 첫 빈티지 2013'),
+    ]))
+    b.append('</section>')
     return ''.join(b)
 
 
@@ -341,5 +404,43 @@ def build():
             ('SAWIS(남아공 와인 산업 통계) 2025: 품종별 면적, Wine of Origin 제도', 'https://www.sawis.co.za/'),
             ('일본 국세청, 酒類製造業及び酒類卸売業の概況(令和7年調査) 와인 제조업: 와이너리 수·생산량·품종',
              'https://www.nta.go.jp/taxes/sake/shiori-gaikyo/seizo_oroshiuri/r07/pdf/06.pdf'),
+            ('wein.plus 용어집, Egon Müller Scharzhof: 자르 지역 빌팅겐 소재', 'https://glossary.wein.plus/egon-mueller-scharzhof'),
+            ("Sotheby's Wine, Egon Müller: 샤르츠호프베르크 밭의 리슬링", 'https://wine.sothebys.com/blogs/producer/world-conquering-riesling-from-egon-muller'),
+            ('Weingut Joh. Jos. Prüm: 양조장 이름과 주소', 'https://www.jjpruem.com/'),
+            ('Valckenberg(유통사), Joh. Jos. Prüm: 1911년 설립, 벨레너 존넨우어', 'https://www.valckenberg.com/en/joh-jos-pruem/'),
+            ('Schloss Johannisberg, 연혁: 리슬링 식재, 1775년 슈페틀레제', 'https://schloss-johannisberg.de/en/history'),
+            ('VDP(독일 우수 양조장 협회), Weingut Robert Weil: 키드리히 그레펜베르크', 'https://www.vdp.de/en/die-winzer/rheingau/vdpweingut-robert-weil'),
+            ('wein.plus 와인 가이드, Weingut Keller: 플뢰르스하임달스하임, G-Max', 'https://wineguide.wein.plus/weingut-keller'),
+            ("Taylor's, Our History: 1692년 창업", 'https://taylor.pt/en/about/our-history'),
+            ('Quinta do Noval, Nacional Vintage Port: 접붙이지 않은 포도나무 구획', 'https://www.quintadonoval.com/en/vin/12/nacional-vintage-port'),
+            ('Sogrape, Barca-Velha 2015 보도 자료: 출시 빈티지 목록', 'https://sogrape.com/press/barca-velha-2015-21st-vintage-of-douros-most-iconic-wine'),
+            ('Madeira Wine Company, The Blandy Family: 1811년 창업', 'https://madeirawinecompany.com/en/about-us/the-blandy-family.html'),
+            ('Mateus Rosé, History: 1942년 출시', 'https://www.mateusrose.us/history'),
+            ('Penfolds, The Story of Grange: 1951년 첫 실험작, 시라즈', 'https://www.penfolds.com/en/about-us/the-story-of-grange.html'),
+            ('Henschke, Hill of Grace: 이든 밸리, 첫 빈티지 1958', 'https://www.henschke.com.au/vineyards/hill-of-grace'),
+            ("Tyrrell's, History: 1963년 첫 Vat 1 세미용", 'https://www.tyrrells.com.au/family/history'),
+            ('Decanter, Leeuwin Estate 기사: 1980년 아트 시리즈 샤르도네', 'https://www.decanter.com/features/title-246195/'),
+            ('Casella Family Brands, Our Story: 2001년 [yellow tail] 출시', 'https://www.casellafamilybrands.com/our-story/'),
+            ('Cloudy Bay, 40 Years in the Making: 1985년 첫 소비뇽 블랑', 'https://www.cloudybay.com/en-ww/journal/40-years-making'),
+            ('Kumeu River, People, Place, Story: 브라이코비치 가문과 샤르도네', 'https://kumeuriver.co.nz/pages/people-place-story'),
+            ('Wine Companion(winecompanion.com.au), Felton Road: 배넉번, 피노 누아, 1991년 설립', 'https://winecompanion.com.au/wineries/new-zealand/bannockburn/felton-road'),
+            ('Te Mata Estate, Coleraine: 1982년 첫 시판 빈티지', 'https://www.temata.co.nz/coleraine-a-new-era/'),
+            ('Klein Constantia, Our Story: 뱅 드 콩스탕스 1990년 부활', 'https://www.kleinconstantia.com/our-story/'),
+            ('Decanter, Wine Legend: Vin de Constance 1986: 현대 첫 빈티지와 품종', 'https://www.decanter.com/learn/wine-legend-klein-constantia-vin-de-constance-1986-316130/'),
+            ('Falstaff, The Sadie Family Wines: 콜루멜라와 팔라디우스', 'https://www.falstaff.com/en/nd/the-sadie-family-wines-columella-palladius-evolution/'),
+            ('Kanonkop, Paul Sauer: 첫 빈티지 1981', 'https://kanonkop.co.za/our-story/paul-sauer/'),
+            ('Meerlust, Rubicon: 첫 빈티지 1980과 품종', 'https://meerlust.co.za/our-wines/meerlust-rubicon/'),
+            ('Grace Wine, History: 퀴베 미사와 아케노 고슈 2013의 수상', 'https://www.grace-wine.com/en/history/'),
+            ('Decanter World Wine Awards 2014, 지역 트로피: 일본 첫 트로피',
+             'https://www.decanter.com/decanter-world-wine-awards/latest-coverage/dwwa-2014-regional-trophy-white-middle-far-east-asia-over-15-11781/'),
+            ('산토리, 日本ワイン 상품 안내: 登美 시리즈', 'https://www.suntory.co.jp/wine/nihon/wine-cellar/index.html'),
+            ('산토리 도미노오카 와이너리 안내: 소재지', 'https://www.suntory.co.jp/factory/tominooka/about/'),
+            ('Château Mercian, Vineyards: 기쿄가하라 메를로와 1985년산 수상', 'https://www.chateaumercian.com/en/about-us/vineyards.html'),
+            ('JETRO(일본무역진흥기구), Domaine Takahiko 방문기: 2010년 설립, 요이치', 'https://wine-jfoodo.jetro.go.jp/hk-en/visit_domaine_takahiko_001.html'),
+            ('JETRO, Nana-Tsu-Mori Pinot Noir 소개 자료: 와인 이름과 품종', 'https://wine-jfoodo.jetro.go.jp/hk-en/img/intro/winery/nana-tsu-mori_pinot_noir_en.pdf'),
+            ('Changyu, 연혁: 1892년 옌타이 설립', 'https://en.changyu.com.cn/bainianlicheng/'),
+            ('Domaines Barons de Rothschild (Lafite), Long Dai: 산둥반도, 2017년 첫 빈티지', 'https://www.lafite.com/?p=1007'),
+            ('Decanter, DWWA 2011 수상 기사: Jia Bei Lan 2009 국제 트로피', 'https://www.decanter.com/wine-news/chinese-wine-wins-top-honour-at-decanter-world-wine-awards-36689/'),
+            ('LVMH, Ao Yun: 윈난 북부, 밭 고도, 2013년 첫 빈티지', 'https://www.lvmh.com/en/our-maisons/wines-spirits/ao-yun'),
         ],
         pager=country_pager('others'))
