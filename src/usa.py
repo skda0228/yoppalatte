@@ -9,9 +9,9 @@ NC, SF, CV, CC, SC = '#7B1E3A', '#9A5B2A', '#B9942A', '#1F7A8C', '#6B5B95'
 def us_map():
     m = GEO['usa']
     fills = {k: '#F1F0EA' for k in m['admin']}
-    fills.update({'California': '#145A68', 'Washington': '#3F97A8', 'New York': '#6FB3C1', 'Oregon': '#9CCBD5'})
+    fills.update({k: tint(c, .5) for k, c in {'California': '#145A68', 'Washington': '#3F97A8', 'New York': '#6FB3C1', 'Oregon': '#9CCBD5'}.items()})
     ex = []
-    for k, ko, v, dx, dy, col in (('California', '캘리포니아', '79.7%', 0, 2, '#fff'), ('Washington', '워싱턴', '5.6%', 6, 0, '#fff'),
+    for k, ko, v, dx, dy, col in (('California', '캘리포니아', '79.7%', 0, 2, INK), ('Washington', '워싱턴', '5.6%', 6, 0, INK),
                                   ('Oregon', '오리건', '2.4%', 4, 0, INK), ('New York', '뉴욕', '4.3%', -2, 2, INK)):
         x, y = m['admin'][k]['c']
         ex.append(T(x + dx, y + dy, ko, 12 if k == 'California' else 14.5, 700, col, 'middle', col != '#fff'))
@@ -63,11 +63,11 @@ def napa():
         col = '#%02X%02X%02X' % tuple(round(warm[k] + (cool[k] - warm[k]) * t) for k in range(3))
         y = y0 + i * sh
         if i < 6:
-            o.append(f'<rect x="{vx0}" y="{y + 1}" width="{vx1 - vx0}" height="{sh - 2}" rx="4" fill="{col}"/>')
-            o.append(T((vx0 + vx1) / 2, y + sh / 2 + 5, nm, 14.5, 700, '#fff', 'middle', False))
+            o.append(f'<rect x="{vx0}" y="{y + 1}" width="{vx1 - vx0}" height="{sh - 2}" rx="4" fill="{tint(col, .4)}" stroke="{col}" stroke-width="1.2"/>')
+            o.append(T((vx0 + vx1) / 2, y + sh / 2 + 5, nm, 14.5, 700, INK, 'middle', False))
         else:
-            o.append(f'<rect x="{92}" y="{y + 1}" width="{468 - 92}" height="{sh - 2}" rx="4" fill="{col}"/>')
-            o.append(T(280, y + sh / 2 + 5, nm + ' · 소노마와 걸침', 14.5, 700, '#fff', 'middle', False))
+            o.append(f'<rect x="{92}" y="{y + 1}" width="{468 - 92}" height="{sh - 2}" rx="4" fill="{tint(col, .4)}" stroke="{col}" stroke-width="1.2"/>')
+            o.append(T(280, y + sh / 2 + 5, nm + ' · 소노마와 걸침', 14.5, 700, INK, 'middle', False))
     for nm, x, yi in (('다이아몬드 마운틴', 142, 0.5), ('스프링 마운틴', 142, 1.5), ('마운트 비더', 142, 4.4),
                       ('하월 마운틴', 418, 1), ('스택스 립 디스트릭트', 418, 3.9), ('애틀러스 피크', 418, 5)):
         y = y0 + yi * sh + sh / 2

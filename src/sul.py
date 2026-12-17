@@ -2,7 +2,7 @@
 당 → 발효 → (증류) → 숙성 → 병과 잔의 순서로 술을 풀고, 술의 갈래를 거꾸로 선 나무 한 장으로 그린다.
 그림은 모두 여기서 직접 그린 SVG. sul/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, os
-from lib import (FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, uid, sec, chart, box, table, glass, ranges)
+from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, uid, sec, chart, box, table, glass, ranges)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAMP = '2026.12.16'
@@ -48,11 +48,11 @@ TREE_ARIA = ('술의 갈래를 거꾸로 선 나무로 그린 그림. 맨 위 �
 
 def chip(x, y, w, h, name, sub, col, soft, solid, ns=13, ss=10):
     """잎 하나. 발효주는 옅은 바탕, 증류주는 짙은 바탕."""
-    o = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="9" fill="{col if solid else soft}" stroke="{col}" stroke-width="1.3"/>']
-    tc, sc = ('#fff', '#fff') if solid else (INK, INK2)
+    o = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="9" fill="{tint(col, .3) if solid else soft}" stroke="{col}" stroke-width="{2.2 if solid else 1.3}"/>']
+    tc, sc = (col, INK) if solid else (INK, INK2)
     if sub:
         o.append(tx(x + w / 2, y + h / 2 - 2.5, name, ns, 700, tc, 'middle'))
-        o.append(tx(x + w / 2, y + h / 2 + 11.5, sub, ss, 500, sc, 'middle', extra=' fill-opacity=".88"' if solid else ''))
+        o.append(tx(x + w / 2, y + h / 2 + 11.5, sub, ss, 500, sc, 'middle', extra=''))
     else:
         o.append(tx(x + w / 2, y + h / 2 + 4.5, name, ns, 700, tc, 'middle'))
     return ''.join(o)
@@ -118,10 +118,10 @@ def tree_wide():
         o.append(f'<path d="M{RX:.1f},62 C{RX:.1f},{Y_B - 8} {b["cx"]:.1f},70 {b["cx"]:.1f},{Y_B + 4}" fill="none" stroke="{WOOD}" '
                  f'stroke-width="9" stroke-linecap="round"/>')
     o.append(f'<line x1="{RX}" y1="12" x2="{RX}" y2="24" stroke="{WOOD}" stroke-width="9"/>')
-    o.append(f'<rect x="{RX - 118}" y="20" width="236" height="48" rx="24" fill="{INK}"/>')
-    o.append(tx(RX - 62, 53, '술', 27, 900, '#fff', 'middle', SERIF))
-    o.append(tx(RX - 34, 41, '당 + 효모', 11.5, 700, '#fff'))
-    o.append(tx(RX - 34, 57, '→ 알코올과 이산화탄소', 11.5, 500, '#fff', extra=' fill-opacity=".85"'))
+    o.append(f'<rect x="{RX - 118}" y="20" width="236" height="48" rx="24" fill="#fff" stroke="{INK}" stroke-width="2"/>')
+    o.append(tx(RX - 62, 53, '술', 27, 900, INK, 'middle', SERIF))
+    o.append(tx(RX - 34, 41, '당 + 효모', 11.5, 700, INK))
+    o.append(tx(RX - 34, 57, '→ 알코올과 이산화탄소', 11.5, 500, INK2))
     for b in BOUGHS:
         col = b['color']
         # 가는 가지: 줄기 → 재료
@@ -129,9 +129,9 @@ def tree_wide():
             o.append(f'<path d="M{b["cx"]:.1f},{Y_B + BH - 4} C{b["cx"]:.1f},{Y_M - 10} {c["cx"]:.1f},{Y_B + BH + 8} {c["cx"]:.1f},{Y_M + 4}" '
                      f'fill="none" stroke="{WOOD}" stroke-width="5" stroke-linecap="round"/>')
         bw = min(b['x1'] - b['x0'] - 22, 330)
-        o.append(f'<rect x="{b["cx"] - bw / 2:.1f}" y="{Y_B}" width="{bw:.1f}" height="{BH}" rx="{BH / 2}" fill="{col}"/>')
-        o.append(tx(b['cx'], Y_B + 23, b['name'], 20, 900, '#fff', 'middle', SERIF))
-        o.append(tx(b['cx'], Y_B + 40, b['cap'], 11, 500, '#fff', 'middle', extra=' fill-opacity=".9"'))
+        o.append(f'<rect x="{b["cx"] - bw / 2:.1f}" y="{Y_B}" width="{bw:.1f}" height="{BH}" rx="{BH / 2}" fill="{b['soft']}" stroke="{col}" stroke-width="2"/>')
+        o.append(tx(b['cx'], Y_B + 23, b['name'], 20, 900, col, 'middle', SERIF))
+        o.append(tx(b['cx'], Y_B + 40, b['cap'], 11, 500, INK2, 'middle'))
         for c in b['cols']:
             cx = c['cx']
             nfc, ndc = len(c['ferm']), len(c['dist'])
@@ -167,8 +167,8 @@ def tree_wide():
     # 공정 선: 발효, 증류
     for yl, name, cap in ((Y_FL, '발효', '효모가 당을 알코올로'), (Y_DL, '증류', '끓여서 알코올을 농축')):
         o.append(f'<line x1="{GUT - 8}" y1="{yl}" x2="{W - 2}" y2="{yl}" stroke="{PC}" stroke-width="1.2" stroke-dasharray="5 5"/>')
-        o.append(f'<rect x="0" y="{yl - 11}" width="{GUT - 14}" height="22" rx="11" fill="{PC}"/>')
-        o.append(tx((GUT - 14) / 2, yl + 4.5, name + ' ↓', 12, 800, '#fff', 'middle'))
+        o.append(f'<rect x="0" y="{yl - 11}" width="{GUT - 14}" height="22" rx="11" fill="{tint(PC, .14)}" stroke="{PC}" stroke-width="1.4"/>')
+        o.append(tx((GUT - 14) / 2, yl + 4.5, name + ' ↓', 12, 800, PC, 'middle'))
         for b in BOUGHS:
             for c in b['cols']:
                 o.append(f'<circle cx="{c["cx"]:.1f}" cy="{yl}" r="5.5" fill="#fff" stroke="{PC}" stroke-width="2.4"/>')
@@ -191,9 +191,9 @@ def tree_tall():
     for b in BOUGHS:
         col = b['color']
         b['ty'] = y + 23
-        body.append(f'<rect x="{XS - 6}" y="{y}" width="{XR - XS + 6}" height="46" rx="23" fill="{col}"/>')
-        body.append(tx(XS + 14, y + 30, b['name'], 21, 900, '#fff', font=SERIF))
-        body.append(tx(XR - 16, y + 28, b['cap'], 11.5, 500, '#fff', 'end', extra=' fill-opacity=".92"'))
+        body.append(f'<rect x="{XS - 6}" y="{y}" width="{XR - XS + 6}" height="46" rx="23" fill="{b['soft']}" stroke="{col}" stroke-width="2"/>')
+        body.append(tx(XS + 14, y + 30, b['name'], 21, 900, col, font=SERIF))
+        body.append(tx(XR - 16, y + 28, b['cap'], 11.5, 500, INK2, 'end'))
         y += 46 + 12
         body.append(tx(X1 + LW / 2, y + 10, '발효주', 11, 800, INK2, 'middle'))
         body.append(tx((X1 + LW + X2) / 2, y + 10, '→', 12, 800, PC, 'middle'))
@@ -236,10 +236,10 @@ def tree_tall():
     for b in BOUGHS:
         o.append(f'<path d="M{XT},{b["ty"]} H{XS - 4}" stroke="{WOOD}" stroke-width="6" stroke-linecap="round" fill="none"/>')
         o.append(f'<path d="M{XS},{b["spine"][0]} V{b["spine"][1]}" stroke="{WOOD}" stroke-width="3" stroke-linecap="round" fill="none"/>')
-    o.append(f'<rect x="92" y="20" width="216" height="48" rx="24" fill="{INK}"/>')
-    o.append(tx(124, 53, '술', 27, 900, '#fff', 'middle', SERIF))
-    o.append(tx(150, 41, '당 + 효모', 11.5, 700, '#fff'))
-    o.append(tx(150, 57, '→ 알코올과 이산화탄소', 11.5, 500, '#fff', extra=' fill-opacity=".85"'))
+    o.append(f'<rect x="92" y="20" width="216" height="48" rx="24" fill="#fff" stroke="{INK}" stroke-width="2"/>')
+    o.append(tx(124, 53, '술', 27, 900, INK, 'middle', SERIF))
+    o.append(tx(150, 41, '당 + 효모', 11.5, 700, INK))
+    o.append(tx(150, 57, '→ 알코올과 이산화탄소', 11.5, 500, INK2))
     return (f'<svg class="tree-t" viewBox="0 0 {W} {H:.0f}" role="img" aria-label="{TREE_ARIA}" xmlns="http://www.w3.org/2000/svg">'
             + ''.join(o) + ''.join(body) + '</svg>')
 
@@ -262,15 +262,15 @@ def tree_mini(W=640, H=300):
     for b, bx, cxs in pos:
         o.append(f'<path d="M{W / 2},50 C{W / 2},86 {bx:.1f},58 {bx:.1f},96" fill="none" stroke="{WOOD}" stroke-width="8" stroke-linecap="round"/>')
     o.append(f'<line x1="{W / 2}" y1="14" x2="{W / 2}" y2="24" stroke="{WOOD}" stroke-width="8"/>')
-    o.append(f'<rect x="{W / 2 - 46}" y="20" width="92" height="40" rx="20" fill="{INK}"/>')
-    o.append(tx(W / 2, 49, '술', 24, 900, '#fff', 'middle', SERIF))
+    o.append(f'<rect x="{W / 2 - 46}" y="20" width="92" height="40" rx="20" fill="#fff" stroke="{INK}" stroke-width="2"/>')
+    o.append(tx(W / 2, 49, '술', 24, 900, INK, 'middle', SERIF))
     for b, bx, cxs in pos:
         col = b['color']
         for c, cx in zip(b['cols'], cxs):
             o.append(f'<path d="M{bx:.1f},124 C{bx:.1f},146 {cx:.1f},128 {cx:.1f},152 V{262 - (0 if len(c["dist"]) > 1 else 0)}" fill="none" stroke="{WOOD}" '
                      f'stroke-width="3.6" stroke-linecap="round"/>')
-        o.append(f'<rect x="{bx - 44:.1f}" y="92" width="88" height="36" rx="18" fill="{col}"/>')
-        o.append(tx(bx, 117, b['name'], 19, 900, '#fff', 'middle', SERIF))
+        o.append(f'<rect x="{bx - 44:.1f}" y="92" width="88" height="36" rx="18" fill="{b['soft']}" stroke="{col}" stroke-width="2"/>')
+        o.append(tx(bx, 117, b['name'], 19, 900, col, 'middle', SERIF))
         for c, cx in zip(b['cols'], cxs):
             # 발효주 잎(옅게): 위 칸, 증류주 잎(짙게): 아래 칸
             for k in range(len(c['ferm'])):
@@ -278,10 +278,10 @@ def tree_mini(W=640, H=300):
                 o.append(f'<rect x="{cx - 21:.1f}" y="{yy}" width="42" height="13" rx="6.5" fill="{b["soft"]}" stroke="{col}" stroke-width="1.4"/>')
             for k in range(len(c['dist'])):
                 yy = 226 + k * 17
-                o.append(f'<rect x="{cx - 21:.1f}" y="{yy}" width="42" height="13" rx="6.5" fill="{col}" stroke="{col}" stroke-width="1.4"/>')
+                o.append(f'<rect x="{cx - 21:.1f}" y="{yy}" width="42" height="13" rx="6.5" fill="{tint(col, .45)}" stroke="{col}" stroke-width="1.4"/>')
     o.append(f'<line x1="72" y1="213" x2="{W - 10}" y2="213" stroke="{PC}" stroke-width="1.2" stroke-dasharray="5 5"/>')
-    o.append(f'<rect x="8" y="203" width="58" height="20" rx="10" fill="{PC}"/>')
-    o.append(tx(37, 217, '증류 ↓', 11, 800, '#fff', 'middle'))
+    o.append(f'<rect x="8" y="203" width="58" height="20" rx="10" fill="{tint(PC, .14)}" stroke="{PC}" stroke-width="1.4"/>')
+    o.append(tx(37, 217, '증류 ↓', 11, 800, PC, 'middle'))
     o.append(tx(37, 178, '발효주', 11.5, 800, INK2, 'middle'))
     o.append(tx(37, 247, '증류주', 11.5, 800, INK2, 'middle'))
     o.append('</svg>')
@@ -429,7 +429,7 @@ CSS = r'''
 .su-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;font-size:.84rem;color:var(--ink-2)}
 .su-key span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .su-key i{display:inline-block;width:26px;height:14px;border-radius:7px;border:1.4px solid var(--c);background:var(--s)}
-.su-key i.d{background:var(--c)}
+.su-key i.d{background:color-mix(in srgb,var(--c) 30%,#fff);border-width:2.2px}
 .su-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .su-c{background:#fff;border:1px solid var(--rule);border-top:6px solid var(--c);border-radius:16px;padding:18px 20px 20px;min-width:0}
 .su-c .k{margin:0;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--c)}
@@ -456,7 +456,7 @@ CSS = r'''
 .su-pairs li{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:6px;font-size:.9rem}
 .su-pairs b,.su-pairs strong{display:block;padding:8px 12px;border-radius:10px;border:1.4px solid var(--c);line-height:1.35;min-width:0}
 .su-pairs b{background:var(--s);font-weight:700}
-.su-pairs strong{background:var(--c);color:#fff}
+.su-pairs strong{background:color-mix(in srgb,var(--c) 22%,#fff);border-width:2.2px;color:var(--ink);font-weight:800}
 .su-pairs small{display:block;font-size:.76rem;font-weight:500;opacity:.85}
 .su-pairs i{font-style:normal;text-align:center;color:var(--pc);font-weight:800;font-size:.72rem;line-height:1.2}
 .su-vs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;text-align:center}

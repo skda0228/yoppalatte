@@ -4,7 +4,7 @@
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_nihonshu_geo.py가 만든 nihonshu_geo.json(Natural Earth, 퍼블릭 도메인).
 nihonshu/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, math, os
-from lib import (FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
+from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, num, hbar, share, flow, timeline, ranges, legend)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -104,8 +104,8 @@ def av_svg():
     o = [f'<svg class="nh-svg scroll" viewBox="0 0 {W} {H}" role="img" aria-label="감신 4단계. AV는 포도당 값에서 산도를 뺀 값. '
          '0.2 이하 신구치, 0.3~1.0 야야 신구치, 1.1~1.8 야야 아마구치, 1.9 이상 아마구치.">']
     for a, b, n, r, c in bands:
-        o.append(f'<rect x="{X(a):.1f}" y="30" width="{X(b) - X(a) - 2:.1f}" height="34" rx="6" fill="{c}"/>')
-        o.append(T((X(a) + X(b)) / 2, 52, n, 12.5, 800, '#fff', 'middle', False))
+        o.append(f'<rect x="{X(a):.1f}" y="30" width="{X(b) - X(a) - 2:.1f}" height="34" rx="6" fill="{tint(c, .3)}" stroke="{c}" stroke-width="1.6"/>')
+        o.append(T((X(a) + X(b)) / 2, 52, n, 12.5, 800, INK, 'middle', False))
         o.append(T((X(a) + X(b)) / 2, 84, f'AV {r}', 11.5, 700, INK2, 'middle', False, MONO))
     o.append(tx(L, 18, '← 더 드라이', 11, 700, INK2))
     o.append(tx(R, 18, '더 달게 →', 11, 700, INK2, 'end'))

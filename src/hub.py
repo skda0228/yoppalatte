@@ -153,8 +153,8 @@ def cworld():
     o.append(f'<line x1="{X(0):.1f}" x2="{X(5) + bw / 2:.1f}" y1="{Y(232):.1f}" y2="{Y(232):.1f}" stroke="{INK3}" stroke-dasharray="3 4"/>')
     for i, v in enumerate(vs):
         last = i == 5
-        o.append(f'<rect x="{X(i) - bw / 2:.1f}" y="{Y(v):.1f}" width="{bw}" height="{Y(0) - Y(v):.1f}" rx="3" fill="{RED if last else "#DCC3CA"}"/>')
-        o.append(T(X(i), Y(v) + 19, f'2억 {v * 100 - 20000:,}만', 11.5, 700, '#fff' if last else INK, 'middle', False))
+        o.append(f'<rect x="{X(i) - bw / 2:.1f}" y="{Y(v):.1f}" width="{bw}" height="{Y(0) - Y(v):.1f}" rx="3" fill="{tint(RED, .45) if last else "#EBDDE1"}" stroke="{RED if last else "#DCC3CA"}" stroke-width="1.2"/>')
+        o.append(T(X(i), Y(v) + 19, f'2억 {v * 100 - 20000:,}만', 11.5, 700, INK, 'middle', False))
         o.append(T(X(i), h - 9, str(2020 + i), 10.5, 500, INK3, 'middle', False, MONO))
     o.append(f'<line x1="{l}" x2="{w - r}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="{INK3}"/>')
     o.append(T(X(5) + bw / 2, 20, '2020년보다 2,400만 hl 감소', 11.5, 700, RED, 'end', False))
@@ -289,7 +289,7 @@ def bottle_sizes():
 def heat(v):
     if not isinstance(v, (int, float)):
         return f'<td class="h">{v}</td>'
-    c = {75: ('#F3E1E5', INK), 85: ('#DDA9B6', INK), 90: ('#C97D90', '#fff'), 95: ('#A8455E', '#fff'), 100: (RED, '#fff')}[v]
+    c = {75: ('#F8EEF0', INK), 85: ('#F0D8DE', INK), 90: ('#E7C1CB', INK), 95: ('#DCA7B5', INK), 100: ('#CF8C9E', INK)}[v]
     return f'<td class="h" style="background:{c[0]};color:{c[1]}">{v}%</td>'
 
 

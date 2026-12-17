@@ -4,7 +4,7 @@
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_baijiu_geo.py가 만든 baijiu_geo.json(Natural Earth, 퍼블릭 도메인).
 baijiu/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, os
-from lib import (FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
+from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, flow, timeline, hbar, num)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -147,7 +147,7 @@ def mash_html():
             ('마오타이', '술을 빚는 곡물은 찰수수만 (곡은 밀)', [(100, '#8E2A1A', '찰수수(홍잉쯔) 100%')])]
     o = ['<ol class="bj-mash">']
     for name, sub, segs in rows:
-        bar = ''.join(f'<i style="width:{v}%;background:{c}"><span{" class=w" if c in ("#B5472E", "#8E2A1A") else ""}>{t}</span></i>'
+        bar = ''.join(f'<i style="width:{v}%;background:{tint(c, .45)}"><span>{t}</span></i>'
                       for v, c, t in segs)
         o.append(f'<li><p><b>{name}</b><small>{sub}</small></p><div>{bar}</div></li>')
     o.append('</ol>')
@@ -224,8 +224,8 @@ def cycle_svg():
     labels = ['하사', '조사', '1회', '2회', '3회', '4회', '5회', '6회', '7회']
     for i, xx in enumerate(xs):
         feed = i < 2
-        o.append(f'<circle cx="{xx:.1f}" cy="{y}" r="13" fill="{GRAIN if feed else J}" stroke="#fff" stroke-width="2"/>')
-        o.append(tx(xx, y + 4.5, str(i + 1), 11, 800, '#fff', 'middle', MONO))
+        o.append(f'<circle cx="{xx:.1f}" cy="{y}" r="13" fill="{tint(GRAIN if feed else J, .18)}" stroke="{GRAIN if feed else J}" stroke-width="2"/>')
+        o.append(tx(xx, y + 4.5, str(i + 1), 11, 800, GRAIN if feed else J, 'middle', MONO))
         o.append(tx(xx, y + 32, labels[i], 11.5, 800, GRAIN if feed else J, 'middle'))
         o.append(tx(xx, y + 46, '곡물 투입' if feed else '술 받기', 9.5, 600, INK2, 'middle'))
     # 회차별 비율(초안)
@@ -297,9 +297,9 @@ def cut_svg():
     parts = [('술머리 · 酒頭', '약 80%', '#C9B79A', '먼저 나오는 독한 부분'), ('몸통 · 酒身', '약 65%까지', ZENG, '대부분의 원주'),
              ('꼬리 · 酒尾', '약 45%', '#8C7A66', '나중에 나오는 묽은 부분')]
     for i, (a, v, c, d) in enumerate(parts):
-        o.append(f'<rect x="{xs[i]}" y="36" width="{xs[i + 1] - xs[i] - 4}" height="48" rx="8" fill="{c}"/>')
-        o.append(tx((xs[i] + xs[i + 1]) / 2, 57, a, 14, 800, '#fff', 'middle'))
-        o.append(tx((xs[i] + xs[i + 1]) / 2, 75, v, 11, 700, '#fff', 'middle', MONO))
+        o.append(f'<rect x="{xs[i]}" y="36" width="{xs[i + 1] - xs[i] - 4}" height="48" rx="8" fill="{tint(c, .3)}" stroke="{c}" stroke-width="{2.4 if i == 1 else 1.4}"/>')
+        o.append(tx((xs[i] + xs[i + 1]) / 2, 57, a, 14, 800, INK, 'middle'))
+        o.append(tx((xs[i] + xs[i + 1]) / 2, 75, v, 11, 700, INK2, 'middle', MONO))
         o.append(tx((xs[i] + xs[i + 1]) / 2, 104, d, 11.5, 600, INK2, 'middle'))
     o.append(tx(x0, 22, '시간 →  (쓰촨 소곡 청향 증류장 한 곳의 실측: 술머리 79%, 몸통 72%, 꼬리 49%)', 11, 700, INK3, 'start'))
     o.append(tx((x0 + x1) / 2, 136, '작업자는 받는 술 위에 이는 거품(酒花)의 크기와 꺼지는 속도로 도수를 가늠(看花摘酒)', 12, 700, INK2, 'middle'))
@@ -573,7 +573,6 @@ CSS = r'''
 .bj-mash i{display:flex;align-items:center;justify-content:center;font-style:normal;min-width:0;border-right:2px solid #fff}
 .bj-mash i:last-child{border-right:0}
 .bj-mash span{font-size:.76rem;font-weight:700;color:#17191B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
-.bj-mash span.w{color:#fff}
 .bj-one{margin:0;padding:18px 22px;border-radius:14px;background:var(--ps);border:1px solid var(--pl);border-left:6px solid var(--pc);color:var(--ink);font-family:var(--serif);font-weight:800;font-size:clamp(1rem,1.7vw,1.14rem);letter-spacing:-.02em;line-height:1.65}
 .bj-one em{font-style:normal;color:var(--pc)}
 .bj-map{display:block;width:100%;height:auto}

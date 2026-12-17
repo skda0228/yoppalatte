@@ -59,9 +59,9 @@ def skin_chart():
         o.append(f'<rect x="{X0 + 1}" y="{y0 + 62}" width="{X3 - X0 - 2}" height="7" rx="3.5" fill="url(#{gid})"/>')
         o.append(f'<circle cx="{X3 + 19}" cy="{y0 + 53}" r="12.5" fill="{r["end"]}" stroke="#fff" stroke-width="2.5"/>')
         # 껍질 띠
-        o.append(f'<rect x="{X0}" y="{y0 + 18}" width="{xp - X0}" height="16" rx="8" fill="{r["sk"]}"/>')
+        o.append(f'<rect x="{X0}" y="{y0 + 18}" width="{xp - X0}" height="16" rx="8" fill="{tint(r["sk"], .3)}" stroke="{r["sk"]}" stroke-width="1.4"/>')
         if r['cap']:
-            o.append(tx(X0 + 11, y0 + 29.8, r['cap'], 10.5, 700, '#fff'))
+            o.append(tx(X0 + 11, y0 + 29.8, r['cap'], 10.5, 700, INK))
         # 구간 글자
         z1, z2, z3 = r['z']
         c1 = (xp + X1) / 2 + 4 if xp - X0 < 90 else (X0 + min(xp, X1)) / 2
@@ -74,17 +74,17 @@ def skin_chart():
             o.append(tx((X2 + X3) / 2, y0 + 54, z3, 11.5, 600, INK2, 'middle'))
         # 압착
         o.append(f'<line x1="{xp}" y1="{y0 + 14}" x2="{xp}" y2="{y0 + 70}" stroke="{INK}" stroke-width="2.2"/>')
-        o.append(f'<rect x="{xp - 21}" y="{y0}" width="42" height="17" rx="8.5" fill="{INK}"/>')
-        o.append(tx(xp, y0 + 12.2, '압착', 10.5, 700, '#fff', 'middle'))
+        o.append(f'<rect x="{xp - 21}" y="{y0}" width="42" height="17" rx="8.5" fill="#fff" stroke="{INK}" stroke-width="1.6"/>')
+        o.append(tx(xp, y0 + 12.2, '압착', 10.5, 700, INK, 'middle'))
         if r['at']:
             o.append(tx(xp + 10, y0 + 30, r['at'], 11, 600, '#fff', extra=halo) + tx(xp + 10, y0 + 30, r['at'], 11, 600, INK2))
     # 범례
     ly = y_end + 26
-    o.append(f'<rect x="{X0}" y="{ly - 10}" width="30" height="12" rx="6" fill="{SK_RED}"/>'
-             f'<rect x="{X0 + 34}" y="{ly - 10}" width="30" height="12" rx="6" fill="{SK_WHITE}"/>')
+    o.append(f'<rect x="{X0}" y="{ly - 10}" width="30" height="12" rx="6" fill="{tint(SK_RED, .3)}" stroke="{SK_RED}" stroke-width="1.4"/>'
+             f'<rect x="{X0 + 34}" y="{ly - 10}" width="30" height="12" rx="6" fill="{tint(SK_WHITE, .3)}" stroke="{SK_WHITE}" stroke-width="1.4"/>')
     o.append(tx(X0 + 72, ly, '껍질 · 씨가 즙과 함께 있는 동안(자주 적포도, 연두 청포도)', 11, 600, INK2))
-    o.append(f'<rect x="{X0 + 392}" y="{ly - 12}" width="38" height="16" rx="8" fill="{INK}"/>')
-    o.append(tx(X0 + 411, ly - 0.5, '압착', 10, 700, '#fff', 'middle'))
+    o.append(f'<rect x="{X0 + 392}" y="{ly - 12}" width="38" height="16" rx="8" fill="#fff" stroke="{INK}" stroke-width="1.6"/>')
+    o.append(tx(X0 + 411, ly - 0.5, '압착', 10, 700, INK, 'middle'))
     o.append(tx(X0 + 438, ly, '눌러 짜서 껍질을 걸러 내는 때', 11, 600, INK2))
     lg = uid('sk')
     o.append(f'<defs><linearGradient id="{lg}" gradientUnits="userSpaceOnUse" x1="{X0 + 620}" y1="0" x2="{X0 + 664}" y2="0">'
@@ -263,8 +263,8 @@ def fortified_chart():
         ya = lambda v: bot - (bot - top) * v / 24
         ys = lambda v: bot - (bot - top) * v
         o = [tx(0, ty + 58, name, 21, 900, FORT, font=SERIF), tx(1, ty + 77, when, 11, 600, INK2),
-             f'<rect x="0" y="{ty + 88}" width="{len(result) * 12.5 + 16}" height="21" rx="10.5" fill="{FORT}"/>',
-             tx(8, ty + 103, result, 11.5, 700, '#fff')]
+             f'<rect x="0" y="{ty + 88}" width="{len(result) * 12.5 + 16}" height="21" rx="10.5" fill="{tint(FORT, .16)}" stroke="{FORT}" stroke-width="1.4"/>',
+             tx(8, ty + 103, result, 11.5, 700, FORT)]
         # 당
         o.append(f'<path d="M{PX0},{bot} V{top} Q{(PX0 + xe) / 2 - 20},{ys(slevel) - 6} {xe},{ys(slevel)} H{PX1} V{bot} Z" fill="{SUG}"/>')
         o.append(tx(PX0 + 8, top + 30, '당', 12, 800, SUGT))

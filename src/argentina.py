@@ -13,8 +13,9 @@ def province_map():
              'Salta': '#D9793F', 'Catamarca': '#E8AE8A', 'Jujuy': '#F3D9C6', 'Tucumán': '#F3D9C6',
              'Neuquén': '#5FA5B3', 'Río Negro': '#5FA5B3', 'La Pampa': '#C2DDE2', 'Chubut': '#C2DDE2',
              'Buenos Aires': '#E3E0EE'}
+    fills = {k: tint(c, .55) for k, c in fills.items()}
     lab = [  # 지도 키, 이름, 옮김, 글자 크기, 글자색
-        ('Mendoza', '멘도사', (2, 22), 13, '#fff'), ('San Juan', '산후안', (-2, -8), 11.5, '#fff'), ('La Rioja', '라 리오하', (8, 4), 10.5, INK),
+        ('Mendoza', '멘도사', (2, 22), 13, INK), ('San Juan', '산후안', (-2, -8), 11.5, INK), ('La Rioja', '라 리오하', (8, 4), 10.5, INK),
         ('Catamarca', '카타마르카', (4, -2), 10.5, INK), ('Neuquén', '네우켄', (-6, 14), 10.5, INK), ('Río Negro', '리오 네그로', (14, 10), 10.5, INK),
         ('La Pampa', '라 팜파', (2, 0), 10, INK2), ('Chubut', '추부트', (4, 0), 10, INK2), ('Buenos Aires', '부에노스아이레스', (-17, 0), 10, INK2),
         ('Jujuy', '후후이', (-2, -4), 9.5, INK2), ('Tucumán', '투쿠만', (10, 4), 9.5, INK2),

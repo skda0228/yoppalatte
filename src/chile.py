@@ -70,9 +70,9 @@ def cross_section():
     o.append(T(560, base - 128, '찬 공기', 11.5, 700, '#4F7F96', 'middle'))
     # 세 구역
     for xa, xb, nm, sub, col in ((150, 322, 'Costa', '해안 · 서늘함', AC), (330, 512, 'Entre Cordilleras', '두 산맥 사이 · 따뜻함', VC), (520, 800, 'Andes', '산기슭 · 큰 일교차', '#7B1E3A')):
-        o.append(f'<rect x="{xa}" y="{base + 40}" width="{xb - xa}" height="40" rx="8" fill="{col}"/>')
-        o.append(T((xa + xb) / 2, base + 57, nm, 13, 700, '#fff', 'middle', False))
-        o.append(T((xa + xb) / 2, base + 72, sub, 10.5, 500, '#fff', 'middle', False))
+        o.append(f'<rect x="{xa}" y="{base + 40}" width="{xb - xa}" height="40" rx="8" fill="{tint(col, .16)}" stroke="{col}" stroke-width="1.6"/>')
+        o.append(T((xa + xb) / 2, base + 57, nm, 13, 700, col, 'middle', False))
+        o.append(T((xa + xb) / 2, base + 72, sub, 10.5, 500, INK, 'middle', False))
     o.append(T(8, 18, '서', 12, 700, INK3, 'start', False))
     o.append(T(w - 8, 18, '동', 12, 700, INK3, 'end', False))
     o.append('</svg>')

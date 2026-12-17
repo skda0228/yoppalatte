@@ -4,7 +4,7 @@
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json(Natural Earth, 퍼블릭 도메인).
 whisky/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, os
-from lib import (FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
+from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, num)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -97,7 +97,7 @@ def mash_html():
             ('콘 위스키', '옥수수가 대부분', [(80, CORN, '옥수수 80% 이상'), (20, FREE, '')])]
     o = ['<ol class="wk-mash">']
     for name, sub, segs in rows:
-        bar = ''.join(f'<i style="width:{v}%;background:{c}"><span>{t}</span></i>' for v, c, t in segs)
+        bar = ''.join(f'<i style="width:{v}%;background:{tint(c, .45)}"><span>{t}</span></i>' for v, c, t in segs)
         o.append(f'<li><p><b>{name}</b><small>{sub}</small></p><div>{bar}</div></li>')
     o.append('</ol>')
     return ''.join(o)
@@ -199,9 +199,9 @@ def cut_svg():
     parts = [('초류', 'FORESHOTS', '#C9B79A', '먼저 나오는 독한 부분'), ('중류 · 하트', 'HEART · MIDDLE CUT', STILL, '이 부분만 통에 담음'),
              ('후류', 'FEINTS', '#8C7A66', '나중에 나오는 무거운 부분')]
     for i, (a, en, c, d) in enumerate(parts):
-        o.append(f'<rect x="{xs[i]}" y="40" width="{xs[i + 1] - xs[i] - 4}" height="46" rx="8" fill="{c}"/>')
-        o.append(tx((xs[i] + xs[i + 1]) / 2, 61, a, 14, 800, '#fff', 'middle'))
-        o.append(tx((xs[i] + xs[i + 1]) / 2, 77, en, 9.5, 600, '#fff', 'middle', MONO, ' fill-opacity=".85"'))
+        o.append(f'<rect x="{xs[i]}" y="40" width="{xs[i + 1] - xs[i] - 4}" height="46" rx="8" fill="{tint(c, .3)}" stroke="{c}" stroke-width="{2.4 if i == 1 else 1.4}"/>')
+        o.append(tx((xs[i] + xs[i + 1]) / 2, 61, a, 14, 800, INK, 'middle'))
+        o.append(tx((xs[i] + xs[i + 1]) / 2, 77, en, 9.5, 600, INK2, 'middle', MONO))
         o.append(tx((xs[i] + xs[i + 1]) / 2, 104, d, 11.5, 600, INK2, 'middle'))
     for xc in (xs[1] - 2, xs[2] - 2):
         o.append(f'<path d="M{xc},30 v66" stroke="{INK}" stroke-width="2" stroke-dasharray="4 3"/>')
@@ -396,13 +396,13 @@ def world_map():
             o.append(f'<path d="{m["admin"][iso]}" fill="#E2DCCB" stroke="#CFC8B5" stroke-width=".5"/>')
             o.append(f'<path d="{m["scot"]}" fill="{c}" stroke="#fff" stroke-width=".5"/>')
         else:
-            o.append(f'<path d="{m["admin"][iso]}" fill="{c}" fill-opacity=".85" stroke="#fff" stroke-width=".6"/>')
+            o.append(f'<path d="{m["admin"][iso]}" fill="{tint(c, .45)}" stroke="{c}" stroke-width=".8"/>')
     for iso, n, c, lon, lat, a, d in NATIONS:
         x, y = P('world', lon, lat)
         x, y = x + d[0], y + d[1]
-        o.append(T(x, y, n, 14, 800, INK if iso not in ('USA', 'CAN') else '#fff', 'middle', iso not in ('USA', 'CAN'), SANS))
+        o.append(T(x, y, n, 14, 800, INK, 'middle', True, SANS))
         if a:
-            o.append(T(x, y + 15, a, 10.5, 700, INK2 if iso not in ('USA', 'CAN') else '#fff', 'middle', iso not in ('USA', 'CAN'), SANS))
+            o.append(T(x, y + 15, a, 10.5, 700, INK2, 'middle', True, SANS))
     o.append('</svg>')
     return ''.join(o)
 
@@ -438,11 +438,11 @@ def wheel_svg():
         p = lambda r, t: (cx + r * math.cos(t), cy + r * math.sin(t))
         (ax, ay), (bx, by), (cx2, cy2), (dx, dy) = p(r0, t0), p(r1, t0), p(r1, t1), p(r0, t1)
         o.append(f'<path d="M{ax:.1f},{ay:.1f} L{bx:.1f},{by:.1f} A{r1},{r1} 0 0 1 {cx2:.1f},{cy2:.1f} L{dx:.1f},{dy:.1f} '
-                 f'A{r0},{r0} 0 0 0 {ax:.1f},{ay:.1f} Z" fill="{c}" stroke="#fff" stroke-width="2.5"/>')
+                 f'A{r0},{r0} 0 0 0 {ax:.1f},{ay:.1f} Z" fill="{tint(c, .28)}" stroke="#fff" stroke-width="2.5"/>')
         tm = (t0 + t1) / 2
         lx, ly = p((r0 + r1) / 2 + 4, tm)
-        o.append(tx(lx, ly - 2, a, 15, 800, '#fff', 'middle'))
-        o.append(tx(lx, ly + 13, b.split(' · ')[0], 9.5, 600, '#fff', 'middle', MONO, ' fill-opacity=".9"'))
+        o.append(tx(lx, ly - 2, a, 15, 800, INK, 'middle'))
+        o.append(tx(lx, ly + 13, b.split(' · ')[0], 9.5, 600, INK2, 'middle', MONO))
         if a in WHEEL_FROM:
             ox, oy = p(r1 + 26, tm)
             anc = 'start' if math.cos(tm) > .2 else ('end' if math.cos(tm) < -.2 else 'middle')

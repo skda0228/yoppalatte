@@ -171,8 +171,8 @@ a{color:inherit}
 .d-key span{display:inline-block;white-space:nowrap;margin-right:12px}
 .d-key i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 .d-go{margin:22px 0 0}
-.d-go span{display:inline-block;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:.95rem;font-weight:700}
-.door:hover .d-go span,.door:focus-visible .d-go span{background:var(--dc)}
+.d-go span{display:inline-block;padding:10px 20px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:.95rem;font-weight:700}
+.door:hover .d-go span,.door:focus-visible .d-go span{background:#F3F1EC;background:color-mix(in srgb,var(--dc) 16%,#fff);box-shadow:inset 0 0 0 1.5px var(--dc)}
 .sitefoot{margin-top:56px;border-top:2px solid var(--ink);padding:24px 0 56px;display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-3)}
 .sitefoot b{font-family:var(--mono);font-size:.84rem;letter-spacing:.2em;color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){

@@ -29,6 +29,15 @@ CINFO = {k: dict(ko=ko, en=en, c=c, soft=s, file=f'{k}.html') for k, ko, en, c, 
 _uid = [0]
 
 
+def tint(col, a=.3):
+    """색을 흰색과 섞어 연한 톤으로. a는 원래 색의 비율."""
+    h = col.lstrip('#')
+    if not col.startswith('#') or len(h) != 6:
+        return col
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return '#%02X%02X%02X' % tuple(round(255 - (255 - v) * a) for v in (r, g, b))
+
+
 def uid(p='u'):
     _uid[0] += 1
     return f'{p}{_uid[0]}'
@@ -66,9 +75,9 @@ def T(x, y, s, size=11, weight=700, fill=INK, anchor='start', halo=True, font=SA
 
 def badge(x, y, n, color, r=8.5):
     fs = 9.5 if len(str(n)) < 2 else 8.4
-    return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{color}" stroke="#fff" stroke-width="1.6"/>'
-            f'<text x="{x:.1f}" y="{y + fs * .36:.1f}" font-family="{MONO}" font-size="{fs}" font-weight="700" '
-            f'text-anchor="middle" fill="#fff">{n}</text>')
+    return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{tint(color, .16)}" stroke="{color}" stroke-width="1.8"/>'
+            f'<text x="{x:.1f}" y="{y + fs * .36:.1f}" font-family="{MONO}" font-size="{fs}" font-weight="800" '
+            f'text-anchor="middle" fill="{color}">{n}</text>')
 
 
 # ── 지도 ──────────────────────────────────────────────────
@@ -172,9 +181,9 @@ def share(items, h=26, labels=True, d=0):
         except Exception:
             return ''
         return ';color:#17191B' if (r * 299 + g * 587 + b * 114) / 1000 > 165 else ''
-    bar = ''.join(f'<i style="width:{v / tot * 100:.2f}%;background:{c}{ink(c)}">{num(v, d) if v / tot > .09 and labels else ""}</i>'
+    bar = ''.join(f'<i style="width:{v / tot * 100:.2f}%;background:{tint(c, .45) if c.startswith("#") and len(c) == 7 else c};color:#17191B">{num(v, d) if v / tot > .09 and labels else ""}</i>'
                   for _, v, c in items)
-    leg = ''.join(f'<span><b style="background:{c}"></b>{n} {num(v, d)}</span>' for n, v, c in items)
+    leg = ''.join(f'<span><b style="background:{tint(c, .45) if c.startswith("#") and len(c) == 7 else c};box-shadow:inset 0 0 0 1.5px {c}"></b>{n} {num(v, d)}</span>' for n, v, c in items)
     return f'<div class="share" style="height:{h}px">{bar}</div><div class="share-l">{leg}</div>'
 
 
@@ -428,7 +437,7 @@ def legend(items):
 def numlist(items):
     """지도 옆 번호 목록. items: (번호, 색, 이름, 덧말)"""
     return ('<ol class="nl">' + ''.join(
-        f'<li><i style="background:{c}">{n}</i><span><b>{name}</b>{f"<small>{sub}</small>" if sub else ""}</span></li>'
+        f'<li><i style="--c:{c}">{n}</i><span><b>{name}</b>{f"<small>{sub}</small>" if sub else ""}</span></li>'
         for n, c, name, sub in items) + '</ol>')
 
 
@@ -452,9 +461,9 @@ a{color:inherit}
 .sb-nav{display:flex;gap:2px;overflow-x:auto}
 .sb-nav a{font-size:.88rem;font-weight:600;text-decoration:none;color:var(--ink-2);padding:7px 11px;border-radius:999px;white-space:nowrap}
 .sb-nav a:hover,.sb-nav a:focus-visible{background:#fff;color:var(--ink);outline:none;box-shadow:inset 0 0 0 1px var(--rule)}
-.sb-nav a[aria-current]{background:var(--pc,var(--ink));color:#fff}
-.sb-cmp{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:.9rem;font-weight:700;text-decoration:none;white-space:nowrap}
-.sb-cmp:hover,.sb-cmp:focus-visible{background:var(--acc);outline:none}
+.sb-nav a[aria-current]{background:#F3F1EC;background:color-mix(in srgb,var(--pc,var(--ink)) 13%,#fff);color:var(--pc,var(--ink));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc,var(--ink)) 55%,#fff)}
+.sb-cmp{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:.9rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.sb-cmp:hover,.sb-cmp:focus-visible{background:#ECE9E1;background:color-mix(in srgb,var(--acc,var(--ink)) 20%,#fff);outline:none}
 header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end;padding:40px 0 30px}
 .ph-kicker{font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--ink-3);margin:22px 0 16px}
 .ph-kicker a{color:var(--pc,var(--acc));text-decoration:none}
@@ -499,7 +508,7 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .fc-top{display:flex;gap:14px;align-items:center}
 .fc-top>div{flex:1;min-width:0}
 .fc-top .glass{width:50px;height:auto;flex:none}
-.fc-top .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fc);color:#fff;font-family:var(--mono);font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+.fc-top .num{flex:none;width:34px;height:34px;border-radius:50%;background:#F3F1EC;background:color-mix(in srgb,var(--fc) 13%,#fff);color:var(--fc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fc) 55%,#fff);font-family:var(--mono);font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center}
 .fc-no{margin:0;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--fc)}
 .fcard h3{margin:2px 0 0;font-family:var(--serif);font-weight:900;font-size:1.5rem;letter-spacing:-.03em;line-height:1.15;color:var(--fc)}
 .fc-line{margin:4px 0 0;font-weight:700;font-size:.93rem}
@@ -528,7 +537,7 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .legend i{width:12px;height:12px;border-radius:3px}
 .nl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .nl li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:.9rem;line-height:1.45}
-.nl i{font-style:normal;width:22px;height:22px;border-radius:50%;color:#fff;font-family:var(--mono);font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.nl i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#F3F1EC;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);font-family:var(--mono);font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .nl b{font-weight:700}
 .nl small{display:block;font-size:.8rem;color:var(--ink-2)}
 .chart{margin:0;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:18px 18px 14px;min-width:0}
@@ -561,7 +570,7 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .ag-l small{display:block;font-size:.74rem;font-weight:400;color:var(--ink-3)}
 .ag-t{height:18px;background:#F0EDE5;border-radius:4px;overflow:hidden;display:flex}
 .ag-t i{display:block;height:100%;min-width:2px;font-style:normal;font-family:var(--mono);font-size:.7rem;font-weight:700;line-height:18px;text-align:center;overflow:hidden}
-.ag-t i.o{background:var(--ag-d,#7B1E3A);color:#fff}
+.ag-t i.o{background:#F3F1EC;background:color-mix(in srgb,var(--ag-d,#7B1E3A) 13%,#fff);color:var(--ag-d,#7B1E3A);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ag-d,#7B1E3A) 55%,#fff)}
 .ag-t i.r{background:var(--ag-l,#D2A3AE)}
 .ag-t i.n,.ag-no{background:repeating-linear-gradient(135deg,#D2A3AE 0,#D2A3AE 4px,#F4E7EA 4px,#F4E7EA 8px)!important}
 .ag-t i:last-child{border-radius:0 4px 4px 0}
@@ -577,7 +586,7 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .fc-w li i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ink-3);margin-right:6px;white-space:nowrap}
 .fc-w li span{display:block}
 .fcard.feat{border:2px solid var(--fc);border-top-width:6px;background:linear-gradient(180deg,var(--fs) 0,#fff 150px);box-shadow:0 10px 28px rgba(23,25,27,.07)}
-.fc-flag{align-self:flex-start;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:var(--fc);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.fc-flag{align-self:flex-start;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:#F3F1EC;background:color-mix(in srgb,var(--fc) 13%,#fff);color:var(--fc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fc) 55%,#fff);font-size:.78rem;font-weight:700;letter-spacing:.02em}
 .dg{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .dg li{display:grid;grid-template-columns:var(--lw,8.5em) minmax(0,1fr) auto;gap:10px;align-items:start;font-size:.88rem}
 .dg-l{font-weight:600;line-height:1.3}
@@ -586,7 +595,7 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .dg-d i{width:11px;height:11px;border-radius:50%;background:var(--c)}
 .dg-n{font-family:var(--mono);font-weight:700;font-size:.84rem}
 .share{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:4px 0 8px}
-.share i{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--mono);font-size:.72rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.share i{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--mono);font-size:.72rem;font-weight:700;color:#17191B;white-space:nowrap;overflow:hidden}
 .share-l{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--ink-2)}
 .share-l span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .share-l b{width:9px;height:9px;border-radius:2px;display:inline-block}
@@ -602,7 +611,7 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .fl>b{font-family:var(--serif);font-weight:900;font-size:1.05rem;color:var(--c)}
 .fl ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;align-items:center}
 .fl li{font-size:.84rem;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--ground);border:1px solid var(--rule);white-space:nowrap}
-.fl li.key{background:var(--c);border-color:var(--c);color:#fff}
+.fl li.key{background:#F3F1EC;background:color-mix(in srgb,var(--c) 14%,#fff);border-color:var(--c);color:var(--ink);font-weight:800}
 .fl li+li{margin-left:20px;position:relative}
 .fl li+li::before{content:"";position:absolute;left:-15px;top:50%;width:9px;height:2px;background:var(--ink-3)}
 .fl li+li::after{content:"";position:absolute;left:-10px;top:50%;width:5px;height:5px;border-top:2px solid var(--ink-3);border-right:2px solid var(--ink-3);transform:translateY(-50%) rotate(45deg);margin-top:1px}
@@ -613,7 +622,7 @@ header.phero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:
 .mk li.alt{background:#fff;border-style:dashed;border-color:var(--ink-3)}
 .mk svg{display:block;width:100%;max-width:168px;height:auto;margin:0 auto 8px}
 .mk li>b{display:block;font-size:.92rem;line-height:1.35}
-.mk li>b i{display:inline-block;min-width:1.55em;height:1.55em;line-height:1.55em;margin-right:7px;border-radius:999px;background:var(--c);color:#fff;font-family:var(--mono);font-style:normal;font-size:.76rem;font-weight:700;text-align:center;vertical-align:1px}
+.mk li>b i{display:inline-block;min-width:1.55em;height:1.55em;line-height:1.55em;margin-right:7px;border-radius:999px;background:#F3F1EC;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,#fff);font-family:var(--mono);font-style:normal;font-size:.76rem;font-weight:700;text-align:center;vertical-align:1px}
 .mk li.alt>b i{background:var(--ink-3)}
 .mk li>span{display:block;margin-top:4px;font-size:.82rem;line-height:1.55;color:var(--ink-2)}
 .mk li>span b{color:var(--ink)}
@@ -689,7 +698,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
 .src a{text-decoration-color:var(--rule);overflow-wrap:anywhere}
 .pager{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
 .pager a{display:block;padding:18px 20px;border-radius:14px;background:#fff;border:1px solid var(--rule);text-decoration:none}
-.pager a.home{background:var(--ink);border-color:var(--ink);color:#fff}
+.pager a.home{background:#F3F1EC;border-color:var(--ink);color:var(--ink)}
 .pager a.home small{color:#B9BEC4}
 .pager a:hover{border-color:var(--ink-3)}
 .pager small{display:block;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}

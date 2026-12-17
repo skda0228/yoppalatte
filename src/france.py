@@ -140,10 +140,10 @@ def bordeaux_map():
     o.append(T(300, 60, '블라이 · 부르', 11.5, 700, '#8A2E46', 'start'))
     o.append(T(430, 232, '앙트르 되 메르', 12.5, 700, '#7A5F10', 'middle'))
     # 좌안·우안
-    o.append(f'<rect x="22" y="232" width="150" height="50" rx="10" fill="{RED}"/>')
-    o.append(T(97, 252, '좌안', 14, 700, '#fff', 'middle', False) + T(97, 271, '자갈 · 카베르네 소비뇽', 11, 500, '#fff', 'middle', False))
-    o.append(f'<rect x="452" y="18" width="156" height="50" rx="10" fill="{MERLOT}"/>')
-    o.append(T(530, 38, '우안', 14, 700, '#fff', 'middle', False) + T(530, 57, '점토·석회 · 메를로', 11, 500, '#fff', 'middle', False))
+    o.append(f'<rect x="22" y="232" width="150" height="50" rx="10" fill="{tint(RED, .14)}" stroke="{RED}" stroke-width="1.6"/>')
+    o.append(T(97, 252, '좌안', 14, 700, RED, 'middle', False) + T(97, 271, '자갈 · 카베르네 소비뇽', 11, 500, INK, 'middle', False))
+    o.append(f'<rect x="452" y="18" width="156" height="50" rx="10" fill="{tint(MERLOT, .14)}" stroke="{MERLOT}" stroke-width="1.6"/>')
+    o.append(T(530, 38, '우안', 14, 700, MERLOT, 'middle', False) + T(530, 57, '점토·석회 · 메를로', 11, 500, INK, 'middle', False))
     o.append('</svg>')
     return ''.join(o)
 
