@@ -13,7 +13,7 @@ YO = '<span class="yo" style="color:#C2452D">욧</span>빠라테'
 # 위쪽 바로가기: (키, 이름, 첫 화면 기준 주소)
 NAV = [('sul', '술이란 무엇인가', 'sul/index.html'), ('beer', '맥주저장창고', 'https://skda0228.github.io/beer/'),
        ('wine', '와인의 세계', 'wine/index.html'), ('whisky', '위스키의 풍미', 'whisky/index.html'),
-       ('nihonshu', '니혼슈·본격소주', 'nihonshu/index.html'), ('baijiu', '바이주', 'baijiu/index.html'),
+       ('nihonshu', '니혼슈·본격소주', 'nihonshu/index.html'), ('baijiu', '바이주?백주?빼갈?', 'baijiu/index.html'),
        ('rum', '열대의 술', 'rum/index.html'), ('jeontongju', '한국 전통주', 'jeontongju/index.html'),
        ('vodka', '보드카 전쟁', 'vodka/index.html'), ('brandy', '브랜디와 코냑', 'brandy/index.html'),
        ('gin', '진과 리큐르', 'gin/index.html')]

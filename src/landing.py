@@ -311,17 +311,17 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 '''
     nav_bj = door_bj = ''
     if whisky_href and nihonshu_href and baijiu_href:
-        title += ', 바이주'
-        search = search.replace('니혼슈와 본격소주로 들어가는 문이 배치.', '니혼슈와 본격소주, 바이주로 들어가는 문이 배치.')
+        title += ', 바이주?백주?빼갈?'
+        search = search.replace('니혼슈와 본격소주로 들어가는 문이 배치.', '니혼슈와 본격소주, 바이주?백주?빼갈?로 들어가는 문이 배치.')
         sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키, 니혼슈와 본격소주, 바이주로 연결.'
         foot = '나무·잔·나무통·병·증류기·도쿠리·시루·항아리 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
-        nav_bj = f'<a href="{baijiu_href}">바이주</a>'
+        nav_bj = f'<a href="{baijiu_href}">바이주?백주?빼갈?</a>'
         key_bj = ''.join(f'<span><i style="--c:{baijiu.AR[k][2]}"></i>{baijiu.AR[k][0]}</span>' for k in ('jiang', 'nong', 'qing'))
         door_bj = f'''<a class="door" href="{baijiu_href}" style="--dc:{baijiu.PC};--ds:{baijiu.PS};--dl:{baijiu.PL}">
 <div class="art">{baijiu.baijiu_art()}</div>
 <div class="door-b">
 <p class="d-no">06 · BAIJIU</p>
-<h2>바이주</h2>
+<h2>바이주?백주?빼갈?</h2>
 <p class="d-desc">곡물을 <b>곡(曲)으로 띄워 물에 풀지 않고</b> 발효해 시루로 내리는 중국의 증류주. 수수와 곡, 구덩이와 항아리, 시루 증류, 저장과 블렌딩, 열두 향형, 산지 지도, 규칙과 마시는 법까지 정리.</p>
 <dl class="d-facts"><div><dt>12<small>향형</small></dt><dd>모두 국가 표준 보유</dd></div><div><dt>7<small>번</small></dt><dd>장향의 한 해 술 받기</dd></div><div><dt>20<small>곳</small></dt><dd>지도에 찍은 술 회사</dd></div></dl>
 <p class="d-key"><b>그림 읽기</b>김이 오르는 시루, 도기 항아리 셋, 작은 잔.&ensp; {key_bj}</p>
@@ -333,7 +333,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
     if more and baijiu_href:
         names = [m[0] for m in more]
         title += ', ' + ', '.join(names)
-        search = search.replace('바이주로 들어가는 문이 배치.', '바이주, ' + ', '.join(names) + '로 들어가는 문이 배치.')
+        search = search.replace('바이주?백주?빼갈?로 들어가는 문이 배치.', '바이주?백주?빼갈?, ' + ', '.join(names) + '로 들어가는 문이 배치.')
         sub = sub.replace('니혼슈와 본격소주, 바이주로 연결.', '니혼슈와 본격소주, 바이주, ' + ', '.join(names) + '로 연결.')
         extra = [w for m in more for w in m[3] if w not in foot]
         if extra:

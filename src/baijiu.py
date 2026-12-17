@@ -994,7 +994,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>바이주의 향 — 욧빠라테</title>
+<title>바이주?백주?빼갈? — 욧빠라테</title>
 <meta name="claude:search" content="{search}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{search}">
@@ -1005,12 +1005,12 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/baijiu.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="{home}" title="욧빠라테 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
-<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="{sul_href}">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_wk}{nav_nh}<a href="index.html" aria-current="page">바이주</a></nav>
+<div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="{sul_href}">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_wk}{nav_nh}<a href="index.html" aria-current="page">바이주?백주?빼갈?</a></nav>
 <a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> <span class="yo" style="color:#C2452D">욧</span>빠라테</a></div>
 </div></div>
 <div class="wrap">
 <header class="phero">
-<div><p class="ph-kicker"><a href="{home}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · 주제 06</p><h1><em>바이주</em>의 향</h1>
+<div><p class="ph-kicker"><a href="{home}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · 주제 06</p><h1><em>바이주</em>?백주?빼갈?</h1>
 <p class="sub">중국의 곡물 증류주 바이주(白酒). 곡으로 띄운 곡물을 <b>젖은 덩어리 그대로</b> 땅속에서 발효하고 시루에서 증류해 도기 항아리에서 익히는 술. 그 향이 열두 갈래로 나뉘는 까닭을 단계와 지도, 표준으로 정리.</p></div>
 <dl class="ph-facts">{facts_h}</dl>
 </header>
