@@ -5,6 +5,7 @@
 whisky/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, os
 from lib import blend
+import whisky_more as wm
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, num)
 
@@ -338,7 +339,16 @@ DISTS = [  # (번호, 이름, 산지, lon, lat, 한 줄)
     (8, '맥캘란', 'speyside', -3.208, 57.485, '작고 땅딸막한 양파 모양 증류기. 무거운 알코올과 향 성분이 넘어온다는 설명'),
     (9, '더 글렌리벳', 'speyside', -3.336, 57.344, '창업자 조지 스미스가 1800년대 초에 처음 쓴 등불 모양 구리 증류기'),
     (10, '스프링뱅크', 'campbeltown', -5.607, 55.425, '롱로우는 최대 50 ppm까지 피트를 입힌 맥아'),
+    (11, '오켄토션', 'lowland', -4.439, 55.922, '글래스고 근교. 모든 원액을 세 번 증류'),
+    (12, '글렌킨치', 'lowland', -2.891, 55.891, '에든버러 근교. 업계에서 가장 큰 워시 스틸과 웜 텁'),
+    (13, '발베니', 'speyside', -3.129, 57.459, '플로어 몰팅, 통 장인과 구리 장인을 증류소에'),
+    (14, '글렌피딕', 'speyside', -3.129, 57.454, '1887년부터 한 가족. 15년의 솔레라 통'),
+    (15, '글렌 그란트', 'speyside', -3.211, 57.532, '키 크고 가는 증류기와 정류기'),
+    (16, '글렌파클라스', 'speyside', -3.315, 57.427, '가스 불 직화, 셰리 통 비중이 큰 편'),
 ]
+DIST_POP = {1: 'laphroaig', 2: 'lagavulin', 3: 'ardbeg', 4: 'caolila', 5: 'bruichladdich', 6: 'talisker', 7: 'glenmorangie',
+            8: 'macallan', 9: 'glenlivet', 10: 'springbank', 11: 'auchentoshan', 12: 'glenkinchie', 13: 'balvenie',
+            14: 'glenfiddich', 15: 'glengrant', 16: 'glenfarclas'}
 
 
 def scot_map():
@@ -363,8 +373,8 @@ def scot_map():
     o.append(T(x + 6, y + 22, '법이 정한 하일랜드·로랜드 경계선', 10.5, 700, INK, 'start', True))
     for n, name, r, lon, lat, d in DISTS:
         x, y = P('scot', lon, lat)
-        dx = {1: -10, 2: 0, 3: 10}.get(n, 0)
-        dy = {1: 6, 2: 16, 3: 6}.get(n, 0)
+        dx, dy = {1: (-10, 6), 2: (0, 16), 3: (10, 6), 15: (-20, -22), 8: (-32, -4), 16: (-32, 16), 9: (-14, 30),
+                  13: (26, -12), 14: (28, 14)}.get(n, (0, 0))
         if dx or dy:
             o.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + dx:.1f}" y2="{y + dy:.1f}" stroke="{INK}" stroke-width=".8"/>')
         o.append(badge(x + dx, y + dy, n, INK))
@@ -581,6 +591,7 @@ def body_html(home, sul_href, beer_href, wine_href):
     o.append(chart('한 번의 증류를 셋으로 나누는 컷', cut_svg(), '두 번째 증류(스피릿 스틸)에서',
                    '처음과 끝을 떼어 내고 가운데(하트)만 통에 담음(스카치 위스키 기술 문서). 어디서 끊느냐가 증류소의 비밀. '
                    '라프로익은 초류를 45분 동안 흘려보낸 뒤 첫 컷을 하고, 이것이 업계에서 가장 늦다는 것이 라프로익의 설명.'))
+    o.append(wm.macallan_block())
     o.append(chart('증류소가 고르는 것들', table(
         ['고르는 것', '선택의 폭', '풍미에 미치는 쪽'],
         [['발효 시간', '보통 48~60시간, 60~75시간은 긴 편, 75~120시간은 아주 긴 편(디퍼즈 가이드)', '이틀이 안 된 워시로 만든 술은 크게 다르다는 디아지오의 설명'],
@@ -645,7 +656,7 @@ def body_html(home, sul_href, beer_href, wine_href):
     o.append('</section>')
 
     # 07 스코틀랜드
-    side = numlist([(n, INK, f'{name} · {REG[r][1]}', d) for n, name, r, lon, lat, d in DISTS])
+    side = numlist([(n, INK, f'{wm.pn(DIST_POP[n], name)} · {REG[r][1]}', d) for n, name, r, lon, lat, d in DISTS])
     key = ''.join(f'<span><i style="--c:{REG[k][0]}"></i>{REG[k][1]}</span>' for k in ('highland', 'lowland', 'speyside', 'islay', 'campbeltown'))
     key += f'<span><i class="dash" style="--c:{REG["speyside"][0]}"></i>스페이사이드에 드는 하일랜드 의회 선거구(대략)</span>'
     o.append(sec('07', 'scotland', '스코틀랜드의 다섯 산지',
@@ -689,8 +700,11 @@ def body_html(home, sul_href, beer_href, wine_href):
                  '<b>김창수위스키</b>는 2020년 김포에 첫 증류소를 세우고 2022년 첫 제품, 안동에 규모를 10배 넘게 키운 제2증류소를 짓는 중이라는 2026년 7월 보도(한국경제).'))
     o.append('</section>')
 
-    # 09 플레이버 휠
-    o.append(sec('09', 'wheel', '맛을 말하는 말: 플레이버 휠',
+    o.append(wm.japan_section(sec))
+    o.append(wm.kavalan_section(sec))
+
+    # 11 플레이버 휠
+    o.append(sec('11', 'wheel', '맛을 말하는 말: 플레이버 휠',
                  '1979년 스카치 위스키 연구소 과학자들이 블렌더들과 함께 처음 만든 위스키 맛 바퀴. 회사끼리 위스키를 사고팔 때 <b>같은 말로 맛을 말하려고</b> 만든 것. 좋은 향뿐 아니라 잡내도 함께 실음.'))
     o.append('<div class="g2">' + chart('여덟 갈래의 맛', wheel_svg(), '위스키 매거진에 실린 일반 독자용 바퀴의 큰 갈래',
                                         '찰스 맥린이 처음의 업계용 바퀴를 바탕으로 다듬은 판. 바깥 글자는 이 페이지에서 그 갈래와 이어지는 단계.')
@@ -707,7 +721,7 @@ def body_html(home, sul_href, beer_href, wine_href):
     o.append('</section>')
 
     # 10 병
-    o.append(sec('10', 'bottle', '병: 마지막 손질',
+    o.append(sec('12', 'bottle', '병: 마지막 손질',
                  '통에서 꺼낸 술은 물을 타 도수를 맞추고 병에 담음. 스카치는 <b>물과 캐러멜 색소만</b> 더할 수 있고, 캐러멜도 통에서 날 수 있는 색의 범위를 넘으면 안 됨.'))
     o.append('<div class="g2">' + box('캐러멜 색소(E150a)', '19세기부터 이어진 관행. 병마다 색을 고르게 맞추는 용도. 색의 진하기만으로 숙성 기간이나 통을 짐작하기 어려운 이유(스카치 위스키 기술 문서).')
              + box('병 속에서는 그대로', '위스키는 병에 담긴 뒤로는 더 익지 않음(스카치 위스키 협회). 와인과 다른 점. 숫자로 적힌 숙성 연수는 통 안에서 보낸 시간.') + '</div>')
@@ -725,7 +739,7 @@ def body_html(home, sul_href, beer_href, wine_href):
     o.append('</section>')
 
     # 11 이어지는 이야기
-    o.append(sec('11', 'next', '이어지는 이야기', '위스키는 「술이란 무엇인가」 나무의 곡식 줄기, 보리 가지에 달린 증류주. 같은 가지의 발효주가 맥주.'))
+    o.append(sec('13', 'next', '이어지는 이야기', '위스키는 「술이란 무엇인가」 나무의 곡식 줄기, 보리 가지에 달린 증류주. 같은 가지의 발효주가 맥주.'))
     o.append(f'<div class="wk-next"><a href="{sul_href}" style="--c:#9A4A22"><p class="k">01 · 주제의 뿌리</p><h3>술이란 무엇인가</h3>'
              '<p>당, 발효, 증류, 숙성, 병과 잔. 위스키가 달린 나무 전체.</p></a>'
              f'<a href="{beer_href}" style="--c:#A8701A"><p class="k">같은 보리 가지의 발효주</p><h3>맥주저장창고</h3>'
@@ -796,18 +810,22 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다.
 ]
 
 TOC = [('map', '한 잔까지', PC), ('grain', '곡물', GRAIN), ('peat', '피트', PEAT), ('still', '발효 · 증류', STILL), ('cask', '통', OAK),
-       ('climate', '기후와 시간', CLIM), ('scotland', '스코틀랜드', '#B07A2A'), ('rules', '나라별 규칙', BOT), ('wheel', '플레이버 휠', FERM),
+       ('climate', '기후와 시간', CLIM), ('scotland', '스코틀랜드', '#B07A2A'), ('rules', '나라별 규칙', BOT), ('japan', '일본 위스키', '#3E6FA0'),
+       ('kavalan', '카발란 솔리스트', '#B8243B'), ('wheel', '플레이버 휠', FERM),
        ('bottle', '병', BOT), ('next', '이어지는 이야기', INK)]
 
 
 def build(home='../index.html', sul_href='../sul/index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', nihonshu_href=None, baijiu_href=None):
     search = ('위스키의 풍미. 욧빠라테 주제. 위스키의 향과 맛이 어디서 오는지: 곡물과 맥아, 피트와 페놀 ppm, 발효 시간, 증류기 모양과 구리, 증류 횟수와 컷, '
               '오크통(미국 화이트 오크, 유럽 오크, 미즈나라), 토스트와 차, 버번 통과 셰리 통, 통 크기, 천사의 몫과 기후, 스코틀랜드 다섯 산지 지도, '
-              '스코틀랜드·아일랜드·미국·캐나다·일본·한국의 위스키 규칙, 플레이버 휠, 캐러멜 색소.')
+              '스코틀랜드·아일랜드·미국·캐나다·일본·한국의 위스키 규칙, 플레이버 휠, 캐러멜 색소. 증류소 설명 창: 라프로익, 맥캘란, 오켄토션, 글렌킨치, 발베니, 글렌피딕, 글렌 그란트, 글렌파클라스 등. '
+              '맥캘란 미들컷 16%. 특집: 재패니즈 위스키(야마자키, 하쿠슈, 히비키, 요이치, 미야기쿄, 다케츠루, 지치부, 마르스, 후지 고텐바, 2021년 표시 기준), 대만 카발란 솔리스트와 STR 통.')
     facts = [('7', '단계', '곡물에서 병까지'), ('158', '곳', '스코틀랜드 증류소(2026.10)'), ('700', 'L', '통의 상한'), ('3', '년', '스카치의 최소 숙성')]
     facts_h = ''.join(f'<div><dt>{a}<small>{b}</small></dt><dd>{c}</dd></div>' for a, b, c in facts)
     toc_h = ''.join(f'<a href="#{i}"><i style="--c:{c}"></i>{t}</a>' for i, t, c in TOC)
-    src_h = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOURCES)
+    _seen = {u for t, u in SOURCES}
+    srcs = SOURCES + [x for x in wm.SOURCES if x[1] not in _seen]
+    src_h = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in srcs)
     src_sec = (f'<section class="sec" id="sources"><div class="sec-h"><span class="no">출처</span><h2>수치와 사실의 근거</h2></div>'
                f'<p class="sec-lead">법령, 정부 문서, 증류소와 업계 단체, 학술 자료를 우선. 위스키 전문지와 기사에서 가져온 수치는 본문에 매체 이름을 함께 표시. 출처끼리 다른 수치는 범위로 표시.</p>'
                f'<ol class="src">{src_h}</ol></section>')
@@ -820,7 +838,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{search}">
 {FONTS}
-<style>{BASE_CSS}{CSS}</style>
+<style>{BASE_CSS}{CSS}{wm.CSS}</style>
 </head>
 <body style="--pc:{PC};--ps:{PS};--pl:{PL};--mark:{MARK};--acc:{PC}">
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/whisky.py에서 수정. -->
@@ -841,6 +859,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>증류기·통·잔·지도는 직접 그린 그래픽(지도 경계는 Natural Earth). 어느 회사의 로고도 사용하지 않음.</span></footer>
 </div>
+{wm.symbols()}{wm.pop_templates()}{wm.POP_DIALOG}{wm.POP_JS}
 </body>
 </html>
 '''
