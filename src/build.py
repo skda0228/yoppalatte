@@ -15,12 +15,12 @@
 import importlib, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import lib, landing, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka
+import lib, landing, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka, brandy
 ROOT = os.path.dirname(HERE)
 BEER = 'https://skda0228.github.io/beer/'
 PAGES = [('index.html', 'hub'), ('france.html', 'france'), ('italy.html', 'italy'), ('spain.html', 'spain'), ('usa.html', 'usa'),
          ('chile.html', 'chile'), ('argentina.html', 'argentina'), ('others.html', 'others')]
-CHAPTERS = [('rum', rum), ('jeontongju', jeontongju), ('vodka', vodka)]          # 07번부터. (폴더 이름, 모듈)
+CHAPTERS = [('rum', rum), ('jeontongju', jeontongju), ('vodka', vodka), ('brandy', brandy)]          # 07번부터. (폴더 이름, 모듈)
 
 
 def put(rel, html):
