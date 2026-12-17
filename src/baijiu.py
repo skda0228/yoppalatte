@@ -4,6 +4,7 @@
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_baijiu_geo.py가 만든 baijiu_geo.json(Natural Earth, 퍼블릭 도메인).
 baijiu/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, os
+from lib import blend
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, flow, timeline, hbar, num)
 
@@ -800,6 +801,12 @@ def body_html(home, sul_href, whisky_href, nihonshu_href):
                                       '마오타이는 분류 저장 → 블렌딩 → 다시 저장의 순서(무형유산 설명).')
              + box('조미주(调味酒)', '향이 아주 진한 특별한 원주. 장향 단체 초안은 블렌딩에서 만분의 1~천분의 1 정도만 넣는 술로 설명. '
                    '오래 묵힌 조미주가 비싼 술의 마지막 손질을 맡음.') + '</div>')
+    o.append('<div class="g2">' + box('블렌딩의 순서',
+                                      '장향 회사 한 곳의 수석 블렌더 설명(중화망 2024): 원주를 향의 유형별로 나눠 흙 항아리에 2년 저장 → 제품 기준에 맞춘 작은 시험 블렌딩(小样) → 큰 블렌딩(大样) → '
+                                      '정화주·조미주로 향과 맛을 보탬 → 반년 더 두어 안정시킨 뒤 출하. 블렌더는 하루 100개 넘는 술을 맛보고, 한 배합에 수십~백 번의 시험. '
+                                      '7회차 장향 술의 쓴맛·신맛도 블렌딩의 재료. “일곱은 빚기, 셋은 맞추기(七分在酿，三分在调)”.')
+             + box('섞을 때 넣으면 안 되는 것', '장향 국가 표준 초안(GB/T 10781.4, 2023)의 정의: 식용 알코올과 <b>자기 발효에서 나오지 않은</b> 색·향·맛 물질을 직접이든 간접이든 넣지 않음. '
+                   '2025년 「바이주 품질 통칙」 초안 5.1.8도 블렌딩에서 같은 금지. 둘 다 의견수렴 초안의 문구.') + '</div>')
     o.append('</section>')
 
     # 09 향형
@@ -872,6 +879,12 @@ def body_html(home, sul_href, whisky_href, nihonshu_href):
         dict(no='LIQUID', name='액체법 ' + hz('液态法'), color='#6B7480', soft='#ECEEF1', line='곡물 원료 알코올을 바탕으로',
              desc='액체로 발효·증류한 곡물 알코올이 바탕. 2022년부터 마찬가지로 곡물 아닌 알코올과 식품 첨가물 금지. 향료를 넣은 “조향 바이주”였던 술(예: 일부 얼궈터우)은 배제주로 분류.'),
     ], cols=3))
+    o.append(blend([
+        ('고체법', '해·회차·향 유형이 다른 원주끼리 섞고 조미주로 다듬음(술로 술을 맞춤, 08 구역)', '물 말고 자기 발효에서 나오지 않은 색·향·맛 물질과 식용 알코올 금지(장향 초안·품질 통칙 초안)'),
+        ('고액법', '고체법 술 30% 이상과 액체법 술을 섞은 것(GB/T 20822 정의)', '2022년부터 곡물 아닌 알코올과 식품 첨가물 금지'),
+        ('액체법', '', '2022년부터 곡물 아닌 알코올과 식품 첨가물 금지. 향료로 맞춘 술은 바이주가 아닌 배제주'),
+    ], 'GB/T 15109-2021 시행 보도(중국신문망 2022), GB/T 20822 정의는 『酿酒科技』 2009년 논문의 인용으로 확인(2007년판, 2022년 개정 내용은 확인하지 못함). '
+       '장향 초안 머리말: GB/T 10781 계열에 액체법(13부), 고액법(14부), 소곡 고체법(15부) 표준도 둘 계획.'))
     o.append(chart('고도와 저도의 경계', bands_svg(), '알코올 도수(%vol). 파랑은 저도, 붉은색은 고도',
                    '표준마다 경계가 다름. 2025년 「바이주 품질 통칙」 의견수렴 초안은 18.0~68.0%로 고도·저도를 나누지 않음(2026년 GB/T 48009-2026으로 발표, 최종 수치는 원문으로 확인하지 못함). '
                    '궈자오 1573 38도는 2024년 매출 100억 위안을 넘었다는 보도(신화망 2025).'))
@@ -928,6 +941,8 @@ SOURCES = [
     ('GB/T 15109-2021 바이주 공업 용어 (chinesestandard.net 목록)', 'https://www.chinesestandard.net/Related.aspx/GBT15109-2021'),
     ('중국신문망 2022-06-01, 바이주 새 국가 표준 시행', 'https://www.chinanews.com.cn/cj/2022/06-01/9768896.shtml'),
     ('신화망(北京青年报) 2022-05-31, 얼궈터우와 배제주', 'https://www.news.cn/food/20220531/d1d45af6a9234eb89a0019c53d50c09f/c.html'),
+    ('중화망 2024-10-15, 邓昌伟: 七分在酿，三分在调(장향 블렌딩 순서)', 'https://m.tech.china.com/hea/article/20241015/102024_1588093.html'),
+    ('宋书玉·赵建华, 中国白酒标准系统性研究(『酿酒科技』 2009-11): GB/T 20822 고액법 정의', 'https://www.chemalink.net/data/download/9c308ece63a75b63.html'),
     ('「바이주 품질 통칙」 국가 표준 의견수렴 초안(2025-02)', 'https://image.cls.cn/admin/20250221/pdf/KAGe5lJteSK8/%E9%99%84%E4%BB%B61%E3%80%8A%E7%99%BD%E9%85%92%E8%B4%A8%E9%87%8F%E9%80%9A%E5%88%99%E3%80%8B%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89.pdf'),
     ('Tu 등 2022, Frontiers in Microbiology 13:919044 (바이주 향과 미생물 리뷰)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9245514'),
     ('Cheng 등 2023, Journal of the Institute of Brewing 129 (농향 진흙 구덩이)', 'https://jib.cibd.org.uk/index.php/jib/article/download/12/32/37'),

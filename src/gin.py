@@ -4,6 +4,7 @@
 리큐르의 집안(약초·쓴맛·오렌지·아니스·견과와 과일), 예거마이스터, 판매 순위, 칵테일로 정리.
 그림은 모두 여기서 직접 그린 SVG. 유럽 지도는 more_geo.json(Natural Earth). gin/index.html 자리에 놓인다."""
 from math import sqrt
+from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
 import chap
 from chap import tx, halo, ot, one, rules, key, nextcards, recipes, P, basemap, dot
@@ -258,6 +259,13 @@ def body_html(sul_href, vodka_href, brandy_href, wine_href):
         ('한국: 일반증류주의 진', '주세법 별표: 증류한 주류에 “노간주나무열매 및 식물을 첨가하여 증류한 것”. 일반증류주는 불휘발분 2도 미만. 식품공전도 진을 일반증류주의 예로 듦.'),
         ('한국: 리큐르', '주세법 별표: 증류주에 대통령령으로 정하는 재료를 첨가한 것, 불휘발분 2도 이상. 그 재료 목록과 별표의 개정일은 확인하지 못함.'),
     ]))
+    o.append(blend([
+        ('EU 진', 'EU 규정의 15번 이후 범주(보드카·진·리큐르 등)는 각 범주 규칙 안에서 알코올·향·색·단맛을 더할 수 있는 술',
+         '향료로 노간주 향이 주가 되게. “드라이”가 아닌 진은 단맛과 색을 더할 수 있음'),
+        ('증류 진', '', '증류한 뒤에도 같은 기준의 알코올과 향료를 더해도 됨. 알코올에 향료만 탄 진은 증류 진이 아님'),
+        ('런던 진', '', '증류한 뒤에는 물, 같은 기준의 알코올, 1 L에 0.1 g 이하의 단맛만. <b>색 금지</b>'),
+        ('EU 리큐르', '', '단맛 1 L에 100 g 이상(체리 증류주만 쓴 체리 리큐르 70 g, 용담·쑥 리큐르 80 g). 색을 더할 수 있음'),
+    ], 'EU 규정 2019/787 7조 3항(관보 원문), 부속서 I 20·21·22·33번(채택본). 채택 뒤 개정은 확인하지 않음.'))
     o.append('</section>')
 
     # 03 진의 여러 얼굴
@@ -478,6 +486,7 @@ SOURCES = [
     ('같은 부속서, 20번 진', 'https://www.legislation.gov.uk/eur/2019/787/annex/I/division/20/adopted'),
     ('같은 부속서, 21번 증류 진', 'https://legislation.gov.uk/eur/2019/787/annex/I/division/21/adopted'),
     ('같은 부속서, 22번 런던 진', 'https://www.legislation.gov.uk/eur/2019/787/annex/I/division/22/adopted'),
+    ('규정 (EU) 2019/787, EU 관보 원문(7조, 3조 11항)', 'https://eur-lex.europa.eu/eli/reg/2019/787/oj/eng'),
     ('규정 (EU) 251/2014 2장, 가향 와인', 'https://legislation.gov.uk/eur/2014/251/chapter/II/2014-02-26'),
     ('규정 (EU) 251/2014 부속서 II', 'https://www.legislation.gov.uk/eur/2014/251/annex/II/adopted'),
     ('미국 연방 규정 27 CFR 5.144 진(eCFR)', 'https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.144'),

@@ -4,6 +4,7 @@
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_nihonshu_geo.py가 만든 nihonshu_geo.json(Natural Earth, 퍼블릭 도메인).
 nihonshu/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, math, os
+from lib import blend
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, num, hbar, share, flow, timeline, ranges, legend)
 
@@ -584,6 +585,11 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
         ['쓸 수 없는 말', '「최고」 「제일」 「대표」처럼 업계 최상급을 뜻하는 말, 관공서 납품을 내세우는 말'],
     ], minw=480), '국세청 「청주의 제법 품질 표시 기준」 개요',
         '「고슈(古酒)」라는 낱말 자체의 법적 정의는 이 페이지를 만들 때 고시에서 찾지 못함. 고시에 있는 것은 저장 연수 표시 규정.'))
+    o.append(blend([
+        ('니혼슈(주세법)', '짜낸 원주에 물을 타 도수를 맞추는 것이 보통(대개 15~16%). 다른 제조장이나 다른 회사의 준마이를 섞으면 「기잇폰」 표시는 불가. 큰 회사가 작은 양조장의 술을 사서 섞어 자기 상표로 파는 거래도 널리 있음',
+         '쌀·쌀 코지·물 말고 더할 수 있는 것은 알코올, 소주, 포도당 같은 당류, 유기산, 아미노산염, 청주. 이것들의 무게 합계가 쌀(코지 쌀 포함) 무게의 50% 이하'),
+        ('특정명칭', '', '준마이는 쌀·쌀 코지·물만. 혼조조와 긴조는 양조 알코올을 백미 무게의 10% 이하. 당류·유기산은 특정명칭의 원료에 없음, 그런 술은 특정명칭 밖의 술'),
+    ], '주세법 3조 7호와 시행령 2조(e-Gov 법령 데이터), 국세청 해석 통달, 「청주의 제법 품질 표시 기준」, 국세청 주조 공정도와 연구 자료, 도쿄 국세국 「お酒のABC」.'))
     o.append('</section>')
 
     # 05 쌀 · 물 · 효모
@@ -643,6 +649,10 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
     o.append(sec('08', 'shochu', '본격소주: 법이 정한 이름',
                  '일본 주세법은 소주를 증류기로 나눔. 연속식 증류기로 내린 술은 <b>연속식 증류 소주</b>(36% 미만), 그 밖의 증류기로 내린 술은 <b>단식 증류 소주</b>(45% 이하). '
                  '2006년 5월 1일 개정 전 이름은 각각 소주 갑류와 을류.'))
+    o.append(box('본격소주의 코지(麹)란', '찐 쌀이나 보리, 고구마에 <b>누룩곰팡이(코지균)</b>를 피운 것. 곰팡이는 코지균, 그 균이 자란 곡물이 코지(일본 정부 홍보지). '
+                 '술덧 속에서 코지의 효소가 녹말을 당으로 바꾸고, 같은 자리에서 효모가 그 당을 알코올로 바꿈(후쿠오카 국세국). '
+                 '소주용 코지균은 <b>구연산</b>을 많이 만들어 잡균을 막음. 그래서 본격소주와 아와모리는 주로 <b>흑국</b>과 <b>백국</b>, 니혼슈는 <b>황국</b>. '
+                 '백국 소주는 맛이 부드럽다는 평, 흑국은 제품을 다양하게 하려고 다시 쓰는 흐름(국세청 코지균 보고서). 곰팡이 세 가지의 그림은 <a href="#koji">02 코지</a>.'))
     o.append(chart('「본격소주」라고 적을 수 있는 원료', table(['구분', '원료', '본격소주 표시'], [
         ['イ', '곡류나 고구마 같은 서류(芋類), 그 코지, 물', '가능'],
         ['ロ', '곡류 코지와 물', '가능'],
@@ -656,6 +666,11 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
              + box('섞으면 본격이 아님(2002)', '2002년 국세청 통달 개정: 을류와 갑류를 섞은 소주는 <b>섞은 양과 상관없이</b> 「본격소주」 표시 불가. 다만 「본격소주」라는 말이 언제 처음 쓰였는지는 확인하지 못함.')
              + box('흑당소주는 아마미에서만', '흑당을 단식 증류 소주 원료로 쓰는 일은 가고시마현 오시마 세무서 관할(아마미 제도)에서만 인정. 1953년 아마미가 본토에 복귀할 때 특례로 허가, 흑당과 쌀 코지를 함께 쓰는 것이 조건. '
                    '아마미 흑당소주 양조장 25곳 가운데 10곳이 아마미오시마(관광청 해설).') + '</div>')
+    o.append(blend([
+        ('단식 증류 소주', '그해 빚은 술을 그대로 팔지 않고 전년도부터 숙성한 원주와 섞어 출하(도쿄 국세국). 연속식(옛 갑류)과 섞으면 섞은 양과 상관없이 「본격소주」 표시 불가',
+         '증류 뒤 설탕, 주석산·구연산, 정해진 착색료를 조금 더할 수 있음. 엑스분 2도 미만, 색이나 향을 입히는 정도는 안 됨. 이렇게 더한 술은 위 표의 ヘ, 곧 본격소주 아님'),
+        ('아와모리', '', '흑국 쌀 코지와 물만. 물 말고 다른 물품을 더한 것은 아와모리가 아님'),
+    ], '주세법 3조 10호 ヘ와 시행령 3조의2·4조의2(e-Gov 법령 데이터), 국세청 「주류 표시 설명 사항」(2026. 10.).'))
     o.append(steps_html([
         ('01', '코지', '쌀 · 보리 · 고구마', '흑국이나 백국 코지가 <b>구연산</b>을 만들어 잡균을 막음. 제국 약 2일(사쓰마).', SHO),
         ('02', '1차 모로미', '코지 · 물 · 효모', '니혼슈의 주모에 해당. 효모를 충분히 키우는 단계.', SHO),
@@ -884,6 +899,12 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다. 니혼�
     ('JETRO「日本産食材ピックアップ 泡盛」', 'https://www.jetro.go.jp/industry/foods/item/pickup/awamori.html'),
     ('JETRO「日本産食材ピックアップ 本格焼酎」', 'https://www.jetro.go.jp/industry/foods/item/pickup/shochu.html'),
     ('국세청 福岡国税局 焼酎の製造法', 'https://www.nta.go.jp/about/organization/fukuoka/sake/seizouhou/pdf/03.pdf'),
+    ('e-Gov 법령 데이터, 酒税法(3조 7호 청주, 10호 단식 증류 소주)', 'https://laws.e-gov.go.jp/api/1/lawdata/328AC0000000006'),
+    ('e-Gov 법령 데이터, 酒税法施行令(2조 청주 원료, 3조의2·4조의2 소주에 더하는 물품)', 'https://laws.e-gov.go.jp/api/1/lawdata/337CO0000000097'),
+    ('국세청 법령 해석 통달, 청주 원료 50% 판정', 'https://www.nta.go.jp/law/tsutatsu/kihon/sake/2-02.htm'),
+    ('국세청 「청주의 제법 품질 표시 기준」 고시 본문', 'https://www.nta.go.jp/taxes/sake/hyoji/seishu/kokuji891122/03.htm'),
+    ('국세청 酒のしおり 2022 제조 공정도(割水)', 'https://WWW.NTA.GO.JP/taxes/sake/shiori-gaikyo/shiori/2022/pdf/009.pdf'),
+    ('국세청 「酒類の表示に関する説明事項」(본격소주·아와모리 표시)', 'https://www.nta.go.jp/taxes/sake/qa/11/pdf/022.pdf'),
     ('국세청 こうじ菌 자료「焼酎・泡盛の歴史」', 'https://WWW.NTA.GO.JP/taxes/sake/koujikin/pdf/0021012-102_04.pdf'),
     ('鹿児島県 広報誌(河内源一郎 관련)', 'https://www.pref.kagoshima.jp/aa02/kohokocho/kouhoushi/kohosi/gurakago/documents/26519_20120802144741-1.pdf'),
     ('국세청「単式蒸留焼酎製造業の概況（平成30年度調査分）」', 'https://www.nta.go.jp/taxes/sake/shiori-gaikyo/shochu/h30/pdf/gaiyo.pdf'),

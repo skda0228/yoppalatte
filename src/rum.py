@@ -2,6 +2,7 @@
 '열대'라는 말이 두 술에 맞는지(위도와 기후)부터 확인하고, 사탕수수와 용설란, 럼과 테킬라·메스칼의 규칙과 만드는 법,
 산지 지도, 역사, 숫자, 마시는 법으로 정리. 그림은 모두 여기서 직접 그린 SVG.
 지도 좌표는 make_more_geo.py가 만든 more_geo.json(Natural Earth, 퍼블릭 도메인). rum/index.html 자리에 놓인다."""
+from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
 import math
 import chap
@@ -271,6 +272,10 @@ def body_html(sul_href, baijiu_href, wine_href):
     ], 0, 84, (0, 12, 24, 36, 48, 60, 72, 84), W=760, LW=190, RW=170, tickfmt=lambda t: f'{t // 12}년' if t else '0',
         aria='럼 숙성 이름별 최소 기간. 마르티니크 블랑 6주, 나무통 12개월, VO 3년, VSOP 4년, XO 6년, 베네수엘라 2년, 데메라라 올드 2년과 캐스크 에이지드 3년.'),
         '끝이 흐린 막대는 하한만 있는 값', '데메라라의 등급은 Cocktail Wonk가 옮긴 EU 등록 규정 요약(2021). 스페셜 리저브 12년, 그랜드 스페셜 리저브 25년도 있음.'))
+    o.append(blend([
+        ('EU 럼', '라벨에 숙성 기간을 적으면 섞인 원액 가운데 가장 어린 것 기준',
+         '알코올을 더 넣을 수 없음. 향료 금지. 캐러멜은 색을 맞추는 데만. 단맛은 맛을 둥글게 하는 만큼, 1 L에 20 g 이하. 지리적 표시 럼에 “traditionnel”을 붙이려면 단맛도 금지'),
+    ], 'EU 규정 2019/787 부속서 I 1번과 13조 6항(관보 원문).'))
     o.append('</section>')
 
     # 05 산지
@@ -339,6 +344,11 @@ def body_html(sul_href, baijiu_href, wine_href):
         ('할리스코', 125, AGV), ('미초아칸', 30, '#6E9BB8'), ('타마울리파스', 11, '#8FB3C9'), ('나야리트', 8, '#8FB3C9'), ('과나후아토', 7, '#8FB3C9')], unit='곳'),
         '테킬라 원산지에 든 시·군(municipio) 수',
         '주별 수는 CRT가 2011년 세계지식재산기구(WIPO) 회의에서 발표한 자료, 합계 181은 CRT 누리집. 원산지 명칭은 1974년 12월 9일 관보 공고, CRT는 1994년 설립.'))
+    o.append(blend([
+        ('테킬라', '레포사도에 아녜호나 엑스트라 아녜호를 섞으면 레포사도, 아녜호에 엑스트라 아녜호를 섞으면 아녜호. 섞으면 <b>더 어린 등급</b>의 이름. 호벤은 블랑코에 숙성 테킬라를 섞은 것',
+         '맛을 부드럽게 하는 “아보카도(abocado)”: 캐러멜 색, 천연 참나무 추출물, 글리세린, 설탕 시럽 가운데 하나 이상, 병입 전 무게의 1% 이하. 블랑코는 아보카도 없이 희석용 물만'),
+        ('100% 용설란', '', '아보카도를 막는 문구는 규격에서 찾지 못함(이 페이지의 읽기). 규격은 “100% 용설란” 따로 정한 곳 말고는 두 범주에 같은 정의를 씀'),
+    ], 'NOM-006-SCFI-2012(멕시코 관보 DOF) 4.1, 4.36, 6.1.1.1. 보건부가 허용한 색·향·감미료를 쓸 때의 당 상한 75 g/L 같은 별도 조항도 있음.'))
     o.append('</section>')
 
     # 08 테킬라 만드는 법
@@ -438,6 +448,7 @@ SOURCES = [
     ('FAO Land & Water, 사탕수수 작물 정보', 'https://www.fao.org/land-water/databases-software/crop-information/sugarcane/en/'),
     ('FAO, 농업 생산 통계 2000~2022(분석 보고서 79)', 'https://www.fao.org/3/cc9205en/cc9205en.pdf'),
     ('EU 규정 2019/787 부속서(채택 당시 본)', 'https://legislation.gov.uk/eur/2019/787/annexes/adopted'),
+    ('EU 규정 2019/787 관보 원문(부속서 I 1번, 13조 6항)', 'https://eur-lex.europa.eu/eli/reg/2019/787/oj/eng'),
     ('EU 규정 2019/787 (EUR-Lex)', 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019R0787'),
     ('미국 27 CFR 5.147 럼', 'https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.147'),
     ('미국 27 CFR 5.148 용설란 증류주', 'https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.148'),

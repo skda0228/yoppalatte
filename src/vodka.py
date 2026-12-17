@@ -2,6 +2,7 @@
 언론이 "보드카 전쟁"이라 부른 EU 정의 싸움(2005~2008)을 줄기로, 보드카 벨트와 와인 벨트, 법이 말하는 보드카(EU·미국·폴란드·한국),
 만드는 법, 근거 없는 세 이야기(폴란드-소련 재판, 이시도르 수도사, 멘델레예프 40도), 국가의 술 러시아, 상표와 제재의 싸움, 숫자, 칵테일로 정리.
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 more_geo.json(Natural Earth, 퍼블릭 도메인). vodka/index.html 자리에 놓인다."""
+from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
 import chap
 from chap import tx, halo, ot, one, rules, key, nextcards, recipes, P, basemap, dot
@@ -252,6 +253,10 @@ def body_html(sul_href, jeontongju_href, rum_href, whisky_href):
     o.append(chart('한국 법에서 소주와 보드카를 가르는 것', korea_svg(), '숯 한 겹의 차이',
                    '주세법 [별표] 주류의 종류별 세부 내용(국가법령정보센터 첨부 파일, 개정일 표시 없음). 식품안전나라는 일반증류주를 “고량주, 럼, 진, 보드카, 데킬라 등”으로 설명. '
                    '희석식 소주와 보드카가 둘 다 고도로 정제한 주정에 물을 타는 술이라는 비교는 이 페이지의 정리.'))
+    o.append(blend([
+        ('EU', '', '향은 원료를 발효·증류한 액에 원래 있는 천연 향만. 색은 넣을 수 없음. 단맛은 맛을 둥글게 하는 만큼, 1 L에 8 g 이하'),
+        ('미국', '', '설탕 1 L에 2 g, 구연산 1 g까지 처리 허용. 나무통 숙성·보관 금지'),
+    ], 'EU 규정 2019/787 부속서 I 15번(채택본), 미국 27 CFR 5.142. 보드카는 숙성 기간을 정하지 않는 술이라 나이를 맞추려 섞는 규칙도 없음.'))
     o.append('</section>')
 
     # 05 만드는 법

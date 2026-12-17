@@ -4,6 +4,7 @@
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json(Natural Earth, 퍼블릭 도메인).
 whisky/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, os
+from lib import blend
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, num)
 
@@ -710,6 +711,17 @@ def body_html(home, sul_href, beer_href, wine_href):
                  '통에서 꺼낸 술은 물을 타 도수를 맞추고 병에 담음. 스카치는 <b>물과 캐러멜 색소만</b> 더할 수 있고, 캐러멜도 통에서 날 수 있는 색의 범위를 넘으면 안 됨.'))
     o.append('<div class="g2">' + box('캐러멜 색소(E150a)', '19세기부터 이어진 관행. 병마다 색을 고르게 맞추는 용도. 색의 진하기만으로 숙성 기간이나 통을 짐작하기 어려운 이유(스카치 위스키 기술 문서).')
              + box('병 속에서는 그대로', '위스키는 병에 담긴 뒤로는 더 익지 않음(스카치 위스키 협회). 와인과 다른 점. 숫자로 적힌 숙성 연수는 통 안에서 보낸 시간.') + '</div>')
+    o.append(blend([
+        ('스코틀랜드', '블렌디드 스카치는 싱글 몰트 하나 이상과 싱글 그레인 하나 이상을 섞은 것, 블렌디드 몰트는 두 곳 이상 증류소의 싱글 몰트를 섞은 것. 라벨의 숙성 연수는 병 속 <b>가장 어린 위스키</b> 기준',
+         '<b>물과 플레인 캐러멜 색소만</b>. 원료와 만드는 법, 숙성에서 온 색·향·맛을 그대로 지녀야 함'),
+        ('미국', '스트레이트 위스키끼리는 같은 주에서 만든 것만 섞어도 스트레이트. 블렌디드 위스키는 스트레이트 20% 이상에 위스키나 중성 주정',
+         '버번과 스트레이트는 색·향·블렌딩 재료 모두 불가. 그 밖의 위스키는 해가 없는 색·향·블렌딩 재료를 쓸 수 있고, 완제품 부피의 2.5% 이하면 종류가 바뀌지 않음'),
+        ('일본', '업계 기준의 재패니즈 위스키는 일본에서 당화·발효·증류·숙성·병입. 주세법은 위스키에 알코올·스피릿·향미료·색소·물을 더한 술도 위스키로 봄(위스키의 알코올이 전체의 10% 이상일 때)',
+         '업계 기준은 플레인 캐러멜 색소 허용'),
+        ('한국', '주세법 별표는 발아한 곡류로만 빚은 위스키와, 발아한 곡류로 다른 곡류까지 발효한 위스키를 섞은 술도 위스키',
+         '시행령 별표 1은 위스키에 주정(물 탄 주정 포함)을 섞고 당분·산분·조미료·향료·색소를 더하는 것을 허용. 섞는 비율의 하한은 찾지 못함'),
+    ], '스카치 위스키 규정 3조·12조(12조가 EU의 “가장 어린 원액” 규칙을 끌어 씀), 미국 27 CFR 5.143 표와 5.155, 일본양주주조조합 기준(영문 번역), '
+       '일본 주세법 3조 15호(위키북스 조문 전재본으로 확인, e-Gov 원문은 열지 못함), 한국 주세법 별표와 시행령 별표 1(2024. 2. 29. 개정).'))
     o.append('</section>')
 
     # 11 이어지는 이야기
@@ -772,6 +784,10 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다.
     ('Canada Food and Drug Regulations B.02.002, B.02.023: 700 L 이하 나무통에서 3년', 'https://laws.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-19.html'),
     ('주세법 별표, 주류의 종류별 세부 내용: 위스키의 정의', 'https://www.law.go.kr/LSW/flDownload.do?flSeq=136122141'),
     ('주세법 시행령 별표 3 (2022.2.15 개정): 나무통 1년 이상 저장', 'https://www.law.go.kr/LSW/flDownload.do?flSeq=138286211'),
+    ('The Scotch Whisky Regulations 2009 제12조: 숙성·나이 표시', 'https://www.legislation.gov.uk/uksi/2009/2890/regulation/12'),
+    ('eCFR 27 CFR 5.155: 종류의 변경(블렌딩 재료 2.5%, 스트레이트 위스키에 더하는 것)', 'https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.155'),
+    ('酒税法第3条(위키북스, 조문 전재): 15호 위스키, 알코올 10% 조건', 'https://ja.wikibooks.org/wiki/%E9%85%92%E7%A8%8E%E6%B3%95%E7%AC%AC3%E6%9D%A1'),
+    ('주세법 시행령 별표 1 (2024. 2. 29. 개정): 주류에 혼합하거나 첨가할 수 있는 주류 또는 재료', 'https://www.law.go.kr/LSW/flDownload.do?flSeq=159647705'),
     ('이투데이 (2024.3.7): 쓰리소사이어티스, 기원, 한국 기후와 숙성', 'https://www.etoday.co.kr/news/view/2337535'),
     ('한국경제 (2026.7.2): 김창수위스키 김포 증류소와 안동 제2증류소', 'https://www.hankyung.com/article/202607021636i'),
     ('Scotch Whisky Research Institute, 1979: 첫 스카치 위스키 플레이버 휠', 'https://swri.co.uk/timeline/1979-2'),

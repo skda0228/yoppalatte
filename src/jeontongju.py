@@ -2,6 +2,7 @@
 법이 말하는 '전통주'(전통주산업법)와 주세법의 이름(탁주·약주·청주·소주), 누룩과 밑술·덧술, 한 독에서 갈라지는 술,
 대표 술 지도, 무형유산과 명인, 역사, 숫자, 철 따라 마시는 술로 정리. 그림은 모두 여기서 직접 그린 SVG.
 지도 좌표는 make_more_geo.py가 만든 more_geo.json(Natural Earth, 퍼블릭 도메인). jeontongju/index.html 자리에 놓인다."""
+from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
 import chap
 from chap import tx, halo, ot, one, steps, rules, key, nextcards, spans, P, basemap, dot
@@ -233,6 +234,13 @@ def body_html(sul_href, nihonshu_href, baijiu_href):
                                       '1916년 주세령이 그 출발이라는 설명은 언론(한국경제)의 서술.')
              + box('약주라는 이름', '백과사전은 금주령 때 약으로 쓰는 청주만 허락되어 청주를 약주라 불렀다는 설, 서성의 집(약현)의 술에서 왔다는 설을 함께 소개. '
                    '어느 쪽이 맞는지는 정해지지 않음.') + '</div>')
+    o.append(blend([
+        ('탁주 · 약주', '법 별표가 처음부터 당분이나 과일·채소를 넣고 빚는 것도 탁주·약주로 인정',
+         '아스파탐·스테비올배당체·수크랄로스·아세설팜칼륨 같은 감미료, 젖산·구연산 같은 산, 아미노산류, 식품위생법이 허용하는 식물. 탁주에는 사카린나트륨·알룰로오스·산탄검도 가능. 식물을 주정으로 우린 액은 최종 제품 알코올의 5% 이하'),
+        ('소주', '희석식은 주정이나 곡물 주정을 물로 희석한 것. 증류식 소주에 주정을 섞거나 희석식에 증류식을 섞은 술도 소주',
+         '당분·구연산·아미노산류·무기염류·감미료(아스파탐, 수크랄로스 등)·차류·오크칩 등. 당분은 제성 과정에서만'),
+        ('안동소주(지역 인증)', '', '경상북도 도지사 품질인증 기준은 증류 원액과 정제수 말고 첨가물 금지, 오크칩도 금지라는 보도(아주경제 2024). 기준 원문은 확인하지 못함'),
+    ], '주세법 [별표] 주류의 종류별 세부 내용, 주세법 시행령 [별표 1](2024. 2. 29. 개정).'))
     o.append('</section>')
 
     # 03 누룩과 빚기
@@ -398,6 +406,8 @@ SOURCES = [
     ('한국식품연구원 게시, 전통주산업법(법률 제18525호) PDF', 'https://www.kfri.re.kr/resources/web/images/sub/05/220310__1-1-0.pdf'),
     ('국가법령정보센터, 주세법 [별표] 주류의 종류별 세부 내용', 'https://www.law.go.kr/LSW/flDownload.do?flSeq=136122141'),
     ('국가법령정보센터, 주세법 시행령 [별표 3]', 'https://www.law.go.kr/LSW/flDownload.do?flSeq=138286211'),
+    ('국가법령정보센터, 주세법 시행령 [별표 1] 주류에 혼합하거나 첨가할 수 있는 주류 또는 재료(2024. 2. 29. 개정)', 'https://www.law.go.kr/LSW/flDownload.do?flSeq=159647705'),
+    ('아주경제 2024. 1. 4., 안동소주 품질인증 기준', 'https://www.ajunews.com/view/20240104164519460'),
     ('nepla 법령 사본, 주세법', 'https://www.nepla.ai/law/주세법'),
     ('nepla 법령 사본, 주세법 시행령', 'https://www.nepla.ai/law/주세법%20시행령'),
     ('농식품부, 주류 온라인 판매 허용 범위 해명(2020. 9. 24.)', 'https://www.mafra.go.kr/bbs/mafra/69/324776/artclView.do'),

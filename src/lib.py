@@ -430,6 +430,14 @@ def box(title, text):
     return f'<div class="mythbox"><b>{title}</b><p>{text}</p></div>'
 
 
+def blend(rows, note='', sub='여러 원액을 섞어 맛을 맞추는 법, 물 말고 더할 수 있는 것과 없는 것'):
+    """술마다 같은 꼴로 쓰는 「섞어서 맞추기」 표. rows: (곳, 섞기, 넣는 것). 빈 칸은 빼고 적는다."""
+    def cell(a, b):
+        parts = ([f'<b>섞기</b> {a}'] if a else []) + ([f'<b>넣는 것</b> {b}'] if b else [])
+        return '<br>'.join(parts)
+    return chart('섞어서 맞추기와 더할 수 있는 것', table(['', '법과 공식 문서가 정한 것'], [[r[0], cell(r[1], r[2])] for r in rows], minw=340), sub, note)
+
+
 def legend(items):
     return '<div class="legend">' + ''.join(f'<span><i style="background:{c}"></i>{t}</span>' for t, c in items) + '</div>'
 
