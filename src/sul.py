@@ -5,7 +5,7 @@ import json, os
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, uid, sec, chart, box, table, glass, ranges)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STAMP = '2026.12.16'
+STAMP = '2026.12.17'
 PC, PS, PL, MARK = '#9A4A22', '#F9EEE6', '#EED9C9', '#EFC9AE'      # 이 페이지의 색: 증류기의 구리빛
 GRAIN, FRUIT, PLANT = '#A8701A', '#7B1E3A', '#2F7D4F'                 # 세 줄기: 곡식, 과일, 풀
 GRAIN_S, FRUIT_S, PLANT_S = '#FBF1DC', '#FBEEF0', '#E6F2EA'
@@ -22,7 +22,7 @@ def tx(x, y, s, size=12, weight=600, fill=INK, anchor='start', font=SANS, extra=
 BOUGHS = [
     dict(name='곡식', color=GRAIN, soft=GRAIN_S, cap='녹말을 당으로 바꾸는 단계가 먼저', cols=[
         dict(mat='보리', how='맥아의 효소로 당화', ferm=[('맥주', '보리 맥아 + 홉')], dist=[('위스키', '보리 · 옥수수 · 호밀')]),
-        dict(mat='쌀', how='누룩 · 코지로 당화', ferm=[('막걸리', '뿌연 술, 탁주'), ('청주 · 사케', '맑게 거른 술'), ('황주', '중국 · 찹쌀')],
+        dict(mat='쌀', how='누룩 · 코지로 당화', ferm=[('막걸리', '탁주 · 뿌연 술'), ('약주', '누룩 · 맑게 거름'), ('청주 · 사케', '코지로 빚어 거름'), ('황주', '중국 · 찹쌀')],
              dist=[('증류식 소주', '단식 증류기로 증류'), ('쇼추 · 아와모리', '일본 · 고구마 · 보리 · 쌀')]),
         dict(mat='수수', how='누룩으로 고체 발효', ferm=[], none=('고체로 발효한 술덧을', '그대로 증류'), dist=[('바이주', '중국 · 수수가 주원료')]),
         dict(mat='곡식 · 감자', how='맑은 주정으로 증류', ferm=[], none=('발효액을 아주 높은', '도수로 증류'),
@@ -38,17 +38,39 @@ BOUGHS = [
         dict(mat='사탕수수', how='즙과 당밀이 곧 당', ferm=[], none=('즙이나 당밀을', '발효해 바로 증류'), dist=[('럼', '주로 당밀'), ('카샤사', '사탕수수 즙')]),
     ]),
 ]
+# 나무 맨 아래 띠: 증류주(또는 와인)에 향 · 단맛 · 증류주를 더한 술
+MIX = [('리큐르', '증류주 + 향 · 단맛'), ('예거마이스터', '약초 56가지 · 35%'), ('주정강화 와인', '와인 + 포도 증류주 · 포트 · 셰리')]
+N_MIX = len(MIX)
+# 잎 → 그 술을 다룬 챕터. 주소는 body_html이 채움(LINKS).
+LEAF_CH = {'맥주': 'beer', '와인': 'wine', '위스키': 'whisky', '청주 · 사케': 'nihonshu', '쇼추 · 아와모리': 'nihonshu', '바이주': 'baijiu',
+           '테킬라': 'rum', '메스칼': 'rum', '럼': 'rum', '카샤사': 'rum', '막걸리': 'jeontongju', '약주': 'jeontongju', '증류식 소주': 'jeontongju',
+           '희석식 소주': 'jeontongju', '보드카': 'vodka', '브랜디': 'brandy', '그라파': 'brandy', '칼바도스': 'brandy', '진': 'gin',
+           '리큐르': 'gin', '예거마이스터': 'gin'}
+CH_NO = {'beer': '02', 'wine': '03', 'whisky': '04', 'nihonshu': '05', 'baijiu': '06', 'rum': '07', 'jeontongju': '08', 'vodka': '09',
+         'brandy': '10', 'gin': '11'}
+LINKS = {}
 N_FERM = sum(len(c['ferm']) for b in BOUGHS for c in b['cols'])
 N_DIST = sum(len(c['dist']) for b in BOUGHS for c in b['cols'])
 KO_N = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘']
 TREE_ARIA = ('술의 갈래를 거꾸로 선 나무로 그린 그림. 맨 위 뿌리는 술. 큰 줄기 셋은 곡식, 과일, 풀. '
              + ' '.join(f'{b["name"]} 줄기: ' + ', '.join(
                  f'{c["mat"]}에서 ' + (f'발효주 {"·".join(n for n, _ in c["ferm"])}, ' if c['ferm'] else '')
-                 + f'증류주 {"·".join(n for n, _ in c["dist"])}' for c in b['cols']) + '.' for b in BOUGHS))
+                 + f'증류주 {"·".join(n for n, _ in c["dist"])}' for c in b['cols']) + '.' for b in BOUGHS)
+             + ' 맨 아래 더한 술: ' + ', '.join(n for n, _ in MIX) + '.')
 
 
 def chip(x, y, w, h, name, sub, col, soft, solid, ns=13, ss=10):
-    """잎 하나. 발효주는 옅은 바탕, 증류주는 짙은 바탕."""
+    """잎 하나. 발효주는 옅은 바탕, 증류주는 짙은 바탕. 챕터가 있으면 오른쪽 위에 번호를 달고 그 챕터로 연결."""
+    k = LEAF_CH.get(name)
+    if k and k in LINKS:
+        no = CH_NO[k]
+        return (f'<a href="{LINKS[k]}"><title>{name}: {no}번 챕터로</title>' + chip0(x, y, w, h, name, sub, col, soft, solid, ns, ss)
+                + f'<circle cx="{x + w - 2:.1f}" cy="{y + 2:.1f}" r="8" fill="#fff" stroke="{col}" stroke-width="1.4"/>'
+                + tx(x + w - 2, y + 5.3, no, 9, 800, col, 'middle') + '</a>')
+    return chip0(x, y, w, h, name, sub, col, soft, solid, ns, ss)
+
+
+def chip0(x, y, w, h, name, sub, col, soft, solid, ns=13, ss=10):
     o = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="9" fill="{tint(col, .3) if solid else soft}" stroke="{col}" stroke-width="{2.2 if solid else 1.3}"/>']
     tc, sc = (col, INK) if solid else (INK, INK2)
     if sub:
@@ -97,7 +119,11 @@ def tree_wide():
     Y_D0 = Y_DL + 22
     DH = nd * CH + (nd - 1) * CG + 24
     Y_D1 = Y_D0 + DH
-    H = Y_D1 + 12
+    Y_XL = Y_D1 + 22                     # '더하기' 선
+    Y_X0 = Y_XL + 22
+    XH = CH + 24
+    Y_X1 = Y_X0 + XH
+    H = Y_X1 + 12
     o = [f'<svg class="tree-w" viewBox="0 0 {W} {H}" role="img" aria-label="{TREE_ARIA}" xmlns="http://www.w3.org/2000/svg">']
     # 띠
     o.append(f'<rect x="{GUT - 8}" y="{Y_F0}" width="{W - GUT + 8 - 2}" height="{FH}" rx="14" fill="#FBFAF6" stroke="{RULE}"/>')
@@ -111,6 +137,15 @@ def tree_wide():
     o.append(tx(4, Y_D0 + 50, '끓여서 모은', 10.5, 500, INK2))
     o.append(tx(4, Y_D0 + 64, '진한 술', 10.5, 500, INK2))
     o.append(tx(4, Y_D0 + 84, '발효주보다 센 술', 10, 700, INK3))
+    # 맨 아래 띠: 더한 술
+    o.append(f'<rect x="{GUT - 8}" y="{Y_X0}" width="{W - GUT + 8 - 2}" height="{XH}" rx="14" fill="{tint(PC, .07)}" stroke="{RULE}"/>')
+    o.append(tx(4, Y_X0 + 24, '더한 술', 17, 900, INK, font=SERIF))
+    o.append(tx(4, Y_X0 + 42, '향 · 단맛 · 증류주를', 9.5, 500, INK2))
+    o.append(tx(4, Y_X0 + 55, '더해 만든 술', 9.5, 500, INK2))
+    xw = (W - 2 - (GUT - 8)) / len(MIX)
+    for i, (n, s_) in enumerate(MIX):
+        mx = GUT - 8 + xw * (i + .5)
+        o.append(chip(mx - 115, Y_X0 + 12, 230, CH, n, s_, PC, PS, False))
     # 땅과 뿌리
     o.append(soil(RX - 250, RX + 250, 12))
     o.append(tx(RX + 258, 16, '땅이 위, 잎이 아래', 10.5, 600, INK3))
@@ -166,7 +201,7 @@ def tree_wide():
                 o.append(chip(cx - chw / 2, y, chw, CH, n, s, col, b['soft'], True))
                 y += CH + CG
     # 공정 선: 발효, 증류
-    for yl, name, cap in ((Y_FL, '발효', '효모가 당을 알코올로'), (Y_DL, '증류', '끓여서 알코올을 농축')):
+    for yl, name, cap in ((Y_FL, '발효', '효모가 당을 알코올로'), (Y_DL, '증류', '끓여서 알코올을 농축'), (Y_XL, '더하기', '향 · 단맛 · 증류주')):
         o.append(f'<line x1="{GUT - 8}" y1="{yl}" x2="{W - 2}" y2="{yl}" stroke="{PC}" stroke-width="1.2" stroke-dasharray="5 5"/>')
         o.append(f'<rect x="0" y="{yl - 11}" width="{GUT - 14}" height="22" rx="11" fill="{tint(PC, .14)}" stroke="{PC}" stroke-width="1.4"/>')
         o.append(tx((GUT - 14) / 2, yl + 4.5, name + ' ↓', 12, 800, PC, 'middle'))
@@ -180,7 +215,7 @@ def tree_wide():
 def tree_tall():
     """휴대폰용. 몸통이 왼쪽을 따라 내려가고, 줄기마다 재료별로 발효주(왼쪽)와 증류주(오른쪽)를 나란히 둔다."""
     W, XT, XS, XL = 400, 16, 40, 56
-    XR = W - 6
+    XR = W - 10                           # 오른쪽 잎의 챕터 번호가 잘리지 않게
     LW = 158                              # 잎 폭
     X1, X2 = XL, XR - LW                  # 발효주 칸, 증류주 칸
     CH, CG = 38, 6
@@ -230,10 +265,21 @@ def tree_tall():
             y += bh + 16
         b['spine'] = (spine_top, b['cols'][-1]['ty'])
         y += 14
+    # 맨 아래: 더한 술
+    mix_ty = y + 23
+    body.append(f'<rect x="{XS - 6}" y="{y}" width="{XR - XS + 6}" height="46" rx="23" fill="{PS}" stroke="{PC}" stroke-width="2"/>')
+    body.append(tx(XS + 14, y + 30, '더한 술', 19, 900, PC, font=SERIF))
+    body.append(tx(XR - 16, y + 28, '향 · 단맛 · 증류주를 더함', 11.5, 500, INK2, 'end'))
+    y += 46 + 12
+    for n, s_ in MIX:
+        body.append(chip(XL, y, XR - XL - 8, CH, n, s_, PC, PS, False, 13.5, 10.5))
+        y += CH + CG
+    y += 14
     H = y
     # 몸통과 가지
-    last = BOUGHS[-1]['ty']
+    last = mix_ty
     o.append(f'<path d="M200,66 C200,84 {XT},60 {XT},96 V{last}" fill="none" stroke="{WOOD}" stroke-width="7" stroke-linecap="round"/>')
+    o.append(f'<path d="M{XT},{mix_ty} H{XS - 4}" stroke="{WOOD}" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="2 7"/>')
     for b in BOUGHS:
         o.append(f'<path d="M{XT},{b["ty"]} H{XS - 4}" stroke="{WOOD}" stroke-width="6" stroke-linecap="round" fill="none"/>')
         o.append(f'<path d="M{XS},{b["spine"][0]} V{b["spine"][1]}" stroke="{WOOD}" stroke-width="3" stroke-linecap="round" fill="none"/>')
@@ -275,16 +321,16 @@ def tree_mini(W=640, H=300):
         for c, cx in zip(b['cols'], cxs):
             # 발효주 잎(옅게): 위 칸, 증류주 잎(짙게): 아래 칸
             for k in range(len(c['ferm'])):
-                yy = 160 + k * 17
-                o.append(f'<rect x="{cx - 21:.1f}" y="{yy}" width="42" height="13" rx="6.5" fill="{b["soft"]}" stroke="{col}" stroke-width="1.4"/>')
+                yy = 156 + k * 15
+                o.append(f'<rect x="{cx - 21:.1f}" y="{yy}" width="42" height="12" rx="6.5" fill="{b["soft"]}" stroke="{col}" stroke-width="1.4"/>')
             for k in range(len(c['dist'])):
-                yy = 226 + k * 17
+                yy = 230 + k * 17
                 o.append(f'<rect x="{cx - 21:.1f}" y="{yy}" width="42" height="13" rx="6.5" fill="{tint(col, .45)}" stroke="{col}" stroke-width="1.4"/>')
-    o.append(f'<line x1="72" y1="213" x2="{W - 10}" y2="213" stroke="{PC}" stroke-width="1.2" stroke-dasharray="5 5"/>')
-    o.append(f'<rect x="8" y="203" width="58" height="20" rx="10" fill="{tint(PC, .14)}" stroke="{PC}" stroke-width="1.4"/>')
-    o.append(tx(37, 217, '증류 ↓', 11, 800, PC, 'middle'))
-    o.append(tx(37, 178, '발효주', 11.5, 800, INK2, 'middle'))
-    o.append(tx(37, 247, '증류주', 11.5, 800, INK2, 'middle'))
+    o.append(f'<line x1="72" y1="219" x2="{W - 10}" y2="219" stroke="{PC}" stroke-width="1.2" stroke-dasharray="5 5"/>')
+    o.append(f'<rect x="8" y="209" width="58" height="20" rx="10" fill="{tint(PC, .14)}" stroke="{PC}" stroke-width="1.4"/>')
+    o.append(tx(37, 223, '증류 ↓', 11, 800, PC, 'middle'))
+    o.append(tx(37, 182, '발효주', 11.5, 800, INK2, 'middle'))
+    o.append(tx(37, 255, '증류주', 11.5, 800, INK2, 'middle'))
     o.append('</svg>')
     return ''.join(o)
 
@@ -501,6 +547,15 @@ CSS = r'''
 
 
 def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu_href=None, more=()):
+    import re
+    LINKS.clear()
+    for k, h in (('beer', beer_href), ('wine', wine_href), ('whisky', whisky_href), ('nihonshu', nihonshu_href), ('baijiu', baijiu_href)):
+        if h:
+            LINKS[k] = h
+    for m in more:
+        g = re.search(r'\.\./(\w+)/', m[0])
+        if g:
+            LINKS[g.group(1)] = m[0]
     o = []
     # 01 한눈에
     o.append(sec('01', 'story', '한 줄로 줄인 술', '재료가 무엇이든 술이 되는 길은 하나. 당이 있어야 하고, 효모가 그 당을 알코올로 바꿔야 함. 나머지는 그 위에 쌓는 선택.'))
@@ -513,13 +568,13 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu
     o.append('</section>')
     o.append(sec('02', 'tree', '술의 갈래: 거꾸로 선 나무',
                  '뿌리는 하나, 큰 줄기는 재료에 따라 셋. 가지마다 <b>발효한 그대로 마시면 발효주</b>, <b>그것을 끓여 모으면 증류주</b>. '
-                 '아래로 내려갈수록 손이 더 간 술.'))
-    o.append(chart('재료에서 한 잔까지', f'<div class="su-key">{key}<span>옅은 잎 = 발효주</span><span>짙은 잎 = 증류주</span></div>'
+                 '맨 아래는 증류주에 향과 단맛을 더한 술. 아래로 내려갈수록 손이 더 간 술. 잎의 번호는 그 술을 다룬 챕터, 누르면 이동.'))
+    o.append(chart('재료에서 한 잔까지', f'<div class="su-key">{key}<span>옅은 잎 = 발효주</span><span>짙은 잎 = 증류주</span><span>구리빛 잎 = 더한 술</span><span>동그라미 번호 = 챕터</span></div>'
                    f'<div class="treebox">{tree_wide()}{tree_tall()}</div>',
-                   f'줄기 3 · 가지 8 · 발효주 {N_FERM} · 증류주 {N_DIST}',
+                   f'줄기 3 · 가지 8 · 발효주 {N_FERM} · 증류주 {N_DIST} · 더한 술 {N_MIX}',
                    '같은 가지의 위아래가 짝. 맥주와 위스키는 보리에서, 와인과 브랜디는 포도에서, 막걸리와 증류식 소주는 쌀에서 출발. '
                    '다만 짝이라고 해서 위의 술을 그대로 끓인다는 뜻은 아님. 테킬라는 풀케가 아니라 구운 용설란 속살의 즙을 발효해 증류. 짝은 재료가 같다는 뜻.'))
-    o.append(box('나무에 달지 않은 술', '<b>섞어 만드는 술</b>은 가지 사이에 걸침. 주정강화 와인(포트, 셰리)은 와인에 포도 증류주를 더한 술, 리큐어는 증류한 알코올에 식물 원료 등을 더한 술. '
+    o.append(box('맨 아래 띠와 나무에 달지 않은 술', '<b>더한 술</b>은 여러 가지에 걸치므로 맨 아래 띠에 따로 둠. 주정강화 와인(포트, 셰리)은 와인에 포도 증류주를 더한 술, 리큐르는 증류한 알코올에 식물 원료와 단맛 등을 더한 술. 예거마이스터는 약초 56가지를 쓴 리큐르. '
                  '<b>다른 재료</b>도 있음. 꿀을 물에 타서 발효하는 미드, 말젖을 발효하는 쿠미스. 당이 있는 곳이면 어디서든 술이 가능하다는 증거.'))
 
     # 03 당
@@ -677,7 +732,7 @@ def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wi
     search = ('술이란 무엇인가. 욧빠라테의 첫 번째 주제. 술은 당을 효모가 알코올로 바꾼 음료. 곡식은 녹말을 당으로 바꾸는 당화, 과일은 즙의 당을 바로 발효. '
               '발효, 증류, 숙성(오크통, 항아리, 구덩이), 병과 잔의 문화까지 다섯 단계. 술의 갈래를 곡식, 과일, 풀 세 줄기와 발효주, 증류주로 나눈 거꾸로 선 나무 그림.')
     facts = [('3', '줄기', '곡식 · 과일 · 풀'), ('2', '갈래', '발효주 · 증류주'), ('5', '단계', '당 · 발효 · 증류 · 숙성 · 한 잔'),
-             (str(N_FERM + N_DIST), '가지 술', '나무 한 그루에 단 이름')]
+             (str(N_FERM + N_DIST + N_MIX), '가지 술', '나무 한 그루에 단 이름')]
     facts_h = ''.join(f'<div><dt>{a}<small>{b}</small></dt><dd>{c}</dd></div>' for a, b, c in facts)
     toc_h = ''.join(f'<a href="#{i}"><i style="--c:{c}"></i>{t}</a>' for i, t, c in TOC)
     src_h = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOURCES)

@@ -252,7 +252,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <p class="d-no">01 · 첫 번째 주제</p>
 <h2>술이란 무엇인가<small class="d-aside">(정말 떨리고 즐겁지아니한가)</small></h2>
 <p class="d-desc"><b>당을 효모가 알코올로</b> 바꾸는 데서 출발. 재료의 향과 맛, 증류, 숙성, 병과 잔까지 다섯 단계로 뼈대를 정리, 곡식·과일·풀 세 줄기 아래 발효주와 증류주를 거꾸로 선 나무로 배치.</p>
-<dl class="d-facts"><div><dt>3<small>줄기</small></dt><dd>곡식·과일·풀</dd></div><div><dt>5<small>단계</small></dt><dd>당에서 한 잔까지</dd></div><div><dt>{sul.N_FERM + sul.N_DIST}<small>가지</small></dt><dd>나무에 단 술 이름</dd></div></dl>
+<dl class="d-facts"><div><dt>3<small>줄기</small></dt><dd>곡식·과일·풀</dd></div><div><dt>5<small>단계</small></dt><dd>당에서 한 잔까지</dd></div><div><dt>{sul.N_FERM + sul.N_DIST + sul.N_MIX}<small>가지</small></dt><dd>나무에 단 술 이름</dd></div></dl>
 <p class="d-key"><b>그림 읽기</b>위가 뿌리, 아래가 잎. 옅은 잎은 발효주, 짙은 잎은 증류주.&ensp; {key_sul}</p>
 <p class="d-go"><span>술이란 무엇인가로 →</span></p>
 </div>
@@ -340,6 +340,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
             foot = foot.replace(' 그림은 직접', '·' + '·'.join(extra) + ' 그림은 직접', 1)
         nav_more = ''.join(f'<a href="{m[1]}">{m[0]}</a>' for m in more)
         door_more = ''.join(m[2] for m in more)
+    sub = 'SK님과 함께하는 알콜여행~!'   # 2026-12-17 폐하 요청 문구 그대로
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
