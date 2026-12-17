@@ -233,8 +233,8 @@ a{color:inherit}
 '''
 
 
-def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html', baijiu_href='baijiu/index.html'):
-    """sul_href를 None으로 주면 첫 카드 없이 문 두 개만 있는 화면."""
+def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html', baijiu_href='baijiu/index.html', more=()):
+    """more: 07번부터의 문 (이름, 주소, 문 HTML, 그림 낱말). sul_href를 None으로 주면 첫 카드 없이 문 두 개만 있는 화면."""
     key_beer = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('라거', LAGER), ('에일', ALE), ('자연발효', WILD)))
     key_wine = ''.join(f'<span><i style="--c:{CINFO[k]["c"]}"></i>{CINFO[k]["ko"]}</span>' for k, *_r in COUNTRIES)
     key_sul = ''.join(f'<span><i style="--c:{b["color"]}"></i>{b["name"]}</span>' for b in sul.BOUGHS)
@@ -329,6 +329,17 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 </div>
 </a>
 '''
+    nav_more = door_more = ''
+    if more and baijiu_href:
+        names = [m[0] for m in more]
+        title += ', ' + ', '.join(names)
+        search = search.replace('바이주로 들어가는 문이 배치.', '바이주, ' + ', '.join(names) + '로 들어가는 문이 배치.')
+        sub = sub.replace('니혼슈와 본격소주, 바이주로 연결.', '니혼슈와 본격소주, 바이주, ' + ', '.join(names) + '로 연결.')
+        extra = [w for m in more for w in m[3] if w not in foot]
+        if extra:
+            foot = foot.replace(' 그림은 직접', '·' + '·'.join(extra) + ' 그림은 직접', 1)
+        nav_more = ''.join(f'<a href="{m[1]}">{m[0]}</a>' for m in more)
+        door_more = ''.join(m[2] for m in more)
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -344,7 +355,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/landing.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="index.html"><i></i>SK YOPPALATTE LAB</a>
-<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_whisky}{nav_nh}{nav_bj}</nav>
+<nav class="sb-nav" aria-label="바로가기">{nav_sul}<a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_whisky}{nav_nh}{nav_bj}{nav_more}</nav>
 </div></div>
 <div class="wrap">
 <header class="yhero">
@@ -376,7 +387,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <p class="d-go"><span>와인의 세계로 →</span></p>
 </div>
 </a>
-{door_whisky}{door_nh}{door_bj}</div>
+{door_whisky}{door_nh}{door_bj}{door_more}</div>
 </main>
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>{foot}</span></footer>

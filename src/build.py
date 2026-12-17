@@ -7,17 +7,20 @@
   whisky/index.html 위스키의 풍미 (whisky.py). 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json
   nihonshu/index.html 니혼슈와 본격소주 (nihonshu.py). 지도 좌표는 make_nihonshu_geo.py가 만든 nihonshu_geo.json
   baijiu/index.html 바이주 (baijiu.py). 지도 좌표는 make_baijiu_geo.py가 만든 baijiu_geo.json
+  rum/index.html    열대의 술: 럼과 테킬라 (rum.py). 07번부터의 주제는 공용 틀 chap.py를 쓰고,
+                    지도 좌표는 make_more_geo.py가 만든 more_geo.json
 
 맥주저장창고(맥주 사이트)는 다른 저장소에 있다. 맥주 주소를 안 주면 공개 맥주 사이트 주소를 쓴다.
 지도 좌표(geo.json)를 다시 만들려면 make_geo.py를 먼저 돌린다."""
 import importlib, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import lib, landing, sul, whisky, nihonshu, baijiu
+import lib, landing, sul, whisky, nihonshu, baijiu, chap, rum
 ROOT = os.path.dirname(HERE)
 BEER = 'https://skda0228.github.io/beer/'
 PAGES = [('index.html', 'hub'), ('france.html', 'france'), ('italy.html', 'italy'), ('spain.html', 'spain'), ('usa.html', 'usa'),
          ('chile.html', 'chile'), ('argentina.html', 'argentina'), ('others.html', 'others')]
+CHAPTERS = [('rum', rum)]          # 07번부터. (폴더 이름, 모듈)
 
 
 def put(rel, html):
@@ -28,16 +31,21 @@ def put(rel, html):
 
 if __name__ == '__main__':
     beer = sys.argv[1] if len(sys.argv) > 1 else BEER
-    os.makedirs(os.path.join(ROOT, 'wine'), exist_ok=True)
-    os.makedirs(os.path.join(ROOT, 'sul'), exist_ok=True)
-    os.makedirs(os.path.join(ROOT, 'whisky'), exist_ok=True)
-    os.makedirs(os.path.join(ROOT, 'nihonshu'), exist_ok=True)
-    os.makedirs(os.path.join(ROOT, 'baijiu'), exist_ok=True)
-    put('index.html', landing.build(beer_href=beer, wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html', baijiu_href='baijiu/index.html'))
-    put('sul/index.html', lib.fit_svgs(sul.build(home='../index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html')))
-    put('whisky/index.html', lib.fit_svgs(whisky.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html')))
-    put('nihonshu/index.html', lib.fit_svgs(nihonshu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', baijiu_href='../baijiu/index.html')))
-    put('baijiu/index.html', lib.fit_svgs(baijiu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html')))
+    for d in ['wine', 'sul', 'whisky', 'nihonshu', 'baijiu'] + [k for k, _m in CHAPTERS]:
+        os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+    chap.NAV[1] = ('beer', '맥주저장창고', beer)
+    keys = ['sul', 'beer', 'wine', 'whisky', 'nihonshu', 'baijiu'] + [k for k, _m in CHAPTERS]
+    nav = lambda html, cur: chap.set_nav(html, keys, '../', cur)         # 모든 주제 페이지의 위쪽 바로가기를 같은 목록으로
+    names = {k: n for k, n, _h in chap.NAV}
+    put('index.html', chap.set_nav(landing.build(beer_href=beer, wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html', baijiu_href='baijiu/index.html',
+                                                 more=[(names[k], f'{k}/index.html', m.door(f'{k}/index.html'), m.ART_WORDS) for k, m in CHAPTERS]), keys, ''))
+    put('sul/index.html', nav(lib.fit_svgs(sul.build(home='../index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html',
+                                                    more=[(f'../{k}/index.html',) + m.NEXT for k, m in CHAPTERS])), 'sul'))
+    put('whisky/index.html', nav(lib.fit_svgs(whisky.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html')), 'whisky'))
+    put('nihonshu/index.html', nav(lib.fit_svgs(nihonshu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', baijiu_href='../baijiu/index.html')), 'nihonshu'))
+    put('baijiu/index.html', nav(lib.fit_svgs(baijiu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html')), 'baijiu'))
+    for k, m in CHAPTERS:
+        put(f'{k}/index.html', nav(lib.fit_svgs(m.build()), k))
     lib.HOME = '../index.html'            # 와인 쪽 왼쪽 위 상표가 욧빠라테로 돌아간다
     for fn, mod in PAGES:
         put('wine/' + fn, importlib.import_module(mod).build())

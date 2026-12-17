@@ -839,7 +839,7 @@ def country_pager(key):
             f'<a href="{CINFO[n]["file"]}"><small>다음 →</small><b>{CINFO[n]["ko"]}</b></a></nav>')
 
 
-def fit_svgs(html, k=1.0, classes=('wk-svg', 'nh-svg', 'bj-svg', 'rg')):
+def fit_svgs(html, k=1.0, classes=('wk-svg', 'nh-svg', 'bj-svg', 'rg', 'ch-svg')):
     """본문 그림(SVG)이 화면 폭만큼 늘어나 글자가 커지지 않도록, 그린 크기의 k배까지만 넓어지게 함.
     와인 페이지의 도표 글씨 크기에 맞추기 위한 것. 지도(gmap)는 건드리지 않음."""
     import re
