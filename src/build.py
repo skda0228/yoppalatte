@@ -34,10 +34,10 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(ROOT, 'nihonshu'), exist_ok=True)
     os.makedirs(os.path.join(ROOT, 'baijiu'), exist_ok=True)
     put('index.html', landing.build(beer_href=beer, wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html', baijiu_href='baijiu/index.html'))
-    put('sul/index.html', sul.build(home='../index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html'))
-    put('whisky/index.html', whisky.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html'))
-    put('nihonshu/index.html', nihonshu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', baijiu_href='../baijiu/index.html'))
-    put('baijiu/index.html', baijiu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html'))
+    put('sul/index.html', lib.fit_svgs(sul.build(home='../index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html')))
+    put('whisky/index.html', lib.fit_svgs(whisky.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html')))
+    put('nihonshu/index.html', lib.fit_svgs(nihonshu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', baijiu_href='../baijiu/index.html')))
+    put('baijiu/index.html', lib.fit_svgs(baijiu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html')))
     lib.HOME = '../index.html'            # 와인 쪽 왼쪽 위 상표가 요빠라떼로 돌아간다
     for fn, mod in PAGES:
         put('wine/' + fn, importlib.import_module(mod).build())

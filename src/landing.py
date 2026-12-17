@@ -243,7 +243,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
         sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키로 연결.'
         foot = '나무·잔·나무통·병·증류기 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
         nav_whisky = f'<a href="{whisky_href}">위스키의 풍미</a>'
-        door_whisky = f'''<a class="door first {'mid' if nihonshu_href else 'last'}" href="{whisky_href}" style="--dc:{whisky.PC};--ds:{whisky.PS};--dl:{whisky.PL}">
+        door_whisky = f'''<a class="door" href="{whisky_href}" style="--dc:{whisky.PC};--ds:{whisky.PS};--dl:{whisky.PL}">
 <div class="art">{whisky.whisky_art()}</div>
 <div class="door-b">
 <p class="d-no">04 · WHISKY</p>
@@ -263,7 +263,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
         foot = '나무·잔·나무통·병·증류기·도쿠리 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
         nav_nh = f'<a href="{nihonshu_href}">니혼슈·본격소주</a>'
         key_nh = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for n, c in (('황국', nihonshu.KI), ('흑국', nihonshu.KURO), ('백국', nihonshu.SHIRO)))
-        door_nh = f'''<a class="door first {'mid' if baijiu_href else 'last'}" href="{nihonshu_href}" style="--dc:{nihonshu.PC};--ds:{nihonshu.PS};--dl:{nihonshu.PL}">
+        door_nh = f'''<a class="door" href="{nihonshu_href}" style="--dc:{nihonshu.PC};--ds:{nihonshu.PS};--dl:{nihonshu.PL}">
 <div class="art">{nihonshu.nihonshu_art()}</div>
 <div class="door-b">
 <p class="d-no">05 · SAKE · SHOCHU</p>
@@ -283,7 +283,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
         foot = '나무·잔·나무통·병·증류기·도쿠리·시루·항아리 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
         nav_bj = f'<a href="{baijiu_href}">바이주</a>'
         key_bj = ''.join(f'<span><i style="--c:{baijiu.AR[k][2]}"></i>{baijiu.AR[k][0]}</span>' for k in ('jiang', 'nong', 'qing'))
-        door_bj = f'''<a class="door first last" href="{baijiu_href}" style="--dc:{baijiu.PC};--ds:{baijiu.PS};--dl:{baijiu.PL}">
+        door_bj = f'''<a class="door" href="{baijiu_href}" style="--dc:{baijiu.PC};--ds:{baijiu.PS};--dl:{baijiu.PL}">
 <div class="art">{baijiu.baijiu_art()}</div>
 <div class="door-b">
 <p class="d-no">06 · BAIJIU</p>
@@ -342,8 +342,8 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <p class="d-go"><span>와인의 세계로 →</span></p>
 </div>
 </a>
-</div>
-{door_whisky}{door_nh}{door_bj}</main>
+{door_whisky}{door_nh}{door_bj}</div>
+</main>
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>{foot}</span></footer>
 </div>

@@ -924,8 +924,8 @@ TOC = [('map', '두 갈래', PC), ('koji', '코지', KI), ('brew', '빚는 순�
        ('history', '연표', INK), ('next', '이어지는 이야기', INK)]
 
 CSS = r'''
-.nh-one{margin:0 0 18px;padding:22px 26px;border-radius:18px;background:#16233D;color:#fff;font-family:var(--serif);font-weight:900;font-size:clamp(1.05rem,2.1vw,1.38rem);letter-spacing:-.03em;line-height:1.7}
-.nh-one em{font-style:normal;color:#F3D27A}
+.nh-one{margin:0 0 18px;padding:18px 22px;border-radius:14px;background:var(--ps);border:1px solid var(--pl);border-left:6px solid var(--pc);color:var(--ink);font-family:var(--serif);font-weight:800;font-size:clamp(1rem,1.7vw,1.14rem);letter-spacing:-.02em;line-height:1.65}
+.nh-one em{font-style:normal;color:var(--pc)}
 .nh-svg{display:block;width:100%;height:auto}
 .nh-map{display:block;width:100%;height:auto}
 .nh-steps{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}

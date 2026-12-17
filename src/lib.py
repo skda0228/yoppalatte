@@ -828,3 +828,18 @@ def country_pager(key):
             f'<a href="{CINFO[p]["file"]}"><small>← 이전</small><b>{CINFO[p]["ko"]}</b></a>'
             f'<a class="home" href="index.html"><small>중심 페이지</small><b>← 와인의 세계</b></a>'
             f'<a href="{CINFO[n]["file"]}"><small>다음 →</small><b>{CINFO[n]["ko"]}</b></a></nav>')
+
+
+def fit_svgs(html, k=1.0, classes=('wk-svg', 'nh-svg', 'bj-svg', 'rg')):
+    """본문 그림(SVG)이 화면 폭만큼 늘어나 글자가 커지지 않도록, 그린 크기의 k배까지만 넓어지게 함.
+    와인 페이지의 도표 글씨 크기에 맞추기 위한 것. 지도(gmap)는 건드리지 않음."""
+    import re
+
+    def rep(m):
+        tag = m.group(0)
+        cls = re.search(r'class="([^"]*)"', tag)
+        vb = re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) [\d.]+"', tag)
+        if not cls or not vb or 'style=' in tag or not set(cls.group(1).split()) & set(classes):
+            return tag
+        return tag.replace('<svg ', f'<svg style="display:block;max-width:{round(float(vb.group(1)) * k)}px;margin-left:auto;margin-right:auto" ', 1)
+    return re.sub(r'<svg [^>]*>', rep, html)

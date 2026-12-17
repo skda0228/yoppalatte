@@ -314,7 +314,7 @@ def spectrum_svg():
     xs = [175, 295, 420, 555, 685]
     y = 118
     o = [f'<svg class="bj-svg" viewBox="0 0 {W} {H}" role="img" aria-label="향형의 축. 왼쪽부터 장향, 농장겸향, 농향, 봉향, 청향. 왼쪽으로 갈수록 곡을 높은 온도로 띄우고 돌 구덩이, '
-         f'오른쪽으로 갈수록 낮은 온도의 곡과 땅에 묻은 항아리. 축 바깥에 미향, 시향, 특향, 동향, 노백건향, 지마향, 복욱향.">']
+         f'오른쪽으로 갈수록 낮은 온도의 곡과 땅에 묻은 항아리. 축 바깥에 진한 쪽부터 복욱향, 특향, 지마향, 동향, 노백건향, 미향, 시향.">']
     o.append(f'<defs><linearGradient id="bjax" x1="0" x2="1"><stop offset="0" stop-color="{ac("jiang")}"/><stop offset=".5" stop-color="{ac("nong")}"/>'
              f'<stop offset="1" stop-color="{ac("qing")}"/></linearGradient></defs>')
     o.append(f'<rect x="{xs[0]}" y="{y - 5}" width="{xs[-1] - xs[0]}" height="10" rx="5" fill="url(#bjax)"/>')
@@ -340,9 +340,9 @@ def spectrum_svg():
     # 축 바깥
     oy = 282
     o.append(f'<rect x="12" y="{oy}" width="{W - 24}" height="126" rx="14" fill="#F7F6F1" stroke="{RULE}"/>')
-    o.append(tx(28, oy + 24, '축 바깥: 원료나 곡, 숙성이 아예 다른 갈래', 12, 800, INK))
-    off = [('mi', '쌀 + 소곡, 반고체 발효'), ('chi', '쌀 + 큰 술떡, 돼지비계 숙성'), ('te', '쌀을 통째로, 홀수 탄소 에스터'),
-           ('dong', '약초 130여 가지의 대곡·소곡'), ('lbg', '밀 대곡, 젖산에틸'), ('zhima', '3-메틸티오프로판올'), ('fuyu', '대곡·소곡·부곡을 함께')]
+    o.append(tx(28, oy + 24, '축 바깥: 원료나 곡, 숙성이 아예 다른 갈래 (진한 쪽부터)', 12, 800, INK))
+    off = [('fuyu', '대곡·소곡·부곡을 함께'), ('te', '쌀을 통째로, 홀수 탄소 에스터'), ('zhima', '3-메틸티오프로판올'),
+           ('dong', '약초 130여 가지의 대곡·소곡'), ('lbg', '밀 대곡, 젖산에틸'), ('mi', '쌀 + 소곡, 반고체 발효'), ('chi', '쌀 + 큰 술떡, 돼지비계 숙성')]
     for i, (k, d) in enumerate(off):
         col, row = i % 4, i // 4
         xx, yy = 40 + col * 180, oy + 58 + row * 44
@@ -574,8 +574,8 @@ CSS = r'''
 .bj-mash i:last-child{border-right:0}
 .bj-mash span{font-size:.76rem;font-weight:700;color:#17191B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 .bj-mash span.w{color:#fff}
-.bj-one{margin:0;padding:22px 26px;border-radius:18px;background:#3A1410;color:#fff;font-family:var(--serif);font-weight:900;font-size:clamp(1.1rem,2.3vw,1.5rem);letter-spacing:-.03em;line-height:1.55}
-.bj-one em{font-style:normal;color:#F4C6BC}
+.bj-one{margin:0;padding:18px 22px;border-radius:14px;background:var(--ps);border:1px solid var(--pl);border-left:6px solid var(--pc);color:var(--ink);font-family:var(--serif);font-weight:800;font-size:clamp(1rem,1.7vw,1.14rem);letter-spacing:-.02em;line-height:1.65}
+.bj-one em{font-style:normal;color:var(--pc)}
 .bj-map{display:block;width:100%;height:auto}
 .bj-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:.82rem;color:var(--ink-2)}
 .bj-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -778,24 +778,26 @@ def body_html(home, sul_href, whisky_href, nihonshu_href):
     o.append(chart('향형의 축과 축 바깥', spectrum_svg(), '왼쪽 끝 장향, 오른쪽 끝 청향. 가운데 농향',
                    '축은 원 Baijiu 페이지의 정리를 바탕으로 한 이 페이지의 그림. 곡 최고 온도는 03 구역의 표준 값. 농향의 곡 온도는 자료가 엇갈려 비움.'))
     rows = [
-        ('nong', 'GB/T 10781.1-2021', '우량예, 루저우라오자오, 양허, 구징궁주', '카프로산에틸(고도 우급 1.20 g/L 이상)'),
-        ('qing', 'GB/T 10781.2-2022', '펀주, 얼궈터우', '아세트산에틸, 젖산에틸'),
-        ('mi', 'GB/T 10781.3-2025', '구이린싼화', 'β-페닐에틸알코올(우급 20 mg/L 이상)'),
-        ('jiang', 'GB/T 10781.4-2024', '마오타이, 랑주, 시주', '피라진류. 카프로산에틸은 0.30 g/L 이하(초안)'),
-        ('chi', 'GB/T 10781.5-2025', '스완 위빙사오', 'β-페닐에틸알코올(우급 35 mg/L 이상, 초안)'),
-        ('feng', 'GB/T 10781.6-2025', '시펑주', '아세트산에틸 중심, 카프로산에틸 0.20~1.20 g/L'),
-        ('te', 'GB/T 10781.7-2025', '쓰터주', '탄소 수가 홀수인 에스터'),
-        ('jian', 'GB/T 10781.8', '바이윈볜', '농향과 장향을 함께'),
-        ('zhima', 'GB/T 10781.9-2021', '징즈', '3-메틸티오프로판올(1995 업계 기준 0.50 mg/L 이상)'),
-        ('lbg', 'GB/T 10781.10', '헝수이 라오바이간', '젖산에틸(우급 0.45 g/L 이상, 초안)'),
-        ('fuyu', 'GB/T 10781.11', '주구이주', '앞은 농향, 가운데 청향, 끝은 장향(前浓中清后酱)'),
-        ('dong', 'GB/T 10781.12-2026', '둥주', '약초를 넣은 대곡·소곡, 두 술덧을 함께 증류(串蒸)'),
+        ('jiang', '진한 쪽', 'GB/T 10781.4-2024', '마오타이, 랑주, 시주', '피라진류. 카프로산에틸은 0.30 g/L 이하(초안)'),
+        ('jian', '진한 쪽', 'GB/T 10781.8', '바이윈볜', '농향과 장향을 함께'),
+        ('nong', '진한 쪽', 'GB/T 10781.1-2021', '우량예, 루저우라오자오, 양허, 구징궁주', '카프로산에틸(고도 우급 1.20 g/L 이상)'),
+        ('fuyu', '가운데', 'GB/T 10781.11', '주구이주', '앞은 농향, 가운데 청향, 끝은 장향(前浓中清后酱)'),
+        ('te', '가운데', 'GB/T 10781.7-2025', '쓰터주', '농·청·장 세 향을 갖되 어느 것도 앞서지 않음. 탄소 수가 홀수인 에스터'),
+        ('zhima', '가운데', 'GB/T 10781.9-2021', '징즈', '3-메틸티오프로판올(1995 업계 기준 0.50 mg/L 이상)'),
+        ('dong', '가운데', 'GB/T 10781.12-2026', '둥주', '약초를 넣은 대곡·소곡, 두 술덧을 함께 증류(串蒸)'),
+        ('feng', '가운데', 'GB/T 10781.6-2025', '시펑주', '농향과 청향을 함께(浓清兼备). 아세트산에틸 중심, 카프로산에틸 0.20~1.20 g/L'),
+        ('lbg', '가벼운 쪽', 'GB/T 10781.10', '헝수이 라오바이간', '젖산에틸(우급 0.45 g/L 이상, 초안)'),
+        ('mi', '가벼운 쪽', 'GB/T 10781.3-2025', '구이린싼화', '꿀 같은 향(蜜香), 부드러운 술. β-페닐에틸알코올(우급 20 mg/L 이상)'),
+        ('chi', '가벼운 쪽', 'GB/T 10781.5-2025', '스완 위빙사오', '쌀 향과 꽃 향 중심. β-페닐에틸알코올(우급 35 mg/L 이상, 초안)'),
+        ('qing', '가벼운 쪽', 'GB/T 10781.2-2022', '펀주, 얼궈터우', '아세트산에틸, 젖산에틸. 맑고 깔끔한 술'),
     ]
-    o.append(chart('열두 향형과 표준', table(
-        ['향형', '국가 표준', '대표 술', '중심 성분 · 특징'],
-        [[f'<span style="color:{ac(k)}">●</span> {AR[k][0]}{hz(AR[k][1])}', s, r, c] for k, s, r, c in rows], minw=720),
-        '표준 번호 뒤 연도가 없는 셋(겸향·노백건향·복욱향)은 현행판 연도를 출처로 확인하지 못함',
-        '대표 술은 1979·1989 평주회 목록과 텐센트 뉴스 2026-10-04 정리. 동향 표준은 2026년 제33호 공고, 2027년 2월 1일 시행. '
+    o.append(chart('열두 향형: 장향에서 청향까지', table(
+        ['향형', '자리', '국가 표준', '대표 술', '중심 성분 · 특징'],
+        [[f'<span style="color:{ac(k)}">●</span> {AR[k][0]}{hz(AR[k][1])}', g, s, r, c] for k, g, s, r, c in rows], minw=760),
+        '진한 쪽 · 가운데 · 가벼운 쪽의 세 묶음. 묶음 안의 차례는 순위가 아님',
+        '열두 향형 모두에 진하기 순위를 매긴 공식 자료는 없음. 세 묶음은 각 향형이 장향·농향·청향 가운데 어느 쪽에 가까운지(표준과 텐센트 뉴스 2026-10-04 정리)를 바탕으로 한 이 페이지의 배열. '
+        '표준 번호 뒤 연도가 없는 셋(겸향·노백건향·복욱향)은 현행판 연도를 출처로 확인하지 못함. '
+        '대표 술은 1979·1989 평주회 목록과 같은 텐센트 뉴스 정리. 동향 표준은 2026년 제33호 공고, 2027년 2월 1일 시행. '
         '학술 리뷰에 따르면 에스터가 향 성분의 60% 넘게, 그중 아세트산·부티르산·카프로산·젖산의 에틸 에스터 넷이 약 75%.'))
     o.append(chart('평주회와 명주', timeline([
         ('1952', '제1회 · 베이징', '4대 명주: 마오타이, 펀주, 루저우 대곡, 시펑주'),

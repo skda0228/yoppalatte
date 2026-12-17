@@ -505,8 +505,8 @@ CSS = r'''
 .wk-mash i{display:flex;align-items:center;justify-content:center;font-style:normal;min-width:0;border-right:2px solid #fff}
 .wk-mash i:last-child{border-right:0}
 .wk-mash span{font-size:.76rem;font-weight:700;color:#17191B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
-.wk-one{margin:0;padding:22px 26px;border-radius:18px;background:#2A1A0C;color:#fff;font-family:var(--serif);font-weight:900;font-size:clamp(1.1rem,2.3vw,1.5rem);letter-spacing:-.03em;line-height:1.55}
-.wk-one em{font-style:normal;color:#F1CD94}
+.wk-one{margin:0;padding:18px 22px;border-radius:14px;background:var(--ps);border:1px solid var(--pl);border-left:6px solid var(--pc);color:var(--ink);font-family:var(--serif);font-weight:800;font-size:clamp(1rem,1.7vw,1.14rem);letter-spacing:-.02em;line-height:1.65}
+.wk-one em{font-style:normal;color:var(--pc)}
 .wk-map{display:block;width:100%;height:auto}
 .wk-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:.82rem;color:var(--ink-2)}
 .wk-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
