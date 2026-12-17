@@ -1,4 +1,4 @@
-"""요빠라떼 주제 04 — 위스키의 풍미.
+"""욧빠라테 주제 04 — 위스키의 풍미.
 한 잔의 향과 맛이 어디서 오는지를 곡물 → 피트 → 발효 → 증류 → 통 → 기후와 시간 → 병의 순서로 풀고,
 스코틀랜드 산지 지도와 나라별 규칙, 맛을 말하는 말(플레이버 휠)로 정리한다.
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json(Natural Earth, 퍼블릭 도메인).
@@ -785,7 +785,7 @@ TOC = [('map', '한 잔까지', PC), ('grain', '곡물', GRAIN), ('peat', '피�
 
 
 def build(home='../index.html', sul_href='../sul/index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', nihonshu_href=None, baijiu_href=None):
-    search = ('위스키의 풍미. 요빠라떼 주제. 위스키의 향과 맛이 어디서 오는지: 곡물과 맥아, 피트와 페놀 ppm, 발효 시간, 증류기 모양과 구리, 증류 횟수와 컷, '
+    search = ('위스키의 풍미. 욧빠라테 주제. 위스키의 향과 맛이 어디서 오는지: 곡물과 맥아, 피트와 페놀 ppm, 발효 시간, 증류기 모양과 구리, 증류 횟수와 컷, '
               '오크통(미국 화이트 오크, 유럽 오크, 미즈나라), 토스트와 차, 버번 통과 셰리 통, 통 크기, 천사의 몫과 기후, 스코틀랜드 다섯 산지 지도, '
               '스코틀랜드·아일랜드·미국·캐나다·일본·한국의 위스키 규칙, 플레이버 휠, 캐러멜 색소.')
     facts = [('7', '단계', '곡물에서 병까지'), ('158', '곳', '스코틀랜드 증류소(2026.10)'), ('700', 'L', '통의 상한'), ('3', '년', '스카치의 최소 숙성')]
@@ -799,7 +799,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>위스키의 풍미 — 요빠라떼</title>
+<title>위스키의 풍미 — 욧빠라테</title>
 <meta name="claude:search" content="{search}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{search}">
@@ -809,13 +809,13 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <body style="--pc:{PC};--ps:{PS};--pl:{PL};--mark:{MARK};--acc:{PC}">
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/whisky.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
-<a class="sb-home" href="{home}" title="요빠라떼 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
+<a class="sb-home" href="{home}" title="욧빠라테 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
 <div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="{sul_href}">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a><a href="index.html" aria-current="page">위스키의 풍미</a>{f'<a href="{nihonshu_href}">니혼슈·본격소주</a>' if nihonshu_href else ''}{f'<a href="{baijiu_href}">바이주</a>' if baijiu_href else ''}</nav>
-<a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> 요빠라떼</a></div>
+<a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> <span class="yo" style="color:#C2452D">욧</span>빠라테</a></div>
 </div></div>
 <div class="wrap">
 <header class="phero">
-<div><p class="ph-kicker"><a href="{home}">요빠라떼</a> · 주제 04</p><h1><em>위스키</em>의 풍미</h1>
+<div><p class="ph-kicker"><a href="{home}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · 주제 04</p><h1><em>위스키</em>의 풍미</h1>
 <p class="sub">같은 위스키라도 연기, 바닐라, 과일, 셰리의 향이 제각각. 그 향이 <b>곡물, 피트, 발효, 증류, 통, 기후와 시간, 병</b>의 어느 단계에서 오는지를 지도와 도표로 따라가는 페이지.</p></div>
 <dl class="ph-facts">{facts_h}</dl>
 </header>

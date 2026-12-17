@@ -778,7 +778,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">')
 
 STAMP = '2026.12.11'
-HOME = None  # build.py가 '../index.html'로 바꾼다. 왼쪽 위 상표가 이 주소(요빠라떼 첫 화면)로 간다.
+HOME = None  # build.py가 '../index.html'로 바꾼다. 왼쪽 위 상표가 이 주소(욧빠라테 첫 화면)로 간다.
 
 
 def page(*, key, title, search, kicker, h1, sub, facts, toc, body, sources, pager=''):
@@ -792,8 +792,8 @@ def page(*, key, title, search, kicker, h1, sub, facts, toc, body, sources, page
     facts_h = ''.join(f'<div><dt>{a}<small>{b}</small></dt><dd>{c}</dd></div>' for a, b, c in facts)
     toc_h = ''.join(f'<a href="#{i}"><i style="--c:{c}"></i>{t}</a>' for i, t, c in toc)
     src_h = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in sources)
-    if hub and HOME:  # 요빠라떼 아래에 있을 때는 위로 가는 길을 덧붙인다
-        kicker = f'<a href="{HOME}">요빠라떼</a> · {kicker}'
+    if hub and HOME:  # 욧빠라테 아래에 있을 때는 위로 가는 길을 덧붙인다
+        kicker = f'<a href="{HOME}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · {kicker}'
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -808,7 +808,7 @@ def page(*, key, title, search, kicker, h1, sub, facts, toc, body, sources, page
 <body{var}>
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/ 안의 파일에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
-<a class="sb-home" href="{HOME or 'index.html'}"{' title="요빠라떼 첫 화면으로"' if HOME else ''}><i></i>SK YOPPALATTE LAB</a>
+<a class="sb-home" href="{HOME or 'index.html'}"{' title="욧빠라테 첫 화면으로"' if HOME else ''}><i></i>SK YOPPALATTE LAB</a>
 <div class="sb-right"><nav class="sb-nav" aria-label="나라별 페이지">{nav}</nav>{cmp_}</div>
 </div></div>
 <div class="wrap">

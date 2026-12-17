@@ -1,4 +1,4 @@
-"""요빠라떼 주제 01 — 술이란 무엇인가.
+"""욧빠라테 주제 01 — 술이란 무엇인가.
 당 → 발효 → (증류) → 숙성 → 병과 잔의 순서로 술을 풀고, 술의 갈래를 거꾸로 선 나무 한 장으로 그린다.
 그림은 모두 여기서 직접 그린 SVG. sul/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, os
@@ -672,7 +672,7 @@ TOC = [('story', '한 줄로 줄인 술', PC), ('tree', '술의 갈래 나무', 
 
 
 def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html', whisky_href=None, nihonshu_href=None, baijiu_href=None):
-    search = ('술이란 무엇인가. 요빠라떼의 첫 번째 주제. 술은 당을 효모가 알코올로 바꾼 음료. 곡식은 녹말을 당으로 바꾸는 당화, 과일은 즙의 당을 바로 발효. '
+    search = ('술이란 무엇인가. 욧빠라테의 첫 번째 주제. 술은 당을 효모가 알코올로 바꾼 음료. 곡식은 녹말을 당으로 바꾸는 당화, 과일은 즙의 당을 바로 발효. '
               '발효, 증류, 숙성(오크통, 항아리, 구덩이), 병과 잔의 문화까지 다섯 단계. 술의 갈래를 곡식, 과일, 풀 세 줄기와 발효주, 증류주로 나눈 거꾸로 선 나무 그림.')
     facts = [('3', '줄기', '곡식 · 과일 · 풀'), ('2', '갈래', '발효주 · 증류주'), ('5', '단계', '당 · 발효 · 증류 · 숙성 · 한 잔'),
              (str(N_FERM + N_DIST), '가지 술', '나무 한 그루에 단 이름')]
@@ -685,7 +685,7 @@ def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wi
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>술이란 무엇인가 — 요빠라떼</title>
+<title>술이란 무엇인가 — 욧빠라테</title>
 <meta name="claude:search" content="{search}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{search}">
@@ -695,13 +695,13 @@ def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wi
 <body style="--pc:{PC};--ps:{PS};--pl:{PL};--mark:{MARK};--acc:{PC}">
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/sul.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
-<a class="sb-home" href="{home}" title="요빠라떼 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
+<a class="sb-home" href="{home}" title="욧빠라테 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
 <div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="index.html" aria-current="page">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{f'<a href="{whisky_href}">위스키의 풍미</a>' if whisky_href else ''}{f'<a href="{nihonshu_href}">니혼슈·본격소주</a>' if nihonshu_href else ''}{f'<a href="{baijiu_href}">바이주</a>' if baijiu_href else ''}</nav>
-<a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> 요빠라떼</a></div>
+<a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> <span class="yo" style="color:#C2452D">욧</span>빠라테</a></div>
 </div></div>
 <div class="wrap">
 <header class="phero">
-<div><p class="ph-kicker"><a href="{home}">요빠라떼</a> · 주제 01</p><h1><em>술</em>이란 무엇인가<small class="ph-aside">(정말 떨리고 즐겁지아니한가)</small></h1>
+<div><p class="ph-kicker"><a href="{home}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · 주제 01</p><h1><em>술</em>이란 무엇인가<small class="ph-aside">(정말 떨리고 즐겁지아니한가)</small></h1>
 <p class="sub">재료도 나라도 달라 보이지만 뼈대는 하나. <b>당을 효모가 알코올로 바꾸고</b>, 재료가 향을, 숙성이 부드러움을, 병과 잔이 문화를 보탬. 맥주와 와인으로 들어가기 전에 보는 지도.</p></div>
 <dl class="ph-facts">{facts_h}</dl>
 </header>

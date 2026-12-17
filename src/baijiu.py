@@ -1,4 +1,4 @@
-"""요빠라떼 주제 06 — 바이주의 향.
+"""욧빠라테 주제 06 — 바이주의 향.
 한 잔의 향이 어디서 오는지를 곡물 → 곡(曲) → 고체 발효 → 시루(甑) 증류 → 도기 저장 → 블렌딩 → 병의 순서로 풀고,
 열두 향형, 중국 산지 지도, 츠수이강 모식도, 규칙과 시장, 한국과의 연결로 정리한다.
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_baijiu_geo.py가 만든 baijiu_geo.json(Natural Earth, 퍼블릭 도메인).
@@ -885,7 +885,7 @@ def body_html(home, sul_href, whisky_href, nihonshu_href):
     nx = [(sul_href, '01 · 술이란 무엇인가', '증류주의 자리', '당이 알코올이 되는 데서 출발해, 곡식 줄기 아래 증류주로 이어지는 바이주의 자리.', '#5B4A8A'),
           (whisky_href, '04 · 위스키의 풍미', '나무통에서 익히는 곡물 증류주', '같은 곡물 증류주라도 맥아로 당화하고 오크통에서 익히는 술. 이 페이지와 나란히 읽기 좋은 짝.', '#9A5B1E'),
           (nihonshu_href, '05 · 니혼슈와 본격소주', '코지의 술', '곰팡이로 당을 만든다는 점에서 바이주의 곡과 닮은 일본의 코지. 본격소주는 한 번 증류하는 일본의 증류주.', '#2F6E8E')]
-    o.append(sec('12', 'next', '이어지는 이야기', '요빠라떼의 다른 주제와 이어지는 곳.'))
+    o.append(sec('12', 'next', '이어지는 이야기', '<span class="yo" style="color:#C2452D">욧</span>빠라테의 다른 주제와 이어지는 곳.'))
     o.append('<div class="bj-next">' + ''.join(
         f'<a href="{h}" style="--c:{c}"><p class="k">{k}</p><h3>{t}</h3><p>{d}</p></a>' for h, k, t, d, c in nx if h) + '</div>')
     o.append('</section>')
@@ -977,7 +977,7 @@ TOC = [('map', '한눈에', PC), ('grain', '곡물', GRAIN), ('qu', '곡', QU), 
 
 def build(home='../index.html', sul_href='../sul/index.html', beer_href='https://skda0228.github.io/beer/', wine_href='../wine/index.html',
           whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html'):
-    search = ('요빠라떼(SK YOPPALATTE LAB)의 여섯 번째 주제 바이주(白酒). 곡물, 곡(대곡·소곡·부곡), 고체 발효(진흙 구덩이·돌벽 구덩이·땅 항아리), '
+    search = ('욧빠라테(SK YOPPALATTE LAB)의 여섯 번째 주제 바이주(白酒). 곡물, 곡(대곡·소곡·부곡), 고체 발효(진흙 구덩이·돌벽 구덩이·땅 항아리), '
               '시루 증류, 도기 저장과 블렌딩, 열두 향형(장향·농향·청향·미향 등)과 국가 표준, 평주회와 명주, 중국 산지 지도와 츠수이강, '
               '2022년 새 국가 표준, 생산량과 매출, 마오타이 값, 마시는 예절, 한국 수입과 연태고량주, 주세.')
     facts = [('12', '향형', '모두 국가 표준 보유(2026)'), ('7', '번', '장향의 한 해 술 받기'), ('4→60', '%', '술덧에서 원주로'), ('72', '%', '한국 증류주 세율')]
@@ -994,7 +994,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>바이주의 향 — 요빠라떼</title>
+<title>바이주의 향 — 욧빠라테</title>
 <meta name="claude:search" content="{search}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{search}">
@@ -1004,13 +1004,13 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <body style="--pc:{PC};--ps:{PS};--pl:{PL};--mark:{MARK};--acc:{PC}">
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/baijiu.py에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
-<a class="sb-home" href="{home}" title="요빠라떼 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
+<a class="sb-home" href="{home}" title="욧빠라테 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
 <div class="sb-right"><nav class="sb-nav" aria-label="바로가기"><a href="{sul_href}">술이란 무엇인가</a><a href="{beer_href}">맥주저장창고</a><a href="{wine_href}">와인의 세계</a>{nav_wk}{nav_nh}<a href="index.html" aria-current="page">바이주</a></nav>
-<a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> 요빠라떼</a></div>
+<a class="sb-cmp" href="{home}"><span aria-hidden="true">←</span> <span class="yo" style="color:#C2452D">욧</span>빠라테</a></div>
 </div></div>
 <div class="wrap">
 <header class="phero">
-<div><p class="ph-kicker"><a href="{home}">요빠라떼</a> · 주제 06</p><h1><em>바이주</em>의 향</h1>
+<div><p class="ph-kicker"><a href="{home}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · 주제 06</p><h1><em>바이주</em>의 향</h1>
 <p class="sub">중국의 곡물 증류주 바이주(白酒). 곡으로 띄운 곡물을 <b>젖은 덩어리 그대로</b> 땅속에서 발효하고 시루에서 증류해 도기 항아리에서 익히는 술. 그 향이 열두 갈래로 나뉘는 까닭을 단계와 지도, 표준으로 정리.</p></div>
 <dl class="ph-facts">{facts_h}</dl>
 </header>

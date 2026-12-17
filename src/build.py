@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""요빠라떼 사이트를 만든다.   python3 src/build.py [맥주 주소]
+"""욧빠라테 사이트를 만든다.   python3 src/build.py [맥주 주소]
 
-  index.html        요빠라떼 첫 화면 (landing.py)
+  index.html        욧빠라테 첫 화면 (landing.py)
   sul/index.html    술이란 무엇인가 (sul.py). 첫 화면의 첫 카드에서 연결
   wine/*.html       와인의 세계 8쪽 (hub.py와 나라별 모듈)
   whisky/index.html 위스키의 풍미 (whisky.py). 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json
@@ -38,7 +38,7 @@ if __name__ == '__main__':
     put('whisky/index.html', lib.fit_svgs(whisky.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html')))
     put('nihonshu/index.html', lib.fit_svgs(nihonshu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', baijiu_href='../baijiu/index.html')))
     put('baijiu/index.html', lib.fit_svgs(baijiu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html')))
-    lib.HOME = '../index.html'            # 와인 쪽 왼쪽 위 상표가 요빠라떼로 돌아간다
+    lib.HOME = '../index.html'            # 와인 쪽 왼쪽 위 상표가 욧빠라테로 돌아간다
     for fn, mod in PAGES:
         put('wine/' + fn, importlib.import_module(mod).build())
     open(os.path.join(ROOT, '.nojekyll'), 'w').close()

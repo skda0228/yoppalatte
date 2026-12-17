@@ -1,4 +1,4 @@
-"""요빠라떼 — 첫 화면. 첫 카드 「술이란 무엇인가」 아래에 맥주저장창고, 와인의 세계, 위스키의 풍미, 니혼슈와 본격소주로 들어가는 문.
+"""욧빠라테 — 첫 화면. 첫 카드 「술이란 무엇인가」 아래에 맥주저장창고, 와인의 세계, 위스키의 풍미, 니혼슈와 본격소주로 들어가는 문.
 그림은 모두 여기서 직접 그린 SVG다. 맥주잔 14개의 모양은 맥주 사이트 첫 화면의 잔 그림을 그대로 옮겨 둔 beer_glasses.json에서 읽는다."""
 import json, os
 from lib import FONTS, GEO, INK, COUNTRIES, CINFO, glass, RED, WHITE, ROSE, SPARK, FORT, SWEET
@@ -134,6 +134,7 @@ a{color:inherit}
 .yhero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 48px;align-items:end;padding:34px 0 30px}
 .y-kicker{font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--ink-3);margin:18px 0 10px}
 .yhero h1{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,9.5vw,6.6rem);letter-spacing:-.045em;line-height:1.08;white-space:nowrap}
+.yhero h1 em.yo{color:#C2452D}
 .yhero h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--m) 64%,var(--m) 92%,transparent 92%)}
 .y-ja{margin:10px 0 0;font-size:.86rem;line-height:1.6;color:var(--ink-3)}
 .y-ja b{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--ink-2);margin-right:6px}
@@ -196,6 +197,39 @@ a{color:inherit}
   .d-facts dt{font-size:1.45rem}
   .d-facts dd{font-size:.78rem}
 }
+/* 술별 카드(02~06): 작게, 한 줄에 4개. 01 대문 카드는 그대로 */
+.doors{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.doors .door{border-radius:14px}
+.doors .door .art{padding:8px 6px 2px}
+.doors .door-b{padding:14px 15px 16px}
+.doors .d-no{font-size:.66rem;letter-spacing:.14em}
+.doors .door h2{font-size:1.32rem;margin-top:4px}
+.doors .d-desc{margin-top:8px;font-size:.8rem;line-height:1.6}
+.doors .d-facts{margin-top:12px;border-radius:9px}
+.doors .d-facts div{padding:7px 7px 8px}
+.doors .d-facts dt{font-size:1.18rem}
+.doors .d-facts dt small{font-size:.66rem;margin-left:2px}
+.doors .d-facts dd{margin-top:4px;font-size:.66rem;line-height:1.35}
+.doors .d-key{margin-top:10px;min-height:0;font-size:.7rem;line-height:1.7}
+.doors .d-key b{margin-right:6px}
+.doors .d-key span{margin-right:8px}
+.doors .d-key i{width:8px;height:8px;margin-right:4px}
+.doors .d-go{margin-top:12px}
+.doors .d-go span{padding:6px 13px;font-size:.78rem}
+@media (max-width:1080px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:520px){
+  .doors .door-b{padding:11px 11px 13px}
+  .doors .door h2{font-size:1.12rem}
+  .doors .d-desc{font-size:.74rem}
+  .doors .d-facts{grid-template-columns:minmax(0,1fr)}
+  .doors .d-facts div{border-left:0;border-top:1px solid var(--dl);display:flex;align-items:baseline;gap:6px;padding:5px 8px}
+  .doors .d-facts div:first-child{border-top:0}
+  .doors .d-facts dt{font-size:1rem}
+  .doors .d-facts dd{margin:0}
+  .doors .d-key{display:none}
+  .doors .d-go span{padding:5px 10px;font-size:.72rem}
+}
 '''
 
 
@@ -205,9 +239,9 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
     key_wine = ''.join(f'<span><i style="--c:{CINFO[k]["c"]}"></i>{CINFO[k]["ko"]}</span>' for k, *_r in COUNTRIES)
     key_sul = ''.join(f'<span><i style="--c:{b["color"]}"></i>{b["name"]}</span>' for b in sul.BOUGHS)
     if sul_href:
-        search = ('요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 첫 번째 주제 술이란 무엇인가, 그 아래 맥주저장창고와 와인의 세계로 들어가는 문이 배치. '
+        search = ('욧빠라테(SK YOPPALATTE LAB)의 첫 화면. 첫 번째 주제 술이란 무엇인가, 그 아래 맥주저장창고와 와인의 세계로 들어가는 문이 배치. '
                   '거꾸로 선 나무와 선반 위의 잔, 나무통, 병 그림으로 각 페이지가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.')
-        title = '요빠라떼 — 술이란 무엇인가, 맥주저장창고, 와인의 세계'
+        title = '욧빠라테 — 술이란 무엇인가, 맥주저장창고, 와인의 세계'
         sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주와 와인으로 연결.'
         nav_sul = f'<a href="{sul_href}">술이란 무엇인가</a>'
         n_beer, n_wine = '02', '03'
@@ -225,9 +259,9 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 </a>
 '''
     else:
-        search = ('요빠라떼(SK YOPPALATTE LAB)의 첫 화면. 맥주저장창고와 와인의 세계, 두 곳으로 들어가는 문이 나란히 배치. '
+        search = ('욧빠라테(SK YOPPALATTE LAB)의 첫 화면. 맥주저장창고와 와인의 세계, 두 곳으로 들어가는 문이 나란히 배치. '
                   '선반 위의 잔과 나무통, 병 그림으로 각 사이트가 무엇을 담고 있는지 소개. 술 지식 사이트의 대문, 시작 페이지.')
-        title = '요빠라떼 — 맥주저장창고와 와인의 세계'
+        title = '욧빠라테 — 맥주저장창고와 와인의 세계'
         sub = '맥주와 와인을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 아래 두 문 가운데 하나로 입장.'
         nav_sul = door_sul = ''
         whisky_href = None
@@ -238,7 +272,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
     nav_whisky = door_whisky = ''
     if whisky_href:
         key_wk = ''.join(f'<span><i style="--c:{c}"></i>{n}</span>' for sid, no, n, c, *_r in whisky.STAGES)
-        title = '요빠라떼 — 술이란 무엇인가, 맥주저장창고, 와인의 세계, 위스키의 풍미'
+        title = '욧빠라테 — 술이란 무엇인가, 맥주저장창고, 와인의 세계, 위스키의 풍미'
         search = search.replace('맥주저장창고와 와인의 세계로 들어가는 문이 배치.', '맥주저장창고, 와인의 세계, 위스키의 풍미로 들어가는 문이 배치.')
         sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키로 연결.'
         foot = '나무·잔·나무통·병·증류기 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
@@ -257,8 +291,8 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 '''
     nav_nh = door_nh = ''
     if whisky_href and nihonshu_href:
-        title = '요빠라떼 — 술이란 무엇인가, 맥주저장창고, 와인의 세계, 위스키의 풍미, 니혼슈와 본격소주'
-        search = search.replace('위스키의 풍미로 들어가는 문이 배치.', '위스키의 풍미, 니혼슈와 본격소주로 들어가는 문이 배치. 요빠라떼는 일본어 酔っ払って(술에 취해서)에서 온 이름.')
+        title = '욧빠라테 — 술이란 무엇인가, 맥주저장창고, 와인의 세계, 위스키의 풍미, 니혼슈와 본격소주'
+        search = search.replace('위스키의 풍미로 들어가는 문이 배치.', '위스키의 풍미, 니혼슈와 본격소주로 들어가는 문이 배치. 욧빠라테는 일본어 酔っ払って(술에 취해서)에서 온 이름.')
         sub = '술을 <b>잔과 지도, 도표</b>로 정리해 둔 곳. 첫 주제 「술이란 무엇인가」에서 출발해 맥주, 와인, 위스키, 니혼슈와 본격소주로 연결.'
         foot = '나무·잔·나무통·병·증류기·도쿠리 그림은 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.'
         nav_nh = f'<a href="{nihonshu_href}">니혼슈·본격소주</a>'
@@ -314,7 +348,7 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 </div></div>
 <div class="wrap">
 <header class="yhero">
-<div><p class="y-kicker">SK YOPPALATTE LAB · 주류학개론</p><h1><em style="--m:#F3C552">요빠</em><em style="--m:#E8AEBB">라떼</em></h1>
+<div><p class="y-kicker">SK YOPPALATTE LAB · 주류학개론</p><h1><em class="yo" style="--m:#F3C552">욧</em><em style="--m:#E8AEBB">빠라테</em></h1>
 <p class="y-ja"><b lang="ja">酔っ払って</b><span lang="ja">よっぱらって</span>일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</p></div>
 <p class="sub">{sub}</p>
 </header>
