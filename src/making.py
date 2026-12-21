@@ -369,11 +369,11 @@ def section():
                    '<a href="italy.html#sparkling">이탈리아</a> 페이지 참고.', id='making-sparkling'))
     b.append('<div class="g2">'
              + chart('③ 도수: 증류주를 언제 넣는가', fortified_chart(), '주정강화 와인 · 개념도',
-                     '효모는 도수가 높으면 살지 못함. <b>포트</b>는 발효 이틀이나 사흘째에 77% 포도 증류주를 부어 효모를 멈춤. 아직 발효되지 않은 당이 그대로 남음. '
+                     '효모는 도수가 높으면 살지 못함. <b>포트</b>는 당의 절반쯤이 발효됐을 때 77% 포도 증류주를 부어 효모를 멈춤. 아직 발효되지 않은 당이 그대로 남음. '
                      '<b>셰리</b>는 당이 다 발효된 드라이 와인에 첨가. 종류와 숙성은 <a href="others.html#portugal">포르투갈</a>, '
                      '<a href="spain.html#sherry">스페인</a> 페이지 참고.', id='making-fortified')
              + chart('④ 단맛: 당을 어떻게 모으는가', sweet_steps(), '스위트 와인 · 네 가지 길',
                      '어느 길이든 즙의 당이 진해짐. 당이 아주 진하면 효모가 다 발효하지 못하고 멈춤. 그래서 당이 남음. '
-                     '증류주로 발효를 멈춰 당을 남기는 포트는 ③의 길.', id='making-sweet')
+                     '증류주로 발효를 멈춰 당을 남기는 포트는 ③의 길. 귀부균의 길로 만드는 샤토 디켐의 여섯 단계는 <a href="france.html#yquem">프랑스</a> 페이지에 정리.', id='making-sweet')
              + '</div></section>')
     return ''.join(b)

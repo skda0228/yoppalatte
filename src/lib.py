@@ -438,6 +438,61 @@ def blend(rows, note='', sub='여러 원액을 섞어 맛을 맞추는 법, 물 
     return chart('섞어서 맞추기와 더할 수 있는 것', table(['', '법과 공식 문서가 정한 것'], [[r[0], cell(r[1], r[2])] for r in rows], minw=340), sub, note)
 
 
+
+# ── 병 속: 대표 와인의 포도와 만드는 법 ───────────────────
+GRAPE = {  # 품종 색. 막대에서는 연하게 칠함
+    '카베르네 소비뇽': '#7B1E3A', '메를로': '#B0566D', '카베르네 프랑': '#D08FA0', '프티 베르도': '#5B3A6E', '말벡': '#6A2C70',
+    '카르메네르': '#8A2F4E', '피노 누아': '#B23A48', '뫼니에': '#C97F8B', '시라': '#4E2A4F', '시라즈': '#4E2A4F', '그르나슈': '#C4553F',
+    '가르나차': '#C4553F', '무르베드르': '#7A3B2E', '쿠누아즈': '#A8623F', '생소': '#D98B6A', '카리냥': '#93452F', '가메': '#C2416B',
+    '산지오베제': '#B5452F', '네비올로': '#9C3D54', '바르베라': '#8C2B45', '코르비나': '#A63A50', '론디넬라': '#C7707F', '몰리나라': '#E0A6AF',
+    '알리아니코': '#6B2338', '네렐로 마스칼레제': '#B24A5A', '네렐로 카푸초': '#D48A95', '템프라니요': '#8E2F3C', '틴토 피노': '#8E2F3C',
+    '그라시아노': '#5E2B4A', '마수엘로': '#B76A5A', '진판델': '#8B3A62', '프티트 시라': '#3F2440', '피노타주': '#7E2D40',
+    '투리가 나시오날': '#5A2040', '투리가 프란카': '#8A4563', '틴타 로리스': '#A8616F', '틴토 캉': '#C58C92', '바가': '#B2506A',
+    '샤르도네': '#D8BC62', '소비뇽 블랑': '#B9C75A', '세미용': '#E2A93F', '뮈스카델': '#EAD9A0', '리슬링': '#A9C27A', '슈냉 블랑': '#E3C766',
+    '비오니에': '#EDB86E', '가르가네가': '#D9C46A', '트레비아노 디 소아베': '#EADFA8', '글레라': '#CBD27C', '피노 비앙코': '#E8DDB0',
+    '모스카토 비앙코': '#F0C766', '지비보': '#E9B04F', '알바리뇨': '#C6CF72', '베르데호': '#B4C86A', '팔로미노 피노': '#D9B25A',
+    '페드로 히메네스': '#8A5A2B', '마카베오': '#D7CC7A', '사렐로': '#C3C96E', '파레야다': '#E6DDA4', '토론테스': '#E5CB6B', '고슈': '#E7B9B4',
+    '뮈스카 드 프롱티냥': '#E6B04C',
+}
+
+
+def gshare(grapes, h=22):
+    """품종 비율 막대. grapes: (품종, 값[, 색[, 범례에 적을 글]]). 색을 안 주면 GRAPE에서 찾고, 없으면 회색."""
+    items = [(g[0], g[1], (g[2] if len(g) > 2 and g[2] else GRAPE.get(g[0], '#B9BEC4')), (g[3] if len(g) > 3 else None)) for g in grapes]
+    tot = sum(i[1] for i in items)
+    def lab(v, t):
+        return t if t else (num(v) if abs(v - round(v)) < 1e-9 else num(v, 1))
+    bar = ''.join(f'<i style="width:{v / tot * 100:.2f}%;background:{tint(c, .45)};color:#17191B">{lab(v, t) if v / tot > .1 else ""}</i>' for _n, v, c, t in items)
+    leg = ''.join(f'<span><b style="background:{tint(c, .45)};box-shadow:inset 0 0 0 1.5px {c}"></b>{n} {lab(v, t)}</span>' for n, v, c, t in items)
+    return f'<div class="share" style="height:{h}px">{bar}</div><div class="share-l">{leg}</div>'
+
+
+def grows(rows, lw='10.5em'):
+    """품종 막대를 줄지어 견주는 도표. rows: (이름, 덧말, [(품종, 값), ...])"""
+    return ''.join(f'<div class="sh-row gr" style="--lw:{lw}"><b>{n}{f"<small>{s}</small>" if s else ""}</b><div>{gshare(g)}</div></div>'
+                   for n, s, g in rows)
+
+
+def bottles(items, cols=3):
+    """대표 와인의 「병 속」 카드: 무슨 포도로 어떻게 만드는지.
+    items: dict(name, en, place, kind=종류 색, grapes=[(품종, 값), ...], basis='비율의 기준', facts=[(갈래, 글), ...])"""
+    o = [f'<div class="wis c{cols}">']
+    for it in items:
+        c = it.get('kind', RED)
+        g = it.get('grapes')
+        o.append(f'<article class="wi" style="--fc:{c};--fs:{SOFT.get(c, "#F3F1EA")}"><div class="wi-h"><h4>{it["name"]}</h4>'
+                 + (f'<i lang="und">{it["en"]}</i>' if it.get('en') else '')
+                 + (f'<span>{it["place"]}</span>' if it.get('place') else '') + '</div>'
+                 + (f'<div class="wi-g">{gshare(g, 20)}{f"""<p class="wi-b">{it["basis"]}</p>""" if it.get("basis") else ""}</div>' if g else '')
+                 + '<dl class="wi-f">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in it.get('facts', [])) + '</dl></article>')
+    o.append('</div>')
+    return ''.join(o)
+
+
+def subh(title, small=''):
+    return f'<h3 class="sub-h">{title}{f"<small>{small}</small>" if small else ""}</h3>'
+
+
 def legend(items):
     return '<div class="legend">' + ''.join(f'<span><i style="background:{c}"></i>{t}</span>' for t, c in items) + '</div>'
 
@@ -734,11 +789,32 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
 .kjc.kor .hb li{gap:8px;font-size:.84rem}
 .kjc.kor .hb-v{min-width:2.8em}
 .cmp.heat td.h{border-left:1px solid #fff;font-size:.86rem}
+.wis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wis.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wis.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wis>*{min-width:0}
+.wi{background:#fff;border:1px solid var(--rule);border-left:6px solid var(--fc);border-radius:14px;padding:14px 16px 14px}
+.wi-g{margin-top:11px}
+.wi-h h4{margin:0;font-family:var(--serif);font-weight:900;font-size:1.14rem;letter-spacing:-.02em;line-height:1.25;color:var(--fc)}
+.wi-h i{display:block;font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ink-3);margin-top:1px;overflow-wrap:anywhere}
+.wi-h span{display:block;font-size:.82rem;font-weight:700;color:var(--ink-2);margin-top:3px}
+.wi-g .share{margin:0 0 6px}
+.wi-b{margin:5px 0 0;font-size:.74rem;color:var(--ink-3)}
+.wi-f{margin:11px 0 0;display:grid;gap:5px}
+.wi-f div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:9px;font-size:.86rem;line-height:1.5}
+.wi-f dt{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.04em;color:var(--fc);padding-top:3px}
+.wi-f dd{margin:0;color:var(--ink-2)}
+.wi-f dd b{color:var(--ink)}
+.sec>*+.wis,.chart+.wis,.wis+.chart,.wis+.g2,.wis+.g3,.g3+.wis,.g2+.wis,.sub-h+.wis,.wis+.tbl-wrap,.tbl-wrap+.wis,.mk+.g3,.mk+.tbl-wrap,.g3+.mk,.chart+.mk{margin-top:16px}
+.sh-row.gr>b{padding-top:1px;line-height:1.3}
+.sh-row>b small{display:block;font-size:.74rem;font-weight:400;color:var(--ink-3)}
+.sh-row.gr+.sh-row.gr{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule)}
+.mk.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:1000px){
   header.phero{grid-template-columns:minmax(0,1fr)}
   .fcards,.fcards.c4,.g3,.g4,.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .mk{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .kj,.vgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .kj,.vgrid,.wis,.wis.c4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pager.all{grid-template-columns:repeat(4,minmax(0,1fr))}
   .mapgrid,.mapgrid.even{grid-template-columns:minmax(0,1fr)}
   .cs-row{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:10px}
@@ -750,7 +826,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
   .sb-cmp{padding:7px 13px;font-size:.84rem}
   .sb-home{font-size:.76rem;letter-spacing:.12em}
   .sb-home i{margin-right:7px}
-  .fcards,.fcards.c2,.fcards.c4,.g2,.g3,.g4,.kj,.pager{grid-template-columns:minmax(0,1fr)}
+  .fcards,.fcards.c2,.fcards.c4,.g2,.g3,.g4,.kj,.pager,.wis,.wis.c2,.wis.c4{grid-template-columns:minmax(0,1fr)}
+  .sh-row.gr{grid-template-columns:minmax(0,1fr);gap:4px}
   .grp-cols{columns:1}
   .bshape{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pager.all{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -771,7 +848,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
   .chart>svg{min-width:540px}
   .chart>svg.scroll{min-width:680px}
   .chart>svg.xscroll{min-width:800px}
-  .mk,.mk.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .mk,.mk.c2,.mk.c3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .chart:has(>svg)::after{content:'옆으로 밀어서 보기 →';display:block;position:sticky;left:0;margin-top:6px;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--ink-3)}
   .hb li{grid-template-columns:var(--lw,6em) minmax(0,1fr) auto}
   .ag li{grid-template-columns:minmax(0,1fr) 4.6em 4.6em;gap:4px 8px}

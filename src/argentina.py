@@ -107,6 +107,79 @@ def rain_shadow():
     return ''.join(o)
 
 
+
+def inside():
+    """대표 와인의 병 속: 무슨 포도로 어떻게."""
+    CS, CF, PV, MB = '카베르네 소비뇽', '카베르네 프랑', '프티 베르도', '말벡'
+    o = [sec('06', 'inside', '대표 와인의 병 속: 무슨 포도로, 어떻게',
+             '산지마다 짚은 이름난 와인 아홉 병을 골라, 무슨 포도를 얼마나 쓰고 어디서 얼마나 익히는지 생산자 자료로 정리. '
+             '막대는 품종 비율, 그 아래는 밭과 양조와 숙성. 블렌드 비율은 빈티지마다 달라 기준 연도를 함께 표기.')]
+    o.append(subh('블렌드', '카베르네와 말벡을 섞는 간판 레드'))
+    o.append(bottles([
+        dict(name='니콜라스 카테나 사파타', en='Nicolás Catena Zapata', place='멘도사 · 우코 밸리',
+             grapes=[(CS, 46), (MB, 43), (CF, 11)], basis='2022년산. 1997년 첫 빈티지는 카베르네 소비뇽 95, 말벡 5',
+             facts=[('밭', '지금은 우코 밸리의 두 밭: 괄타야리의 아드리아나(1,450 m)와 파라헤 알타미라의 니카시아(1,095 m). 첫 빈티지는 루한 데 쿠요와 마이푸의 밭'),
+                    ('양조', '손 수확. 작은 오크통과 콘크리트, 스테인리스 탱크에서 26~28℃로 약 15일 발효. 껍질과 18~22일'),
+                    ('숙성', '프랑스 오크통 18개월. 도수 13.9%')]),
+        dict(name='슈발 데 안데스', en='Cheval des Andes', place='멘도사 · 루한 데 쿠요와 우코 밸리',
+             grapes=[(CS, 49), (MB, 48), (PV, 3)], basis='2021년산 블렌드. 프티 베르도는 해에 따라 추가',
+             facts=[('밭', '라스 콤푸에르타스(해발 1,070 m): 1929년에 심은, 접붙이지 않은 말벡. 그리고 파라헤 알타미라의 14 ha'),
+                    ('양조', '구획 하나에 탱크 하나. 30~80 hl 탱크에서 구획별로 따로 양조'),
+                    ('숙성', '225 L 통 40%, 400 L 통 40%, 2,500 L 큰 통 20%(2021년산). 기간은 생산자 누리집 16~18개월, 양조 책임자 인터뷰로는 요즘 12~13개월'),
+                    ('연혁', '1999년 샤토 슈발 블랑과 테라사스 데 로스 안데스의 합작')]),
+        dict(name='그란 에네미고 괄타야리', en='Gran Enemigo Gualtallary', place='멘도사 · 우코 밸리 투풍가토',
+             grapes=[(CF, 85), (MB, 15)], basis='2022년산 블렌드',
+             facts=[('밭', '괄타야리 해발 1,470 m. 석회질 자갈 토양'),
+                    ('양조', '송이째 40%. 콘크리트에서 발효, 4일 저온 침용 뒤 거의 젓지 않고 40일 우림'),
+                    ('숙성', '콘크리트에서 15개월. 2022년산 자료에 오크통 표기는 없음. 도수 13.5%')]),
+    ], cols=3))
+    o.append(subh('말벡 한 품종', '밭의 높이와 숙성 용기가 다른 네 병'))
+    o.append(bottles([
+        dict(name='말벡 아르헨티노', en='Catena Zapata Malbec Argentino', place='멘도사 · 우코 밸리와 마이푸',
+             grapes=[(MB, 100)], basis='2023년산 자료',
+             facts=[('밭', '라 콘술타의 니카시아(1,095 m, 1996년 식재)와 룬룬타의 앙헬리카(920 m, 1930년 무렵 식재)'),
+                    ('양조', '송이째 10~30%로 2~10일 저온 침용, 17~28일 발효(2022년산)'),
+                    ('숙성', '2,000 L 큰 오크통과 3,000 L 콘크리트 탱크에서 15~18개월(2023년산)')]),
+        dict(name='핀카 피에드라 인피니타', en='Zuccardi Finca Piedra Infinita', place='멘도사 · 우코 밸리 파라헤 알타미라',
+             grapes=[(MB, 100)], basis='2021년산 자료',
+             facts=[('밭', '해발 1,100 m. 석회질에 덮인 자갈과 큰 화강암 위의 흙'),
+                    ('수확', '송이를 골라 손 수확. 토양 열두 유형에 따라 나눠서 수확'),
+                    ('양조', '콘크리트 탱크, 토착 효모'),
+                    ('숙성', '전량 콘크리트 용기. 2015년산은 30%를 500 L 오크통에서 숙성')]),
+        dict(name='핀카 알타미라', en='Achaval Ferrer Finca Altamira', place='멘도사 · 우코 밸리 알타미라',
+             grapes=[(MB, 100)], basis='2016년산 자료(읽을 수 있던 가장 최근 것)',
+             facts=[('밭', '1950년 식재, 해발 1,100 m. 수확량 헥타르당 2,500 kg'),
+                    ('양조', '콘크리트 탱크에서 29~32℃의 높은 온도로 발효'),
+                    ('숙성', '새 프랑스 오크통에서 15개월. 젖산 발효도 통에서 저절로. 도수 14.5%')]),
+        dict(name='콜로메 알투라 막시마', en='Bodega Colomé Altura Máxima', place='살타 · 칼차키 계곡 위쪽',
+             grapes=[(MB, 100)], basis='2019년산 자료',
+             facts=[('밭', '해발 3,111 m. 석회질과 화강암 토양, 2007~2010년 식재'),
+                    ('숙성', '서너 번 쓴 프랑스 오크통에서 24개월'),
+                    ('양', '2019년산은 수확 15톤, 34통. 도수 15%')]),
+    ], cols=4))
+    o.append(subh('구획 와인과 화이트', '괄타야리의 구획들, 오크통에서 발효한 토론테스'))
+    o.append(bottles([
+        dict(name='아드리아나 빈야드', en='Catena Zapata Adrianna Vineyard', place='멘도사 · 우코 밸리 괄타야리 알토',
+             facts=[('포도', '구획 와인마다 한 품종. 문두스 바실루스 테라에와 리버는 말벡 100%, 화이트 본스와 화이트 스톤스는 샤르도네 100%'),
+                    ('밭', '해발 1,366~1,450 m의 1.4~2.6 ha 구획들. 1992년 식재 시작, 지금은 200개 넘는 구획으로 구분'),
+                    ('레드', '송이째 60~80%. 10년 넘게 쓴 2,200 L 큰 오크통 등에서 15~21개월(2022년산)'),
+                    ('화이트', '500 L 통에서 야생 효모로 45~95일 발효. 두 번에서 네 번 쓴 프랑스 오크통에서 12~16개월(2023년산)')]),
+        dict(name='수사나 발보 배럴 퍼멘티드 토론테스', en='Susana Balbo Signature Barrel Fermented Torrontés', place='멘도사 · 우코 밸리 파라헤 알타미라', kind=WHITE,
+             grapes=[('토론테스', 100)], basis='2022년산 자료',
+             facts=[('밭', '평균 해발 1,150 m. 토론테스의 본고장 살타가 아니라 멘도사산'),
+                    ('양조', '손 수확. 6℃로 식혀 드라이아이스와 함께 압착기에서 2시간 침용, 새 프랑스 오크통에서 발효'),
+                    ('숙성', '새 프랑스 오크통에서 6개월, 주마다 앙금 저어 주기. 도수 13%')]),
+    ], cols=2))
+    o.append(chart('대표 와인의 밭 고도', hbar([('알투라 막시마', 3111, NO), ('그란 에네미고', 1470, CU), ('아드리아나', 1450, CU), ('발보 토론테스', 1150, CU),
+                                      ('피에드라 인피니타', 1100, CU), ('핀카 알타미라', 1100, CU), ('니카시아', 1095, CU),
+                                      ('라스 콤푸에르타스', 1070, CU), ('앙헬리카', 920, CU)], unit=' m', lw='9em', fmt=lambda v: f'{v:,}'),
+                '해발 m · 생산자 자료',
+                '니카시아와 앙헬리카는 말벡 아르헨티노의 두 밭, 라스 콤푸에르타스는 슈발 데 안데스의 오래된 말벡 밭. '
+                '아홉 병 가운데 피에드라 인피니타와 그란 에네미고는 콘크리트만, 알투라 막시마와 아드리아나는 쓰던 통이나 큰 통을 사용. 새 오크통만 쓰는 쪽은 핀카 알타미라와 발보 토론테스. '
+                '고도가 맛에 미치는 영향은 위 <a href="#altitude">고도</a>에 정리.'))
+    o.append('</section>')
+    return ''.join(o)
+
 def build():
     b = []
     tile = lambda d, n, t: f'<div class="tile"><b>{d}</b><strong>{n}</strong><p>{t}</p></div>'
@@ -183,7 +256,7 @@ def build():
         dict(no='4 · CUYO', name='루한 데 쿠요', color=CU, soft=CU_S, line='아르헨티나의 첫 DOC',
              spec=[('품종', '말벡'), ('고도', '950~1,050 m')],
              desc='멘도사 시 바로 남쪽. 수령이 높은 말벡 밭이 많아 말벡의 본고장으로 꼽힘. 이웃 마이푸와 함께 멘도사강 유역을 구성.',
-             wines=[('니콜라스 카테나 사파타', 'Nicolás Catena Zapata', '카테나 사파타의 레드 · 첫 빈티지 1997은 카베르네 소비뇽 95%, 말벡 5%. 카베르네는 950 m의 라 피라미데 밭'),
+             wines=[('니콜라스 카테나 사파타', 'Nicolás Catena Zapata', '카테나 사파타의 레드 · 첫 빈티지 1997은 카베르네 소비뇽 95%, 말벡 5%. 카베르네는 950 m의 라 피라미데 밭. 2021·2022년산은 우코 밸리의 두 밭에서 수확'),
                     ('비냐 코보스', 'Viña Cobos', '폴 홉스가 1998년 설립 · 말벡 중심, 브라마레(Bramare) 제품군')]),
         dict(no='5 · CUYO', name='우코 밸리', color=CU, soft=CU_S, line='멘도사에서 가장 높은 산지',
              spec=[('품종', '말벡, 카베르네 프랑, 샤르도네'), ('고도', '950~1,700 m')],
@@ -202,7 +275,9 @@ def build():
     b.append('</section>')
 
     # 06 라벨
-    b.append(sec('06', 'labels', '라벨 읽기', '품종 이름을 가장 크게 표기. 숙성 용어에는 스페인처럼 법이 정한 최소 기간이 있음.'))
+    b.append(inside())
+
+    b.append(sec('07', 'labels', '라벨 읽기', '품종 이름을 가장 크게 표기. 숙성 용어에는 스페인처럼 법이 정한 최소 기간이 있음.'))
     ag = stackrows([('Reserva · 레드', [(12, RED)], '12개월'), ('Reserva · 화이트·로제', [(6, WHITE)], '6개월'),
                     ('Gran Reserva · 레드', [(24, RED)], '24개월'), ('Gran Reserva · 화이트·로제', [(12, WHITE)], '12개월')], 24, lw='13em')
     b.append('<div class="g2">'
@@ -218,13 +293,13 @@ def build():
 
     return page(
         key='argentina', title='아르헨티나 와인 — 와인의 세계',
-        search='아르헨티나 와인 산지 지도, 멘도사·살타·파타고니아의 포도밭 고도, 안데스 비그늘과 눈 녹은 물, 말벡·토론테스·보나르다, Reserva 숙성 규정과 DOC·IG를 그림으로 정리.',
+        search='아르헨티나 와인 산지 지도, 멘도사·살타·파타고니아의 포도밭 고도, 안데스 비그늘과 눈 녹은 물, 말벡·토론테스·보나르다, 니콜라스 카테나 사파타·슈발 데 안데스·피에드라 인피니타 등 대표 와인의 품종 비율과 숙성 용기, Reserva 숙성 규정과 DOC·IG를 그림으로 정리.',
         kicker=kicker('argentina'), h1='안데스 고지대의 말벡<br><em>아르헨티나</em>',
         sub='안데스 동쪽 기슭의 사막에 자리한 포도밭. 비는 거의 오지 않고 해는 강함. '
             '<b>얼마나 높은 곳에서 키웠는가</b>가 와인의 성격을 좌우.',
         facts=[('1,080', '만 hl', '2025년 생산량. 남미 최대.'), ('20.0', '만 ha', '포도밭(2024년 말). <b>멘도사주에 71%</b>.'),
                ('23.5', '%', '말벡이 차지하는 포도밭.'), ('3,111', 'm', '살타 칼차키 계곡의 포도밭이 올라가는 해발 고도.')],
-        toc=[('map', '산지 지도', C), ('altitude', '고도', NO), ('desert', '비그늘과 물', PA), ('grapes', '품종', RED), ('regions', '주요 산지', CU), ('labels', '라벨', INK3)],
+        toc=[('map', '산지 지도', C), ('altitude', '고도', NO), ('desert', '비그늘과 물', PA), ('grapes', '품종', RED), ('regions', '주요 산지', CU), ('inside', '대표 와인의 병 속', '#93344D'), ('labels', '라벨', INK3)],
         body=''.join(b),
         sources=[
             ('OIV, State of the World Wine Sector in 2025: 생산·소비·수출', 'https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf'),
@@ -242,5 +317,23 @@ def build():
             ('Decanter: 니콜라스 카테나 사파타 1997(첫 빈티지, 품종 비율, 라 피라미데 밭)', 'https://www.decanter.com/learn/wine-legend-nicolas-catena-zapata-1997-400204'),
             ("The World's Best Vineyards(the50.com), Zuccardi Valle de Uco: 2019·2020·2021년 1위, 피에드라 인피니타", 'https://www.the50.com/vineyards/best-in-the-world/awards/hall-of-fame/Zuccardi-Valle-de-Uco'),
             ("The World's Best Vineyards(the50.com), Bodegas Salentein: 우코 밸리, 밭 고도", 'https://www.the50.com/vineyards/best-in-the-world/the-list/11-20/bodegas-salentein.html'),
+            ('Catena Zapata: 니콜라스 카테나 사파타 2022(46·43·11, 두 밭, 18개월)', 'https://catenazapata.com/nicolas-catena-zapata-2022/'),
+            ('Catena Zapata: 니콜라스 카테나 사파타 1997(95·5, 라 피라미데와 앙헬리카)', 'https://catenazapata.com/nicolas-catena-zapata-1997/'),
+            ('Cheval des Andes: 2021 빈티지 자료(49·48·3, 숙성 용기)', 'https://www.chevaldesandes.com/wp-content/uploads/2024/12/Cheval-Des-Andes-2021-FT-Eng-3.pdf'),
+            ('Cheval des Andes: 이야기(1999년 합작, 라스 콤푸에르타스 1929년 식재)', 'https://www.chevaldesandes.com/the-story/'),
+            ('Cheval des Andes: 양조(구획별 양조, 16~18개월)', 'https://www.chevaldesandes.com/the-savoir-faire/'),
+            ('The Wine Independent: 슈발 데 안데스 2021(숙성 12~13개월)', 'https://thewineindependent.com/articles/2021-cheval-des-andes/'),
+            ('El Enemigo: 그란 에네미고 괄타야리 2022 자료(85·15, 콘크리트 15개월)', 'https://enemigowines.com/fichas/Tech%20Sheet%20Gran%20Enemigo%20Gualtallary%202022.pdf'),
+            ('Catena Zapata: 말벡 아르헨티노(2023년산, 두 밭과 숙성 용기)', 'https://catenazapata.com/malbec-argentino.php'),
+            ('Catena Zapata: 말벡 아르헨티노 2022(저온 침용, 발효 기간)', 'https://catenazapata.com/catena-zapata-malbec-argentino-2022/'),
+            ('Zuccardi: 핀카 피에드라 인피니타 2021 자료(말벡 100%, 콘크리트)', 'https://zuccardiwines.com/wp-content/uploads/2024/06/TS-ENG-FINCA-PIEDRA-INFINITA-2021.pdf'),
+            ('Zuccardi: 피에드라 인피니타 2015 자료(30% 500 L 오크통)', 'https://zuccardiwines.com/nuevo/wp-content/uploads/2020/08/Ficha-Tenica-Zuccardi-Piedra-Infinita-2015_-ENG.pdf'),
+            ('Achaval Ferrer: 핀카 알타미라 2016 자료(1950년 식재, 새 프랑스 오크 15개월)', 'https://trade.achaval-ferrer.com/storage/EDwmM5w8iqCnL1viIRmlZp1bPKIXIlwKFYS1JSwp.pdf'),
+            ('Bodega Colomé: 알투라 막시마 2017 자료(3,111 m, 서너 번 쓴 통 24개월)', 'https://www.bodegacolome.com/wp-content/uploads/2021/04/FT-Altura-Maxima.pdf'),
+            ('Catena Zapata: 아드리아나 문두스 바실루스 테라에', 'https://catenazapata.com/mundus-bacillus-terrae.php'),
+            ('Catena Zapata: 아드리아나 리버', 'https://catenazapata.com/river.php'),
+            ('Catena Zapata: 아드리아나 화이트 본스', 'https://www.catenazapata.com/white-bones.php'),
+            ('Catena Zapata: 아드리아나 화이트 스톤스', 'https://catenazapata.com/white-stones.php'),
+            ('Susana Balbo Wines: 시그니처 배럴 퍼멘티드 토론테스 2022 자료(미국 수입사 게시)', 'https://www.foliowine.com/wp-content/uploads/2023/02/Susana-Balbo-Signature-Barrel-Fermented-Torrontes-2022-ts.pdf'),
         ],
         pager=country_pager('argentina'))

@@ -18,6 +18,172 @@ def wines(c, ta, a, tb, b):
     return chart('대표 와인', f'<div class="g2" style="--fc:{c}">' + winelist(a, ta) + winelist(b, tb) + '</div>')
 
 
+
+# ── 대표 와인의 병 속: 무슨 포도로 어떻게 ─────────────────────
+def _inside(small, items, cols, note=''):
+    return (subh('대표 와인의 병 속', small) + bottles(items, cols=cols)
+            + (f'<p class="note">{note}</p>' if note else ''))
+
+
+def de_inside():
+    RI = '리슬링'
+    return _inside('리슬링 한 품종, 통과 당도의 차이', [
+        dict(name='에곤 뮐러 샤르츠호프베르거', en='Egon Müller Scharzhofberger', place='모젤 · 자르 빌팅겐', kind=WHITE,
+             facts=[('포도', '리슬링. 19세기에 심은 접붙이지 않은 나무 3 ha 포함'),
+                    ('양조', '손 수확, 껍질과 닿지 않게 바로 압착. 깊은 지하 저장고의 1,000 L 오크통에서 발효, 반년쯤 뒤 병입'),
+                    ('당도', '카비네트에서 트로켄베렌아우슬레제(TBA)까지. 도수 10% 아래의 단맛을 높은 산도가 받침'),
+                    ('근거', '생산자 누리집을 읽지 못해 영국 와인상 BBR과 잰시스 로빈슨의 글')]),
+        dict(name='J.J. 프륌 벨레너 존넨우어', en='Joh. Jos. Prüm Wehlener Sonnenuhr', place='모젤 · 베른카스텔벨렌', kind=WHITE,
+             grapes=[(RI, 100)], basis='양조장 전체가 리슬링만 재배(Decanter)',
+             facts=[('밭', '중부 모젤 22 ha, 풍화한 회색 점판암. 나무의 약 90%가 접붙이지 않은 것'),
+                    ('양조', '손 수확, 저절로 일어나는 발효. 스테인리스 탱크에서 앙금과 오래 숙성'),
+                    ('당도', '카비네트, 슈페틀레제, 아우슬레제가 중심. 2024년 슈페틀레제는 도수 8%'),
+                    ('표시', '금색 캡슐(골트캅젤)은 가장 좋은 아우슬레제')]),
+        dict(name='슐로스 요하니스베르크', en='Schloss Johannisberg', place='라인가우', kind=WHITE,
+             grapes=[(RI, 100)], basis='생산자 자료. 1720년부터 리슬링만 재배',
+             facts=[('밭', '정남향 50 ha 단일 밭을 홀로 소유. 타우누스 규암 위의 양토와 황토'),
+                    ('양조', '와인에 따라 스테인리스 탱크 또는 큰 오크통. 통은 영지의 참나무 숲 300 ha에서 난 나무로 제작'),
+                    ('드라이', '질버라크 GG 2024년산: 1,200 L 오크통, 도수 12.5%, 남은 당 4.8 g/L'),
+                    ('단맛', '로트라크 카비네트 2024년산: 스테인리스 발효, 도수 10%, 남은 당 26.5 g/L')]),
+        dict(name='로베르트 바일 키드리히 그레펜베르크', en='Robert Weil Kiedrich Gräfenberg', place='라인가우 · 키드리히', kind=WHITE,
+             grapes=[(RI, 100)], basis='생산자 자료. 90 ha 전부 리슬링',
+             facts=[('밭', '남서향, 경사 최대 60%. 돌이 많은 천매암 토양'),
+                    ('수확', '손으로 골라 따기를 많게는 열일곱 번. 1989년부터 해마다 TBA까지 모든 등급 수확'),
+                    ('양조', '포도 상태가 허락하면 야생 효모. 가볍고 단 와인은 스테인리스, 드라이는 나무통')]),
+    ], 4, '같은 리슬링이라도 에곤 뮐러는 1,000 L 오크통, J.J. 프륌은 스테인리스 탱크. 슐로스 요하니스베르크는 봉랍(라크) 색으로 등급 구분. '
+          '켈러 G-막스는 밭을 공개하지 않아 확인된 양조 자료가 거의 없어 싣지 않음.')
+
+
+def pt_inside():
+    TN, TF, TR, TC = '투리가 나시오날', '투리가 프란카', '틴타 로리스', '틴토 캉'
+    return _inside('발로 밟는 포트, 열로 익히는 마데이라', [
+        dict(name='테일러스 빈티지 포트', en="Taylor's Vintage Port", place='도루 · 포트', kind=FORT,
+             facts=[('포도', '투리가 나시오날, 투리가 프란카, 틴타 로리스, 틴타 바호카, 틴토 캉 등 도루 품종의 혼합. 비율 미공개'),
+                    ('양조', '허벅지 깊이의 화강암 통(라가르)에서 발로 밟기. 당의 절반쯤이 알코올로 바뀌었을 때 77% 포도 증류주를 발효 중인 와인 435 L에 115 L쯤 첨가'),
+                    ('숙성', '큰 오크통에서 두 겨울, 그 뒤 병에서 숙성. 규정은 수확 2~3년 뒤 병입'),
+                    ('밭', '바르젤라스, 테하 페이타, 준쿠 세 농장의 가장 좋은 와인을 블렌딩. 가장 좋은 해에만 선언')]),
+        dict(name='킨타 두 노발 나시오날', en='Quinta do Noval Nacional Vintage Port', place='도루 · 피냥', kind=FORT,
+             facts=[('포도', '투리가 나시오날, 투리가 프란카, 틴토 캉, 틴타 로리스, 소장. 비율 미공개'),
+                    ('밭', '노발 농장 한가운데의 작은 구획. 필록세라 피해 없이 남은, 접붙이지 않은 토착 품종 나무'),
+                    ('양조', '돌 라가르에서 발로 밟기. 2,500 L 오크·밤나무 통에서 18개월'),
+                    ('양', '내는 해에도 200~250상자. 2024년산은 167상자, 도수 19.5%, 당 108 g/L')]),
+        dict(name='블랜디스 마데이라', en="Blandy's Madeira", place='마데이라', kind=FORT,
+             facts=[('포도', '당도별로 한 품종: 세르시알(드라이), 베르델류(미디엄 드라이), 부알(미디엄 리치), 맘지(리치). 적포도 틴타 네그라는 모든 당도에 사용'),
+                    ('강화', '96% 포도 증류주로 발효 중단. 도수 17.5~21%'),
+                    ('가열', '에스투파젱: 탱크에서 45℃로 4개월. 틴타 네그라의 3년산에만 사용'),
+                    ('숙성', '칸테이루: 따뜻한 다락의 통(평균 550 L)에서 최소 4년. 한 해 최대 7%가 증발')]),
+        dict(name='바르카 벨랴', en='Casa Ferreirinha Barca-Velha', place='도루 DOC · 드라이 레드',
+             grapes=[(TF, 45), (TN, 35), (TC, 10), (TR, 10)], basis='2011년산. 2015년산은 43 : 40에 소장 10, 틴토 캉 5, 틴타 로리스 2',
+             facts=[('밭', '도루 수페리오르의 킨타 다 레다 포도 중심에 고지대 포도'),
+                    ('양조', '줄기를 떼고 살짝 으깨 스테인리스 탱크에서 발효. 주정 강화 없는 드라이 레드'),
+                    ('숙성', '프랑스 오크통 약 18개월(2011년산 새 통 60%). 병에서 여러 해 더: 2015년산은 9년 뒤 출시'),
+                    ('선별', '기준에 못 미친 해는 레제르바 에스페시알이라는 이름으로 출시(Decanter)')]),
+        dict(name='마테우스 로제', en='Mateus Rosé', place='포르투갈 · 로제', kind=ROSE,
+             facts=[('포도', '바가, 후페트, 틴타 바호카, 투리가 프란카. 비율 미공개'),
+                    ('양조', '적포도를 화이트 방식으로: 껍질 없이 즙만 16℃ 스테인리스 탱크에서 천천히 발효'),
+                    ('맛', '약한 기포(탄산 2.2 g/L), 당 15 g/L, 도수 11%'),
+                    ('병', '1차 세계대전 때 군인의 수통에서 따온 납작한 병')]),
+    ], 3, '포트는 77% 증류주로, 마데이라는 96% 증류주로 강화. 바르카 벨랴는 같은 도루 품종으로 만들되 강화하지 않는 드라이 레드.')
+
+
+def au_inside():
+    return _inside('여러 산지를 섞는 그랜지, 한 밭의 힐 오브 그레이스', [
+        dict(name='펜폴즈 그랜지', en='Penfolds Grange', place='사우스 오스트레일리아 · 여러 산지 블렌드',
+             grapes=[('시라즈', 97), ('카베르네 소비뇽', 3)], basis='2019년산. 2020년산도 같은 비율',
+             facts=[('밭', '한 밭이 아니라 여러 산지의 포도를 블렌딩. 2019년산은 바로사 밸리, 매클래런 베일, 쿠나와라, 클레어 밸리'),
+                    ('숙성', '새 미국산 오크통(호그스헤드) 100%에서 19개월'),
+                    ('연혁', '1951년 실험작부터 빠짐없이 생산. 도수 14.5%')]),
+        dict(name='헨쉬키 힐 오브 그레이스', en='Henschke Hill of Grace', place='이든 밸리',
+             grapes=[('시라즈', 100)], basis='2021년산 자료',
+             facts=[('밭', '해발 400 m, 8 ha 가운데 시라즈 4 ha. 가장 오래된 나무는 1860년대 식재, 모두 제 뿌리. 물을 대지 않고 유기농·바이오다이내믹'),
+                    ('양조', '가장 오래된 여섯 구획만 사용. 손 수확, 위가 열린 전통 발효조'),
+                    ('숙성', '호그스헤드 통에서 18개월. 새 통은 13%뿐, 프랑스 오크 84%와 미국 오크 16%')]),
+        dict(name='티렐스 배트 1 세미용', en="Tyrrell's Vat 1 Semillon", place='헌터 밸리', kind=WHITE,
+             grapes=[('세미용', 100)], basis='Decanter(1994년산). 생산자의 2025년산 자료도 세미용만 표기',
+             facts=[('밭', '쇼트 플랫 밭 중심. 가장 오래된 나무는 1923년 식재'),
+                    ('양조', '2025년은 1월 11~17일에 손 수확. 살짝 눌러 흘러나온 즙만 스테인리스 탱크에서 낮은 온도로 발효, 앙금 위 6주쯤'),
+                    ('특징', '도수 10.7%의 가벼운 와인. 오크통 없이 병에서 여러 해 묵혀 출시(Decanter)')]),
+        dict(name='르윈 에스테이트 아트 시리즈 샤르도네', en='Leeuwin Estate Art Series Chardonnay', place='마거릿 리버', kind=WHITE,
+             grapes=[('샤르도네', 100)], basis='2019년산 자료',
+             facts=[('포도', '진 진(Gin Gin) 클론'),
+                    ('양조', '즙 전부를 새 프랑스 오크통에서 발효, 앙금을 자주 저음. 2006년부터 젖산 발효 차단(Decanter)'),
+                    ('숙성', '통에서 11개월. 2020년 8월 병입, 2022년 4월 출시. 도수 13.5%')]),
+        dict(name='옐로우 테일 시라즈', en='[yellow tail] Shiraz', place='사우스 이스턴 오스트레일리아',
+             facts=[('포도', '시라즈. 비율 미공개, 품종 표기 기준은 85%'),
+                    ('산지', '한 지역이 아니라 여러 주에 걸친 넓은 산지 표기'),
+                    ('맛', '당 100 mL당 0.8 g, 리터로는 8 g쯤. 도수 13.5%(2023년산 기준)')]),
+    ], 3, '그랜지는 새 미국 오크통 100%, 힐 오브 그레이스는 대부분 쓰던 통. 헌터 세미용은 오크통 없이 병 숙성으로 맛을 만드는 와인.')
+
+
+def nz_inside():
+    return _inside('스테인리스의 소비뇽 블랑, 통에서 발효하는 샤르도네', [
+        dict(name='클라우디 베이 소비뇽 블랑', en='Cloudy Bay Sauvignon Blanc', place='말버러 · 와이라우 밸리', kind=WHITE,
+             facts=[('포도', '소비뇽 블랑. 자료에 비율 표기는 없음'),
+                    ('밭', '와이라우 밸리 바닥의 물 잘 빠지는 자갈밭'),
+                    ('양조', '대부분 스테인리스 탱크. 큰 오크 발효조에서 더 따뜻하게 발효한 몫은 약 1.5%(2024년산), 2020년산은 약 4%. 일부는 야생 효모'),
+                    ('블렌딩', '밭마다 따로 발효한 뒤 선별. 2025년산은 80개 원액 가운데 61개 사용')]),
+        dict(name='쿠뮤 리버 마테스 빈야드 샤르도네', en="Kumeu River Maté's Vineyard Chardonnay", place='오클랜드 · 쿠뮤', kind=WHITE,
+             grapes=[('샤르도네', 100)], basis='멘도사 클론만 심은 밭(미국 수입사 자료)',
+             facts=[('밭', '2.5 ha. 1990년 샤르도네로 다시 식재, 1993년 첫 수확'),
+                    ('양조', '손 수확, 송이째 압착. 프랑스 오크통에서 토착 효모로 발효, 젖산 발효 100%'),
+                    ('숙성', '통에서 11개월, 새 통 30%(수입사 자료)')]),
+        dict(name='펠튼 로드 블록 5 피노 누아', en='Felton Road Block 5 Pinot Noir', place='센트럴 오타고 · 배넉번',
+             facts=[('포도', '피노 누아'),
+                    ('밭', '엘름스 밭의 북향 완경사, 1993년 식재. 바이오다이내믹 인증'),
+                    ('양조', '송이째 20%, 토착 효모, 껍질과 23일. 중력으로만 옮기는 양조장(2024년산, 미국 수입사 자료)'),
+                    ('숙성', '프랑스 오크통 16개월, 새 통 30%. 청징과 여과 없음')]),
+        dict(name='테 마타 콜레인', en='Te Mata Estate Coleraine', place='호크스 베이',
+             grapes=[('카베르네 소비뇽', 84), ('메를로', 13), ('카베르네 프랑', 3)], basis='2022년산 블렌드',
+             facts=[('밭', '1892년에 처음 심은 해블록 힐스의 여러 구획. 1989년부터 여러 구획의 블렌드'),
+                    ('양조', '3월 12일~4월 1일 손 수확. 줄기를 떼고 따뜻하게 눌러 주며 발효, 껍질과 오래 우림'),
+                    ('숙성', '대부분 새 프랑스 오크통에서 17개월. 도수 13.5%')]),
+    ], 4)
+
+
+def za_inside():
+    CS, ME, CF, PV = '카베르네 소비뇽', '메를로', '카베르네 프랑', '프티 베르도'
+    return _inside('말려서 단 뱅 드 콩스탕스, 콘크리트 발효조의 레드', [
+        dict(name='뱅 드 콩스탕스', en='Klein Constantia Vin de Constance', place='콘스탄시아', kind=SWEET,
+             grapes=[('뮈스카 드 프롱티냥', 100)], basis='생산자 자료의 품종 표기(2019, 2021년산)',
+             facts=[('수확', '산도 높은 이른 포도부터 건포도처럼 마른 늦은 포도까지 여러 번에 나눠 수확. 2021년은 3주 동안 25묶음'),
+                    ('양조', '묶음마다 따로 양조해 발효 끝 무렵에 블렌딩. 발효는 손대지 않아도 저절로 멈춤. 귀부도 주정 강화도 없음(Decanter)'),
+                    ('숙성', '500 L 통(새 통 50%, 헝가리와 프랑스 오크)에서 18개월, 큰 나무통에서 16개월 더(2021년산)'),
+                    ('수치', '2021년산 도수 14%, 남은 당 173.5 g/L')]),
+        dict(name='새디 패밀리 콜루멜라', en='The Sadie Family Wines Columella', place='스와틀랜드',
+             facts=[('포도', '시라, 무르베드르, 그르나슈, 카리냥, 생소, 틴타 바로카, 피노타주 일곱 품종. 비율 미공개(2024년산)'),
+                    ('밭', '스와틀랜드 곳곳의 열두 밭. 화강암, 점판암, 자갈, 사암'),
+                    ('양조', '3,300 L 열린 콘크리트 발효조에서 저절로 발효 3주, 껍질과 3주 더'),
+                    ('숙성', '첫해는 프랑스 오크통(새 통 10%), 둘째 해는 오래된 큰 나무통. 청징과 여과 없이 병입')]),
+        dict(name='카논콥 폴 사우어', en='Kanonkop Paul Sauer', place='스텔렌보스 · 시몬스버그',
+             facts=[('포도', '카베르네 소비뇽, 메를로, 카베르네 프랑의 보르도식 블렌드. 2023년산 자료에 비율 표기는 없음'),
+                    ('양조', '위가 열린 콘크리트 발효조에서 29℃로 발효'),
+                    ('숙성', '새 225 L 프랑스 느베르 오크통 100%에서 24개월. 도수 13%')]),
+        dict(name='카논콥 피노타주', en='Kanonkop Pinotage', place='스텔렌보스 · 시몬스버그',
+             facts=[('포도', '농장의 덤불 모양 나무에서 딴 피노타주. 블랙 라벨은 1953년에 심은 나무의 피노타주 100%'),
+                    ('양조', '열린 콘크리트 발효조, 두 시간마다 손으로 눌러 주기. 발효는 보통 사흘'),
+                    ('숙성', '프랑스 오크통 18개월, 새 통 80%. 블랙 라벨은 새 통 100%')]),
+        dict(name='미어러스트 루비콘', en='Meerlust Rubicon', place='스텔렌보스',
+             grapes=[(CS, 44), (ME, 40), (CF, 12), (PV, 4)], basis='2022년산. 1980년 첫 빈티지는 70 : 20 : 10',
+             facts=[('양조', '품종과 구획마다 따로 발효. 젖산 발효는 300 L 통에서'),
+                    ('숙성', '통에서 8개월 뒤 블렌딩, 다시 10개월. 모두 18개월, 도수 14.2%')]),
+    ], 3)
+
+
+def jp_inside():
+    return _inside('울타리로 키운 고슈, 송이째 발효하는 피노 누아', [
+        dict(name='그레이스 고슈 미사와 빈야드', en='Grace Wine Koshu Misawa Vineyard', place='야마나시 · 호쿠토시 아케노', kind=WHITE,
+             facts=[('포도', '고슈. 분홍빛 껍질의 야마나시 포도'),
+                    ('이름', '퀴베 미사와 아케노 고슈가 「고슈 미사와 빈야드」로 이름을 바꿈(생산자)'),
+                    ('밭', '해발 700 m. 시렁이 아니라 울타리 모양으로 고슈를 재배, 2005년부터 본격 생산. 지금 4 ha'),
+                    ('양조', '손 수확, 천천히 부드럽게 압착. 스테인리스 탱크나 오래된 프랑스 오크통에서 7개월. 고슈에 드문 젖산 발효가 저절로 진행')]),
+        dict(name='도멘 다카히코 나나쓰모리 피노 누아', en='Domaine Takahiko Nana-Tsu-Mori Pinot Noir', place='홋카이도 · 요이치',
+             grapes=[('피노 누아', 100)], basis='2017년산, 일본무역진흥기구(JETRO) 자료',
+             facts=[('밭', '자기 밭 약 4.6 ha, 유기농'),
+                    ('양조', '야생 효모, 송이째 발효'),
+                    ('특징', '2015년산부터 레드에 아황산 무첨가')]),
+    ], 2, '샤토 메르시앙 기쿄가하라 메를로와 산토리 도미는 양조 자료를 읽지 못해 싣지 않음.')
+
+
 # ── 01 한눈에 ─────────────────────────────────────────────
 def overview():
     items = [('germany', 'germany', '독일', DE, '리슬링 · 당도로 나누는 등급'), ('portugal', 'portugal', '포르투갈', PT_, '포트와 마데이라 · 토착 품종'),
@@ -101,6 +267,7 @@ def germany():
         ('로베르트 바일 키드리히 그레펜베르크', 'Robert Weil Kiedrich Gräfenberg', '라인가우 키드리히 · VDP Grosse Lage 밭의 리슬링'),
         ('켈러 G-막스', 'Keller G-Max', '라인헤센 플뢰르스하임달스하임 · 드라이 리슬링'),
     ]))
+    b.append(de_inside())
     b.append('</section>')
     return ''.join(b)
 
@@ -128,7 +295,7 @@ def portugal():
     b = [sec('03', 'portugal', '포르투갈 — 포트와 토착 품종', '작은 나라에 250종이 넘는 토착 품종. 주정 강화 와인 포트와 마데이라의 고향.')]
     b.append(pt_map())
     b.append(chart('주정 강화 와인 두 가지', flow([
-        ('포트', FORT, ['포도를 으깸', '발효 2~3일', ('77% 포도 증류주 첨가', 1), '발효가 멈추고 단맛이 남음', '도수 19~22%']),
+        ('포트', FORT, ['포도를 으깸', '당의 절반쯤 발효', ('77% 포도 증류주 첨가', 1), '발효가 멈추고 단맛이 남음', '도수 19~22%']),
         ('마데이라', SWEET, ['발효', '증류주 첨가', ('열을 가하며 숙성', 1), '산화한 견과 향', '따도 오래 유지']),
     ]), '만드는 순서', '포트는 발효 도중에 증류주를 넣어 포도의 단맛을 남김. 마데이라는 일부러 열과 공기에 노출시켜 숙성. 탱크를 데우는 에스투파젱, 더운 다락에서 여러 해 두는 칸테이루 두 방법. 포트와 셰리가 어디서 갈리는지는 와인의 세계 <a href="index.html#making-fortified">만드는 법</a>에 그림으로 비교.'))
     b.append(table(['포트의 종류', '숙성', '맛'], [
@@ -145,6 +312,7 @@ def portugal():
         ('바르카 벨랴', 'Casa Ferreirinha Barca-Velha', '도루의 레드 · 첫 빈티지 1952, 2015년산이 21번째 출시'),
         ('마테우스 로제', 'Mateus Rosé', '소그라프(Sogrape) 창업자가 1942년에 만든 로제'),
     ]))
+    b.append(pt_inside())
     b.append('</section>')
     return ''.join(b)
 
@@ -185,6 +353,7 @@ def australia():
         ('르윈 에스테이트 아트 시리즈 샤르도네', 'Leeuwin Estate Art Series Chardonnay', '마거릿 리버 · 첫 빈티지 1980'),
         ('옐로우 테일', '[yellow tail]', '카셀라 패밀리 브랜즈가 2001년 출시'),
     ]))
+    b.append(au_inside())
     b.append('</section>')
     return ''.join(b)
 
@@ -219,6 +388,7 @@ def nz():
         ('펠튼 로드', 'Felton Road', '센트럴 오타고 배넉번 · 피노 누아, 1991년 설립'),
         ('테 마타 콜레인', 'Te Mata Estate Coleraine', '호크스 베이 · 보르도식 블렌드, 첫 시판 빈티지 1982'),
     ]))
+    b.append(nz_inside())
     b.append('</section>')
     return ''.join(b)
 
@@ -260,6 +430,7 @@ def southafrica():
         ('카논콥 폴 사우어', 'Kanonkop Paul Sauer', '보르도식 블렌드 · 첫 빈티지 1981'),
         ('미어러스트 루비콘', 'Meerlust Rubicon', '카베르네 소비뇽·메를로 등 네 품종 블렌드 · 첫 빈티지 1980'),
     ]))
+    b.append(za_inside())
     b.append('</section>')
     return ''.join(b)
 
@@ -308,12 +479,13 @@ def japan():
              + box('덮개와 시렁', '비를 피하려고 포도송이에 종이 갓을 씌우고, 바람이 통하게 머리 위 높이의 시렁에 올려 재배. 야마나시 고슈 밭의 풍경.')
              + '</div></div>')
     b.append(wines(JP, '야마나시', [
-        ('그레이스 와인 퀴베 미사와 아케노 고슈', 'Grace Wine Cuvée Misawa Akeno Koshu', '고슈 · 2013년산이 2014년 디캔터 대회 일본 첫 트로피'),
+        ('그레이스 와인 퀴베 미사와 아케노 고슈', 'Grace Wine Cuvée Misawa Akeno Koshu', '고슈 · 2013년산이 2014년 디캔터 대회 일본 첫 트로피. 지금 이름은 고슈 미사와 빈야드'),
         ('산토리 도미', 'Suntory 登美〈赤〉', '가이시 도미노오카 와이너리 · 산토리 일본 와인의 최상위 시리즈'),
     ], '나가노 · 홋카이도', [
         ('샤토 메르시앙 기쿄가하라 메를로', 'Château Mercian Kikyogahara Merlot', '나가노 시오지리 근처 · 1985년산이 류블랴나 대회 대금상'),
         ('도멘 다카히코 나나쓰모리', 'Domaine Takahiko Nana-Tsu-Mori', '홋카이도 요이치의 피노 누아 · 2010년 소가 다카히코 설립'),
     ]))
+    b.append(jp_inside())
     b.append('</section>')
     return ''.join(b)
 
@@ -385,7 +557,7 @@ def build():
             + germany() + portugal() + australia() + nz() + southafrica() + japan() + china() + more())
     return page(
         key='others', title='그 외 나라의 와인 — 와인의 세계',
-        search='독일 리슬링과 프레디카트, 포르투갈 포트와 마데이라, 호주 시라즈, 뉴질랜드 말버러 소비뇽 블랑, 남아공 슈냉 블랑과 피노타주, 일본 고슈와 일본 와인, 중국 닝샤, 조지아·헝가리·오스트리아·그리스·영국을 지도와 도표로 정리.',
+        search='독일 리슬링과 프레디카트, 포르투갈 포트와 마데이라, 호주 시라즈, 뉴질랜드 말버러 소비뇽 블랑, 남아공 슈냉 블랑과 피노타주, 일본 고슈와 일본 와인, 중국 닝샤, 조지아·헝가리·오스트리아·그리스·영국을 지도와 도표로 정리. 그랜지, 힐 오브 그레이스, 뱅 드 콩스탕스, 바르카 벨랴, 빈티지 포트 등 대표 와인의 품종과 만드는 법.',
         kicker=kicker('others'), h1='여섯 나라 밖의 와인<br><em>그 외</em>',
         sub='독일과 포르투갈, 남반구의 호주·뉴질랜드·남아프리카공화국, 그리고 일본과 중국. '
             '<b>나라마다 내세우는 품종과 등급의 기준이 다름.</b>',
@@ -442,5 +614,46 @@ def build():
             ('Domaines Barons de Rothschild (Lafite), Long Dai: 산둥반도, 2017년 첫 빈티지', 'https://www.lafite.com/?p=1007'),
             ('Decanter, DWWA 2011 수상 기사: Jia Bei Lan 2009 국제 트로피', 'https://www.decanter.com/wine-news/chinese-wine-wins-top-honour-at-decanter-world-wine-awards-36689/'),
             ('LVMH, Ao Yun: 윈난 북부, 밭 고도, 2013년 첫 빈티지', 'https://www.lvmh.com/en/our-maisons/wines-spirits/ao-yun'),
+            ('Berry Bros. & Rudd, 에곤 뮐러: 손 수확, 1,000 L 오크통, 반년 뒤 병입', 'https://www.bbr.com/producer-2804-egon-muller'),
+            ('JancisRobinson.com, 에곤 뮐러 샤르츠호프베르거: 낮은 도수와 TBA 수확량', 'https://www.jancisrobinson.com/articles/celebrating-christmas-with-egon-mullers-scharzhofberger'),
+            ('Decanter, J.J. 프륌 생산자 소개: 리슬링만, 스테인리스, 22 ha, 골트캅젤', 'https://www.decanter.com/premium/joh-jos-prum-producer-profile-10-wines-tasted-516272'),
+            ('Valckenberg(수입사), 벨레너 존넨우어 슈페틀레제 2024 자료', 'https://www.valckenberg.com/en/portfolio/wein/3047-wehlener-sonnenuhr-riesling-spaetlese-2024-jj2-24/pdf'),
+            ('Schloss Johannisberg, 소개: 1720년부터 리슬링, 50 ha, 참나무 숲', 'https://schloss-johannisberg.de/en/schloss-johannisberg/'),
+            ('Schloss Johannisberg, 질버라크 2024 자료', 'https://schloss-johannisberg.de/app/uploads/Silberlack-2024_en.pdf'),
+            ('Schloss Johannisberg, 로트라크 카비네트 2024 자료', 'https://schloss-johannisberg.de/app/uploads/Rotlack-Kabinett-2024_en.pdf'),
+            ('Weingut Robert Weil, 리슬링: 90 ha, 열일곱 번 수확, 양조 용기', 'https://www.weingut-robert-weil.com/en/wines/riesling'),
+            ('Weingut Robert Weil, 키드리히 그레펜베르크 GG 자료: 경사와 토양', 'https://www.weingut-robert-weil.com/Assets/RobertWeil/Media/Expertisen/EN/Weingut_Robert_Weil_Kiedrich_Graefenberg_Dry_GG.pdf'),
+            ("Taylor's, 포트 만드는 법: 라가르, 77% 증류주, 115 L 대 435 L", 'https://www.taylor.pt/en/what-is-port-wine/how-is-port-made'),
+            ("Taylor's, 빈티지 포트: 두 겨울, 세 농장 블렌드", 'https://www.taylor.pt/en/port-wine/vintage-port'),
+            ("Taylor's, 포트의 품종", 'https://taylor.pt/en/what-is-port-wine/the-douro-valley/port-grape-varieties'),
+            ('IVDP, 포트의 특별 범주: 빈티지 포트 병입 시기', 'https://ivdp.pt/en/wines/port-wines/special-categories/'),
+            ('Quinta do Noval, 나시오날 구획의 특징: 접붙이지 않은 나무, 생산량', 'https://www.quintadonoval.com/en/terroir/the-particularity-of-our-nacional-vintage-port'),
+            ('Fells(영국 수입사), 블랜디스 안내서: 품종과 당도, 에스투파젱, 칸테이루', 'https://fells.co.uk/wp-content/uploads/BROC_FINAL_Blandys.pdf'),
+            ('Sogrape, 바르카 벨랴 2011 자료(판매점 게시본): 품종 비율, 스테인리스 발효, 18개월', 'https://trendy.pt/wp-content/uploads/2020/09/Ficha-Tecnica-Barca-Velha-2011.pdf'),
+            ('The Drinks Business, 바르카 벨랴 2015: 품종 비율', 'https://www.thedrinksbusiness.com/2024/07/outstanding-casa-ferreirinha-barca-velha-2015-released/'),
+            ('Decanter, 바르카 벨랴 시음: 레제르바 에스페시알', 'https://www.decanter.com/premium/barca-velha-vertical-378964/'),
+            ('Sogrape, 마테우스 로제 자료(유통사 게시본): 품종, 16℃ 발효, 당과 탄산', 'https://evaton.com/wp-content/uploads/2016/12/Mateus-Rose-Tech-Sheet.pdf'),
+            ('Penfolds, 그랜지 2019 자료: 시라즈 97%, 새 미국 오크 19개월', 'https://www.penfolds.com/on/demandware.static/-/Sites-twe-master-catalog/default/dwbe8c5500/tasting-notes/Penfolds%202023/PEN%202019%20Grange%20Shz%20Tasting%20Note.pdf'),
+            ('Henschke, 힐 오브 그레이스 2021: 시라즈 100%, 18개월, 새 통 13%', 'https://www.henschke.com.au/products/2021-hill-of-grace'),
+            ("Tyrrell's, 2025년 화이트 출시: 배트 1의 밭, 수확일, 양조", 'https://www.tyrrells.com.au/private-bin-2025-white-release'),
+            ("Decanter, 티렐스 배트 1 세미용 1994: 세미용 100%, 병 숙성", 'https://www.decanter.com/learn/wine-legend-tyrrells-vat-1-semillon-1994-297945/'),
+            ('Leeuwin Estate, 아트 시리즈 샤르도네 2019 자료: 새 프랑스 오크 발효, 11개월', 'https://leeuwinestate.com.au/wp-content/uploads/2022/02/2019-Art-Series-Chardonnay-Technical-and-Tasting-Notes.pdf'),
+            ('Decanter, 르윈 에스테이트 아트 시리즈 샤르도네: 젖산 발효 차단', 'https://www.decanter.com/premium/leeuwin-estate-art-series-chardonnay-413228'),
+            ('[yellow tail], 자주 묻는 질문: 영양 성분표(당, 도수)', 'https://yellowtailwine.com/faqs'),
+            ('Cloudy Bay, 소비뇽 블랑 2024 자료: 스테인리스 중심, 오크 약 1.5%', 'https://www.cloudybay.com/drupal/sites/default/files/2025-02/Kat_selection_tasting_notes.pdf'),
+            ('Cloudy Bay, 소비뇽 블랑 2020 자료: 와이라우 밸리, 오크 약 4%', 'https://www.cloudybay.com/drupal/sites/default/files/2022-12/Cloudy-Bay_Tasting-Note_Sauvignon-Blanc-2020_Landscape.pdf'),
+            ('Cloudy Bay, 소비뇽 블랑 2025: 80개 원액 가운데 61개', 'https://www.cloudybay.com/en-ww/journal/sauvignon-blanc-2025-patience-rewarded'),
+            ("Kumeu River, 마테스 빈야드 샤르도네: 1990년 식재, 양조 방식", 'https://kumeuriver.co.nz/products/kumeu-river-mates-vineyard-chardonnay'),
+            ("Kumeu River 수입사 자료, 마테스 빈야드 2025: 멘도사 클론, 2.5 ha, 새 통 30%", 'https://images.salsify.com/images/o67xdnytlgb1kbqflcao/KR_2025_Mates_Vineyard_Chardonnay_FS.pdf'),
+            ('Skurnik(미국 수입사), 펠튼 로드 블록 5 피노 누아: 송이째 20%, 16개월', 'https://www.skurnik.com/sku/pinot-noir-block-5-felton-road-4/'),
+            ('Te Mata Estate, 콜레인 2022 자료: 84·13·3, 17개월', 'https://www.temata.co.nz/wp-content/uploads/2024/02/22COL-1.pdf'),
+            ('Klein Constantia, 뱅 드 콩스탕스 2021 자료: 품종, 숙성, 당', 'https://www.kleinconstantia.com/wp-content/uploads/2025/09/Klein-Constantia-Vin-de-Constance-2021.pdf'),
+            ('Klein Constantia, 뱅 드 콩스탕스 2019 자료: 나눠 따기, 저절로 멈추는 발효', 'https://www.kleinconstantia.com/wp-content/uploads/2025/09/Klein-Constantia-Vin-de-Constance-2019.pdf'),
+            ('The Sadie Family Wines, 콜루멜라 2024 자료: 일곱 품종, 콘크리트 발효조', 'https://thesadiefamily.com/wp-content/uploads/2026/05/COLUMELLA-2024-TECHNICAL-DETAILS.pdf'),
+            ('Kanonkop, 폴 사우어 2023: 품종, 열린 콘크리트 발효조, 새 느베르 오크 24개월', 'https://kanonkop.co.za/wine.html?w=paul-sauer'),
+            ('Kanonkop, 피노타주 이야기: 덤불 모양 나무, 사흘 발효, 숙성', 'https://kanonkop.co.za/the-story-of-kanonkop-pinotage/'),
+            ('Meerlust, 루비콘 2022 자료: 44·40·12·4, 18개월', 'https://meerlust.co.za/wp-content/uploads/Rubicon-2022.pdf'),
+            ('Grace Wine, 고슈 미사와 빈야드: 이름 변경, 압착과 숙성', 'https://www.grace-wine.com/en/wine_list/28/'),
+            ('Grace Wine, 포도밭: 해발 700 m, 고슈 울타리 재배', 'https://www.grace-wine.com/en/vineyard/'),
         ],
         pager=country_pager('others'))

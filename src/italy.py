@@ -42,6 +42,116 @@ def region_map():
     return mapbox(svg, side, cls='even', below=leg)
 
 
+
+def inside():
+    """대표 와인의 병 속: 무슨 포도로 어떻게."""
+    CS, ME, CF, PV, SG, NB = '카베르네 소비뇽', '메를로', '카베르네 프랑', '프티 베르도', '산지오베제', '네비올로'
+    o = [sec('06', 'inside', '대표 와인의 병 속: 무슨 포도로, 어떻게',
+             '앞에서 짚은 이름난 와인 열일곱 병을 골라, 무슨 포도를 얼마나 쓰고 어디서 얼마나 익히는지 생산자 자료로 정리. '
+             '막대는 품종 비율, 그 아래는 양조와 숙성. 블렌드 비율은 빈티지마다 달라 기준을 함께 표기.')]
+    o.append(subh('토스카나', '산지오베제와 보르도 품종'))
+    o.append(bottles([
+        dict(name='사시카이아', en='Tenuta San Guido Sassicaia', place='볼게리 사시카이아 DOC',
+             grapes=[(CS, 80, None, '80 이상'), (CF, 20, None, '나머지')], basis='DOC 규정의 최소 비율. 생산자는 두 품종의 이름만 표기',
+             facts=[('양조', '손 수확. 28~29℃를 넘기지 않는 발효, 젖산 발효는 스테인리스에서 저절로'),
+                    ('숙성', '프랑스 오크통 24개월, 새 통 약 40%(2021년산). 규정은 225 L 통에서 18개월 이상'),
+                    ('밭', '해발 100~300 m. 1944년 카베르네 소비뇽 1 ha 남짓에서 시작, 시판은 1968년산부터')]),
+        dict(name='티냐넬로', en='Marchesi Antinori Tignanello', place='토스카나 IGT · 키안티 클라시코 지역',
+             facts=[('포도', '산지오베제 중심에 카베르네 소비뇽과 카베르네 프랑 소량. 생산자는 비율 미공개'),
+                    ('양조', '원뿔대 모양 발효조, 젖산 발효는 작은 오크통에서'),
+                    ('숙성', '프랑스 오크와 헝가리 오크 조금, 대부분 새 통에서 13개월 남짓. 병에서 12개월 더(2022년산)'),
+                    ('밭', '해발 350~400 m, 석회암(알베레세)과 이회토')]),
+        dict(name='솔라이아', en='Marchesi Antinori Solaia', place='토스카나 · 티냐넬로 농장 안 20 ha',
+             grapes=[(CS, 80), (CF, 20)], basis='1978·1979년 첫 블렌드. 뒤에 산지오베제 20% 추가',
+             facts=[('숙성', '새 프랑스 오크통에서 약 18개월. 젖산 발효도 작은 통에서'),
+                    ('해마다', '좋은 해에만 생산. 1980, 1981, 1983, 1984, 1992년산은 없음')]),
+        dict(name='오르넬라이아', en='Ornellaia', place='볼게리 DOC 수페리오레',
+             grapes=[(CS, 55), (ME, 25), (CF, 10), (PV, 10)], basis='2022년산 블렌드',
+             facts=[('수확', '15 kg 상자에 손으로. 줄기를 떼기 전과 뒤에 손 선별, 광학 선별까지'),
+                    ('양조', '스테인리스와 콘크리트 탱크에서 1주 발효, 껍질과 약 15일'),
+                    ('숙성', '작은 오크통 18개월(새 통 70%). 12개월 뒤 섞어 6개월 더, 병에서 12개월')]),
+        dict(name='마세토', en='Masseto', place='토스카나 IGT · 볼게리의 점토밭 11 ha',
+             facts=[('포도', '메를로 중심. 생산자의 2019·2022년산 자료에는 카베르네 프랑도 기재, 비율 미공개'),
+                    ('양조', '중력으로 콘크리트 탱크에 옮겨 토착 효모로 발효. 껍질과 21~28일'),
+                    ('숙성', '새 오크통 100%에서 24개월. 12개월 뒤에 섞고, 병에서 12개월 더')]),
+        dict(name='비온디 산티 브루넬로 리제르바', en='Biondi-Santi Brunello di Montalcino Riserva', place='브루넬로 디 몬탈치노 DOCG',
+             grapes=[(SG, 100)], basis='DOCG 규정상 산지오베제 한 품종',
+             facts=[('밭', '수령 25년 넘은 포도나무만. 그레포 농장 해발 385~507 m'),
+                    ('양조', '밭에서 온 토착 효모만 사용'),
+                    ('숙성', '슬라보니아산 큰 오크통에서 3년. 좋은 해에만 내며 2016년산은 2022년 11월 출시')]),
+        dict(name='폰토디 키안티 클라시코', en='Fontodi Chianti Classico', place='키안티 클라시코 DOCG · 판차노',
+             grapes=[(SG, 100)], basis='생산자 자료',
+             facts=[('양조', '토착 효모, 스테인리스 탱크에서 3주 이상'),
+                    ('숙성', '프랑스 오크 작은 통과 큰 통에서 18개월 이상. 한 해 약 17만 병'),
+                    ('함께', '플라차넬로 델라 피에베: 가장 좋은 밭만 골라 24개월, 약 6만 병')]),
+    ], cols=4))
+    o.append(subh('피에몬테', '네비올로와 모스카토'))
+    o.append(bottles([
+        dict(name='자코모 콘테르노 몬포르티노', en='Giacomo Conterno Barolo Riserva Monfortino', place='바롤로 DOCG · 세라룽가 달바',
+             grapes=[(NB, 100)], basis='DOCG 규정상 네비올로 한 품종',
+             facts=[('밭', '프란차 밭 14 ha, 해발 350~440 m. 빼어난 해에 가장 좋은 포도만'),
+                    ('양조', '나무 발효조에서 껍질과 약 4주, 온도 조절 없이'),
+                    ('숙성', '큰 오크통에서 7년 이상. 한 해 평균 약 700상자'),
+                    ('근거', '생산자 누리집이 없어 미국 수입사 자료와 Fine+Rare 기사')]),
+        dict(name='가야 바르바레스코', en='Gaja Barbaresco', place='바르바레스코 DOCG',
+             grapes=[(NB, 100)], basis='2023년산 자료',
+             facts=[('밭', '바르바레스코 마을의 14개 밭, 해발 250~330 m'),
+                    ('양조', '밭마다 따로 발효하고 껍질과 우림'),
+                    ('숙성', '밭별로 오크통 12개월, 섞은 뒤 12개월 더. 첫 빈티지 1859년')]),
+        dict(name='파올로 사라코 모스카토 다스티', en="Paolo Saracco Moscato d'Asti", place='모스카토 다스티 DOCG', kind=SWEET,
+             grapes=[('모스카토 비앙코', 100)], basis='',
+             facts=[('양조', '짠 즙을 영하 3℃ 스테인리스 통에 발효 없이 두었다가, 필요한 만큼씩 밀폐 압력 탱크에서 발효'),
+                    ('단맛', '도수 5%쯤에서 차게 식혀 발효를 멈춤. 남은 당이 단맛, 갇힌 탄산이 약한 기포'),
+                    ('규정', '도수 4.5~6.5%, 압력 2.5바 이하. 탄산을 따로 넣는 것은 금지')]),
+    ], cols=3))
+    o.append(subh('베네토 · 롬바르디아', '말린 포도, 화산 토양, 두 가지 기포'))
+    o.append(bottles([
+        dict(name='마시 코스타세라 아마로네', en='Masi Costasera Amarone', place='아마로네 델라 발폴리첼라 클라시코 DOCG',
+             grapes=[('코르비나', 70), ('론디넬라', 25), ('몰리나라', 5)], basis='미국 수입사 자료. 생산자는 세 품종의 이름만 표기',
+             facts=[('말리기', '건조실의 대나무 발 위에서 100일 넘게. 무게가 30~40% 줄며 당이 농축'),
+                    ('압착', '겨울을 넘겨 1월 말에서 2월 초'),
+                    ('숙성', '30개월, 주로 슬라보니아산 큰 오크통. 도수 15%')]),
+        dict(name='피에로판 칼바리노', en='Pieropan Calvarino', place='소아베 클라시코 DOC', kind=WHITE,
+             grapes=[('가르가네가', 70), ('트레비아노 디 소아베', 30)], basis='생산자 자료',
+             facts=[('밭', '해발 200~300 m, 화산성 응회암과 현무암. 수령 30~60년'),
+                    ('양조', '손 수확을 두 번에 나눠. 유리를 입힌 시멘트 탱크에서 16~18℃ 발효, 나무통 없음'),
+                    ('숙성', '같은 탱크에서 효모 앙금과 1년')]),
+        dict(name='비솔 카르티체', en='Bisol Cartizze', place='발도비아데네 수페리오레 디 카르티체 DOCG', kind=SPARK,
+             grapes=[('글레라', 100)], basis='생산자 자료',
+             facts=[('밭', '카르티체 언덕 해발 250~300 m. 언덕 전체가 107 ha'),
+                    ('기포', '밀폐 압력 탱크에서 2차 발효(마르티노티 방식), 약 석 달'),
+                    ('당도', '남은 당 20 g/L의 「Dry」, 도수 11.5%')]),
+        dict(name='카 델 보스코 퀴베 프레스티지', en="Ca' del Bosco Cuvée Prestige", place='프란차코르타 DOCG', kind=SPARK,
+             grapes=[('샤르도네', 80.5), ('피노 누아', 18), ('피노 비앙코', 1.5)], basis='48번째 에디션(2023년 기반)',
+             facts=[('섞기', '2023년 와인 88%에 2022년 10%, 2021년 2%의 리저브 와인'),
+                    ('기포', '병 속 2차 발효. 효모 앙금과 평균 25개월'),
+                    ('도자주', '1.5 g/L, 엑스트라 브뤼')]),
+    ], cols=4))
+    o.append(subh('남부와 섬', '화산과 볕'))
+    o.append(bottles([
+        dict(name='마스트로베라르디노 라디치 타우라시', en='Mastroberardino Radici Taurasi', place='타우라시 DOCG · 캄파니아',
+             grapes=[('알리아니코', 100)], basis='생산자 자료',
+             facts=[('밭', '몬테마라노와 미라벨라 에클라노 두 곳, 평균 해발 450 m'),
+                    ('양조', '10월 말~11월 초 손 수확. 껍질과 약 15일'),
+                    ('숙성', '프랑스 오크 작은 통과 슬라보니아 큰 통에서 24개월, 병에서 약 24개월')]),
+        dict(name='베난티 에트나 로소', en='Benanti Etna Rosso', place='에트나 DOC · 시칠리아',
+             grapes=[('네렐로 마스칼레제', 82.5, None, '80~85'), ('네렐로 카푸초', 17.5, None, '15~20')], basis='생산자 자료',
+             facts=[('밭', '화산의 북, 남동, 남서 비탈 해발 450~900 m. 모래 섞인 화산토'),
+                    ('양조', '10월 손 수확, 스테인리스에서 껍질과 20~21일'),
+                    ('숙성', '약 80%는 스테인리스, 약 20%는 쓰던 프랑스 오크통에서 8~10개월')]),
+        dict(name='돈나푸가타 벤 리에', en='Donnafugata Ben Ryé', place='파시토 디 판텔레리아 DOC', kind=SWEET,
+             grapes=[('지비보', 100)], basis='2023년산 자료',
+             facts=[('밭', '판텔레리아섬. 땅을 오목하게 파고 낮게 키우는 덤불 포도나무'),
+                    ('양조', '말릴 포도를 8월 초부터 먼저 수확. 발효 중인 즙에 말린 포도를 여러 번 나눠 넣어 우려냄'),
+                    ('숙성', '탱크 약 5개월, 병 16개월 이상. 남은 당 199 g/L, 도수 14.5%')]),
+    ], cols=3))
+    o.append('<p class="note">큰 통과 작은 통: 바롤로와 브루넬로의 전통은 수천 리터짜리 슬라보니아산 큰 오크통, 슈퍼 투스칸은 프랑스식 225 L 작은 통. '
+             '같은 오크라도 통이 작고 새것일수록 나무 향이 진하게 배어듦. 말려서 만드는 아마로네와 파시토, 발효를 멈추는 모스카토 다스티는 '
+             '와인의 세계 <a href="index.html#making-sweet">만드는 법</a>의 단맛 네 길과 함께 보면 이해가 쉬움.</p>')
+    o.append('</section>')
+    return ''.join(o)
+
+
 def build():
     b = []
     b.append(sec('01', 'map', '20개 주가 모두 산지',
@@ -65,7 +175,7 @@ def build():
     b.append(chart('등급 제도가 걸어온 길', timeline([
         ('1966', '첫 DOC', '베르나차 디 산 지미냐노가 첫 DOC로 지정. 법은 1963년 제정.'),
         ('1968', '규정 밖의 와인', '토스카나 해안 볼게리에서 카베르네 소비뇽으로 만든 사시카이아의 첫 빈티지. 1970년대 초 출시.'),
-        ('1971', '티냐넬로', '키안티 지역에서 규정을 벗어나 작은 오크통 숙성 시작. 이런 와인을 <a href="#supertuscan">슈퍼 투스칸</a>이라 불렀고, 등급은 가장 낮은 테이블 와인.'),
+        ('1971', '티냐넬로', '키안티 클라시코라는 이름을 떼고 테이블 와인으로 출시. 작은 오크통 숙성은 한 해 앞선 1970년산부터. 이런 와인을 <a href="#supertuscan">슈퍼 투스칸</a>이라 불렀고, 등급은 가장 낮은 테이블 와인.'),
         ('1980', '첫 DOCG', '바롤로, 바르바레스코, 브루넬로 디 몬탈치노, 비노 노빌레 디 몬테풀차노.'),
         ('1992', 'IGT 신설', '규정 밖의 고급 와인이 설 자리 마련.'),
         ('2013', '볼게리 사시카이아 DOC', '한 생산자의 와인이 독립된 DOC 획득.'),
@@ -138,7 +248,7 @@ def build():
          '볼게리. 양조장은 1981년 로도비코 안티노리(Lodovico Antinori)가 설립, 지금은 프레스코발디(Frescobaldi) 소유. '
          '2022 빈티지는 카베르네 소비뇽 55%, 메를로 25%, 카베르네 프랑 10%, 프티 베르도 10%. 오늘의 표기는 Bolgheri DOC Superiore.'),
         ('1987', nm('마세토', 'Masseto'),
-         '오르넬라이아의 메를로 와인에서 출발. 메를로 100%. 앞선 병은 Merlot dell’Ornellaia라는 이름이었고 1987 빈티지부터 마세토.'),
+         '오르넬라이아의 메를로 와인에서 출발. 메를로 중심이고 최근 빈티지 자료에는 카베르네 프랑도 기재. 앞선 병은 Merlot dell’Ornellaia라는 이름이었고 1987 빈티지부터 마세토.'),
     ], C), '첫 빈티지 순서',
         '오늘의 표기를 적지 않은 와인은 생산자 자료에서 등급 표기를 확인하지 못한 경우. 슈퍼 투스칸이 모두 보르도 품종은 아니어서 '
         '레 페르골레 토르테, 체파렐로, 플라차넬로는 산지오베제 100%. 이 말의 출처는 자료마다 달라, 잡지 디캔터(Decanter)는 '
@@ -160,14 +270,14 @@ def build():
              wines=[('자코모 콘테르노 몬포르티노', 'Giacomo Conterno Monfortino', '바롤로 리제르바. 카시나 프란차 밭, 큰 통에서 7년 이상'),
                     ('가야 바르바레스코', 'Gaja Barbaresco', '네비올로. 단일 밭 소리 산 로렌초(Sorí San Lorenzo)는 1967 빈티지부터'),
                     ('브라이다 브리코 델루첼로네', 'Braida Bricco dell\'Uccellone', '바르베라 다스티 DOCG. 첫 빈티지 1982, 작은 오크통 숙성'),
-                    ('파올로 사라코 모스카토 다스티', 'Paolo Saracco Moscato d\'Asti', '모스카토 다스티 DOCG. 도수 6% 안팎')]),
+                    ('파올로 사라코 모스카토 다스티', 'Paolo Saracco Moscato d\'Asti', '모스카토 다스티 DOCG. 도수 5~6%(규정 4.5~6.5%)')]),
         dict(no='NORD-EST', name='베네토', color=G, soft=GS, line='생산량 1위',
              spec=[('스파클링', '프로세코'), ('레드', '아마로네'), ('화이트', '소아베')],
              desc='프로세코는 글레라, 소아베는 가르가네가로 양조. 아마로네는 코르비나 포도를 몇 달 말려 당을 농축한 뒤 드라이하게 발효한 진한 레드.',
              wines=[('마시 코스타세라', 'Masi Costasera', '아마로네 클라시코 DOCG. 코르비나, 론디넬라, 몰리나라를 말려 양조'),
                     ('피에로판 칼바리노', 'Pieropan Calvarino', '소아베 클라시코. 가르가네가 70%, 트레비아노 디 소아베 30%'),
                     ('피에로판 라 로카', 'Pieropan La Rocca', '소아베 클라시코. 가르가네가 100%, 2,500 L 큰 통에서 양조'),
-                    ('비솔 카르티체', 'Bisol Cartizze', '발도비아데네 수페리오레 디 카르티체 DOCG. 글레라, 밭 107 ha')]),
+                    ('비솔 카르티체', 'Bisol Cartizze', '발도비아데네 수페리오레 디 카르티체 DOCG. 글레라. 카르티체 언덕 전체가 107 ha')]),
         dict(no='CENTRO', name='토스카나', color=G, soft=GS, line='산지오베제의 땅',
              spec=[('구릉', '키안티 클라시코, 브루넬로'), ('해안', '볼게리')],
              desc='산지오베제는 신 체리 향과 높은 산도가 특징. 해안의 볼게리는 카베르네 소비뇽과 메를로로 보르도식 블렌드 생산.',
@@ -200,7 +310,8 @@ def build():
     b.append('</section>')
 
     # 06 품종
-    b.append(sec('06', 'grapes', '토착 품종의 나라',
+    b.append(inside())
+    b.append(sec('07', 'grapes', '토착 품종의 나라',
                  '프랑스 품종이 세계로 퍼졌다면, 이탈리아는 자기 품종을 고수. 가장 넓게 심은 열 품종을 합쳐도 전체 67만 ha의 45%에 그침.'))
     gr = [('산지오베제', 6.51, RED), ('글레라', 3.89, WHITE, '프로세코의 품종'), ('피노 그리조', 3.15, WHITE), ('카타라토', 3.11, WHITE, '시칠리아'),
           ('몬테풀차노', 3.08, RED), ('트레비아노 토스카노', 2.71, WHITE, '프랑스 이름 위니 블랑'), ('샤르도네', 2.36, WHITE), ('바르베라', 1.97, RED),
@@ -227,7 +338,7 @@ def build():
     b.append('</section>')
 
     # 07 스파클링
-    b.append(sec('07', 'sparkling', '이탈리아의 기포', '프로세코가 전부는 아님. 만드는 방식에 따라 맛이 갈림. 탱크와 병 속 2차 발효가 어떻게 다른지는 와인의 세계 <a href="index.html#making-sparkling">만드는 법</a>에 그림으로 설명.'))
+    b.append(sec('08', 'sparkling', '이탈리아의 기포', '프로세코가 전부는 아님. 만드는 방식에 따라 맛이 갈림. 탱크와 병 속 2차 발효가 어떻게 다른지는 와인의 세계 <a href="index.html#making-sparkling">만드는 법</a>에 그림으로 설명.'))
     fr = hbar([('기본', 18, SPARK), ('사텐 · 로제', 24, SPARK), ('밀레지마토(빈티지)', 30, '#7A7624'), ('리제르바', 60, '#5C591A')], unit='개월', lw='10em')
     b.append('<div class="g2">'
              + table(['이름', '방식', '품종', '스타일'], [
@@ -243,14 +354,14 @@ def build():
 
     return page(
         key='italy', title='이탈리아 와인 — 와인의 세계',
-        search='이탈리아 20개 주의 와인 생산량 지도, DOCG·DOC·IGT 등급, 바롤로·브루넬로·키안티 클라시코의 숙성 규정, 토착 품종과 산지의 짝, 프로세코와 프란차코르타를 그림으로 정리.',
+        search='이탈리아 20개 주의 와인 생산량 지도, DOCG·DOC·IGT 등급, 바롤로·브루넬로·키안티 클라시코의 숙성 규정, 토착 품종과 산지의 짝, 프로세코와 프란차코르타, 대표 와인 열일곱 병의 포도와 만드는 법을 그림으로 정리.',
         kicker=kicker('italy'), h1='토착 품종의 나라<br><em>이탈리아</em>',
         sub='세계에서 와인을 가장 많이 만드는 나라. 산지오베제, 네비올로처럼 <b>다른 나라에는 거의 없는 품종</b>으로 만들기 때문에, '
             '이탈리아 와인은 주와 품종을 함께 외우는 편이 빠름.',
         facts=[('4,440', '만 hl', '2025년 생산량. <b>세계 1위</b>.'), ('79', '개', 'DOCG 수. DOC는 333개, IGT는 119개.'),
                ('2,100', '만 hl', '2025년 수출량. <b>세계 1위</b>. 금액으로는 프랑스 다음.'), ('72.6', '만 ha', '포도밭 면적.')],
         toc=[('map', '20개 주 지도', C), ('docg', '등급', INK3), ('aging', '숙성 규정', RED), ('supertuscan', '슈퍼 투스칸', '#93344D'),
-             ('regions', '주요 산지', '#5C9C74'),
+             ('regions', '주요 산지', '#5C9C74'), ('inside', '대표 와인의 병 속', '#93344D'),
              ('grapes', '품종', WHITE), ('sparkling', '스파클링', SPARK)],
         body=''.join(b),
         sources=[
@@ -306,5 +417,26 @@ def build():
             ('Masi: 코스타세라 아마로네 델라 발폴리첼라 클라시코 DOCG(품종)', 'https://masi.it/en/wines/costasera-amarone-valpolicella-classico-docg'),
             ('Decanter: 피에로판 생산자 소개(칼바리노, 라 로카)', 'https://www.decanter.com/premium/pieropan-producer-profile-479012/'),
             ('Bisol: 카르티체(발도비아데네 수페리오레 디 카르티체 DOCG, 107 ha)', 'https://bisol.it/bisol/en/wines/cartizze/'),
+            ('안티노리: 티냐넬로 2022', 'https://www.antinori.it/en/vino/tignanello-en/?wineyear=2022'),
+            ('마세토: 2022년산 자료', 'https://www.masseto.com/filemanager/view/efcbdef9-030d-4117-8c0f-96726a74b5ee'),
+            ('마세토: 2019년산 자료', 'https://www.masseto.com/filemanager/view/26fc7c0e-744b-4ad4-afd1-3f6193ba669c'),
+            ('비온디 산티: 브루넬로 디 몬탈치노 리제르바', 'https://www.biondisanti.it/en/prodotti/vini/7/vini/79/brunello-di-montalcino'),
+            ('Wilson Daniels: 비온디 산티 리제르바', 'https://wilsondaniels.com/wine/brunello-di-montalcino-docg-riserva/'),
+            ('Decanter: 비온디 산티 리제르바', 'https://www.decanter.com/premium/a-biondi-santi-riserva-vertical-434543/'),
+            ('Rare Wine Co.: 자코모 콘테르노 자료', 'https://www.rarewineco.com/media/167311/conterno-tech-sheet.pdf'),
+            ('가야: 바르바레스코 2023 자료', 'https://images.salsify.com/images/xgzq1u082u9vjje2e2vc/Gaja_2023_Barbaresco_Fact_Sheet.pdf'),
+            ('파올로 사라코: 모스카토 다스티', 'https://paolosaracco.it/en/wines-saracco-piedmont/moscato-d-asti-docg-saracco'),
+            ('아스티 DOCG 협회: 발효를 멈추는 법', 'https://www.astidocg.it/en/?p=2687'),
+            ('피에몬테주: 아스티 DOCG 규정', 'https://www.regione.piemonte.it/web/media/3717/download'),
+            ('마시: 아파시멘토', 'https://masi.it/en/node/479'),
+            ('마시: 코스타세라', 'https://masi.it/files/masi_costasera_en.pdf'),
+            ('Santa Margherita USA: 마시 코스타세라 품종 비율', 'https://www.santamargheritausa.com/wp-content/uploads/2020/04/MASI-SellSheet-2020.pdf'),
+            ('Decanter(마시 협찬 기사): 코스타세라 숙성', 'https://www.decanter.com/wine/veneto/a-benchmark-for-the-category-masis-costasera-amarone-della-valpolicella-classico/'),
+            ('피에로판: 칼바리노', 'https://www.pieropan.it/scheda-tecnica-vini/Calvarino_en.pdf'),
+            ('비솔: 카르티체', 'https://bisol.it/bisol/wp-content/uploads/sites/2/2021/10/Cartizze-Valdobbiadene-Superiore-di-Cartizze-DOCG-Dry-_2025-en.pdf'),
+            ("카 델 보스코: 퀴베 프레스티지 48번째 에디션", 'https://www.cadelbosco.com/wp-content/uploads/2025/12/Cuvee_Prestige_Ed_48_ENG.pdf'),
+            ('마스트로베라르디노: 라디치 타우라시', 'https://mastroberardino.com/wp-content/uploads/2025/06/RADICI-TAURASI-DOCG-1.pdf'),
+            ('베난티: 에트나 로소', 'https://benanti.it/wines/BENANTI-Product-profile-Etna-Rosso.pdf'),
+            ('돈나푸가타: 벤 리에 2023', 'https://www.donnafugata.it/wp-content/uploads/2026/06/Ben-Rye-2023-DF-EN.pdf'),
         ],
         pager=country_pager('italy'))

@@ -107,6 +107,92 @@ def latitude():
     return ''.join(o)
 
 
+
+def inside():
+    """대표 와인의 병 속: 무슨 포도로 어떻게."""
+    CS, ME, CF, PV, MB = '카베르네 소비뇽', '메를로', '카베르네 프랑', '프티 베르도', '말벡'
+    o = [sec('05', 'inside', '대표 와인의 병 속: 무슨 포도로, 어떻게',
+             '나파 밸리와 그 밖의 캘리포니아에서 이름난 와인 열한 병을 골라, 무슨 포도를 얼마나 쓰고 어떤 통에서 얼마나 익히는지 생산자 자료 중심으로 정리. '
+             '막대는 품종 비율, 그 아래는 양조와 숙성. 블렌드 비율은 빈티지마다 달라 기준 연도를 함께 표기.')]
+    o.append(subh('나파 밸리', '카베르네 소비뇽과 새 프랑스 오크통'))
+    o.append(bottles([
+        dict(name='오퍼스 원', en='Opus One', place='나파 밸리 · 오크빌',
+             grapes=[(CS, 93), (CF, 4), (PV, 2), ('메를로 · 말벡', 1, '#B0566D')], basis='2021년산 블렌드. 메를로와 말벡은 0.5%씩',
+             facts=[('밭', '오크빌 서쪽의 네 구획. 토 칼론 안의 두 구획 100에이커와 와이너리를 둘러싼 두 구획 70에이커'),
+                    ('양조', '껍질과 우린 기간 19일(2021년산)'),
+                    ('숙성', '새 프랑스 오크통에서 19.5개월. 병에서 15개월 더 두고 해마다 10월 1일 출시'),
+                    ('함께', '둘째 와인 오버추어(Overture)')]),
+        dict(name='스택스 립 와인 셀라 S.L.V.', en="Stag's Leap Wine Cellars S.L.V.", place='나파 밸리 · 스택스 립 디스트릭트',
+             grapes=[(CS, 95), (CF, 5)], basis='2023년산. 2021년산은 카베르네 소비뇽 100%',
+             facts=[('밭', '화산성 토양의 자기 밭. 가장 오래된 4구획은 1972년 식재'),
+                    ('양조', '스테인리스 탱크에서 발효, 젖산 발효 100%'),
+                    ('숙성', '새 프랑스 오크통 100%에서 21개월'),
+                    ('함께', 'CASK 23: 페이(FAY)와 S.L.V. 두 밭에서 고른 와인. 2020년산은 카베르네 소비뇽 100%, 22개월')]),
+        dict(name='로버트 몬다비 토 칼론 리저브', en='Robert Mondavi Winery To Kalon Reserve', place='나파 밸리 · 오크빌',
+             grapes=[(CS, 94), (CF, 3), (PV, 3)], basis='2021년산 블렌드',
+             facts=[('밭', '오크빌 벤치의 토 칼론 단일 포도밭. 그 가운데 다섯 구획을 골라 사용'),
+                    ('숙성', '새 프랑스 오크통 100%에서 20개월. 도수 14.5%'),
+                    ('함께', '퓌메 블랑: 로버트 몬다비가 1960년대 말, 오크통에서 익힌 드라이 소비뇽 블랑에 붙인 이름. 루아르의 푸이 퓌메에서 따온 말(Decanter)')]),
+        dict(name='도미누스', en='Dominus Estate', place='나파 밸리 · 욘트빌',
+             grapes=[(CS, 95), (CF, 5)], basis='2021년산 블렌드',
+             facts=[('밭', '나파눅 포도밭 42 ha, 자갈 섞인 점토질. 물을 대지 않는 농법이 원칙'),
+                    ('양조', '손 수확, 부드러운 추출'),
+                    ('숙성', '프랑스 오크통 18개월, 새 통은 40%'),
+                    ('양', '2021년산 3,700상자. 같은 밭에서 나파눅과 오셀로도 생산')]),
+        dict(name='조르주 드 라투르 프라이빗 리저브', en='Beaulieu Vineyard Georges de Latour Private Reserve', place='나파 밸리 · 러더퍼드',
+             grapes=[(CS, 94), (PV, 6)], basis='2021년산, 생산자 표기. 캐나다 수입사는 97 : 3',
+             facts=[('밭', '러더퍼드 서쪽 벤치의 BV 1번, 2번 농장'),
+                    ('양조', '일부는 새 프랑스 오크통에서, 나머지는 스테인리스와 콘크리트 탱크에서 발효. 그 뒤 통으로 옮겨 젖산 발효와 숙성'),
+                    ('연혁', '1936년산부터 생산, 첫 출시는 1940년. 도수 14.7%')]),
+        dict(name='잉글눅 루비콘', en='Inglenook Rubicon', place='나파 밸리 · 러더퍼드',
+             grapes=[(CS, 78), (ME, 11), (CF, 6.5), (PV, 4.5)], basis='2023년산 블렌드',
+             facts=[('밭', '러더퍼드의 자기 밭 아홉 구획. 구획마다 알맞은 때에 손 수확'),
+                    ('숙성', '프랑스 오크통에서 20개월. 그 가운데 26%는 향이 빠진 묵은 통'),
+                    ('병입', '2025년 5월. 도수 14.2%')]),
+        dict(name='할란 에스테이트', en='Harlan Estate', place='나파 밸리 · 오크빌 서쪽 언덕',
+             grapes=[(CS, 70), (ME, 20), (CF, 8), (PV, 2)], basis='포도밭에 심은 비율. 해마다의 블렌드는 미공개',
+             facts=[('밭', '97 ha 가운데 포도밭 17 ha, 해발 68~374 m. 전부 비탈, 계단식 밭과 촘촘한 식재'),
+                    ('양조', '토착 효모 발효(Decanter)'),
+                    ('숙성', '오크통에서 24개월 이상(Decanter)'),
+                    ('양', '한 해 평균 2,000상자. 둘째 와인 더 메이든')]),
+        dict(name='스크리밍 이글', en='Screaming Eagle Cabernet Sauvignon', place='나파 밸리 · 오크빌',
+             facts=[('포도', '카베르네 소비뇽. 생산자는 비율 미공개, 1997년산은 100%(Decanter)'),
+                    ('밭', '오크빌의 단일 포도밭 19.4 ha'),
+                    ('양조', '구획마다, 압착 단계마다 따로 양조해 100가지가 넘는 원액에서 선별'),
+                    ('양', '와인마다 한 해 500~850상자. 메를로 중심의 더 플라이트도 생산'),
+                    ('근거', '생산자 자료가 거의 없어 Decanter 기사')]),
+        dict(name='샤토 몬텔레나 샤르도네', en='Chateau Montelena Chardonnay', place='나파 밸리', kind=WHITE,
+             grapes=[('샤르도네', 100)], basis='2023년산 자료',
+             facts=[('밭', '나파 남쪽의 서늘한 오크 놀 지구'),
+                    ('양조', '토착 효모 발효'),
+                    ('숙성', '프랑스 오크통 10개월, 새 통은 25%. 진한 오크와 버터 향을 피하는 방식'),
+                    ('1973년산', '젖산 발효를 막고 한 번 쓴 통에서 8개월. 포도는 대부분 소노마산(Decanter)')]),
+    ], cols=3))
+    o.append(subh('산타크루즈 산맥 · 소노마', '릿지의 미국 오크통'))
+    o.append(bottles([
+        dict(name='릿지 몬테 벨로', en='Ridge Monte Bello', place='산타크루즈 마운틴스',
+             grapes=[(CS, 86), (ME, 10), (PV, 2), (CF, 2)], basis='2022년산 블렌드',
+             facts=[('밭', '해발 400~840 m, 갈라진 석회암 위의 점토질 토양. 첫 빈티지 1962년'),
+                    ('양조', '줄기를 떼고 알갱이째 발효. 토착 효모, 젖산 발효도 저절로'),
+                    ('선별', '31개 원액 가운데 18개를 블라인드 시음으로 선택'),
+                    ('숙성', '새 통 100%에서 21개월. 미국 오크 95%, 프랑스 오크 5%')]),
+        dict(name='릿지 리턴 스프링스', en='Ridge Lytton Springs', place='소노마 · 드라이 크리크 밸리',
+             grapes=[('진판델', 76), ('프티트 시라', 14), ('카리냥', 7), ('그 밖', 3, '#B9BEC4')], basis='2023년산. 그 밖은 알리칸테 부셰 2, 마타로 1',
+             facts=[('밭', '동쪽 구획은 1901년과 1910년에 진판델, 프티트 시라, 카리냥을 섞어 심은 밭. 1990년대에 심은 구획도 함께 사용'),
+                    ('양조', '토착 효모 발효, 젖산 발효도 저절로'),
+                    ('숙성', '자연 건조한 미국 오크통 100%에서 16개월. 새 통은 19%')]),
+    ], cols=2))
+    o.append(chart('새 오크통의 비율', hbar([('오퍼스 원', 100, '#7B1E3A'), ('S.L.V.', 100, '#7B1E3A'), ('토 칼론 리저브', 100, '#7B1E3A'),
+                                     ('몬테 벨로', 100, '#93452F'), ('도미누스', 40, '#B0566D'), ('몬텔레나 샤르도네', 25, '#B9942A'),
+                                     ('리턴 스프링스', 19, '#C4553F')], unit='%', lw='9.5em'),
+                '숙성에 쓴 통 가운데 새 통 · %',
+                '여기 실은 나파 카베르네 가운데 셋은 새 프랑스 오크통 100%, 도미누스는 40%. 릿지는 미국 오크가 중심: 몬테 벨로는 새 통 100%에 미국 오크 95%, '
+                '리턴 스프링스는 미국 오크 100%에 새 통 19%. 기준 연도는 위 카드의 표기와 같음.'))
+    o.append('<p class="note">라벨에 카베르네 소비뇽이라고 적힌 와인도 한 품종만은 아님. 품종 표기 기준이 75%라서 S.L.V. 2023년산은 카베르네 프랑 5%, '
+             '토 칼론 리저브 2021년산은 다른 품종 6%를 섞은 블렌드. 규정은 아래 <a href="#labels">라벨 읽기</a>에 정리.</p>')
+    o.append('</section>')
+    return ''.join(o)
+
 def build():
     b = []
     b.append(sec('01', 'map', '네 주가 92% 생산', '미국은 세계에서 와인을 가장 많이 마시고, 네 번째로 많이 생산. 생산은 서부 해안에 집중.'))
@@ -216,7 +302,9 @@ def build():
     b.append('</section>')
 
     # 05 라벨
-    b.append(sec('05', 'labels', '라벨 읽기', '유럽 라벨이 산지를 앞세운다면 미국 라벨은 품종을 앞세움. 라벨에 적은 말이 병 속 와인의 몇 %에 해당해야 하는지를 법으로 규정.'))
+    b.append(inside())
+
+    b.append(sec('06', 'labels', '라벨 읽기', '유럽 라벨이 산지를 앞세운다면 미국 라벨은 품종을 앞세움. 라벨에 적은 말이 병 속 와인의 몇 %에 해당해야 하는지를 법으로 규정.'))
     lab = hbar([('품종 이름', 75, '#6FB3C1'), ('주 · 카운티 이름', 75, '#6FB3C1'), ('AVA 이름', 85, '#3F97A8'), ('빈티지(AVA 표기 와인)', 95, '#1F7A8C'),
                 ('Estate Bottled', 100, '#145A68')], unit='%', maxv=100, lw='11em')
     ok, no = '<b class="ck y">●</b>', '<span class="ck n">—</span>'
@@ -232,7 +320,7 @@ def build():
              + '</div></div></section>')
 
     # 06 다른 주
-    b.append(sec('06', 'states', '오리건 · 워싱턴 · 뉴욕', '캘리포니아 밖의 세 주는 기후가 서로 전혀 다름.'))
+    b.append(sec('07', 'states', '오리건 · 워싱턴 · 뉴욕', '캘리포니아 밖의 세 주는 기후가 서로 전혀 다름.'))
     b.append(cards([
         dict(no='OREGON', name='오리건', color=C, soft=CS_, line='피노 누아',
              spec=[('피노 누아', '재배 면적의 59%'), ('면적', '1.8만 ha'), ('AVA', '23곳')],
@@ -250,13 +338,13 @@ def build():
 
     return page(
         key='usa', title='미국 와인 — 와인의 세계',
-        search='미국 주별 와인 생산 비중 지도, 캘리포니아 산지 지도와 품종, 나파 밸리를 따로 다루는 까닭과 대표 와인, 나파 밸리 개략도, AVA와 라벨 표기 규정, 오리건·워싱턴·뉴욕, 유럽 산지와의 위도 비교를 그림으로 정리.',
+        search='미국 주별 와인 생산 비중 지도, 캘리포니아 산지 지도와 품종, 나파 밸리를 따로 다루는 까닭과 대표 와인, 나파 밸리 개략도, AVA와 라벨 표기 규정, 오퍼스 원·S.L.V.·도미누스·릿지 몬테 벨로 등 대표 와인의 품종 비율과 오크통, 오리건·워싱턴·뉴욕, 유럽 산지와의 위도 비교를 그림으로 정리.',
         kicker=kicker('usa'), h1='품종 이름을 앞세우는<br><em>미국</em>',
         sub='세계에서 와인을 가장 많이 마시는 나라. 산지 이름을 외워야 하는 유럽과 달리 <b>라벨에 품종을 크게 표기</b>. '
             '생산의 80%가 캘리포니아산.',
         facts=[('3,190', '만 hl', '2025년 소비량. <b>세계 1위</b>.'), ('2,000', '만 hl', '2025년 생산량. 세계 4위.'),
                ('280', '곳', 'AVA 수. 그중 154곳이 캘리포니아.'), ('79.7', '%', '캘리포니아의 생산 비중(2022).')],
-        toc=[('map', '주별 지도', C), ('california', '캘리포니아', CV), ('napa', '나파 밸리', NC), ('regions', '캘리포니아의 다른 산지', SF),
+        toc=[('map', '주별 지도', C), ('california', '캘리포니아', CV), ('napa', '나파 밸리', NC), ('regions', '캘리포니아의 다른 산지', SF), ('inside', '대표 와인의 병 속', '#93344D'),
              ('labels', '라벨 읽기', INK3), ('states', '다른 세 주', '#3F97A8')],
         body=''.join(b),
         sources=[
@@ -289,5 +377,25 @@ def build():
             ('Ridge Vineyards: 연혁(Lytton Springs 1991년)', 'https://www.ridgewine.com/about/history/'),
             ('Ridge Vineyards: Monte Bello 1971', 'https://www.ridgewine.com/wines/1971-monte-bello/'),
             ('Ridge Vineyards: 1976년 파리 시음회와 2006년 재시음 결과', 'https://ridgewine.com/about/explore/judgment-of-paris/'),
+            ('Opus One: 2021 빈티지(품종 비율, 껍질 접촉 19일, 새 프랑스 오크 19.5개월)', 'https://www.opusonewinery.com/?p=14444'),
+            ('Opus One: 양조(네 구획, 통 18개월과 병 15개월, 10월 1일 출시)', 'https://www.opusonewinery.com/estate/winemaking'),
+            ("Stag's Leap Wine Cellars: S.L.V. 2023 자료(95·5, 새 프랑스 오크 21개월)", 'https://www.stagsleapwinecellars.com/wp-content/uploads/2023/11/2023-S.L.V.-Cabernet-Sauvignon-Fact-Sheet.pdf'),
+            ("Stag's Leap Wine Cellars: S.L.V. 2021 자료(카베르네 소비뇽 100%, 4구획 1972년 식재)", 'https://www.stagsleapwinecellars.com/wp-content/uploads/2023/11/2021_SLV_Stags_Leap_Fact_Sheets.pdf'),
+            ("Stag's Leap Wine Cellars: CASK 23 2020 자료", 'https://www.stagsleapwinecellars.com/wp-content/uploads/2023/11/CASK23_2020_Cabernet_Sauvignon_Fact_Sheet_SWC.pdf'),
+            ('Robert Mondavi Winery: 토 칼론 리저브 2021(94·3·3, 새 프랑스 오크 20개월)', 'https://robertmondaviwinery.com/products/2021-to-kalon-reserve-cabernet-sauvignon'),
+            ('Decanter: 퓌메 블랑이란', 'https://www.decanter.com/learn/advice/what-is-fume-blanc-ask-decanter-387348'),
+            ('Dominus Estate: 2021 자료(95·5, 새 통 40%, 3,700상자)', 'https://dominusestate.com/content/wp-content/uploads/2024/05/DOM_2021.pdf'),
+            ('Établissements Jean-Pierre Moueix: 도미누스 자료(42 ha, 무관개, 18개월)', 'https://moueix.com/sites/default/files/2025-03/ft_dominus_nv_ang.pdf'),
+            ('Beaulieu Vineyard: 조르주 드 라투르 2021(94·6)', 'https://www.bvwines.com/products/2021-georges-de-latour-private-reserve-cabernet-sauvignon'),
+            ('Beaulieu Vineyard: 조르주 드 라투르 2021 소개(밭, 발효 방식)', 'https://bvwines.com/en/2021-georges-de-latour-private-reserve-cabernet-sauvignon/8087745.html'),
+            ('Harlan Estate: 땅(식재 비율, 17 ha, 해발)', 'https://harlanestate.com/place'),
+            ('Decanter: 할란 에스테이트 생산자 소개(토착 효모, 24개월 이상, 2,000상자)', 'https://www.decanter.com/wine/producer-profiles/producer-profile-harlan-estate-245825/'),
+            ('Decanter: 스크리밍 이글의 블렌딩(19.4 ha, 100가지 넘는 원액, 더 플라이트)', 'https://www.decanter.com/premium/screaming-eagle-blend-406982/'),
+            ('Decanter: 스크리밍 이글 1997(카베르네 소비뇽 100%)', 'https://www.decanter.com/learn/wine-legend-screaming-eagle-cabernet-sauvignon-1997-453600'),
+            ('Chateau Montelena: 샤르도네 2023 자료(100%, 프랑스 오크 10개월, 새 통 25%)', 'https://images.salsify.com/images/kxdm5lgzqlrmfmximbss/ChtMontelena_2023_Chardonnay_NV_FactSheet.pdf'),
+            ('Chateau Montelena: 샤르도네 2018 자료(오크 놀 지구, 양조 방식)', 'https://images.salsify.com/images/tpth9sin8kefn3wmm0jd/ChtMontelena_2018_Chardonnay_NV_FactSheet.pdf'),
+            ('Decanter: 샤토 몬텔레나 1973(젖산 발효 차단, 한 번 쓴 통 8개월)', 'https://www.decanter.com/learn/wine-legend-chateau-montelena-1973-305096/'),
+            ('Ridge Vineyards: 몬테 벨로 2022 자료(86·10·2·2, 미국 오크 95%, 새 통 100%)', 'https://www.ridgewine.com/wp-content/uploads/2025/07/22CMB.pdf'),
+            ('Ridge Vineyards: 리턴 스프링스 2023 자료(진판델 76%, 미국 오크 16개월)', 'https://ridgewine.com/wp-content/uploads/2025/02/23ZLS.pdf'),
         ],
         pager=country_pager('usa'))

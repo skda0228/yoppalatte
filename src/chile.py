@@ -79,6 +79,93 @@ def cross_section():
     return ''.join(o)
 
 
+
+def inside():
+    """대표 와인의 병 속: 무슨 포도로 어떻게."""
+    CS, ME, CF, PV, MB, CA = '카베르네 소비뇽', '메를로', '카베르네 프랑', '프티 베르도', '말벡', '카르메네르'
+    o = [sec('06', 'inside', '대표 와인의 병 속: 무슨 포도로, 어떻게',
+             '계곡마다 짚은 이름난 와인 열한 병을 골라, 무슨 포도를 얼마나 쓰고 어디서 얼마나 익히는지 생산자 자료 중심으로 정리. '
+             '막대는 품종 비율, 그 아래는 양조와 숙성. 블렌드 비율은 빈티지마다 달라 기준 연도를 함께 표기.')]
+    o.append(chart('여섯 레드의 블렌드', grows([
+        ('돈 멜초', '2022 · 푸엔테 알토', [(CS, 95), (CF, 3), ('그 밖', 2, '#B9BEC4')]),
+        ('비녜도 채드윅', '2021 · 푸엔테 알토', [(CS, 97), (PV, 3)]),
+        ('알마비바', '2024 · 푸엔테 알토', [(CS, 70), (CA, 24), (CF, 4), (PV, 2)]),
+        ('세냐', '2023 · 아콩카과', [(CS, 60), (MB, 19), (CA, 15), (PV, 6)]),
+        ('클로 아팔타', '2022 · 콜차과', [(CA, 68), (CS, 22), (ME, 10)]),
+        ('퍼플 엔젤', '생산자 표기 · 콜차과', [(CA, 92), (PV, 8)]),
+    ]), '품종 비율 %',
+        '여섯 병 가운데 안데스 기슭 푸엔테 알토의 세 병은 카베르네 소비뇽이 70% 이상, 콜차과의 두 병은 카르메네르가 중심. '
+        '돈 멜초의 그 밖은 메를로와 프티 베르도 1%씩. 채드윅은 영국 와인상 BBR 표기, 나머지는 생산자 자료.'))
+    o.append(subh('마이포 · 아콩카과', '카베르네 소비뇽 중심의 블렌드'))
+    o.append(bottles([
+        dict(name='알마비바', en='Almaviva', place='마이포 · 푸엔테 알토',
+             grapes=[(CS, 70), (CA, 24), (CF, 4), (PV, 2)], basis='2024년산. 1996~2024년산의 카베르네 소비뇽은 61~86%',
+             facts=[('밭', '알마비바 전용 65 ha, 해발 650 m. 가장 오래된 나무는 1978년 식재. 2024년산 카르메네르는 카차포알의 페우모에서 수확'),
+                    ('양조', '송이, 이어서 알갱이를 손으로 선별. 구획 크기에 맞춘 스테인리스 탱크에서 발효하고 중력으로 통에 옮김'),
+                    ('숙성', '프랑스 오크통 18개월, 새 통 76%(2024년산). 달걀흰자로 청징')]),
+        dict(name='돈 멜초', en='Don Melchor', place='마이포 · 푸엔테 알토',
+             grapes=[(CS, 95), (CF, 3), ('그 밖', 2, '#B9BEC4')], basis='2022년산. 그 밖은 메를로와 프티 베르도 1%씩',
+             facts=[('밭', '125 ha, 해발 650 m, 자갈 위의 양토. 밭의 93%가 카베르네 소비뇽'),
+                    ('수확', '3월 17일부터 5월 5일까지 손 수확. 수확량 5.4 t/ha'),
+                    ('양조', '스테인리스 탱크에서 8~10일 발효, 껍질과 5~10일 더'),
+                    ('숙성', '프랑스 오크통 15개월, 새 통 72%. 2023년 12월 병입, 도수 15%')]),
+        dict(name='비녜도 채드윅', en='Viñedo Chadwick', place='마이포 · 푸엔테 알토',
+             grapes=[(CS, 97), (PV, 3)], basis='2021년산, 영국 와인상 BBR 표기. 2020년산은 카베르네 소비뇽만(생산자)',
+             facts=[('밭', '1992년 가문의 폴로 경기장 자리에 심은 15 ha. 해발 약 640 m, 마이포강의 셋째 충적 단구'),
+                    ('양조', '스테인리스와 원뿔대 모양 콘크리트 발효조(2021년산, Wine Advocate 평)'),
+                    ('숙성', '22개월. 80%는 새 프랑스 오크통, 20%는 큰 오크통(Vinous 평). 첫 빈티지 1999년산은 새 통 100%에서 18개월')]),
+        dict(name='세냐', en='Seña', place='아콩카과 밸리',
+             grapes=[(CS, 60), (MB, 19), (CA, 15), (PV, 6)], basis='2023년산. 2021년산은 50 : 27 : 17 : 6',
+             facts=[('밭', '비탈 42 ha, 태평양에서 41 km. 바이오다이내믹 농법'),
+                    ('수확', '2023년은 3월 7일 말벡부터. 카르메네르는 4월 24일~5월 11일로 가장 늦음'),
+                    ('숙성', '18개월. 90%는 프랑스 오크통, 10%는 큰 오크통. 도수 13.5%'),
+                    ('연혁', '1995년 에두아르도 채드윅과 로버트 몬다비의 합작으로 시작')]),
+    ], cols=4))
+    o.append(subh('카차포알 · 콜차과', '카르메네르와 시라'))
+    o.append(bottles([
+        dict(name='클로 아팔타', en='Clos Apalta', place='콜차과 · 아팔타',
+             grapes=[(CA, 68), (CS, 22), (ME, 10)], basis='2022년산. 2021년산은 75 : 18 : 7',
+             facts=[('밭', '160 ha 가운데 53 ha를 선별. 해발 185~385 m, 유기농'),
+                    ('양조', '75 hl 프랑스 오크 발효조 중심, 손으로 눌러 주며 5~6주 우림. 중력으로만 옮기는 양조장'),
+                    ('숙성', '프랑스 오크통 21개월, 새 통 73%(2022년산). 청징과 여과 없음')]),
+        dict(name='퍼플 엔젤', en='Montes Purple Angel', place='콜차과 · 아팔타와 마르치구에',
+             grapes=[(CA, 92), (PV, 8)], basis='생산자 표기(2022년산, 스무 번째 빈티지)',
+             facts=[('밭', '아팔타, 그리고 바다에 가까워 조금 더 서늘한 마르치구에의 자기 밭'),
+                    ('양조', '10 kg 상자에 손 수확. 7일 저온 침용 뒤 스테인리스 탱크에서 12~15일 발효(2021년산, 영국 수입사)'),
+                    ('숙성', '프랑스 오크통 16~18개월, 새 통 70%')]),
+        dict(name='몬테스 폴리', en='Montes Folly', place='콜차과 · 아팔타',
+             facts=[('포도', '시라. 생산자 누리집에 비율 표기는 없음'),
+                    ('밭', '아팔타 농장에서 가장 높고 가파른 45도 비탈. 수확량 3.5~4 t/ha'),
+                    ('양조', '손 수확과 선별, 10℃에서 5일 저온 침용, 스테인리스 탱크에서 12~15일 발효(2020년산, 영국 수입사)'),
+                    ('숙성', '프랑스 오크통 18개월, 새 통 80%. 도수 15%')]),
+        dict(name='카르민 데 페우모', en='Concha y Toro Carmín de Peumo', place='카차포알 · 페우모',
+             facts=[('포도', '카르메네르 중심에 카베르네 프랑과 카베르네 소비뇽 소량. 비율은 확인하지 못함'),
+                    ('밭', '카차포알강을 따라 해발 170 m, 물을 머금는 깊은 점토. 필록세라 이전 나무의 가지로 심은 밭'),
+                    ('양조', '5월 16~19일의 매우 늦은 수확(2022년산). 스테인리스 탱크에서 10일 발효'),
+                    ('숙성', '프랑스 오크통. 생산자 자료 두 곳의 수치가 달라(13개월에 새 통 75%, 15개월에 새 통 91%) 둘 다 표기')]),
+    ], cols=4))
+    o.append(subh('북쪽과 남쪽', '리마리의 샤르도네, 이타타와 마울레의 오래된 밭'))
+    o.append(bottles([
+        dict(name='아멜리아 샤르도네', en='Amelia Chardonnay', place='리마리 · 케브라다 세카 밭', kind=WHITE,
+             grapes=[('샤르도네', 100)], basis='2022년산 자료',
+             facts=[('밭', '해발 190 m, 태평양에서 22 km. 탄산칼슘이 많은 점토, 2009년 식재'),
+                    ('양조', '2월 중순 손 수확. 줄기를 떼지 않고 송이째 압착, 프랑스 오크통에서 발효'),
+                    ('숙성', '프랑스 오크통 12개월. 새 통은 10~18%(자료마다 다름), 도수 14%')]),
+        dict(name='비에하스 티나하스 생소', en='De Martino Viejas Tinajas Cinsault', place='이타타 · 과릴리우에',
+             grapes=[('생소', 100)], basis='2024년산 자료',
+             facts=[('밭', '풍화한 화강암 비탈, 태평양에서 22 km. 물을 대지 않는 내륙 언덕'),
+                    ('양조', '3월 마지막 주 손 수확. 오래된 칠레 전통 항아리(티나하)에서 고르지 않은 효모로 발효, 껍질과 10일 더'),
+                    ('숙성', '항아리에서 9개월. 오크통 없음, 도수 13.5%')]),
+        dict(name='비뇨', en='VIGNO · Vignadores de Carignan', place='마울레 · 공동 상표',
+             facts=[('포도', '카리냥 중심. 최소 비율은 읽은 자료 안에서도 70%와 85%로 엇갈려 싣지 않음'),
+                    ('규칙', '수령 30년 이상, 덤불 모양으로 키우고 물을 대지 않는 마울레의 밭. 2년 숙성 뒤 출시(Wine Anorak)'),
+                    ('예', '데 마르티노 VIGNO 2019년산: 카리냥 85%에 다른 품종 15%, 1955년에 심은 라 아과다 밭')]),
+    ], cols=3))
+    o.append('<p class="note">발효조와 숙성 용기도 계곡만큼 다양. 마이포와 콜차과의 간판 레드는 새 프랑스 오크통이 중심이고, '
+             '이타타의 생소는 흙 항아리에서 익힘. 카르메네르가 메를로와 구분된 내력은 위 <a href="#isolated">자연 장벽</a>의 연표에 정리.</p>')
+    o.append('</section>')
+    return ''.join(o)
+
 def build():
     b = []
     b.append(sec('01', 'map', '남북 1,400 km의 산지', '사막에서 빙하 가까이까지, 계곡이 남북으로 줄지어 분포. 계곡은 안데스에서 태평양으로 흐르는 강을 따라 동서로 뻗음.'))
@@ -150,7 +237,7 @@ def build():
              wines=[('돈 멜초', 'Don Melchor', '콘차 이 토로 · 푸엔테 알토의 카베르네 소비뇽, 첫 빈티지 1987'),
                     ('알마비바', 'Almaviva', '푸엔테 알토 · 콘차 이 토로와 바롱 필립 드 로칠드의 1997년 합작'),
                     ('비녜도 채드윅', 'Viñedo Chadwick', '푸엔테 알토의 카베르네 소비뇽 · 2000년산이 베를린 테이스팅 1위'),
-                    ('카시예로 델 디아블로', 'Casillero del Diablo', '콘차 이 토로의 상표 · 회사 연표에는 1966년 등장')]),
+                    ('카시예로 델 디아블로', 'Casillero del Diablo', '콘차 이 토로의 상표 · 회사 연표에는 1966년 등장. 카베르네 소비뇽 레세르바의 산지 표기는 센트럴 밸리')]),
         dict(no='VALLE CENTRAL', name='카차포알 · 콜차과', color=VC, soft=CS_, line='라펠 밸리',
              spec=[('품종', '카르메네르, 카베르네 소비뇽, 시라'), ('이름난 곳', '페우모, 아팔타')],
              desc='따뜻한 내륙. 카차포알의 페우모는 카르메네르로, 콜차과의 아팔타는 진한 레드 블렌드로 유명.',
@@ -173,15 +260,17 @@ def build():
                    '예: 콜차과의 아팔타', '라벨에 품종, 빈티지, 산지를 적으려면 각각 75% 이상이어야 함. 수출용은 대부분 유럽 기준인 85%에 맞춤.'))
     b.append('</section>')
 
+    b.append(inside())
+
     return page(
         key='chile', title='칠레 와인 — 와인의 세계',
-        search='칠레 와인 산지 지도와 18개 계곡, 태평양에서 안데스까지의 동서 단면, Costa·Entre Cordilleras·Andes 표기, 필록세라가 없는 이유, 카르메네르와 품종별 면적을 그림으로 정리.',
+        search='칠레 와인 산지 지도와 18개 계곡, 태평양에서 안데스까지의 동서 단면, Costa·Entre Cordilleras·Andes 표기, 필록세라가 없는 이유, 카르메네르와 품종별 면적을 그림으로 정리. 알마비바, 돈 멜초, 비녜도 채드윅, 세냐, 클로 아팔타, 퍼플 엔젤 등 대표 와인의 품종 비율과 숙성 방식.',
         kicker=kicker('chile'), h1='안데스와 태평양 사이<br><em>칠레</em>',
         sub='남북으로 1,400 km가 넘게 이어지는 계곡들. 북쪽은 사막, 동쪽은 안데스, 서쪽은 찬 바다. '
             '<b>바다에 가까운지 산에 가까운지</b>가 와인의 성격을 좌우.',
         facts=[('840', '만 hl', '2025년 생산량.'), ('710', '만 hl', '2025년 수출량. <b>세계 4위</b>. 만든 와인의 대부분을 수출.'),
                ('11.1', '만 ha', '양조용 포도밭(2025).'), ('18', '개', '지도에 표시한 계곡. 여섯 산지 지역 소속.')],
-        toc=[('map', '산지 지도', C), ('section', '동서 단면', AC), ('isolated', '자연 장벽', INK3), ('grapes', '품종', RED), ('valleys', '주요 계곡', SU)],
+        toc=[('map', '산지 지도', C), ('section', '동서 단면', AC), ('isolated', '자연 장벽', INK3), ('grapes', '품종', RED), ('valleys', '주요 계곡', SU), ('inside', '대표 와인의 병 속', '#93344D')],
         body=''.join(b),
         sources=[
             ('OIV, State of the World Wine Sector in 2025: 생산·수출', 'https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf'),
@@ -210,5 +299,28 @@ def build():
             ('Wine Anorak, VIGNO in Maule: 마울레 카리냥 공동 상표', 'https://wineanorak.com/2022/10/15/dry-farmed-chile-the-exciting-wines-of-the-south-1-vigno-in-maule/'),
             ('De Martino, Programme 2022: 비에하스 티나하스 생소', 'https://demartino.cl/wp-content/uploads/2022/08/DeMartino-Programme-2022-EN.pdf'),
             ('Viña Aquitania, SOLdeSOL Chardonnay: 마예코 트라이겐', 'https://aquitania.cl/en/vinos/soldesol-chardonnay-2/'),
+            ('Almaviva, 2024 빈티지 자료: 품종 비율, 18개월, 새 통 76%, 페우모의 카르메네르', 'https://www.almavivawinery.com/wp-content/uploads/2026/09/Almaviva_2024_eng.pdf'),
+            ('Almaviva, 와인: 빈티지별 블렌드와 숙성', 'https://www.almavivawinery.com/the-wine'),
+            ('Almaviva, 양조: 손 선별, 구획별 발효, 달걀흰자 청징', 'https://www.almavivawinery.com/winemaking'),
+            ('Almaviva, 테루아: 65 ha, 해발 650 m, 1978년 식재', 'https://www.almavivawinery.com/terroir'),
+            ('Don Melchor, 2022 빈티지 자료: 품종 비율, 125 ha, 15개월, 새 통 72%', 'https://donmelchor.com/wp-content/uploads/2025/01/TS-Don-Melchor-2022-ENG.pdf'),
+            ('Berry Bros. & Rudd, 비녜도 채드윅 2021: 97·3, 22개월, 발효조', 'https://www.bbr.com/products-20218118725-2021-vinedo-chadwick-maipo-valley-chile'),
+            ('Viñedo Chadwick, 지난 빈티지: 1999년산과 2020년산', 'https://vinedochadwick.cl/past-vintage'),
+            ('Viñedo Chadwick, 포도밭: 1992년 15 ha, 폴로 경기장 자리', 'https://vinedochadwick.cl/route-vineyard'),
+            ('Seña, 2023 빈티지 자료: 60·19·15·6, 18개월', 'https://www.sena.cl/tf/ENG/2023_sena.pdf'),
+            ('Seña, 2021 빈티지 자료: 50·27·17·6', 'https://www.sena.cl/tf/ENG/2021_sena.pdf'),
+            ('Hatch Mansfield(영국 수입사), 세냐 소개: 42 ha, 태평양에서 41 km, 1995년 합작', 'https://hatchmansfield.com/our-winemakers/sena/background'),
+            ('Clos Apalta, 2022 빈티지: 68·22·10', 'https://www.closapalta.com/wine/clos-apalta/2022'),
+            ('Clos Apalta, 2022 빈티지 자료: 발효조, 21개월, 새 통 73%', 'https://www.closapalta.com/ClosApalta/media/pdfs/ClosApalta_FT_2022_ENG.pdf'),
+            ('Clos Apalta, 2020 빈티지 자료: 53 ha, 해발, 5~6주 침용, 무청징·무여과', 'https://www.closapalta.com/ClosApalta/media/pdfs/technicalsheets/closapalta/ClosApalta_FT_2020_ENG.pdf'),
+            ('Viña Montes, 퍼플 엔젤 스무 번째 빈티지: 카르메네르 92%, 프티 베르도 8%, 새 통 70%', 'https://www.monteswines.com/purple-angel-20-vintage'),
+            ('Liberty Wines(영국 수입사), 퍼플 엔젤: 두 농장, 손 수확, 저온 침용', 'https://www.libertywines.co.uk/our-portfolio/VM320-purple-angel-colchagua'),
+            ('Liberty Wines(영국 수입사), 몬테스 폴리: 45도 비탈, 수확량, 18개월', 'https://www.libertywines.co.uk/our-portfolio/VM321-folly-apalta-vineyard-syrah'),
+            ('Concha y Toro, 카르민 데 페우모: 밭, 토양, 15개월·새 통 91% 표기', 'https://conchaytoro.com/en/vinos/carmin-de-peumo/'),
+            ('Concha y Toro, 카르민 데 페우모 2022 자료: 5월 수확, 13개월·새 통 75% 표기', 'https://conchaytoro.com/wp-content/uploads/2018/05/TS-Carmin-de-Peumo-2022_ENG-min.pdf'),
+            ('Concha y Toro, 아멜리아 샤르도네 2022 자료: 송이째 압착, 12개월', 'https://conchaytoro.com/wp-content/uploads/2018/04/technical-sheet-amelia-chardonnay-2022-eng.pdf'),
+            ('Concha y Toro, 아멜리아: 케브라다 세카 밭, 해발 190 m', 'https://conchaytoro.com/en/vinos/amelia/'),
+            ('De Martino, 비에하스 티나하스 2024 자료: 생소 100%, 항아리 9개월', 'https://demartino.cl/wp-content/uploads/2026/06/DM_VT_TN_2024_ES.pdf'),
+            ('Casillero del Diablo, 카베르네 소비뇽 레세르바: 산지 표기 센트럴 밸리', 'https://www.casillerodeldiablo.com/wine/reserva-cabernet-sauvignon/'),
         ],
         pager=country_pager('chile'))
