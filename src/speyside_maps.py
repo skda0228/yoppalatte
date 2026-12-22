@@ -1,11 +1,13 @@
 """스페이사이드 지도. 바탕(speyside_geo.json)을 한 번만 그려 두고(<g id="spg">) 지도마다 <use>로 잘라 씀.
-증류소 점은 실제 좌표, 이름은 겹치지 않게 떼어 놓고 가는 선으로 이음. 이름 자리는 AREAS의 lab에서 손으로 지정."""
+증류소 점은 실제 좌표, 이름은 겹치지 않게 떼어 놓고 가는 선으로 이음. 이름 자리는 AREAS의 lab에서 손으로 지정.
+쪽의 첫 그림 uk()는 영국 지도(uk_geo.json) 위의 자리와 돋보기."""
 import json, math, os
 from art import lt, dk
 from speyside_places import D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 G = json.load(open(os.path.join(HERE, 'speyside_geo.json'), encoding='utf-8'))
+UK = json.load(open(os.path.join(HERE, 'uk_geo.json'), encoding='utf-8'))
 PL = {k: dict(ko=ko, en=en, area=a, lon=lo, lat=la, st=st) for k, ko, en, a, lo, la, st in D}
 SEA, LAND, REG, LINE, WATER, TOWN = '#E6F0F4', '#F4F1EA', '#FBF5E6', '#D9C79C', '#8FBBD0', '#E6DCCB'
 INK, INK2, INK3 = '#2B2623', '#5C5550', '#7B736C'
@@ -187,17 +189,17 @@ def overview():
 
 def region():
     """법이 정한 스페이사이드 전체."""
-    m = Map(-4.78, -2.50, 56.78, 57.77, 400, aria='법이 정한 스페이사이드의 범위. 머리 의회의 여덟 선거구와 하일랜드 의회의 배드녹·스트래스스페이 선거구')
+    m = Map(-4.78, -2.50, 56.78, 57.77, 400, aria='법이 정한 스페이사이드의 범위. 모레이 지방정부의 여덟 구역과 하일랜드 지방정부에 속한 스페이 강 상류 지역')
     st = 'vector-effect="non-scaling-stroke"'
     m.o.append(f'<g transform="scale({m.k:.4f}) translate({-m.x0:.1f} {-m.y0:.1f})"><path d="{G["bs"]}" fill="#CFE0D2" fill-opacity=".75"/><path d="{G["region"]}" fill="#F1D9A6" fill-opacity=".5" stroke="#B98A3A" stroke-width="1.8" {st}/>'
                f'<path d="{G["bs"]}" fill="#CFE0D2" fill-opacity=".9" stroke="#fff" stroke-width="1.6" {st}/><path d="{G["rivers"]["River Spey"]["d"]}" fill="none" stroke="{WATER}" stroke-width="3" {st} stroke-linejoin="round"/></g>')
     for q in PL:
         x, y = m.xy(PL[q]['lon'], PL[q]['lat'])
         m.o.append(m.dot(x, y, COL[PL[q]['area']], PL[q]['st'], 3.6))
-    m.text(*m.xy(-3.47, 57.535), '머리 의회', 14, '#7A5716', 'middle', 600)
-    m.text(m.xy(-3.47, 57.535)[0], m.xy(-3.47, 57.535)[1] + 17, '여덟 선거구', 12, '#7A5716')
-    m.text(*m.xy(-3.98, 57.21), '배드녹·스트래스스페이', 14, '#3F6B4C', 'middle', 600)
-    m.text(m.xy(-3.98, 57.21)[0], m.xy(-3.98, 57.21)[1] + 17, '하일랜드 의회', 12, '#3F6B4C')
+    m.text(*m.xy(-3.47, 57.535), '모레이', 14, '#7A5716', 'middle', 600)
+    m.text(m.xy(-3.47, 57.535)[0], m.xy(-3.47, 57.535)[1] + 17, '여덟 구역', 12, '#7A5716')
+    m.text(*m.xy(-3.98, 57.21), '스페이 강 상류', 14, '#3F6B4C', 'middle', 600)
+    m.text(m.xy(-3.98, 57.21)[0], m.xy(-3.98, 57.21)[1] + 17, '하일랜드 지방정부 소속', 12, '#3F6B4C')
     for k, dx, dy, an in (('dalwhinnie', 9, 5, 'start'), ('knockdhu', 9, 5, 'start')):
         x, y = m.xy(PL[k]['lon'], PL[k]['lat'])
         m.text(x + dx, y + dy, PL[k]['ko'].split('(')[0], 12.5, INK, an, 600)
@@ -211,3 +213,46 @@ def locator(key):
     c = COL[d['area']]
     return (f'<svg class="pop-loc" viewBox="40 50 1115 1000" role="img" aria-label="스페이사이드 안에서 {d["ko"]}의 자리"><use href="#spl"/><circle cx="{x:.0f}" cy="{y:.0f}" r="62" fill="{c}" fill-opacity=".22"/>'
             f'<circle cx="{x:.0f}" cy="{y:.0f}" r="27" fill="{c}" stroke="#fff" stroke-width="8"/></svg>')
+
+
+def uk(home='scotland.html', to='#map'):
+    """쪽의 첫 그림: 영국 지도 위 스페이사이드의 자리와 돋보기. 스코틀랜드는 스코틀랜드 쪽으로, 돋보기는 전체 지도로."""
+    w, h, pr = UK['w'], UK['h'], UK['proj']
+    q = lambda lon, lat: ((lon - pr['lon0']) * pr['c'] * pr['k'], (pr['lat1'] - lat) * pr['k'])
+    c, r, cx, cy = '#9A6418', 82, 311, 108                                    # 돋보기의 색, 반지름, 가운데
+    fill = {'ireland': '#ECEEEA', 'man': '#ECEEEA', 'england': '#F6F2E8', 'wales': '#EFEADB', 'ni': '#F6F2E8', 'scotland': '#EBD7A8'}
+    o = [f'<svg class="spm ukm" viewBox="0 0 {w} {h:.0f}" role="group" aria-label="영국 지도에서 본 스페이사이드의 자리. 스코틀랜드 북동쪽">']
+    for k in ('ireland', 'man', 'england', 'wales', 'ni'):
+        o.append(f'<path d="{UK["land"][k]}" fill="{fill[k]}" stroke="#C9C2B2" stroke-width=".7" stroke-linejoin="round"/>')
+    tx = lambda x, y, t, s=13, cc=INK2, an='middle', wt=400: o.append(f'<text class="h" x="{x:.1f}" y="{y:.1f}" font-size="{s}" font-weight="{wt}" fill="{cc}" text-anchor="{an}">{t}</text>')
+    # 스코틀랜드: 땅 전체가 누르는 자리
+    o.append(f'<a href="{home}" class="uk-s" aria-label="스코틀랜드 페이지로"><path d="{UK["land"]["scotland"]}" fill="{fill["scotland"]}" stroke="#B98A3A" stroke-width=".9" stroke-linejoin="round"/>')
+    sx, sy = q(-3.95, 55.42)
+    o.append(f'<rect class="lb" x="{sx - 44:.1f}" y="{sy - 13:.1f}" width="88" height="26" rx="13" fill="#fff" stroke="#B98A3A" stroke-width="1.2"/><text x="{sx:.1f}" y="{sy + 4.8:.1f}" font-size="13.5" font-weight="600" fill="{dk(c, .3)}" text-anchor="middle">스코틀랜드</text></a>')
+    for lon, lat, t in ((-1.45, 52.75, '잉글랜드'), (-3.75, 52.2, '웨일스'), (-6.75, 54.55, '북아일랜드'), (-8.0, 53.1, '아일랜드')):
+        tx(*q(lon, lat), t, 13 if t == '잉글랜드' else 12, INK2 if t != '아일랜드' else INK3)
+    for lon, lat, t, dx, dy, an in ((-3.188, 55.953, '에든버러', 8, 5, 'start'), (-.128, 51.507, '런던', 8, 4, 'start')):
+        a, b = q(lon, lat)
+        o.append(f'<rect x="{a - 3:.1f}" y="{b - 3:.1f}" width="6" height="6" rx="1.5" fill="#8A7B68"/>')
+        tx(a + dx, b + dy, t, 12.5, INK2, an)
+    # 돋보기: 스페이사이드 바탕을 둥글게 잘라 확대
+    X0, Y0 = P(-4.66, 57.80)
+    X1, Y1 = P(-2.42, 56.74)
+    gx, gy, gk = (X0 + X1) / 2, (Y0 + Y1) / 2, 2 * r / 1310
+    mx, my = q(-4.75 + gx / (G['c'] * G['k']), G['lat1'] - gy / G['k'])
+    mr = r / gk / G['k'] * pr['k']                                             # 같은 범위를 영국 지도 위에 표시한 동그라미
+    d = math.hypot(cx - mx, cy - my)
+    a0 = math.atan2(cy - my, cx - mx)
+    b0 = math.acos((mr - r) / d)
+    for sg in (1, -1):
+        t = a0 + sg * b0
+        o.append(f'<path d="M{mx + mr * math.cos(t):.1f},{my + mr * math.sin(t):.1f}L{cx + r * math.cos(t):.1f},{cy + r * math.sin(t):.1f}" stroke="{c}" stroke-width="1" stroke-opacity=".6"/>')
+    tr = f'translate({cx} {cy}) scale({gk:.5f}) translate({-gx:.1f} {-gy:.1f})'
+    dots = ''.join(f'<circle cx="{cx + (a - gx) * gk:.1f}" cy="{cy + (b - gy) * gk:.1f}" r="2" fill="{c}"/>' for a, b in (P(v['lon'], v['lat']) for v in PL.values()))
+    n, tw = '스페이사이드', 106
+    o.append(f'<a href="{to}" class="uk-z" aria-label="스페이사이드 전체 지도로"><circle cx="{mx:.1f}" cy="{my:.1f}" r="{mr:.1f}" fill="#fff" fill-opacity=".45" stroke="{c}" stroke-width="1.4"/><path d="{G["loc"]}" transform="translate({mx:.1f} {my:.1f}) scale({mr * gk / r:.5f}) translate({-gx:.1f} {-gy:.1f})" fill="{c}"/>'
+             f'<clipPath id="ukc"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath><circle cx="{cx}" cy="{cy}" r="{r}" fill="#DCEAF0"/><g clip-path="url(#ukc)"><use href="#spg" transform="{tr}"/>'
+             f'<path d="{G["region"]}" transform="{tr}" fill="{c}" fill-opacity=".2" stroke="{c}" stroke-width="1.4" vector-effect="non-scaling-stroke"/>{dots}</g>'
+             f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#fff" stroke-width="5"/><circle class="lb" cx="{cx}" cy="{cy}" r="{r + 2.5}" fill="none" stroke="{c}" stroke-width="1.6"/>'
+             f'<rect class="lb" x="{cx - tw / 2}" y="{cy + r - 12}" width="{tw}" height="28" rx="14" fill="#fff" stroke="{c}" stroke-width="1.4"/><text x="{cx}" y="{cy + r + 7}" font-size="14.5" font-weight="600" fill="{dk(c, .3)}" text-anchor="middle">{n}</text></a>')
+    return ''.join(o) + '</svg>'

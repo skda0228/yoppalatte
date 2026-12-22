@@ -6,7 +6,7 @@
   wine/*.html       와인의 세계 9쪽 (hub.py와 나라별 모듈. 호주·뉴질랜드는 oceania.py, 그 외는 others.py)
   whisky/index.html 위스키의 풍미 (whisky.py). 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json
   whisky/{scotland,ireland,usa,japan,taiwan,india,korea,others}.html 나라별 위스키 (whisky_lands.py가 공용 틀, 내용은 whisky_scot.py 등)
-  whisky/speyside.html 스페이사이드 상세: 지도와 증류소 55곳 (speyside.py). 지도 좌표는 make_speyside_geo.py가 만든 speyside_geo.json
+  whisky/speyside.html 스페이사이드 상세: 지도와 증류소 55곳 (speyside.py). 지도 좌표는 make_speyside_geo.py가 만든 speyside_geo.json, 첫머리의 영국 지도는 make_uk_geo.py가 만든 uk_geo.json
   nihonshu/index.html 니혼슈와 본격소주 (nihonshu.py). 지도 좌표는 make_nihonshu_geo.py가 만든 nihonshu_geo.json
   baijiu/index.html 바이주 (baijiu.py). 지도 좌표는 make_baijiu_geo.py가 만든 baijiu_geo.json
   rum/index.html    열대의 술: 럼과 테킬라 (rum.py). 07번부터의 주제는 공용 틀 chap.py를 쓰고,

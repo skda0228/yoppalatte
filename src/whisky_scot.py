@@ -152,12 +152,12 @@ def build():
     o = []
     side = numlist([(n, INK, f'{pn(DIST_POP[n], name)} · {REG[r][1]}', d) for n, name, r, lon, lat, d in DISTS])
     key = ''.join(f'<span><i style="--c:{REG[k][0]}"></i>{REG[k][1]}</span>' for k in ('highland', 'lowland', 'speyside', 'islay', 'campbeltown'))
-    key += f'<span><i class="dash" style="--c:{REG["speyside"][0]}"></i>스페이사이드에 드는 하일랜드 의회 선거구(대략)</span>'
+    key += f'<span><i class="dash" style="--c:{REG["speyside"][0]}"></i>스페이사이드: 하일랜드 지방정부에 속한 스페이 강 상류 지역(대략)</span>'
     o.append(sec('01', 'map', '다섯 산지와 증류소',
                  '스코틀랜드 법은 지명 다섯을 지킴. 아일라와 캠벨타운은 <b>보호 지역</b>, 하일랜드, 로랜드, 스페이사이드는 <b>보호 지방</b>. 그 이름을 라벨에 쓰려면 그곳에서 증류해야 함.'))
     o.append(chart('산지와 이 페이지에 나오는 증류소', mapbox(scot_map(), side, below=f'<div class="wk-key">{key}</div>'), '이름을 누르면 설명 창. 경계는 법 조문을 따라 그린 대략의 위치',
                    '하일랜드와 로랜드의 경계는 법이 적은 선: 클라이드만 남쪽 해안을 따라 그리녹, 카드로스 역, 캠시 펠스의 얼스 시트, 월리스 기념탑, 밀너손, 브리지 오브 언, 테이 강 남쪽 해안을 따라 북해까지. '
-                   '스페이사이드는 머리(Moray) 의회의 여러 선거구와 하일랜드 의회의 배드녹·스트래스스페이 선거구.'))
+                   '스페이사이드는 모레이(Moray) 지방정부의 여덟 구역과 하일랜드 지방정부에 속한 스페이 강 상류 지역(배드녹·스트래스스페이).'))
     o.append('<div class="g2">' + box('섬은 법으로는 하일랜드',
                                       '흔히 말하는 "아일랜즈(섬)"는 법의 지명이 아님. 스카이 섬의 탈리스커, 오크니의 증류소들은 법으로는 하일랜드. 스카치 위스키 협회의 지도도 "다섯 산지".')
              + box('지명은 맛의 규칙이 아님',

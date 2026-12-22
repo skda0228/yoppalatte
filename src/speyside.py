@@ -65,7 +65,7 @@ def pops(p):
 def overview():
     li = ''.join(f'<li><i style="background:{c};width:13px;height:13px;margin:5px 5px 0"></i><span><a href="#a-{k}">{n}</a> <small style="display:inline">{len(MEM[k])}곳</small></span></li>' for k, n, c in AREA)
     return (f'<div class="mapwrap side" style="margin-top:26px"><div>{mp.overview().svg()}</div><div><ol class="nl solo ar-l">{li}</ol>{KEY}</div></div>'
-            '<p class="memo">위치는 좌표 그대로, 강과 해안은 단순화. 로즈아일만 대략의 자리. 북쪽 바다는 머리 만.</p>')
+            '<p class="memo">위치는 좌표 그대로, 강과 해안은 단순화. 로즈아일만 대략의 자리. 북쪽 바다는 모레이 만.</p>')
 
 
 KEY = ('<p class="key" style="margin-top:18px"><span><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#7B736C"/></svg>협회 지도에 있는 50곳</span>'
@@ -85,9 +85,9 @@ def areas():
 
 # ── 3. 경계 ──────────────────────────────────────────────
 def law():
-    t = facts([('법이 정한 범위', '아홉 선거구', '머리 의회의 여덟 선거구와 하일랜드 의회의 배드녹·스트래스스페이 선거구(2009년 스카치 위스키 규칙 제10조)'),
+    t = facts([('법이 정한 범위', '아홉 구역', '모레이 지방정부의 여덟 구역과 하일랜드 지방정부에 속한 스페이 강 상류 지역(배드녹·스트래스스페이). 2009년 스카치 위스키 규칙 제10조'),
                ('하일랜드와의 관계', '하일랜드 안의 스페이사이드', '두 이름 모두 법이 지키는 지방. 이곳의 증류소는 라벨에 어느 쪽이든 골라 쓸 수 있음(스카치 위스키 협회)'),
-               ('하일랜드를 고른 술', '녹듀와 달위니', '녹듀 증류소의 아녹은 메이커가 하일랜드로 소개. 달위니는 선거구로는 안쪽이지만 디아지오와 협회 모두 하일랜드로 분류'),
+               ('하일랜드를 고른 술', '녹듀와 달위니', '녹듀 증류소의 아녹은 메이커가 하일랜드로 소개. 달위니는 법의 경계로는 안쪽이지만 디아지오와 협회 모두 하일랜드로 분류'),
                ('이름의 조건', '증류한 곳', '그 지방에서 증류해야 쓸 수 있는 이름. 맛에 대한 기준은 없음')])
     return (f'<div class="mapwrap side" style="margin-top:26px"><div>{mp.region().svg()}<p class="memo">점은 이 페이지의 증류소 55곳. 색은 위 지도의 지역과 같음</p></div><div class="f1">{t}</div></div>')
 
@@ -98,7 +98,7 @@ def why(p):
     its = [
         ('물', '샘', '#7FA9C4', '강과 샘이 촘촘한 산기슭', '당화하고 식히는 데 물이 많이 드는 일. 증류소마다 제 샘이나 개울을 하나씩 가짐.',
          [('강', '스페이 강과 그 지류 에이번, 리벳, 피딕, 아일라. 엘긴 쪽은 로시 강, 포레스 쪽은 핀드혼 강'), ('샘', '글렌리벳의 조시스 웰, 글렌피딕의 로비 두, 토민톨의 발란트루안, 밀튼더프의 블랙 번'), ('물의 성질', '녹은 광물질이 스코틀랜드에서 가장 적은 편이라는 설명(위키백과가 옮긴 파인워터스)')], ('glenlivet', 'glenfiddich', 'tomintoul', 'miltonduff'), '각 증류소의 창에 적은 자료, 위키백과'),
-        ('보리', '몰트', '#D9B25A', '보리밭 곁의 마른 바닷가', '머리 만을 낀 낮은 땅은 스코틀랜드치고 따뜻하고 마른 곳. 보리밭이 가까워 증류소에 알맞다는 설명(BBC).',
+        ('보리', '몰트', '#D9B25A', '보리밭 곁의 마른 바닷가', '모레이 만을 낀 낮은 땅은 스코틀랜드치고 따뜻하고 마른 곳. 보리밭이 가까워 증류소에 알맞다는 설명(BBC).',
          [('제 밭의 보리', '발린달록은 영지에서 기른 보리만, 던페일은 가까운 알타이어 영지의 보리, 발베니도 일부를 직접 재배'), ('직접 몰팅', '바닥에 펴서 싹 틔우는 플로어 몰팅은 발베니, 벤리악, 던페일 세 곳'), ('지금', '나머지는 대부분 전문 몰팅 회사에서 사 오는 맥아')], ('ballindalloch', 'dunphail', 'balvenie', 'benriach'), '모레이 스페이사이드 관광청, 위스키 매거진, 위키백과가 옮긴 BBC'),
         ('밀주', '밀주', '#8E7B62', '세관의 눈을 피한 골짜기', '19세기 초 글렌리벳에는 많게는 200대, 카브락에는 100대가 넘는 밀주 증류기.',
          [('글렌리벳', '술을 실은 무리가 언덕을 넘어 퍼스, 애버딘, 에든버러까지(글렌리벳 영지)'), ('카브락', '농가마다 한 대꼴. 단속이 오면 두드려 알리던 울림돌'), ('카듀', '헬렌 커밍이 농장에 붉은 깃발을 올려 이웃에 알림'), ('임금의 술', '1822년 에든버러에 온 조지 4세가 아직 불법이던 글렌리벳을 찾음(내셔널 트러스트 포 스코틀랜드)')], ('glenlivet', 'cabrach', 'cardhu', 'balmenach'), '글렌리벳 영지, 스카치위스키닷컴, 디아지오, 내셔널 트러스트 포 스코틀랜드'),
@@ -247,6 +247,9 @@ CSS = '''
 .chip{cursor:pointer}.chip:hover{background:var(--tint2)}
 .shelf-h .sub{font-size:var(--t3)!important;color:var(--ink)}
 @media (max-width:899px){.ar-l{display:none}.ar-l+.key{margin-top:0!important}}
+.ukw{min-width:0}.ukm{display:block;width:100%;max-width:460px;margin:8px auto 0}
+.ukm a:hover path,.ukm a:focus-visible path{filter:brightness(.97)}
+@media (min-width:900px){.hero{display:grid;grid-template-columns:1fr 460px;align-items:center;max-width:none;padding:0 max(20px,calc(50vw - 460px));text-align:left}.hero .wrap{padding:0 24px 0 0;margin:0}.hero .sub{margin-left:0;text-wrap:pretty}.ukm{margin:0}}
 .wide55 table{min-width:720px}
 .fork .pic,.stages .pic{background:none}
 @media (max-width:640px){.f1 .facts{grid-template-columns:1fr 1fr}.f1 .facts p{font-size:var(--t1)}}
@@ -274,10 +277,10 @@ def build():
             seen.add(u)
             src.append((t, u))
     body += srcs(p, src, '<p>협회와 법령, 메이커의 자료를 우선. 전문지와 데이터베이스에서 가져온 내용은 본문에 이름을 함께 표시. 맛 표현은 괄호 안의 회사나 매체의 말. 열어 읽은 날은 2026년 12월 22일.</p>'
-                 '<p>지도 자료: Contains OS data © Crown copyright and database right 2026. Contains National Statistics data © Crown copyright and database right. Open Government Licence v3.0으로 이용. 강, 호수, 마을, 해안은 단순화해 새로 그림.</p>')
+                 '<p>지도 자료: Contains OS data © Crown copyright and database right 2026. Contains National Statistics data © Crown copyright and database right. Open Government Licence v3.0으로 이용. 강, 호수, 마을, 해안은 단순화해 새로 그림. 첫머리의 영국 지도는 Natural Earth(퍼블릭 도메인). 두 도시까지의 거리는 좌표로 셈한 직선거리.</p>')
     toc = [('#map', '전체 지도'), ('#areas', '지역별 지도'), ('#law', '법의 경계'), ('#why', '모인 까닭'), ('#gear', '장치'), ('#bottles', '대표 병'), ('#all', '전체 표'), ('#sources', '출처')]
     fc = [('50<small>곳</small>', '스카치 위스키 협회 지도의 스페이사이드 증류소(2026.4)'), ('32<small>%</small>', '같은 지도의 스코틀랜드 증류소 154곳 가운데 몫'), ('1824<small>년</small>', '글렌리벳 골짜기의 첫 면허'), (f'{len(WORM)}<small>곳</small>', '옛 방식 웜 텁으로 식히는 증류소')]
     return skin.page(p, title='스페이사이드, 지도로 보는 증류소 55곳 | 위스키의 풍미', h1='<small>강 하나에 증류소 쉰 곳</small> 스페이사이드',
                      search='스페이사이드 위스키 지도. 스페이 강을 따라 더프타운, 크레이겔라키, 로시스, 엘긴, 포레스, 키스, 글렌리벳, 스페이 상류의 아홉 지역 확대 지도와 증류소 55곳의 세운 해, 주인, 증류기, 웜 텁, 정류기, 직화, 대표 병 ' + f'{nb}가지. 맥캘란, 글렌피딕, 발베니, 글렌리벳, 몰트락, 글렌파클라스, 아벨라워, 크레이겔라키, 벤로막.',
-                     sub='스페이 강과 지류를 따라 아홉 지역으로 나눈 지도. 증류소 55곳의 증류기, 통, 술 이야기', facts=fc, toc=toc, body=body,
-                     foot='지도와 증류기, 병 그림은 직접 그린 그래픽. 어느 회사의 로고도, 실제 병의 모양도 옮기지 않음. 지도 자료: Contains OS data © Crown copyright and database right 2026(OGL v3.0).', pops=''.join(p.pops), extra_css=CSS)
+                     sub='스코틀랜드 북동쪽. 더프타운까지 직선으로 에든버러에서 약 165&nbsp;km, 런던에서 약 690&nbsp;km', facts=fc, toc=toc, body=body,
+                     foot='지도와 증류기, 병 그림은 직접 그린 그래픽. 어느 회사의 로고도, 실제 병의 모양도 옮기지 않음. 지도 자료: Contains OS data © Crown copyright and database right 2026(OGL v3.0).', pops=''.join(p.pops), extra_css=CSS, hero=f'<div class="ukw">{mp.uk()}</div>', sky=mp.SEA)

@@ -30,6 +30,15 @@ WINE = [('france', '프랑스'), ('italy', '이탈리아'), ('spain', '스페인
 WHISKY = [('scotland', '스코틀랜드'), ('ireland', '아일랜드'), ('usa', '미국'), ('japan', '일본'), ('taiwan', '대만'), ('india', '인도'), ('korea', '한국'), ('others', '그 외')]
 BEER = [('index', '맥주의 세계'), ('genealogy', '한일 맥주 계보도'), ('origin', '수입맥주 원산지')]
 INSIDE = {'whisky/speyside.html': ('scotland.html', '스코틀랜드')}        # 나라 쪽 안에 딸린 쪽: 길잡이에 한 칸 더
+UP_CSS = '''
+.tocup{display:flex;align-items:center;gap:10px;max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left))}
+.toc .tocup .wrap{flex:1;min-width:0;margin:0;padding:0 20px 0 0}
+.toc .tocup .up{padding:8px 14px 8px 11px;border:0;border-radius:99px;background:var(--tint2);color:var(--ink);font-weight:600;white-space:nowrap;margin:0}
+.toc .up:hover{background:var(--tint)}
+.hero .crumb{margin-bottom:8px}
+.crumb .up{margin-left:3px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.8);color:var(--ink);font-weight:600}
+.toc .tocup .wrap a:first-child{margin-left:0}
+'''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP          # 페이지마다의 한 줄 소개와 예외
@@ -752,17 +761,17 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 '''
 
 
-def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css=''):
+def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='', hero='', sky=''):
     tx = lambda x: x.inner() if isinstance(x, El) else x
     name = scene_of(s.path)
-    sky = scenes.S[name][0]
+    sky = sky or scenes.S[name][0]
     chap = next((c for c in CHAPS if c[0] == s.dir), None)
     sibs = {'wine': WINE, 'whisky': WHISKY}.get(s.dir) if s.key != 'index' or s.dir in ('wine', 'whisky') else None
     crumb = f'<a href="{s.up}index.html">{YO}</a>'
     if s.key != 'index' and chap:
         crumb += f' <span aria-hidden="true">›</span> <a href="index.html">{chap[1]}</a>'
     if s.path in INSIDE:
-        crumb += ' <span aria-hidden="true">›</span> <a href="%s">%s</a>' % INSIDE[s.path]
+        crumb += ' <span aria-hidden="true">›</span> <a class="up" href="%s">%s</a>' % INSIDE[s.path]
     nums = '<dl class="nums">' + ''.join(f'<div><dt>{tx(a)}</dt><dd>{tx(b)}</dd></div>' for a, b in facts) + '</dl>'
     around = ''
     if sibs and s.key != 'index':
@@ -770,8 +779,12 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
     if s.dir == 'beer':
         around = '<nav class="around" aria-label="맥주의 다른 쪽"><h2>맥주저장창고의 세 쪽</h2><div class="chips">' + ''.join(f'<a href="{k}.html"{" aria-current=page" if k == s.key else ""}>{n}</a>' for k, n in BEER) + '</div></nav>'
     t = ''.join(f'<a href="{h}">{n}</a>' for h, n in toc)
-    b = f'<div class="wrap">{nums}</div><nav class="toc" aria-label="이 페이지 차례"><div class="wrap">{t}</div></nav><main class="wrap">{body}{around}</main>'
-    return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=f'<img class="scene" src="{s.up}img/{name}.svg" alt="{scenes.NAMES.get(name, "")} 그림" width="1200" height="420">', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
+    t = f'<div class="wrap">{t}</div>'
+    if s.path in INSIDE:                                                       # 딸린 쪽: 따라다니는 차례 맨 앞에 돌아가는 길
+        t = '<div class="tocup"><a class="up" href="%s"><span aria-hidden="true">‹</span> %s</a>%s</div>' % (*INSIDE[s.path], t)
+        extra_css = UP_CSS + extra_css
+    b = f'<div class="wrap">{nums}</div><nav class="toc" aria-label="이 페이지 차례">{t}</nav><main class="wrap">{body}{around}</main>'
+    return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or f'<img class="scene" src="{s.up}img/{name}.svg" alt="{scenes.NAMES.get(name, "")} 그림" width="1200" height="420">', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
 
 
 def skin(path, html):
