@@ -3,7 +3,7 @@
 
   index.html        욧빠라테 첫 화면 (landing.py)
   sul/index.html    술이란 무엇인가 (sul.py). 첫 화면의 첫 카드에서 연결
-  wine/*.html       와인의 세계 8쪽 (hub.py와 나라별 모듈)
+  wine/*.html       와인의 세계 9쪽 (hub.py와 나라별 모듈. 호주·뉴질랜드는 oceania.py, 그 외는 others.py)
   whisky/index.html 위스키의 풍미 (whisky.py). 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json
   nihonshu/index.html 니혼슈와 본격소주 (nihonshu.py). 지도 좌표는 make_nihonshu_geo.py가 만든 nihonshu_geo.json
   baijiu/index.html 바이주 (baijiu.py). 지도 좌표는 make_baijiu_geo.py가 만든 baijiu_geo.json
@@ -19,7 +19,7 @@ import lib, landing, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka
 ROOT = os.path.dirname(HERE)
 BEER = 'https://skda0228.github.io/beer/'
 PAGES = [('index.html', 'hub'), ('france.html', 'france'), ('italy.html', 'italy'), ('spain.html', 'spain'), ('usa.html', 'usa'),
-         ('chile.html', 'chile'), ('argentina.html', 'argentina'), ('others.html', 'others')]
+         ('chile.html', 'chile'), ('argentina.html', 'argentina'), ('oceania.html', 'oceania'), ('others.html', 'others')]
 CHAPTERS = [('rum', rum), ('jeontongju', jeontongju), ('vodka', vodka), ('brandy', brandy), ('gin', gin)]          # 07번부터. (폴더 이름, 모듈)
 
 

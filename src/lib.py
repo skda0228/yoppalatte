@@ -22,9 +22,22 @@ COUNTRIES = [
     ('usa', '미국', 'United States', '#1F7A8C', '#E2F1F4'),
     ('chile', '칠레', 'Chile', '#B8243B', '#F8E6E9'),
     ('argentina', '아르헨티나', 'Argentina', '#2E7FB8', '#E4F0F8'),
-    ('others', '그 외', 'Germany · Portugal · Australia · NZ · South Africa · Japan · China', '#6B5B95', '#EEEAF5'),
+    ('oceania', '호주·뉴질랜드', 'Australia · New Zealand', '#8A6A1F', '#F5EFDF'),
+    ('others', '그 외', 'Germany · Portugal · South Africa · Japan · China', '#6B5B95', '#EEEAF5'),
 ]
 CINFO = {k: dict(ko=ko, en=en, c=c, soft=s, file=f'{k}.html') for k, ko, en, c, s in COUNTRIES}
+
+
+def _oceania_sil():
+    """호주와 뉴질랜드를 한 그림에 담은 윤곽. 축척은 같게, 두 나라 사이 바다는 아이콘에 맞춰 좁힘."""
+    au, nz = GEO['australia'], GEO['newzealand']
+    k = au['proj']['pxkm'] / nz['proj']['pxkm']
+    dx, dy = 446, (au['proj']['lat1'] - nz['proj']['lat1']) * au['proj']['k']
+    move = re.sub(r'(-?[\d.]+),(-?[\d.]+)', lambda m: f'{float(m[1]) * k + dx:.1f},{float(m[2]) * k + dy:.1f}', nz['sil'])
+    return dict(proj=dict(w=round(dx + nz['proj']['w'] * k), h=round(dy + nz['proj']['h'] * k)), sil=au['sil'] + move)
+
+
+GEO['oceania'] = _oceania_sil()
 
 _uid = [0]
 
@@ -708,7 +721,8 @@ a.tile{text-decoration:none;color:inherit;display:block;transition:border-color 
 a.tile:hover{border-color:var(--pc,var(--acc));transform:translateY(-1px)}
 .ct{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .ct .sil{opacity:.9}
-.sec>*+.cgrid,.cgrid+.g2{margin-top:16px}
+.sec>*+.cgrid,.cgrid+.g2,.cgrid+.g3{margin-top:16px}
+@media (min-width:1001px){.cgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile+.tile{margin-top:0}
 .terms{list-style:none;margin:0;padding:0}
 .terms li{padding:9px 0;border-top:1px solid var(--rule);font-size:.9rem;color:var(--ink-2);line-height:1.6}
@@ -766,7 +780,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
 .pager a:hover{border-color:var(--ink-3)}
 .pager small{display:block;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}
 .pager b{font-size:1.05rem}
-.pager.all{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.pager.all{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .pager.all a{padding:14px 14px;border-top:5px solid var(--fc)}
 .pager.all b{font-size:.98rem;white-space:nowrap}
 .sitefoot{margin-top:56px;border-top:2px solid var(--ink);padding:24px 0 56px;display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-3)}
@@ -782,10 +796,12 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
 .bshape b{display:block;font-size:.92rem}
 .bshape span{display:block;font-size:.8rem;color:var(--ink-2)}
 .bshape small{display:block;font-size:.74rem;color:var(--ink-3);line-height:1.35}
+.kjc.kor{margin-top:16px}
+.kor-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 36px;align-items:center}
 .kjc.kor h3{font-size:1.2rem;color:var(--ink)}
 .kjc.kor:hover{transform:none;border-color:var(--rule)}
 .kjc.kor .share{margin-top:14px}
-.kjc.kor .hb{margin-top:12px;gap:6px}
+.kjc.kor .hb{margin-top:0;gap:6px}
 .kjc.kor .hb li{gap:8px;font-size:.84rem}
 .kjc.kor .hb-v{min-width:2.8em}
 .cmp.heat td.h{border-left:1px solid #fff;font-size:.86rem}
@@ -815,12 +831,11 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
   .fcards,.fcards.c4,.g3,.g4,.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .mk{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kj,.vgrid,.wis,.wis.c4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .pager.all{grid-template-columns:repeat(4,minmax(0,1fr))}
   .mapgrid,.mapgrid.even{grid-template-columns:minmax(0,1fr)}
   .cs-row{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:10px}
   .eq{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (max-width:860px){.sb-nav{display:none}}
+@media (max-width:940px){.sb-nav{display:none}}
 @media (max-width:640px){
   .wrap,.sitebar-in{padding-left:16px;padding-right:16px}
   .sb-cmp{padding:7px 13px;font-size:.84rem}
@@ -828,6 +843,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
   .sb-home i{margin-right:7px}
   .fcards,.fcards.c2,.fcards.c4,.g2,.g3,.g4,.kj,.pager,.wis,.wis.c2,.wis.c4{grid-template-columns:minmax(0,1fr)}
   .sh-row.gr{grid-template-columns:minmax(0,1fr);gap:4px}
+  .kor-g{grid-template-columns:minmax(0,1fr)}
   .grp-cols{columns:1}
   .bshape{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pager.all{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -857,6 +873,29 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
   .ag-h span:nth-child(2){grid-column:1}
 }
 '''
+
+# ── 여러 나라를 한 쪽에 담는 페이지(oceania.py, others.py)의 공용 부품 ──
+def tile(d, n, t, c=None):
+    return f'<div class="tile"{f" style=--pc:{c}" if c else ""}><b>{d}</b><strong>{n}</strong><p>{t}</p></div>'
+
+
+def mapdot(name, lon, lat, col=INK, r=2.6):
+    return '<circle cx="%.1f" cy="%.1f" r="%s" fill="#fff" stroke="%s" stroke-width="1.4"/>' % (*pt(name, lon, lat), r, col)
+
+
+def grp(t, c, rows):
+    return f'<div class="grp-b"><h3 class="grp" style="--c:{c}">{t}</h3>' + numlist(rows) + '</div>'
+
+
+def wines(c, ta, a, tb, b):
+    """나라별 대표 와인. 두 묶음(묶음 이름, 와인 목록)을 나란히 둔다."""
+    return chart('대표 와인', f'<div class="g2" style="--fc:{c}">' + winelist(a, ta) + winelist(b, tb) + '</div>')
+
+
+def inside_block(small, items, cols, note=''):
+    return (subh('대표 와인의 병 속', small) + bottles(items, cols=cols)
+            + (f'<p class="note">{note}</p>' if note else ''))
+
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700'

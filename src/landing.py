@@ -58,7 +58,7 @@ def beer_art():
     return ''.join(o)
 
 
-# ── 와인: 잔 10개 + 병 7개 ────────────────────────────────
+# ── 와인: 잔 10개 + 병 8개 ────────────────────────────────
 STRIP = [('flute', '#F0E2A2', '스파클링'), ('white', '#F2EBB6', '가벼운 화이트'), ('white', '#E4C55C', '묵직한 화이트'),
          ('rose', '#F2A4AE', '로제'), ('red', '#B83A52', '가벼운 레드'), ('red', '#8C2340', '중간 레드'), ('red', '#56122A', '묵직한 레드'),
          ('sweet', '#E2A31C', '스위트'), ('small', '#D9A54A', '주정강화 드라이'), ('small', '#6A1630', '주정강화 스위트')]
@@ -98,7 +98,7 @@ def wine_art():
     slot = 58
     x0 = (W - slot * len(STRIP)) / 2
     o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="선반 위에 스파클링부터 주정강화까지 와인잔 10개, '
-         f'아래 선반에는 프랑스, 이탈리아, 스페인, 미국, 칠레, 아르헨티나, 그 외 나라를 뜻하는 병 7개." '
+         f'아래 선반에는 프랑스, 이탈리아, 스페인, 미국, 칠레, 아르헨티나, 호주·뉴질랜드, 그 외 나라를 뜻하는 병 8개." '
          f'xmlns="http://www.w3.org/2000/svg">']
     o.append(shelf(S1))
     for i, (kind, col, name) in enumerate(STRIP):
@@ -382,9 +382,9 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <div class="door-b">
 <p class="d-no">{n_wine} · WINE</p>
 <h2>와인의 세계</h2>
-<p class="d-desc"><b>와인의 세계</b>에서 시작. 큰 갈래와 품종, 세계 지도, 등급과 라벨 읽는 법을 그림으로 정리, 프랑스부터 그 외 나라까지 일곱 나라 페이지로 연결.</p>
-<dl class="d-facts"><div><dt>7<small>나라</small></dt><dd>나라마다 한 쪽씩</dd></div><div><dt>10<small>스타일</small></dt><dd>색과 무게로 비교</dd></div><div><dt>15<small>장</small></dt><dd>직접 그린 지도</dd></div></dl>
-<p class="d-key"><b>그림 읽기</b>잔 10개는 스타일, 병 7개는 나라.&ensp; {key_wine}</p>
+<p class="d-desc"><b>와인의 세계</b>에서 시작. 큰 갈래와 품종, 세계 지도, 등급과 라벨 읽는 법을 그림으로 정리, 프랑스부터 그 외 나라까지 여덟 쪽의 나라별 페이지로 연결.</p>
+<dl class="d-facts"><div><dt>8<small>쪽</small></dt><dd>나라별 산지와 병</dd></div><div><dt>10<small>스타일</small></dt><dd>색과 무게로 비교</dd></div><div><dt>15<small>장</small></dt><dd>직접 그린 지도</dd></div></dl>
+<p class="d-key"><b>그림 읽기</b>잔 10개는 스타일, 병 8개는 나라별 페이지.&ensp; {key_wine}</p>
 <p class="d-go"><span>와인의 세계로 →</span></p>
 </div>
 </a>

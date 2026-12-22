@@ -1,33 +1,16 @@
-"""그 외 — 독일, 포르투갈, 호주, 뉴질랜드, 남아공, 일본, 중국, 그리고 더."""
+"""그 외 — 독일, 포르투갈, 남아공, 일본, 중국, 그리고 더. 호주와 뉴질랜드는 oceania.py."""
 from lib import *
 
 C = CINFO['others']['c']
 CS_ = CINFO['others']['soft']
-DE, PT_, AU, NZ, ZA, JP, CN = '#B9942A', '#9A5B2A', '#C8501A', '#2F7D4A', '#1F7A8C', '#B8243B', '#7B1E3A'
+DE, PT_, ZA, JP, CN = '#B9942A', '#9A5B2A', '#1F7A8C', '#B8243B', '#7B1E3A'
 OIV = 'https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf'
-tile = lambda d, n, t, c=None: f'<div class="tile"{f" style=--pc:{c}" if c else ""}><b>{d}</b><strong>{n}</strong><p>{t}</p></div>'
-dot = lambda name, lon, lat, col=INK, r=2.6: '<circle cx="%.1f" cy="%.1f" r="%s" fill="#fff" stroke="%s" stroke-width="1.4"/>' % (*pt(name, lon, lat), r, col)
-
-
-def grp(t, c, rows):
-    return f'<div class="grp-b"><h3 class="grp" style="--c:{c}">{t}</h3>' + numlist(rows) + '</div>'
-
-
-def wines(c, ta, a, tb, b):
-    """나라별 대표 와인. 두 묶음(묶음 이름, 와인 목록)을 나란히 둔다."""
-    return chart('대표 와인', f'<div class="g2" style="--fc:{c}">' + winelist(a, ta) + winelist(b, tb) + '</div>')
-
 
 
 # ── 대표 와인의 병 속: 무슨 포도로 어떻게 ─────────────────────
-def _inside(small, items, cols, note=''):
-    return (subh('대표 와인의 병 속', small) + bottles(items, cols=cols)
-            + (f'<p class="note">{note}</p>' if note else ''))
-
-
 def de_inside():
     RI = '리슬링'
-    return _inside('리슬링 한 품종, 통과 당도의 차이', [
+    return inside_block('리슬링 한 품종, 통과 당도의 차이', [
         dict(name='에곤 뮐러 샤르츠호프베르거', en='Egon Müller Scharzhofberger', place='모젤 · 자르 빌팅겐', kind=WHITE,
              facts=[('포도', '리슬링. 19세기에 심은 접붙이지 않은 나무 3 ha 포함'),
                     ('양조', '손 수확, 껍질과 닿지 않게 바로 압착. 깊은 지하 저장고의 1,000 L 오크통에서 발효, 반년쯤 뒤 병입'),
@@ -56,7 +39,7 @@ def de_inside():
 
 def pt_inside():
     TN, TF, TR, TC = '투리가 나시오날', '투리가 프란카', '틴타 로리스', '틴토 캉'
-    return _inside('발로 밟는 포트, 열로 익히는 마데이라', [
+    return inside_block('발로 밟는 포트, 열로 익히는 마데이라', [
         dict(name='테일러스 빈티지 포트', en="Taylor's Vintage Port", place='도루 · 포트', kind=FORT,
              facts=[('포도', '투리가 나시오날, 투리가 프란카, 틴타 로리스, 틴타 바호카, 틴토 캉 등 도루 품종의 혼합. 비율 미공개'),
                     ('양조', '허벅지 깊이의 화강암 통(라가르)에서 발로 밟기. 당의 절반쯤이 알코올로 바뀌었을 때 77% 포도 증류주를 발효 중인 와인 435 L에 115 L쯤 첨가'),
@@ -86,63 +69,9 @@ def pt_inside():
     ], 3, '포트는 77% 증류주로, 마데이라는 96% 증류주로 강화. 바르카 벨랴는 같은 도루 품종으로 만들되 강화하지 않는 드라이 레드.')
 
 
-def au_inside():
-    return _inside('여러 산지를 섞는 그랜지, 한 밭의 힐 오브 그레이스', [
-        dict(name='펜폴즈 그랜지', en='Penfolds Grange', place='사우스 오스트레일리아 · 여러 산지 블렌드',
-             grapes=[('시라즈', 97), ('카베르네 소비뇽', 3)], basis='2019년산. 2020년산도 같은 비율',
-             facts=[('밭', '한 밭이 아니라 여러 산지의 포도를 블렌딩. 2019년산은 바로사 밸리, 매클래런 베일, 쿠나와라, 클레어 밸리'),
-                    ('숙성', '새 미국산 오크통(호그스헤드) 100%에서 19개월'),
-                    ('연혁', '1951년 실험작부터 빠짐없이 생산. 도수 14.5%')]),
-        dict(name='헨쉬키 힐 오브 그레이스', en='Henschke Hill of Grace', place='이든 밸리',
-             grapes=[('시라즈', 100)], basis='2021년산 자료',
-             facts=[('밭', '해발 400 m, 8 ha 가운데 시라즈 4 ha. 가장 오래된 나무는 1860년대 식재, 모두 제 뿌리. 물을 대지 않고 유기농·바이오다이내믹'),
-                    ('양조', '가장 오래된 여섯 구획만 사용. 손 수확, 위가 열린 전통 발효조'),
-                    ('숙성', '호그스헤드 통에서 18개월. 새 통은 13%뿐, 프랑스 오크 84%와 미국 오크 16%')]),
-        dict(name='티렐스 배트 1 세미용', en="Tyrrell's Vat 1 Semillon", place='헌터 밸리', kind=WHITE,
-             grapes=[('세미용', 100)], basis='Decanter(1994년산). 생산자의 2025년산 자료도 세미용만 표기',
-             facts=[('밭', '쇼트 플랫 밭 중심. 가장 오래된 나무는 1923년 식재'),
-                    ('양조', '2025년은 1월 11~17일에 손 수확. 살짝 눌러 흘러나온 즙만 스테인리스 탱크에서 낮은 온도로 발효, 앙금 위 6주쯤'),
-                    ('특징', '도수 10.7%의 가벼운 와인. 오크통 없이 병에서 여러 해 묵혀 출시(Decanter)')]),
-        dict(name='르윈 에스테이트 아트 시리즈 샤르도네', en='Leeuwin Estate Art Series Chardonnay', place='마거릿 리버', kind=WHITE,
-             grapes=[('샤르도네', 100)], basis='2019년산 자료',
-             facts=[('포도', '진 진(Gin Gin) 클론'),
-                    ('양조', '즙 전부를 새 프랑스 오크통에서 발효, 앙금을 자주 저음. 2006년부터 젖산 발효 차단(Decanter)'),
-                    ('숙성', '통에서 11개월. 2020년 8월 병입, 2022년 4월 출시. 도수 13.5%')]),
-        dict(name='옐로우 테일 시라즈', en='[yellow tail] Shiraz', place='사우스 이스턴 오스트레일리아',
-             facts=[('포도', '시라즈. 비율 미공개, 품종 표기 기준은 85%'),
-                    ('산지', '한 지역이 아니라 여러 주에 걸친 넓은 산지 표기'),
-                    ('맛', '당 100 mL당 0.8 g, 리터로는 8 g쯤. 도수 13.5%(2023년산 기준)')]),
-    ], 3, '그랜지는 새 미국 오크통 100%, 힐 오브 그레이스는 대부분 쓰던 통. 헌터 세미용은 오크통 없이 병 숙성으로 맛을 만드는 와인.')
-
-
-def nz_inside():
-    return _inside('스테인리스의 소비뇽 블랑, 통에서 발효하는 샤르도네', [
-        dict(name='클라우디 베이 소비뇽 블랑', en='Cloudy Bay Sauvignon Blanc', place='말버러 · 와이라우 밸리', kind=WHITE,
-             facts=[('포도', '소비뇽 블랑. 자료에 비율 표기는 없음'),
-                    ('밭', '와이라우 밸리 바닥의 물 잘 빠지는 자갈밭'),
-                    ('양조', '대부분 스테인리스 탱크. 큰 오크 발효조에서 더 따뜻하게 발효한 몫은 약 1.5%(2024년산), 2020년산은 약 4%. 일부는 야생 효모'),
-                    ('블렌딩', '밭마다 따로 발효한 뒤 선별. 2025년산은 80개 원액 가운데 61개 사용')]),
-        dict(name='쿠뮤 리버 마테스 빈야드 샤르도네', en="Kumeu River Maté's Vineyard Chardonnay", place='오클랜드 · 쿠뮤', kind=WHITE,
-             grapes=[('샤르도네', 100)], basis='멘도사 클론만 심은 밭(미국 수입사 자료)',
-             facts=[('밭', '2.5 ha. 1990년 샤르도네로 다시 식재, 1993년 첫 수확'),
-                    ('양조', '손 수확, 송이째 압착. 프랑스 오크통에서 토착 효모로 발효, 젖산 발효 100%'),
-                    ('숙성', '통에서 11개월, 새 통 30%(수입사 자료)')]),
-        dict(name='펠튼 로드 블록 5 피노 누아', en='Felton Road Block 5 Pinot Noir', place='센트럴 오타고 · 배넉번',
-             facts=[('포도', '피노 누아'),
-                    ('밭', '엘름스 밭의 북향 완경사, 1993년 식재. 바이오다이내믹 인증'),
-                    ('양조', '송이째 20%, 토착 효모, 껍질과 23일. 중력으로만 옮기는 양조장(2024년산, 미국 수입사 자료)'),
-                    ('숙성', '프랑스 오크통 16개월, 새 통 30%. 청징과 여과 없음')]),
-        dict(name='테 마타 콜레인', en='Te Mata Estate Coleraine', place='호크스 베이',
-             grapes=[('카베르네 소비뇽', 84), ('메를로', 13), ('카베르네 프랑', 3)], basis='2022년산 블렌드',
-             facts=[('밭', '1892년에 처음 심은 해블록 힐스의 여러 구획. 1989년부터 여러 구획의 블렌드'),
-                    ('양조', '3월 12일~4월 1일 손 수확. 줄기를 떼고 따뜻하게 눌러 주며 발효, 껍질과 오래 우림'),
-                    ('숙성', '대부분 새 프랑스 오크통에서 17개월. 도수 13.5%')]),
-    ], 4)
-
-
 def za_inside():
     CS, ME, CF, PV = '카베르네 소비뇽', '메를로', '카베르네 프랑', '프티 베르도'
-    return _inside('말려서 단 뱅 드 콩스탕스, 콘크리트 발효조의 레드', [
+    return inside_block('말려서 단 뱅 드 콩스탕스, 콘크리트 발효조의 레드', [
         dict(name='뱅 드 콩스탕스', en='Klein Constantia Vin de Constance', place='콘스탄시아', kind=SWEET,
              grapes=[('뮈스카 드 프롱티냥', 100)], basis='생산자 자료의 품종 표기(2019, 2021년산)',
              facts=[('수확', '산도 높은 이른 포도부터 건포도처럼 마른 늦은 포도까지 여러 번에 나눠 수확. 2021년은 3주 동안 25묶음'),
@@ -170,7 +99,7 @@ def za_inside():
 
 
 def jp_inside():
-    return _inside('울타리로 키운 고슈, 송이째 발효하는 피노 누아', [
+    return inside_block('울타리로 키운 고슈, 송이째 발효하는 피노 누아', [
         dict(name='그레이스 고슈 미사와 빈야드', en='Grace Wine Koshu Misawa Vineyard', place='야마나시 · 호쿠토시 아케노', kind=WHITE,
              facts=[('포도', '고슈. 분홍빛 껍질의 야마나시 포도'),
                     ('이름', '퀴베 미사와 아케노 고슈가 「고슈 미사와 빈야드」로 이름을 바꿈(생산자)'),
@@ -186,19 +115,18 @@ def jp_inside():
 
 # ── 01 한눈에 ─────────────────────────────────────────────
 def overview():
-    items = [('germany', 'germany', '독일', DE, '리슬링 · 당도로 나누는 등급'), ('portugal', 'portugal', '포르투갈', PT_, '포트와 마데이라 · 토착 품종'),
-             ('australia', 'australia', '호주', AU, '시라즈 · 품종 이름을 내건 라벨'), ('nz', 'newzealand', '뉴질랜드', NZ, '말버러 소비뇽 블랑'),
-             ('southafrica', 'southafrica', '남아프리카공화국', ZA, '슈냉 블랑과 피노타주'), ('japan', 'japan', '일본', JP, '고슈 · 야마나시와 나가노'),
-             ('china', 'china', '중국', CN, '닝샤와 산둥 · 줄어든 생산'), ]
-    o = ['<div class="cgrid">']
-    for a, g, ko, col, line in items:
-        o.append(f'<a class="tile ct" href="#{a}" style="--pc:{col}"><span><b>{g.upper() if g != "newzealand" else "NEW ZEALAND"}</b><strong>{ko}</strong><p>{line}</p></span>{sil(g, col, 54)}</a>')
+    items = [('germany', 'germany', 'GERMANY', '독일', DE, '리슬링 · 당도로 나누는 등급'), ('portugal', 'portugal', 'PORTUGAL', '포르투갈', PT_, '포트와 마데이라 · 토착 품종'),
+             ('southafrica', 'southafrica', 'SOUTH AFRICA', '남아프리카공화국', ZA, '슈냉 블랑과 피노타주'), ('japan', 'japan', 'JAPAN', '일본', JP, '고슈 · 야마나시와 나가노'),
+             ('china', 'china', 'CHINA', '중국', CN, '닝샤와 산둥 · 줄어든 생산'), ]
+    o = ['<div class="cgrid c3">']
+    for a, g, en, ko, col, line in items:
+        o.append(f'<a class="tile ct" href="#{a}" style="--pc:{col}"><span><b>{en}</b><strong>{ko}</strong><p>{line}</p></span>{sil(g, col, 54)}</a>')
     o.append(f'<a class="tile ct" href="#more" style="--pc:{C}"><span><b>AND MORE</b><strong>그리고 더</strong><p>조지아, 헝가리, 오스트리아, 그리스, 영국</p></span></a>')
     o.append('</div>')
-    prod = hbar([('호주', 1130, AU), ('남아프리카공화국', 1020, ZA), ('독일', 760, DE), ('포르투갈', 600, PT_), ('뉴질랜드', 370, NZ), ('중국', 220, CN)], lw='9em', fmt=lambda v: f'{v:,}')
-    exp = hbar([('호주', 13.0, AU), ('뉴질랜드', 11.0, NZ), ('독일', 9.9, DE), ('포르투갈', 9.6, PT_), ('남아프리카공화국', 5.6, ZA)], d=1, lw='9em', maxv=13)
+    prod = hbar([('남아프리카공화국', 1020, ZA), ('독일', 760, DE), ('포르투갈', 600, PT_), ('중국', 220, CN)], lw='9em', fmt=lambda v: f'{v:,}')
+    exp = hbar([('독일', 9.9, DE), ('포르투갈', 9.6, PT_), ('남아프리카공화국', 5.6, ZA)], d=1, lw='9em')
     o.append('<div class="g2">' + chart('생산량', prod, '2025 · 만 hl', '일본은 OIV 통계에 따로 나오지 않음. 일본산 포도로 만든 와인은 13만 hl쯤.')
-             + chart('수출액', exp, '2025 · 억 유로', '뉴질랜드는 호주의 3분의 1을 만들지만 수출액은 호주의 85%쯤. 수출량은 호주 610만, 포르투갈 340만, 남아공 320만, 뉴질랜드 310만, 독일 300만 hl.') + '</div>')
+             + chart('수출액', exp, '2025 · 억 유로', '수출량은 포르투갈 340만, 남아공 320만, 독일 300만 hl.') + '</div>')
     return ''.join(o)
 
 
@@ -219,7 +147,7 @@ def de_map():
     w = GEO['germany']['proj']['w']
     ex = (f'<line x1="0" y1="{y50:.1f}" x2="{w}" y2="{y50:.1f}" stroke="{INK3}" stroke-width="1" stroke-dasharray="5 4"/>'
           + T(w - 8, y50 - 6, '북위 50°', 10.5, 700, INK2, 'end', True, MONO)
-          + dot('germany', 13.40, 52.52) + dot('germany', 11.58, 48.14) + dot('germany', 8.68, 50.11))
+          + mapdot('germany', 13.40, 52.52) + mapdot('germany', 11.58, 48.14) + mapdot('germany', 8.68, 50.11))
     svg = gmap('germany', regions=[(i, SEQ[k(ha)], .95) for _, i, _, ha, _, _ in R], marks=[(n, INK, i, dx, dy) for n, i, _, _, _, (dx, dy) in R],
                labels=[(13.40, 52.52, '베를린', dict(size=10.5, weight=500, fill=INK2, anchor='start', extra='dx="6" dy="4"')),
                        (11.58, 48.14, '뮌헨', dict(size=10.5, weight=500, fill=INK2, anchor='start', extra='dx="6" dy="4"')),
@@ -282,7 +210,7 @@ def pt_map():
     svg = gmap('portugal', regions=[(i, c, .92) for _, i, _, c, _ in R], marks=[(n, INK, i) for n, i, _, _, _ in R],
                labels=[(-8.61, 41.15, '포르투', dict(size=10, weight=500, fill=INK2, anchor='end', extra='dx="-6" dy="4"')),
                        (-9.14, 38.72, '리스본', dict(size=10, weight=500, fill=INK2, anchor='end', extra='dx="-6" dy="12"'))],
-               extra=dot('portugal', -8.61, 41.15) + dot('portugal', -9.14, 38.72),
+               extra=mapdot('portugal', -8.61, 41.15) + mapdot('portugal', -9.14, 38.72),
                aria='포르투갈 와인 산지 지도. 북쪽 비뉴 베르드와 도루에서 남쪽 알가르브까지 아홉 산지.')
     side = ('<div class="grp-cols">' + grp('북부', FORT, [(n, c, name, sub) for n, _, name, c, sub in R[:4]])
             + grp('중부 · 남부', RED, [(n, c, name, sub) for n, _, name, c, sub in R[4:]]) + '</div>'
@@ -317,83 +245,7 @@ def portugal():
     return ''.join(b)
 
 
-# ── 04 호주 ───────────────────────────────────────────────
-def au_map():
-    m = GEO['australia']
-    fills = {'South Australia': '#D9793F', 'New South Wales': '#EBB08C', 'Victoria': '#EBB08C', 'Western Australia': '#F3D2BC', 'Tasmania': '#F3D2BC',
-             'Australian Capital Territory': '#EBB08C'}
-    names = [('Western Australia', '웨스턴오스트레일리아', (0, -10), 10.5), ('South Australia', '사우스오스트레일리아', (0, -34), 10.5), ('New South Wales', '뉴사우스웨일스', (-6, -18), 10.5),
-             ('Victoria', '빅토리아', (-10, 2), 10), ('Queensland', '퀸즐랜드', (0, 0), 10), ('Northern Territory', '노던 준주', (0, 0), 10), ('Tasmania', '태즈메이니아', (30, 16), 10)]
-    ex = ''.join(T(m['admin'][k]['c'][0] + dx, m['admin'][k]['c'][1] + dy, ko, sz, 700 if k in fills else 500, INK if k in fills else INK3, 'middle') for k, ko, (dx, dy), sz in names)
-    P = [(1, (138.95, -34.53), 14, -4, '바로사 밸리', '시라즈 · 1840년대에 심은 나무가 남아 있음'), (2, (138.60, -33.83), -4, -14, '클레어 밸리 · 이든 밸리', '드라이 리슬링'),
-         (3, (138.55, -35.22), -14, 6, '매클래런 베일', '시라즈, 그르나슈'), (4, (140.83, -37.29), 4, 14, '쿠나와라', '카베르네 소비뇽 · 붉은 흙 테라 로사'),
-         (5, (151.30, -32.80), 12, -6, '헌터 밸리', '세미용 · 오래 익히는 화이트'), (6, (145.50, -37.70), 6, 14, '야라 밸리', '피노 누아, 샤르도네'),
-         (7, (115.07, -33.95), -4, -14, '마거릿 리버', '카베르네 소비뇽, 샤르도네'), (8, (147.10, -42.00), -16, 0, '태즈메이니아', '스파클링, 피노 누아')]
-    svg = gmap('australia', admin=fills, admin_stroke='#fff', marks=[(n, INK, ll, dx, dy) for n, ll, dx, dy, _, _ in P],
-               extra=ex + ''.join(dot('australia', *ll) for _, ll, _, _, _, _ in P),
-               aria='호주 와인 산지 지도. 산지는 남쪽 해안을 따라 분포하고 사우스오스트레일리아주가 수확량의 절반 가까이를 차지.')
-    side = numlist([(n, AU, name, sub) for n, _, _, _, name, sub in P])
-    return mapbox(svg, side, below='<p class="note">산지는 서늘한 남쪽 해안에 집중. 사우스오스트레일리아주가 2025년 수확량의 48%를 차지. 법정 산지 표시(GI)는 65곳. Wine Australia.</p>')
-
-
-def australia():
-    b = [sec('04', 'australia', '호주 — 시라즈와 품종 라벨', '유럽처럼 산지 이름이 아니라 품종 이름을 크게 적는 라벨을 세계에 퍼뜨린 나라. 산지마다 잘하는 품종이 뚜렷함.')]
-    b.append(au_map())
-    cr = [('시라즈', 23, RED), ('샤르도네', 18, WHITE), ('카베르네 소비뇽', 14, '#9A3B55'), ('소비뇽 블랑', 7, '#D0B55A'), ('피노 그리', 6, '#E3D28F'), ('메를로', 5, '#B56A7C'), ('그 밖', 27, '#D8D3C6')]
-    b.append('<div class="g2">'
-             + chart('수확한 포도의 품종', share(cr), '2025 · 157만 t 가운데 %', '시라즈는 프랑스 론의 시라와 같은 품종. 호주에서는 더 익은 과일 맛과 묵직한 몸집이 특징.')
-             + chart('라벨에 적으려면', hbar([('품종', 85, AU), ('빈티지', 85, AU), ('산지(GI)', 85, AU)], unit='%', maxv=100, lw='6em'), '그 포도가 최소 몇 %인가',
-                     '세 가지 모두 85%. 여러 산지의 포도를 섞어 품질을 고르게 맞추는 블렌딩이 흔함.')
-             + '</div>')
-    b.append(wines(AU, '시라즈', [
-        ('펜폴즈 그랜지', 'Penfolds Grange', '1951년 맥스 슈버트가 첫 실험작 양조'),
-        ('헨쉬키 힐 오브 그레이스', 'Henschke Hill of Grace', '이든 밸리 · 첫 빈티지 1958, 1860년대에 심은 고목 포함'),
-    ], '화이트 · 그 밖', [
-        ('티렐스 배트 1 세미용', "Tyrrell's Vat 1 Semillon", '헌터 밸리 · 1963년 첫 생산'),
-        ('르윈 에스테이트 아트 시리즈 샤르도네', 'Leeuwin Estate Art Series Chardonnay', '마거릿 리버 · 첫 빈티지 1980'),
-        ('옐로우 테일', '[yellow tail]', '카셀라 패밀리 브랜즈가 2001년 출시'),
-    ]))
-    b.append(au_inside())
-    b.append('</section>')
-    return ''.join(b)
-
-
-# ── 05 뉴질랜드 ───────────────────────────────────────────
-def nz_map():
-    P = [(1, (173.85, -41.52), 14, 2, '말버러', 30469), (2, (176.85, -39.60), 14, 0, '호크스 베이', 4605), (3, (169.30, -45.03), 14, 0, '센트럴 오타고', 2106),
-         (4, (172.75, -43.05), 14, 4, '노스 캔터베리', 1497), (5, (177.95, -38.65), 6, -14, '기즈번', 1265), (6, (175.46, -41.22), 14, 4, '와이라라파', 1122),
-         (7, (173.10, -41.33), -14, -4, '넬슨', 1059)]
-    svg = gmap('newzealand', marks=[(n, INK, ll, dx, dy) for n, ll, dx, dy, _, _ in P],
-               labels=[(175.6, -38.2, '북섬', dict(size=11, weight=500, fill=INK3, anchor='middle', halo=False)),
-                       (170.6, -43.9, '남섬', dict(size=11, weight=500, fill=INK3, anchor='middle', halo=False))],
-               extra=''.join(dot('newzealand', *ll, NZ) for _, ll, _, _, _, _ in P),
-               aria='뉴질랜드 와인 산지 지도. 남섬 북쪽 끝 말버러에 포도밭의 72%가 집중.')
-    bars = hbar([(f'{n} {name}', ha, NZ if n == 1 else '#7FB392') for n, _, _, _, name, ha in P], lw='9.5em', fmt=lambda v: f'{v:,}')
-    side = (chart('산지별 포도밭', bars, '2025 · ha', '전체 42,520 ha 가운데 말버러가 72%.')
-            + chart('소비뇽 블랑의 비중', share([('소비뇽 블랑', 67.5, WHITE), ('그 밖의 품종', 32.5, '#D8D3C6')], d=1), '포도밭 · %',
-                    '피노 누아가 그 뒤를 이음. 센트럴 오타고는 남위 45도로, 세계에서 가장 남쪽에 있는 산지 가운데 하나.'))
-    return mapbox(svg, side, cls='tall', below='<p class="note">New Zealand Winegrowers 2025. 번호 위치는 대략의 표시.</p>')
-
-
-def nz():
-    b = [sec('05', 'nz', '뉴질랜드 — 말버러 소비뇽 블랑', '포도밭 셋 중 둘이 소비뇽 블랑. 만든 와인의 대부분을 수출(생산 370만 hl, 수출 310만 hl).')]
-    b.append(nz_map())
-    b.append('<div class="g3">' + tile('1973', '말버러의 시작', '이 해에 말버러에 포도를 본격적으로 심기 시작. 반세기 만에 나라의 간판 산지로 성장.', NZ)
-             + tile('TASTE · 맛', '풀과 열대 과일', '서늘하고 해가 긴 기후에서 자몽, 패션프루트, 갓 벤 풀 향이 강함.', NZ)
-             + tile('CLOSURE · 마개', '스크루캡', '대부분의 병을 코르크 대신 돌려 따는 마개 사용.', NZ) + '</div>')
-    b.append(wines(NZ, '소비뇽 블랑 · 샤르도네', [
-        ('클라우디 베이 소비뇽 블랑', 'Cloudy Bay Sauvignon Blanc', '말버러 · 첫 빈티지 1985'),
-        ('쿠뮤 리버', 'Kumeu River', '오클랜드 근처 쿠뮤 · 브라이코비치 가문의 샤르도네'),
-    ], '피노 누아 · 보르도식 블렌드', [
-        ('펠튼 로드', 'Felton Road', '센트럴 오타고 배넉번 · 피노 누아, 1991년 설립'),
-        ('테 마타 콜레인', 'Te Mata Estate Coleraine', '호크스 베이 · 보르도식 블렌드, 첫 시판 빈티지 1982'),
-    ]))
-    b.append(nz_inside())
-    b.append('</section>')
-    return ''.join(b)
-
-
-# ── 06 남아공 ─────────────────────────────────────────────
+# ── 04 남아공 ─────────────────────────────────────────────
 def za_map():
     CO, SC, BR, OL = '#1F7A8C', '#2F7D4A', '#C8501A', '#B9942A'
     R = [(1, 'olifants', '올리판츠 리버', OL, '따뜻한 북쪽 · 대량 생산', (0, 0)), (2, 'swartland', '스와틀랜드', CO, '슈냉 블랑, 시라 · 오래된 덤불 포도나무', (0, 0)),
@@ -403,7 +255,7 @@ def za_map():
          (9, 'breede', '브리더 리버 밸리', BR, '로버트슨, 우스터 · 화이트와 브랜디용', (8, 0))]
     svg = gmap('southafrica', regions=[(i, c, .9) for _, i, _, c, _, _ in R], marks=[(n, INK, i, dx, dy) for n, i, _, _, _, (dx, dy) in R],
                labels=[(18.42, -33.92, '케이프타운', dict(size=10.5, weight=500, fill=INK2, anchor='end', extra='dx="-7" dy="-6"'))],
-               extra=dot('southafrica', 18.42, -33.92),
+               extra=mapdot('southafrica', 18.42, -33.92),
                aria='남아프리카공화국 웨스턴케이프 와인 산지 지도. 케이프타운 둘레에 산지가 집중.')
     side = (grp('코스털 리전', CO, [(n, c, name, sub) for n, _, name, c, sub, _ in R[1:6]]) + grp('케이프 사우스 코스트', SC, [(n, c, name, sub) for n, _, name, c, sub, _ in R[6:8]])
             + grp('내륙', BR, [(n, c, name, sub) for n, _, name, c, sub, _ in (R[8], R[0])]))
@@ -411,7 +263,7 @@ def za_map():
 
 
 def southafrica():
-    b = [sec('06', 'southafrica', '남아프리카공화국 — 슈냉 블랑과 피노타주', '신대륙으로 분류되지만 역사는 360년 이상. 프랑스 루아르의 슈냉 블랑을 세계에서 가장 많이 재배.')]
+    b = [sec('04', 'southafrica', '남아프리카공화국 — 슈냉 블랑과 피노타주', '신대륙으로 분류되지만 역사는 360년 이상. 프랑스 루아르의 슈냉 블랑을 세계에서 가장 많이 재배.')]
     b.append(za_map())
     gr = [('슈냉 블랑', 18.4, WHITE), ('소비뇽 블랑', 12.1, WHITE), ('콜롱바르', 10.6, WHITE, '브랜디 원료로도 사용'), ('카베르네 소비뇽', 9.9, RED), ('시라즈', 9.4, RED),
           ('샤르도네', 7.6, WHITE), ('피노타주', 7.6, RED, '남아공에서 만든 품종'), ('메를로', 5.7, RED)]
@@ -435,7 +287,7 @@ def southafrica():
     return ''.join(b)
 
 
-# ── 07 일본 ───────────────────────────────────────────────
+# ── 05 일본 ───────────────────────────────────────────────
 def jp_map():
     m = GEO['japan']
     fills = {'Yamanashi': JP, 'Nagano': '#D0596B', 'Hokkaidō': '#DE8C98', 'Yamagata': '#EDB9C1', 'Iwate': '#F6DCE0'}
@@ -448,7 +300,7 @@ def jp_map():
         ex.append(T(lx, ly, ko, 11.5, 700, INK, an))
     hx, hy = m['admin']['Hokkaidō']['c']
     ex.append(T(hx, hy + 4, '홋카이도', 11.5, 700, INK, 'middle'))
-    ex.append(dot('japan', 139.69, 35.69))
+    ex.append(mapdot('japan', 139.69, 35.69))
     svg = gmap('japan', admin=fills, admin_stroke='#fff',
                labels=[(139.69, 35.69, '도쿄', dict(size=10, weight=500, fill=INK2, anchor='start', extra='dx="6" dy="10"')),
                        (135.2, 39.6, '동해', dict(size=10.5, weight=500, fill='#7FA3B5', anchor='middle', halo=False)),
@@ -463,7 +315,7 @@ def jp_map():
 
 
 def japan():
-    b = [sec('07', 'japan', '일본 — 고슈와 일본 와인', '비가 많고 습해 포도 키우기에 쉽지 않은 땅. 그래도 와이너리가 500곳을 넘었고, 2018년부터 「일본 와인」이라는 이름을 법으로 보호.')]
+    b = [sec('05', 'japan', '일본 — 고슈와 일본 와인', '비가 많고 습해 포도 키우기에 쉽지 않은 땅. 그래도 와이너리가 500곳을 넘었고, 2018년부터 「일본 와인」이라는 이름을 법으로 보호.')]
     b.append(jp_map())
     gr = [('고슈', 3567, WHITE, '분홍빛 껍질의 토착 품종'), ('머스캣 베일리 A', 2388, RED, '1927년 일본에서 교배'), ('나이아가라', 1559, WHITE), ('샤르도네', 1408, WHITE),
           ('메를로', 1248, RED), ('델라웨어', 1052, WHITE)]
@@ -490,7 +342,7 @@ def japan():
     return ''.join(b)
 
 
-# ── 08 중국 ───────────────────────────────────────────────
+# ── 06 중국 ───────────────────────────────────────────────
 def cn_map():
     m = GEO['china']
     fills = {'Ningxia': CN, 'Shandong': '#A8475F', 'Hebei': '#C98392', 'Xinjiang': '#E4BCC5', 'Gansu': '#E4BCC5', 'Yunnan': '#C98392'}
@@ -499,7 +351,7 @@ def cn_map():
     svg = gmap('china', admin=fills, admin_stroke='#fff',
                labels=[(116.40, 39.90, '베이징', dict(size=10, weight=500, fill=INK2, anchor='start', extra='dx="5" dy="-5"')),
                        (121.47, 31.23, '상하이', dict(size=10, weight=500, fill=INK2, anchor='start', extra='dx="6" dy="4"'))],
-               extra=marks + dot('china', 116.40, 39.90, INK, 2.2) + dot('china', 121.47, 31.23, INK, 2.2),
+               extra=marks + mapdot('china', 116.40, 39.90, INK, 2.2) + mapdot('china', 121.47, 31.23, INK, 2.2),
                aria='중국 와인 산지 지도. 닝샤, 산둥, 허베이, 신장, 간쑤, 윈난 여섯 곳 표시.')
     side = numlist([(1, CN, '닝샤', '허란산 동쪽 기슭 · 해발 1,100 m 안팎의 사막 가장자리. 겨울에는 포도나무를 흙에 묻음'),
                     (2, '#A8475F', '산둥', '옌타이 · 1892년 첫 근대식 와이너리가 선 바닷가 산지'),
@@ -511,7 +363,7 @@ def cn_map():
 
 
 def china():
-    b = [sec('08', 'china', '중국 — 넓은 포도밭, 줄어든 와인', '포도밭은 세계 3위(73.3만 ha)지만 대부분 먹는 포도. 와인 생산은 5년 사이 3분의 1로 감소.')]
+    b = [sec('06', 'china', '중국 — 넓은 포도밭, 줄어든 와인', '포도밭은 세계 3위(73.3만 ha)지만 대부분 먹는 포도. 와인 생산은 5년 사이 3분의 1로 감소.')]
     b.append(cn_map())
     b.append('<div class="g2">'
              + chart('와인 생산량', hbar([('2020', 660, '#C98392'), ('2025', 220, CN)], lw='4em', fmt=lambda v: f'{v:,}'), '만 hl', '2025년 소비량은 480만 hl로, 마시는 양의 절반 이상을 수입. OIV 2025.')
@@ -528,9 +380,9 @@ def china():
     return ''.join(b)
 
 
-# ── 09 그리고 더 ──────────────────────────────────────────
+# ── 07 그리고 더 ──────────────────────────────────────────
 def more():
-    b = [sec('09', 'more', '그리고 더', '지도에는 작게 보이지만 와인 이야기에서 빠지지 않는 나라들.')]
+    b = [sec('07', 'more', '그리고 더', '지도에는 작게 보이지만 와인 이야기에서 빠지지 않는 나라들.')]
     b.append(cards([
         dict(no='GEORGIA', name='조지아', color='#9A3B55', soft=SOFT[RED], line='가장 오래된 와인의 땅',
              spec=[('품종', '사페라비, 르카치텔리'), ('토착 품종', '525종 이상')],
@@ -553,17 +405,17 @@ def more():
 
 
 def build():
-    body = (sec('01', 'overview', '일곱 나라 한눈에', '나라 이름을 누르면 그 나라로 이동.') + overview() + '</section>'
-            + germany() + portugal() + australia() + nz() + southafrica() + japan() + china() + more())
+    body = (sec('01', 'overview', '다섯 나라 한눈에', '나라 이름을 누르면 그 나라로 이동. 호주와 뉴질랜드는 <a href="oceania.html">따로 한 쪽</a>으로 정리.') + overview() + '</section>'
+            + germany() + portugal() + southafrica() + japan() + china() + more())
     return page(
         key='others', title='그 외 나라의 와인 — 와인의 세계',
-        search='독일 리슬링과 프레디카트, 포르투갈 포트와 마데이라, 호주 시라즈, 뉴질랜드 말버러 소비뇽 블랑, 남아공 슈냉 블랑과 피노타주, 일본 고슈와 일본 와인, 중국 닝샤, 조지아·헝가리·오스트리아·그리스·영국을 지도와 도표로 정리. 그랜지, 힐 오브 그레이스, 뱅 드 콩스탕스, 바르카 벨랴, 빈티지 포트 등 대표 와인의 품종과 만드는 법.',
-        kicker=kicker('others'), h1='여섯 나라 밖의 와인<br><em>그 외</em>',
-        sub='독일과 포르투갈, 남반구의 호주·뉴질랜드·남아프리카공화국, 그리고 일본과 중국. '
+        search='독일 리슬링과 프레디카트, 포르투갈 포트와 마데이라, 남아공 슈냉 블랑과 피노타주, 일본 고슈와 일본 와인, 중국 닝샤, 조지아·헝가리·오스트리아·그리스·영국을 지도와 도표로 정리. 뱅 드 콩스탕스, 바르카 벨랴, 빈티지 포트 등 대표 와인의 품종과 만드는 법.',
+        kicker=kicker('others'), h1='여덟 나라 밖의 와인<br><em>그 외</em>',
+        sub='독일과 포르투갈, 남반구의 남아프리카공화국, 그리고 일본과 중국. '
             '<b>나라마다 내세우는 품종과 등급의 기준이 다름.</b>',
-        facts=[('1,130', '만 hl', '호주의 2025년 생산량. 이 페이지 나라 가운데 최대.'), ('23.4', '%', '독일 포도밭에서 리슬링이 차지하는 비율.'),
-               ('67.5', '%', '뉴질랜드 포도밭에서 소비뇽 블랑이 차지하는 비율.'), ('519', '곳', '일본의 와이너리(2025년 1월).')],
-        toc=[('overview', '한눈에', C), ('germany', '독일', DE), ('portugal', '포르투갈', PT_), ('australia', '호주', AU), ('nz', '뉴질랜드', NZ), ('southafrica', '남아공', ZA),
+        facts=[('1,020', '만 hl', '남아프리카공화국의 2025년 생산량. 이 페이지 나라 가운데 최대.'), ('23.4', '%', '독일 포도밭에서 리슬링이 차지하는 비율.'),
+               ('46', '%', '세계 코르크 생산에서 포르투갈이 차지하는 비율.'), ('519', '곳', '일본의 와이너리(2025년 1월).')],
+        toc=[('overview', '한눈에', C), ('germany', '독일', DE), ('portugal', '포르투갈', PT_), ('southafrica', '남아공', ZA),
              ('japan', '일본', JP), ('china', '중국', CN), ('more', '그리고 더', INK3)],
         body=body,
         sources=[
@@ -571,8 +423,6 @@ def build():
             ('독일 연방통계청(Destatis) 2025: 산지별·품종별 포도밭', 'https://www.destatis.de/'),
             ('포르투갈 포트·도루 와인 협회(IVDP): 포트 제조 규정', 'https://www.ivdp.pt/'),
             ('포르투갈 코르크 협회(APCOR): 코르크 생산과 숲 면적', 'https://apcor.pt/en/social-and-economic'),
-            ('Wine Australia, National Vintage Report 2025: 수확량·품종·산지 표시', 'https://www.wineaustralia.com/'),
-            ('New Zealand Winegrowers, Annual Report 2025: 산지별 면적·품종', 'https://www.nzwine.com/'),
             ('SAWIS(남아공 와인 산업 통계) 2025: 품종별 면적, Wine of Origin 제도', 'https://www.sawis.co.za/'),
             ('일본 국세청, 酒類製造業及び酒類卸売業の概況(令和7年調査) 와인 제조업: 와이너리 수·생산량·품종',
              'https://www.nta.go.jp/taxes/sake/shiori-gaikyo/seizo_oroshiuri/r07/pdf/06.pdf'),
@@ -588,15 +438,6 @@ def build():
             ('Sogrape, Barca-Velha 2015 보도 자료: 출시 빈티지 목록', 'https://sogrape.com/press/barca-velha-2015-21st-vintage-of-douros-most-iconic-wine'),
             ('Madeira Wine Company, The Blandy Family: 1811년 창업', 'https://madeirawinecompany.com/en/about-us/the-blandy-family.html'),
             ('Mateus Rosé, History: 1942년 출시', 'https://www.mateusrose.us/history'),
-            ('Penfolds, The Story of Grange: 1951년 첫 실험작, 시라즈', 'https://www.penfolds.com/en/about-us/the-story-of-grange.html'),
-            ('Henschke, Hill of Grace: 이든 밸리, 첫 빈티지 1958', 'https://www.henschke.com.au/vineyards/hill-of-grace'),
-            ("Tyrrell's, History: 1963년 첫 Vat 1 세미용", 'https://www.tyrrells.com.au/family/history'),
-            ('Decanter, Leeuwin Estate 기사: 1980년 아트 시리즈 샤르도네', 'https://www.decanter.com/features/title-246195/'),
-            ('Casella Family Brands, Our Story: 2001년 [yellow tail] 출시', 'https://www.casellafamilybrands.com/our-story/'),
-            ('Cloudy Bay, 40 Years in the Making: 1985년 첫 소비뇽 블랑', 'https://www.cloudybay.com/en-ww/journal/40-years-making'),
-            ('Kumeu River, People, Place, Story: 브라이코비치 가문과 샤르도네', 'https://kumeuriver.co.nz/pages/people-place-story'),
-            ('Wine Companion(winecompanion.com.au), Felton Road: 배넉번, 피노 누아, 1991년 설립', 'https://winecompanion.com.au/wineries/new-zealand/bannockburn/felton-road'),
-            ('Te Mata Estate, Coleraine: 1982년 첫 시판 빈티지', 'https://www.temata.co.nz/coleraine-a-new-era/'),
             ('Klein Constantia, Our Story: 뱅 드 콩스탕스 1990년 부활', 'https://www.kleinconstantia.com/our-story/'),
             ('Decanter, Wine Legend: Vin de Constance 1986: 현대 첫 빈티지와 품종', 'https://www.decanter.com/learn/wine-legend-klein-constantia-vin-de-constance-1986-316130/'),
             ('Falstaff, The Sadie Family Wines: 콜루멜라와 팔라디우스', 'https://www.falstaff.com/en/nd/the-sadie-family-wines-columella-palladius-evolution/'),
@@ -633,20 +474,6 @@ def build():
             ('The Drinks Business, 바르카 벨랴 2015: 품종 비율', 'https://www.thedrinksbusiness.com/2024/07/outstanding-casa-ferreirinha-barca-velha-2015-released/'),
             ('Decanter, 바르카 벨랴 시음: 레제르바 에스페시알', 'https://www.decanter.com/premium/barca-velha-vertical-378964/'),
             ('Sogrape, 마테우스 로제 자료(유통사 게시본): 품종, 16℃ 발효, 당과 탄산', 'https://evaton.com/wp-content/uploads/2016/12/Mateus-Rose-Tech-Sheet.pdf'),
-            ('Penfolds, 그랜지 2019 자료: 시라즈 97%, 새 미국 오크 19개월', 'https://www.penfolds.com/on/demandware.static/-/Sites-twe-master-catalog/default/dwbe8c5500/tasting-notes/Penfolds%202023/PEN%202019%20Grange%20Shz%20Tasting%20Note.pdf'),
-            ('Henschke, 힐 오브 그레이스 2021: 시라즈 100%, 18개월, 새 통 13%', 'https://www.henschke.com.au/products/2021-hill-of-grace'),
-            ("Tyrrell's, 2025년 화이트 출시: 배트 1의 밭, 수확일, 양조", 'https://www.tyrrells.com.au/private-bin-2025-white-release'),
-            ("Decanter, 티렐스 배트 1 세미용 1994: 세미용 100%, 병 숙성", 'https://www.decanter.com/learn/wine-legend-tyrrells-vat-1-semillon-1994-297945/'),
-            ('Leeuwin Estate, 아트 시리즈 샤르도네 2019 자료: 새 프랑스 오크 발효, 11개월', 'https://leeuwinestate.com.au/wp-content/uploads/2022/02/2019-Art-Series-Chardonnay-Technical-and-Tasting-Notes.pdf'),
-            ('Decanter, 르윈 에스테이트 아트 시리즈 샤르도네: 젖산 발효 차단', 'https://www.decanter.com/premium/leeuwin-estate-art-series-chardonnay-413228'),
-            ('[yellow tail], 자주 묻는 질문: 영양 성분표(당, 도수)', 'https://yellowtailwine.com/faqs'),
-            ('Cloudy Bay, 소비뇽 블랑 2024 자료: 스테인리스 중심, 오크 약 1.5%', 'https://www.cloudybay.com/drupal/sites/default/files/2025-02/Kat_selection_tasting_notes.pdf'),
-            ('Cloudy Bay, 소비뇽 블랑 2020 자료: 와이라우 밸리, 오크 약 4%', 'https://www.cloudybay.com/drupal/sites/default/files/2022-12/Cloudy-Bay_Tasting-Note_Sauvignon-Blanc-2020_Landscape.pdf'),
-            ('Cloudy Bay, 소비뇽 블랑 2025: 80개 원액 가운데 61개', 'https://www.cloudybay.com/en-ww/journal/sauvignon-blanc-2025-patience-rewarded'),
-            ("Kumeu River, 마테스 빈야드 샤르도네: 1990년 식재, 양조 방식", 'https://kumeuriver.co.nz/products/kumeu-river-mates-vineyard-chardonnay'),
-            ("Kumeu River 수입사 자료, 마테스 빈야드 2025: 멘도사 클론, 2.5 ha, 새 통 30%", 'https://images.salsify.com/images/o67xdnytlgb1kbqflcao/KR_2025_Mates_Vineyard_Chardonnay_FS.pdf'),
-            ('Skurnik(미국 수입사), 펠튼 로드 블록 5 피노 누아: 송이째 20%, 16개월', 'https://www.skurnik.com/sku/pinot-noir-block-5-felton-road-4/'),
-            ('Te Mata Estate, 콜레인 2022 자료: 84·13·3, 17개월', 'https://www.temata.co.nz/wp-content/uploads/2024/02/22COL-1.pdf'),
             ('Klein Constantia, 뱅 드 콩스탕스 2021 자료: 품종, 숙성, 당', 'https://www.kleinconstantia.com/wp-content/uploads/2025/09/Klein-Constantia-Vin-de-Constance-2021.pdf'),
             ('Klein Constantia, 뱅 드 콩스탕스 2019 자료: 나눠 따기, 저절로 멈추는 발효', 'https://www.kleinconstantia.com/wp-content/uploads/2025/09/Klein-Constantia-Vin-de-Constance-2019.pdf'),
             ('The Sadie Family Wines, 콜루멜라 2024 자료: 일곱 품종, 콘크리트 발효조', 'https://thesadiefamily.com/wp-content/uploads/2026/05/COLUMELLA-2024-TECHNICAL-DETAILS.pdf'),

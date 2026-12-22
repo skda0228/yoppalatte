@@ -699,7 +699,7 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu
     o.append(f'<div class="su-next"><a href="{beer_href}" style="--c:{GRAIN}"><p class="k">곡식 줄기 · 보리 가지의 발효주</p><h3>맥주저장창고</h3>'
              '<p>라거, 에일, 자연발효 세 갈래와 14개 스타일, 세계의 브랜드.</p></a>'
              f'<a href="{wine_href}" style="--c:{FRUIT}"><p class="k">과일 줄기 · 포도 가지의 발효주</p><h3>와인의 세계</h3>'
-             '<p>큰 갈래와 품종, 만드는 법, 일곱 나라의 산지와 대표 와인.</p></a>'
+             '<p>큰 갈래와 품종, 만드는 법, 여덟 쪽으로 나눈 나라별 산지와 대표 와인.</p></a>'
              + (f'<a href="{whisky_href}" style="--c:#9C5B14"><p class="k">곡식 줄기 · 보리 가지의 증류주</p><h3>위스키의 풍미</h3>'
                 '<p>곡물, 피트, 증류기, 통, 기후와 시간. 한 잔의 향이 오는 길.</p></a>' if whisky_href else '')
              + (f'<a href="{nihonshu_href}" style="--c:#2F4B7C"><p class="k">곡식 줄기 · 쌀 가지의 발효주와 증류주</p><h3>니혼슈와 본격소주</h3>'

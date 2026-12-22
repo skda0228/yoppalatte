@@ -210,7 +210,8 @@ a.tile{text-decoration:none;color:inherit;display:block;transition:border-color 
 a.tile:hover{border-color:var(--pc,var(--acc));transform:translateY(-1px)}
 .ct{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .ct .sil{opacity:.9}
-.sec>*+.cgrid,.cgrid+.g2{margin-top:16px}
+.sec>*+.cgrid,.cgrid+.g2,.cgrid+.g3{margin-top:16px}
+@media (min-width:1001px){.cgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile+.tile{margin-top:0}
 .terms{list-style:none;margin:0;padding:0}
 .terms li{padding:9px 0;border-top:1px solid var(--rule);font-size:.9rem;color:var(--ink-2);line-height:1.6}
@@ -268,7 +269,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
 .pager a:hover{border-color:var(--ink-3)}
 .pager small{display:block;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}
 .pager b{font-size:1.05rem}
-.pager.all{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.pager.all{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .pager.all a{padding:14px 14px;border-top:5px solid var(--fc)}
 .pager.all b{font-size:.98rem;white-space:nowrap}
 .sitefoot{margin-top:56px;border-top:2px solid var(--ink);padding:24px 0 56px;display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-3)}
@@ -284,10 +285,12 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
 .bshape b{display:block;font-size:.92rem}
 .bshape span{display:block;font-size:.8rem;color:var(--ink-2)}
 .bshape small{display:block;font-size:.74rem;color:var(--ink-3);line-height:1.35}
+.kjc.kor{margin-top:16px}
+.kor-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 36px;align-items:center}
 .kjc.kor h3{font-size:1.2rem;color:var(--ink)}
 .kjc.kor:hover{transform:none;border-color:var(--rule)}
 .kjc.kor .share{margin-top:14px}
-.kjc.kor .hb{margin-top:12px;gap:6px}
+.kjc.kor .hb{margin-top:0;gap:6px}
 .kjc.kor .hb li{gap:8px;font-size:.84rem}
 .kjc.kor .hb-v{min-width:2.8em}
 .cmp.heat td.h{border-left:1px solid #fff;font-size:.86rem}
@@ -317,12 +320,11 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
   .fcards,.fcards.c4,.g3,.g4,.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .mk{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kj,.vgrid,.wis,.wis.c4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .pager.all{grid-template-columns:repeat(4,minmax(0,1fr))}
   .mapgrid,.mapgrid.even{grid-template-columns:minmax(0,1fr)}
   .cs-row{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:10px}
   .eq{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (max-width:860px){.sb-nav{display:none}}
+@media (max-width:940px){.sb-nav{display:none}}
 @media (max-width:640px){
   .wrap,.sitebar-in{padding-left:16px;padding-right:16px}
   .sb-cmp{padding:7px 13px;font-size:.84rem}
@@ -330,6 +332,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
   .sb-home i{margin-right:7px}
   .fcards,.fcards.c2,.fcards.c4,.g2,.g3,.g4,.kj,.pager,.wis,.wis.c2,.wis.c4{grid-template-columns:minmax(0,1fr)}
   .sh-row.gr{grid-template-columns:minmax(0,1fr);gap:4px}
+  .kor-g{grid-template-columns:minmax(0,1fr)}
   .grp-cols{columns:1}
   .bshape{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pager.all{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -364,7 +367,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}
 <!-- 이 파일은 src/build.py가 생성. 내용은 src/ 안의 파일에서 수정. -->
 <div class="sitebar"><div class="sitebar-in">
 <a class="sb-home" href="../index.html" title="욧빠라테 첫 화면으로"><i></i>SK YOPPALATTE LAB</a>
-<div class="sb-right"><nav class="sb-nav" aria-label="나라별 페이지"><a href="france.html">프랑스</a><a href="italy.html">이탈리아</a><a href="spain.html">스페인</a><a href="usa.html" aria-current=page>미국</a><a href="chile.html">칠레</a><a href="argentina.html">아르헨티나</a><a href="others.html">그 외</a></nav><a class="sb-cmp" href="index.html"><span aria-hidden="true">←</span> 와인의 세계</a></div>
+<div class="sb-right"><nav class="sb-nav" aria-label="나라별 페이지"><a href="france.html">프랑스</a><a href="italy.html">이탈리아</a><a href="spain.html">스페인</a><a href="usa.html" aria-current=page>미국</a><a href="chile.html">칠레</a><a href="argentina.html">아르헨티나</a><a href="oceania.html">호주·뉴질랜드</a><a href="others.html">그 외</a></nav><a class="sb-cmp" href="index.html"><span aria-hidden="true">←</span> 와인의 세계</a></div>
 </div></div>
 <div class="wrap">
 <header class="phero">

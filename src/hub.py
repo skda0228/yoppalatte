@@ -5,16 +5,17 @@ import making
 
 OIV = 'OIV 「2025년 세계 와인 산업 현황」(2026.5 발표, 2025년은 잠정치)'
 
-# 나라 색 (사이트의 일곱 갈래)
+# 나라 색 (사이트의 여덟 갈래)
 KC = {k: CINFO[k]['c'] for k in CINFO}
 OC = KC['others']
+OZ = KC['oceania']
 GREY = '#A9A59A'
 
 
 # ── 세계 지도 ─────────────────────────────────────────────
 def world_map():
     fills = {'FRA': KC['france'], 'ITA': KC['italy'], 'ESP': KC['spain'], 'USA': KC['usa'], 'CHL': KC['chile'],
-             'ARG': KC['argentina'], 'DEU': OC, 'PRT': OC, 'AUS': OC, 'NZL': OC, 'ZAF': OC, 'JPN': OC, 'CHN': OC}
+             'ARG': KC['argentina'], 'DEU': OC, 'PRT': OC, 'AUS': OZ, 'NZL': OZ, 'ZAF': OC, 'JPN': OC, 'CHN': OC}
     m = GEO['world']
     w, h = m['proj']['w'], m['proj']['h']
     R = lambda v: 2.55 * math.sqrt(v)
@@ -51,8 +52,8 @@ def world_map():
     o.append(bub(-72.5, -33, 8.4, '칠레', KC['chile'], -3, -13, 'start'))
     o.append(bub(-64.5, -36.5, 10.8, '아르헨티나', KC['argentina'], 13, 6, 'start'))
     o.append(bub(21.5, -32, 10.2, '남아공', OC, 13, 5, 'start'))
-    o.append(bub(135, -26, 11.3, '호주', OC, 0, 25))
-    o.append(bub(173, -41.5, 3.7, '뉴질랜드', OC, 0, 19))
+    o.append(bub(135, -26, 11.3, '호주', OZ, 0, 25))
+    o.append(bub(173, -41.5, 3.7, '뉴질랜드', OZ, 0, 19))
     o.append(bub(104, 35.5, 2.2, '중국', OC, 0, -9))
     xj, yj = pt('world', 138.5, 36.5)
     o.append(f'<circle cx="{xj:.1f}" cy="{yj:.1f}" r="1.8" fill="{OC}"/>' + T(xj + 7, yj - 4, '일본', 11.5, 700, INK))
@@ -220,15 +221,15 @@ def grape_map():
 GRAPES = [  # 이름, 원어, 색, 바디·산도·타닌(또는 향), 향, 산지[(글자, 링크)]
     ('카베르네 소비뇽', 'Cabernet Sauvignon', RED, (5, 3, 5), '블랙커런트, 삼나무, 피망', [('보르도 좌안', 'france.html#bordeaux'), ('나파', 'usa.html'), ('마이포', 'chile.html')]),
     ('메를로', 'Merlot', RED, (4, 2, 3), '자두, 블랙체리, 초콜릿', [('보르도 우안', 'france.html#bordeaux'), ('워싱턴', 'usa.html'), ('콜차과', 'chile.html')]),
-    ('피노 누아', 'Pinot Noir', RED, (2, 4, 2), '체리, 산딸기, 숙성하면 버섯', [('부르고뉴', 'france.html#bourgogne'), ('오리건', 'usa.html'), ('센트럴 오타고', 'others.html#nz')]),
-    ('시라 · 쉬라즈', 'Syrah / Shiraz', RED, (5, 3, 4), '블랙베리, 후추, 제비꽃', [('론 북부', 'france.html'), ('바로사', 'others.html#australia')]),
+    ('피노 누아', 'Pinot Noir', RED, (2, 4, 2), '체리, 산딸기, 숙성하면 버섯', [('부르고뉴', 'france.html#bourgogne'), ('오리건', 'usa.html'), ('센트럴 오타고', 'oceania.html#nz')]),
+    ('시라 · 쉬라즈', 'Syrah / Shiraz', RED, (5, 3, 4), '블랙베리, 후추, 제비꽃', [('론 북부', 'france.html'), ('바로사', 'oceania.html#australia')]),
     ('템프라니요', 'Tempranillo', RED, (3, 3, 3), '딸기, 가죽, 오크의 바닐라', [('리오하', 'spain.html'), ('리베라 델 두에로', 'spain.html')]),
     ('산지오베제', 'Sangiovese', RED, (3, 5, 4), '신 체리, 말린 허브, 토마토 잎', [('키안티 클라시코', 'italy.html'), ('브루넬로', 'italy.html')]),
     ('네비올로', 'Nebbiolo', RED, (4, 5, 5), '장미, 타르, 말린 체리', [('바롤로', 'italy.html'), ('바르바레스코', 'italy.html')]),
     ('말벡', 'Malbec', RED, (4, 3, 4), '자두, 블랙베리, 제비꽃', [('멘도사', 'argentina.html'), ('카오르', 'france.html')]),
     ('샤르도네', 'Chardonnay', WHITE, (4, 3, 0), '서늘하면 사과·레몬, 오크를 쓰면 버터·바닐라', [('부르고뉴', 'france.html#bourgogne'), ('샹파뉴', 'france.html#champagne'), ('소노마', 'usa.html')]),
-    ('소비뇽 블랑', 'Sauvignon Blanc', WHITE, (2, 5, 0), '풀, 구스베리, 패션프루트', [('상세르', 'france.html'), ('말버러', 'others.html#nz'), ('카사블랑카', 'chile.html')]),
-    ('리슬링', 'Riesling', WHITE, (1, 5, 0), '라임, 복숭아, 숙성하면 휘발유 향', [('모젤', 'others.html#germany'), ('알자스', 'france.html'), ('클레어 밸리', 'others.html#australia')]),
+    ('소비뇽 블랑', 'Sauvignon Blanc', WHITE, (2, 5, 0), '풀, 구스베리, 패션프루트', [('상세르', 'france.html'), ('말버러', 'oceania.html#nz'), ('카사블랑카', 'chile.html')]),
+    ('리슬링', 'Riesling', WHITE, (1, 5, 0), '라임, 복숭아, 숙성하면 휘발유 향', [('모젤', 'others.html#germany'), ('알자스', 'france.html'), ('클레어 밸리', 'oceania.html#australia')]),
     ('슈냉 블랑', 'Chenin Blanc', WHITE, (3, 5, 0), '사과, 모과, 꿀', [('부브레', 'france.html'), ('남아공', 'others.html#southafrica')]),
 ]
 
@@ -359,7 +360,7 @@ def build():
 
     def cc(n):
         return {'프랑스': KC['france'], '이탈리아': KC['italy'], '스페인': KC['spain'], '미국': KC['usa'], '칠레': KC['chile'],
-                '아르헨티나': KC['argentina'], '독일': OC, '포르투갈': OC, '호주': OC, '뉴질랜드': OC, '남아공': OC, '중국': OC, '일본': OC}.get(n, GREY)
+                '아르헨티나': KC['argentina'], '독일': OC, '포르투갈': OC, '호주': OZ, '뉴질랜드': OZ, '남아공': OC, '중국': OC, '일본': OC}.get(n, GREY)
 
     def bars(rows, **kw):
         return hbar([(n, v, cc(n)) for n, v in rows], lw='5.6em', **kw)
@@ -462,26 +463,30 @@ def build():
                  f'<h3>{ci["ko"]}</h3></div>{sil(k, ci["c"], 62)}</div><p>{p}</p>'
                  f'<dl><div><dt>2025 생산</dt><dd>{prod} hl</dd></div><div><dt>포도밭</dt><dd>{area} ha</dd></div></dl>'
                  f'<div class="tags">{"".join(f"<span>{t}</span>" for t in tags)}</div><span class="go">{ci["ko"]} 산지 지도 →</span></a>')
+    ci = CINFO['oceania']
+    o.append(f'<a class="kjc" href="{ci["file"]}" style="--fc:{ci["c"]};--fs:{ci["soft"]}"><div class="kjc-top"><div><span class="k">AUSTRALIA · NZ</span>'
+             f'<h3>{ci["ko"]}</h3></div>{sil("oceania", ci["c"], 62)}</div><p>호주는 바로사의 쉬라즈, 뉴질랜드는 말버러의 소비뇽 블랑. 품종 이름을 앞세운 라벨.</p>'
+             f'<dl><div><dt>호주 생산</dt><dd>1,130만 hl</dd></div><div><dt>뉴질랜드 생산</dt><dd>370만 hl</dd></div></dl>'
+             f'<div class="tags"><span>쉬라즈</span><span>소비뇽 블랑</span><span>피노 누아</span></div><span class="go">{ci["ko"]} 산지 지도 →</span></a>')
     ci = CINFO['others']
     globe = (f'<svg class="sil" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="26" fill="{ci["soft"]}" stroke="{ci["c"]}" stroke-width="2.4"/>'
              f'<path d="M5,31 h52 M31,5 v52 M31,5 c-16,12 -16,40 0,52 M31,5 c16,12 16,40 0,52 M9,18 h44 M9,44 h44" fill="none" stroke="{ci["c"]}" stroke-width="1.6"/></svg>')
     o.append(f'<a class="kjc" href="others.html" style="--fc:{ci["c"]};--fs:{ci["soft"]}"><div class="kjc-top"><div><span class="k">AND MORE</span>'
-             f'<h3>그 외</h3></div>{globe}</div><p>독일 리슬링, 포르투갈 포트, 호주 쉬라즈, 뉴질랜드 소비뇽 블랑, 남아공 슈냉 블랑, 그리고 일본과 중국.</p>'
-             f'<dl><div><dt>호주 생산</dt><dd>1,130만 hl</dd></div><div><dt>독일 생산</dt><dd>760만 hl</dd></div></dl>'
-             f'<div class="tags"><span>리슬링</span><span>쉬라즈</span><span>고슈</span></div><span class="go">그 외 나라 보기 →</span></a>')
+             f'<h3>그 외</h3></div>{globe}</div><p>독일 리슬링, 포르투갈 포트, 남아공 슈냉 블랑, 그리고 일본과 중국.</p>'
+             f'<dl><div><dt>남아공 생산</dt><dd>1,020만 hl</dd></div><div><dt>독일 생산</dt><dd>760만 hl</dd></div></dl>'
+             f'<div class="tags"><span>리슬링</span><span>슈냉 블랑</span><span>고슈</span></div><span class="go">그 외 나라 보기 →</span></a>')
     kraw = [('프랑스', 70.6, KC['france']), ('미국', 27.6, KC['usa']), ('이탈리아', 23.2, KC['italy']), ('칠레', 16.4, KC['chile']),
-            ('뉴질랜드', 13.9, OC), ('스페인', 13.2, KC['spain']), ('그 밖', 19.23, GREY)]  # 2026년 1~6월 수입액, 백만 유로(합계 184.13)
+            ('뉴질랜드', 13.9, OZ), ('스페인', 13.2, KC['spain']), ('그 밖', 19.23, GREY)]  # 2026년 1~6월 수입액, 백만 유로(합계 184.13)
     kvol = {'프랑스': 4.1, '미국': 3.0, '이탈리아': 3.2, '칠레': 4.9, '뉴질랜드': 2.6, '스페인': 6.3, '그 밖': 3.5}  # 같은 기간 수입량, 만 hl(합계 27.6)
     assert abs(sum(kvol.values()) - 27.6) < 0.05
     ktot = sum(v for _, v, _ in kraw)
     kpct = [(nm, round(v / ktot * 100), c) for nm, v, c in kraw]
     assert sum(p for _, p, _ in kpct) == 100
     kor = hbar([(nm, p, c, f'{kvol[nm]:.1f}만 hl') for nm, p, c in kpct], lw='4.9em', unit='%', maxv=40)
-    o.append(f'<div class="kjc kor" style="--fc:{INK};--fs:#F0EDE5"><div><span class="k">KOREA · 2026년 1~6월</span><h3>한국이 사 오는 와인</h3></div>'
-             f'<p>막대는 수입한 와인 값의 몫, 이름 아래는 수입량. 값으로는 프랑스(38%), 양으로는 스페인(6.3만 hl)이 1위.</p>{kor}'
+    o.append(f'</div><div class="kjc kor" style="--fc:{INK};--fs:#F0EDE5"><div class="kor-g"><div><span class="k">KOREA · 2026년 1~6월</span><h3>한국이 사 오는 와인</h3>'
+             f'<p>막대는 수입한 와인 값의 몫, 이름 아래는 수입량. 값으로는 프랑스(38%), 양으로는 스페인(6.3만 hl)이 1위.</p></div>{kor}</div>'
              f'<p class="note">여섯 달 수입액 1억 8,413만 유로, 수입량 27.6만 hl(1년 전보다 0.8% 감소). '
              f'스페인 와인협회(OIVE)가 한국 무역통계를 분석한 수치라 금액이 유로(Vinetur 보도). 리터로 발표된 양을 hl로 환산.</p></div>')
-    o.append('</div>')
     b.append(''.join(o))
     rows = [
         ('france', '3,610', '74.0', '2,200 / 39.7', '1,250 / 112', '메를로', 'AOP (AOC)', '산지 이름'),
@@ -494,10 +499,10 @@ def build():
     tr = ''.join(f'<tr><th><a href="{CINFO[k]["file"]}" style="color:{CINFO[k]["c"]}">{CINFO[k]["ko"]}</a></th>'
                  f'<td class="n">{a}</td><td class="n">{bb}</td><td class="n">{c}</td><td class="n">{d}</td><td>{e}</td><td>{f}</td><td>{g}</td></tr>'
                  for k, a, bb, c, d, e, f, g in rows)
-    tr += (f'<tr><th><a href="others.html#germany" style="color:{OC}">독일</a></th><td class="n">760</td><td class="n">10.2</td><td class="n">1,780 / 24.6</td>'
-           f'<td class="n">300 / 9.9</td><td>리슬링</td><td>Prädikatswein</td><td>품종 이름과 당도 등급</td></tr>'
-           f'<tr><th><a href="others.html#australia" style="color:{OC}">호주</a></th><td class="n">1,130</td><td class="n">15.9</td><td class="n">530 / 24.4</td>'
-           f'<td class="n">610 / 13</td><td>쉬라즈</td><td>GI (지리적 표시)</td><td>품종 이름</td></tr>')
+    tr += (f'<tr><th><a href="oceania.html#australia" style="color:{OZ}">호주</a></th><td class="n">1,130</td><td class="n">15.9</td><td class="n">530 / 24.4</td>'
+           f'<td class="n">610 / 13</td><td>쉬라즈</td><td>GI (지리적 표시)</td><td>품종 이름</td></tr>'
+           f'<tr><th><a href="others.html#germany" style="color:{OC}">독일</a></th><td class="n">760</td><td class="n">10.2</td><td class="n">1,780 / 24.6</td>'
+           f'<td class="n">300 / 9.9</td><td>리슬링</td><td>Prädikatswein</td><td>품종 이름과 당도 등급</td></tr>')
     b.append('<h3 class="sub-h">한눈에 비교 <small>2025년 · OIV 잠정치</small></h3><div class="tbl-wrap"><table class="cmp"><thead><tr><th>나라</th><th>생산 (만 hl)</th>'
              '<th>포도밭 (만 ha)</th><th>소비 (만 hl / 1인당 L)</th><th>수출 (만 hl / 억 유로)</th><th>가장 넓게 심은 양조용 품종</th><th>최상위 산지 표시</th><th>라벨 앞에 서는 것</th></tr></thead>'
              f'<tbody>{tr}</tbody></table></div></section>')
@@ -569,7 +574,7 @@ def build():
     return page(
         key='hub', title='와인의 세계 — 한 잔으로 읽는 와인 지도',
         search='와인의 종류와 만드는 법, 세계 생산 지도와 나라별 소비량, 주요 포도 품종, 나라별 등급과 라벨 읽는 법을 지도와 도표로 정리한 중심 페이지. '
-               '프랑스, 이탈리아, 스페인, 미국, 칠레, 아르헨티나와 그 외 나라의 산지 페이지로 연결. 수치는 OIV 2025년 통계 기준.',
+               '프랑스, 이탈리아, 스페인, 미국, 칠레, 아르헨티나, 호주·뉴질랜드와 그 외 나라의 산지 페이지로 연결. 수치는 OIV 2025년 통계 기준.',
         kicker='주류학개론 · 와인 · 2026.12 기준',
         h1='한 잔으로 읽는<br><em>와인의 세계</em>',
         sub='와인은 <b>품종</b>, <b>산지</b>, <b>만드는 법</b> 세 가지로 갈림. 세계 지도에서 시작해 품종과 라벨 읽는 법을 그림으로 정리. '
