@@ -48,7 +48,7 @@ SK님과 함께하는 알콜여행~! 술을 잔과 지도, 도표로 정리해 �
 | `whisky/india.html` | 인도: 암룻, 폴 존, 람푸르, 인드리, 당밀 위스키와 법 |
 | `whisky/korea.html` | 한국: 기원, 김창수, 역사, 한국 상표의 스카치와 화요, 수입과 법 |
 | `whisky/others.html` | 캐나다와 그 외 나라의 열일곱 병 |
-| `nihonshu/index.html` | 니혼슈와 본격소주: 코지 세 가지, 빚는 여덟 단계, 정미비율과 특정명칭, 니혼슈도와 산도와 감신 4단계, 이름난 술 스물두 가지와 일본 값, 정종의 유래, 일본·규슈 지도, 아와모리, 숫자, 마시는 법, 연표 |
+| `nihonshu/index.html` | 니혼슈와 본격소주: 코지 세 가지, 빚는 여덟 단계, 정미비율과 특정명칭, 니혼슈도와 산도와 감신 4단계, 이름난 술 스물두 가지와 본격소주 열두 가지의 일본 값, 정종의 유래, 지리적 표시, 일본·규슈 지도, 아와모리, 숫자, 마시는 법, 연표 |
 | `baijiu/index.html` | 바이주?백주?빼갈?: 이름의 유래(바이간얼, 화교와 중국집), 곡물, 곡, 고체 발효, 시루 증류, 저장과 블렌딩, 열두 향형, 산지 지도, 규칙과 시장, 마시는 법과 한국 |
 | `rum/index.html` | 열대의 술: 럼과 테킬라가 열대의 술인가, 사탕수수와 아가베, 메스칼, 숫자, 마시는 법 |
 | `jeontongju/index.html` | 한국 전통주: 법의 전통주, 주세법의 이름, 누룩과 빚기, 지도, 무형유산과 명인, 역사, 숫자, 철 따라 마시는 술 |
@@ -78,7 +78,7 @@ python3 src/build.py
 - `whisky.py`, `whisky_geo.json`(`make_whisky_geo.py`가 생성): 위스키의 풍미
 - `whisky_cuts.py`: 증류소별 미들컷 비교. `whisky_more.py`, `whisky_pops.py`: 증류소와 메이커 설명 창
 - `whisky_lands.py`: 나라별 위스키 쪽의 공용 틀. `whisky_scot.py`, `whisky_ireland.py`, `whisky_usa.py`, `whisky_japan.py`, `whisky_taiwan.py`, `whisky_india.py`, `whisky_korea.py`, `whisky_others.py`가 각 쪽의 내용. 지도는 `make_whisky_lands_geo.py`가 만드는 `whisky_lands_geo.json`(Natural Earth, 퍼블릭 도메인)
-- `nihonshu.py`, `nihonshu_geo.json`(`make_nihonshu_geo.py`가 Natural Earth 10m 행정구역에서 생성): 니혼슈와 본격소주. 이름난 술의 글과 값, 정종 설명은 `nihonshu_meishu.py`
+- `nihonshu.py`, `nihonshu_geo.json`(`make_nihonshu_geo.py`가 Natural Earth 10m 행정구역에서 생성): 니혼슈와 본격소주. 이름난 술의 글과 값, 정종 설명은 `nihonshu_meishu.py`, 이름난 본격소주는 `nihonshu_shochu.py`, 한 줄 공정 그림과 설명 창은 `nihonshu_steps.py`
 - `baijiu.py`, `baijiu_geo.json`(`make_baijiu_geo.py`가 생성): 바이주?백주?빼갈?
 - `chap.py`: 07번부터의 주제가 함께 쓰는 틀(바이주 페이지의 틀을 따름). `rum.py`, `jeontongju.py`, `vodka.py`, `brandy.py`, `gin.py`가 각 주제의 내용. 지도 좌표는 `make_more_geo.py`가 만드는 `more_geo.json`(Natural Earth, 퍼블릭 도메인)
 
