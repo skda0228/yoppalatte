@@ -5,12 +5,13 @@
 nihonshu/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import parts
 import json, math, os
+import nihonshu_meishu as meishu
 from lib import blend
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, num, hbar, share, flow, timeline, ranges, legend)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STAMP = '2026.12.17'
+STAMP = '2026.12.22'
 with open(os.path.join(HERE, 'nihonshu_geo.json'), encoding='utf-8') as _f:
     NG = json.load(_f)
 
@@ -60,9 +61,43 @@ def polish_svg():
 
 
 # ── 06 맛의 지표와 온도 ─────────────────────────────────
+# 니혼슈도의 일곱 구간. 판매점과 안내 글에서 흔히 쓰는 값(라쿠텐, MATCHA, Smartlog가 같음). 공식 기준으로 확인된 것은 아님.
+SMV = [('오아마쿠치', '大甘口', '−6.0 이하', '아주 단맛', '#F3DDB4'), ('아마쿠치', '甘口', '−5.9 ~ −3.5', '단맛', '#F7E7CA'), ('야야 아마쿠치', 'やや甘口', '−3.4 ~ −1.5', '조금 단맛', '#FAF1E1'),
+       ('보통', '普通', '−1.4 ~ +1.4', '가운데', '#F5F5F2'), ('야야 카라쿠치', 'やや辛口', '+1.5 ~ +3.4', '조금 드라이', '#E9EEF6'), ('카라쿠치', '辛口', '+3.5 ~ +5.9', '드라이', '#DAE3F0'),
+       ('오카라쿠치', '大辛口', '+6.0 이상', '아주 드라이', '#C8D5E8')]
+
+
+def smv_table():
+    """아마쿠치에서 카라쿠치까지 한눈에. 줄마다 연한 바탕."""
+    pad = 'style="padding-left:14px"'
+    return ('<div class="tbl-wrap"><table class="cmp show"><thead><tr>' + f'<th {pad}>이름</th><th>니혼슈도</th><th>맛</th></tr></thead><tbody>'
+            + ''.join(f'<tr style="background:{c}"><th {pad}>{ko}<small lang="ja">{ja}</small></th><td class="n">{v}</td><td>{t}</td></tr>' for ko, ja, v, t, c in SMV)
+            + '</tbody></table></div>')
+
+
+def kanshin(smv, acid):
+    """국세청 「전국 시판 주류 조사」의 감신도(甘辛度) 식. 클수록 단 쪽."""
+    return 193593 / (1443 + smv) - 1.16 * acid - 132.57
+
+
+def same_as(smv, acid, base=1.2):
+    """산도가 base인 술로 바꾸면 니혼슈도 몇과 감신도가 같은지."""
+    return 193593 / (kanshin(smv, acid) + 1.16 * base + 132.57) - 1443
+
+
+def acid_svg():
+    """니혼슈도 +3인 술 네 가지: 산도만 다를 때."""
+    names = {1.0: ('보통', '#A9A79C'), 1.2: ('야야 카라쿠치', '#8FA3C4'), 1.4: ('카라쿠치', '#5F7BAA'), 1.6: ('오카라쿠치', '#2F4B7C')}
+    rows = []
+    for a, (nm, c) in names.items():
+        v = round(same_as(3, a), 1)
+        rows.append((f'산도 {a}', '', [(v, f'+{v:g}쯤, {nm}')], c))
+    return parts.dots(rows, 10, [0, 2, 4, 6, 8, 10])
+
+
 def av_svg():
     """감신 4단계 (AV = G − A)."""
-    return parts.cells([('신구치(辛口)', 'AV 0.2 이하', '#2F4B7C'), ('야야 신구치', 'AV 0.3~1.0', '#6F86AE'), ('야야 아마구치', 'AV 1.1~1.8', '#D9A54A'), ('아마구치(甘口)', 'AV 1.9 이상', '#C97A0A')], '← 더 드라이', '더 달게 →') + '<p class="memo">AV = G(포도당 g/100 mL) − A(산도)</p>'
+    return parts.cells([('아마쿠치', '1.9 이상', '#C97A0A'), ('야야 아마쿠치', '1.1~1.8', '#D9A54A'), ('야야 카라쿠치', '0.3~1.0', '#6F86AE'), ('카라쿠치', '0.2 이하', '#2F4B7C')], '← 더 달게', '더 드라이 →')
 
 
 TEMPS = [(5, '유키비에', '雪冷え', 'cold'), (10, '하나비에', '花冷え', 'cold'), (15, '스즈비에', '涼冷え', 'cold'),
@@ -78,27 +113,6 @@ def temp_svg():
 
 
 # ── 07 니혼슈 지도 ───────────────────────────────────────
-PROD = {'JP-28': ('효고', 76957), 'JP-26': ('교토', 43245), 'JP-15': ('니가타', 25109), 'JP-11': ('사이타마', 17286),
-        'JP-05': ('아키타', 10736), 'JP-23': ('아이치', 8411), 'JP-35': ('야마구치', 6971), 'JP-07': ('후쿠시마', 6365),
-        'JP-20': ('나가노', 5616), 'JP-34': ('히로시마', 5137)}
-PROD_BINS = [(40000, '#1E3358', '4만 kL 이상'), (15000, '#3F5F95', '1.5만~4만'), (8000, '#7891BC', '8천~1.5만'), (5000, '#B4C3DD', '5천~8천')]
-
-BREW = [  # (번호, 술 이름, 양조장, 현, lon, lat, 한 줄)
-    (1, '닷사이(獺祭)', '주식회사 닷사이(옛 아사히슈조)', '야마구치', 132.00, 34.07, '1948년 1월 설립. 2025년 6월 회사 이름을 술 이름으로 바꿈'),
-    (2, '구보타(久保田)', '아사히슈조(朝日酒造)', '니가타', 138.85, 37.35, '1830년 창업, 1985년 구보타 발매'),
-    (3, '핫카이산(八海山)', '핫카이조조(八海醸造)', '니가타', 138.87, 37.07, '1922년 창업'),
-    (4, '주욘다이(十四代)', '다카기슈조(高木酒造)', '야마가타', 140.38, 38.48, '센다이 국세국 일람의 대표 술'),
-    (5, '고쿠류(黒龍)', '고쿠류슈조(黒龍酒造)', '후쿠이', 136.29, 36.09, '1804년 창업. 7대째가 다이긴조를 확립했다는 회사 설명'),
-    (6, '겟케이칸(月桂冠)', '겟케이칸', '교토 후시미', 135.76, 34.93, '1637년 창업, 당시 술 이름은 다마노이즈미'),
-    (7, '기쿠마사무네(菊正宗)', '기쿠마사무네슈조', '고베 미카게(나다)', 135.23, 34.71, '1659년 창업'),
-    (8, '하쿠쓰루(白鶴)', '하쿠쓰루슈조', '고베 스미요시(나다)', 135.28, 34.73, '1743년 창업'),
-    (9, '아라마사(新政)', '아라마사슈조(新政酒造)', '아키타', 140.10, 39.72, '협회 6호 효모가 나온 곳. 전 제품을 기모토 계열로, 양조용 젖산 쓰지 않음'),
-    (10, '마스미(真澄)', '미야사카조조(宮坂醸造)', '나가노 스와', 138.12, 36.04, '1662년 창업. 1946년 이 술 곳간에서 협회 7호 효모 발견'),
-    (11, '덴슈(田酒)', '니시다슈조텐(西田酒造店)', '아오모리', 140.74, 40.82, '센다이 국세국 일람의 대표 술'),
-    (12, '이소지만(磯自慢)', '이소지만슈조', '시즈오카 야이즈', 138.32, 34.87, '1830년 창업'),
-    (13, '히로키(飛露喜)', '히로키슈조(廣木酒造)', '후쿠시마 아이즈반게', 139.82, 37.56, '마을 누리집이 꼽는 대표 술'),
-]
-
 GI_SAKE = [  # (번호, 이름, 지정, 범위 종류 'pref'|'local'|'unk', ISO 또는 lon,lat)
     (1, '하쿠산(白山)', '2005.12', 'local', (136.56, 36.51), '이시카와현 하쿠산시'),
     (2, '야마가타', '2016.12', 'pref', 'JP-06', '야마가타현'),
@@ -132,7 +146,7 @@ def japan_base(fill):
     ins = m['inset']
     o = [f'<rect width="{w}" height="{h:.0f}" fill="#EDF3F5"/>',
          f'<rect x="{ins["ox"] - 6:.1f}" y="{ins["oy"] - 6:.1f}" width="{ins["w"] + 12:.1f}" height="{ins["h"] + 12:.1f}" rx="6" fill="#E3ECF0" stroke="{INK3}" stroke-width="1"/>',
-         T(ins['ox'] - 2, ins['oy'] - 12, '오키나와 · 아마미 (같은 축척)', 10, 700, INK2, 'start', True)]
+         T(ins['ox'] - 2, ins['oy'] - 12, '오키나와 · 아마미', 10, 700, INK2, 'start', True)]
     for iso, p in m['pref'].items():
         f, s = fill(iso)
         o.append(f'<path d="{p["d"]}" fill="{f}" stroke="{s}" stroke-width=".6" stroke-linejoin="round"/>')
@@ -140,27 +154,18 @@ def japan_base(fill):
 
 
 def sake_map():
-    def fill(iso):
-        if iso in PROD:
-            v = PROD[iso][1]
-            for lim, c, _ in PROD_BINS:
-                if v >= lim:
-                    return c, '#fff'
-        return '#F3F1EA', '#C9C4B6'
-    w, h, o = japan_base(fill)
-    o.insert(0, f'<svg class="gmap nh-map" viewBox="0 0 {w} {h:.0f}" role="img" aria-label="니혼슈 제조량 지도(2024 주조연도, 20도 환산). '
-             '효고 7만 7천 kL, 교토 4만 3천 kL, 니가타 2만 5천 kL 순. 번호는 이 페이지에 나오는 양조장.">')
-    for iso, (n, v) in PROD.items():
-        if v >= 15000:
-            x, y = NG['japan']['pref'][iso]['c']
-            dx, dy = {'JP-28': (-30, 22), 'JP-26': (16, -30), 'JP-15': (-36, -26), 'JP-11': (30, 14)}.get(iso, (0, 0))
-            o.append(T(x + dx, y + dy, n, 11.5, 800, INK, 'middle', True))
-    for n, name, co, pref, lon, lat, d in BREW:
-        x, y = P('japan', lon, lat)
-        off = {7: (-12, 8), 8: (6, 14), 2: (-12, -6), 3: (10, 8), 6: (6, -12)}.get(n, (0, 0))
-        if off != (0, 0):
-            o.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + off[0]:.1f}" y2="{y + off[1]:.1f}" stroke="{INK}" stroke-width=".8"/>')
-        o.append(badge(x + off[0], y + off[1], n, SHO, 8))
+    """효고(제조량 1위)만 색칠. 번호는 이름난 술, 누르면 설명."""
+    w, h, o = japan_base(lambda iso: ('#9FB3D3', '#fff') if iso == 'JP-28' else ('#F3F1EA', '#C9C4B6'))
+    o.insert(0, f'<svg class="gmap fit nh-map" viewBox="0 0 {w} {h:.0f}" role="group" aria-label="이름난 니혼슈 스물두 가지의 산지 지도. 색칠한 곳은 니혼슈를 가장 많이 빚는 효고. 번호를 누르면 설명.">')
+    x, y = NG['japan']['pref']['JP-28']['c']
+    o.append(f'<line x1="{x:.1f}" y1="{y - 6:.1f}" x2="{x - 26:.1f}" y2="{y - 44:.1f}" stroke="{INK2}" stroke-width="1"/>')
+    o.append(T(x - 30, y - 50, '효고, 제조량 1위', 15, 600, INK, 'middle', True))
+    for m in meishu.M:
+        x, y = P('japan', m[6], m[7])
+        dx, dy = m[8]
+        n = meishu.NO[m[0]]
+        ln = f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + dx:.1f}" y2="{y + dy:.1f}" stroke="{INK}" stroke-width=".8"/>' if m[8] != (0, 0) else ''
+        o.append(ln + f'<g class="tap" role="button" tabindex="0" data-pop="ms-{m[0]}" data-g="ms" aria-label="{m[2]} 설명 열기">' + badge(x + dx, y + dy, n, meishu.REGIONS[m[1]][1], 8) + '</g>')
     o.append('</svg>')
     return ''.join(o)
 
@@ -546,28 +551,43 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
     o.append('</section>')
 
     # 06 맛의 지표와 온도
+    maker = lambda t, p: f'<div class="maker"><h3>{t}</h3><p>{p}</p></div>'
     o.append(sec('06', 'taste', '맛을 읽는 숫자와 온도',
-                 '라벨의 <b>니혼슈도(日本酒度)</b>는 비중으로 재는 단맛과 드라이함의 눈금. 더 정확하게 하려고 주류종합연구소가 포도당과 산도를 함께 보는 <b>감신(甘辛) 4단계</b>를 제안.'))
-    o.append('<div class="g2">'
-             + box('니혼슈도 = 1443 ÷ S − 1443', 'S는 15℃의 비중. 당이 많아 무거우면 마이너스(단맛 쪽), 가벼우면 플러스(드라이 쪽). '
-                   '다만 산이 많으면 같은 니혼슈도라도 더 드라이하게 느낌. 「어디까지나 대략의 기준」이라는 것이 주류종합연구소의 단서.')
-             + box('산도와 아미노산도', '산도는 술 10 mL를 0.1 N 수산화나트륨으로 중화할 때 든 mL 수. 아미노산도는 같은 술을 중화한 뒤 포르말린을 넣고 다시 적정한 mL 수(국세청 소정 분석법). '
-                   '아미노산도와 감칠맛의 관계는 공식 문장으로 찾지 못해 적지 않음.') + '</div>')
-    o.append(chart('감신 4단계', av_svg(), '주류종합연구소가 일본주조조합중앙회의 의뢰로 제안한 표시',
-                   'G는 포도당(g/100 mL), A는 산도. 같은 자료가 1974년 사토 등의 감신·농담 방식을 흔히 보는 「니혼슈도 × 산도」 도표의 원형으로 소개.'))
-    o.append(chart('온도마다 다른 이름', temp_svg(), '차게 셋, 데워서 여섯',
-                   '도쿄 국세국 「일본주(청주)에 관한 것」. 데운 술의 온도는 「무렵(近辺)」으로 적힌 대략의 값, 도비키리칸만 55℃ 이상. 페이지 표기는 「熱燗」이 아닌 「あつ燗」.'))
+                 '익숙한 <b>니혼슈도</b>에서 시작해, 맛을 바꾸는 <b>산도</b>, 둘을 보완하는 <b>감신 4단계</b>의 순서로 읽기.'))
+    o.append(maker('니혼슈도(日本酒度)', '마이너스로 갈수록 달고, 플러스로 갈수록 드라이. 당이 많아 무거운 술은 마이너스, 당이 적어 가벼운 술은 플러스.'))
+    o.append(chart('아마쿠치에서 카라쿠치까지', '<svg style="display:none"></svg>' + smv_table(), '흔히 쓰는 구간. 공식 기준으로 확인된 것은 아님',
+                   '라쿠텐과 MATCHA, Smartlog의 표가 같은 값. 가운데를 ±0만으로 보거나 +5까지로 넓게 보는 곳도 있음(SAKE Street). '
+                   '주류종합연구소 자료에는 구간이 없고, +8은 드라이한 술, −5는 단 술이라는 예만 소개.'))
+    o.append(box('니혼슈도를 재는 법', '니혼슈도 = 1443 ÷ S − 1443. S는 15℃의 비중(국세청 소정 분석법). 무게로 재는 숫자라 산과 알코올에 따라 혀의 느낌과 어긋나기도 함. '
+                 '주류종합연구소의 단서도 「어디까지나 대략의 기준」.'))
+    o.append(maker('산도(酸度)의 영향', '산이 많으면 신맛이 단맛을 눌러 <b>더 드라이하게</b>, 산이 적으면 <b>더 달게</b> 느낌. 그래서 니혼슈도가 같아도 다른 맛.'))
+    o.append(chart('니혼슈도 +3인 술, 산도만 다를 때', acid_svg() + '<p class="memo">산도 0.1이 오르면 니혼슈도가 1.2쯤 오른 것과 비슷한 변화</p>', '산도 1.2인 술의 니혼슈도로 바꾸면 얼마쯤인지',
+                   '국세청 「전국 시판 주류 조사」의 감신도 식으로 어림한 값: 193593 ÷ (1443 + 니혼슈도) − 1.16 × 산도 − 132.57. '
+                   '기준으로 삼은 산도 1.2는 일반주의 평균(1.18)에 가까운 값. 실제 맛은 포도당, 알코올, 온도에 따라서도 달라짐.'))
+    o.append(chart('시판 청주의 평균', table(['종류', '니혼슈도', '산도'], [['일반주', ('+3.5', 'n'), ('1.18', 'n')], ['긴조', ('+1.4', 'n'), ('1.25', 'n')], ['혼조조', ('+4.6', 'n'), ('1.22', 'n')], ['준마이', ('+2.8', 'n'), ('1.46', 'n')]]),
+                   '산도가 가장 높은 것은 준마이', '국세청 「전국 시판 주류 조사 결과」 2023년도 조사분(2025년 2월). 일반주는 특정명칭주가 아닌 청주, 긴조에는 준마이 긴조와 다이긴조도 포함.'))
+    o.append(box('산도와 아미노산도를 재는 법', '산도는 술 10 mL를 0.1 N 수산화나트륨으로 중화할 때 든 mL 수. 아미노산도는 같은 술을 중화한 뒤 포르말린을 넣고 다시 적정한 mL 수(국세청 소정 분석법). '
+                 '아미노산도와 감칠맛의 관계는 공식 문장으로 찾지 못해 적지 않음.'))
+    o.append(maker('감신(甘辛) 4단계', '니혼슈도 대신 <b>포도당</b>을 재고, 거기서 <b>산도</b>를 뺀 값. 단맛과 신맛을 한 숫자로 묶은 주류종합연구소의 제안.'))
+    o.append(chart('포도당 − 산도', av_svg() + '<h4>니혼슈도와 감신이 엇갈리는 예</h4>'
+                   + table(['', '니혼슈도', '포도당 − 산도', '감신'], [['일반주', ('+3.5', 'n'), ('2.13 − 1.18', 'n'), '<b>0.95</b><small>야야 카라쿠치</small>'],
+                                                                  ['준마이', ('+2.8', 'n'), ('1.43 − 1.46', 'n'), '<b>−0.03</b><small>카라쿠치</small>']], 'show')
+                   + '<p class="memo">니혼슈도로는 일반주, 감신으로는 준마이가 더 드라이한 술</p>', '네 칸으로 나눈 단맛과 드라이함',
+                   '포도당은 g/100 mL. 일본주조조합중앙회의 의뢰로 만든 표시. 예의 숫자는 국세청 2023년도 조사의 평균, 감신은 그 평균으로 계산. '
+                   '같은 연구소의 사토 등이 1974년에 만든 감신·농담 식은 회사마다 구간을 달리 끊어 새 방법이 필요해졌다는 설명.'))
+    o.append(box('온도마다 다른 이름', '차게 셋, 데워서 여섯</p>' + temp_svg() + '<p class="note">도쿄 국세국 「일본주(청주)에 관한 것」. 데운 술의 온도는 「무렵(近辺)」으로 적힌 대략의 값, 도비키리칸만 55℃ 이상. 페이지 표기는 「熱燗」이 아닌 「あつ燗」.'))
     o.append('</section>')
 
     # 07 니혼슈의 지도
-    brew_nl = numlist([(n, SHO, f'{name}', f'{co} · {pref}. {d}') for n, name, co, pref, lon, lat, d in BREW])
-    o.append(sec('07', 'sakemap', '니혼슈의 지도',
-                 '2024 주조연도에 실제로 청주를 빚은 곳은 <b>1,104곳</b>. 그해 제조량(20% 환산) 28만 5,636 kL 가운데 특정명칭주가 13만 535 kL로 <b>약 46%</b>(국세청 「청주의 제조 상황」).'))
-    o.append(mapbox(sake_map(), side=brew_nl, below=legend([(t, c) for _, c, t in PROD_BINS] + [('이 페이지의 양조장', SHO)])
-                    + '<p class="map-cap">현별 제조량 상위 10곳만 색칠(20% 환산, 2024 주조연도). 효고와 교토의 큰 몫은 나다(고베·니시노미야)와 후시미의 대형 양조장. '
-                      '이에이(而今, 기야쇼 주조)는 미에현의 양조장이지만 소재 시를 확인하지 못해 지도에서 뺌.</p>'))
-    o.append(chart('현별 제조량 상위 10곳', hbar([(n, v, SAKE if v >= 15000 else '#7891BC') for n, v in sorted(PROD.values(), key=lambda x: -x[1])], unit=' kL', lw='5.2em'),
-                   '2024 주조연도, 20% 환산', '국세청 표에서 확인한 현만 비교. 모든 현을 다 맞춰 보지는 못함. 제조장 수는 니가타 77곳, 나가노 67곳, 효고 56곳. 효고는 일본 청주의 약 30%(고베 세관).'))
+    o.append(sec('07', 'sakemap', '니혼슈의 지도와 이름난 술',
+                 '지금 니혼슈를 빚는 양조장은 일본 전국에 <b>1,104곳</b>. 가장 많이 빚는 곳은 <b>효고</b>, 전체의 약 27%.'))
+    o.append(mapbox(sake_map(), side=meishu.side(), below='<p class="note">색칠한 곳은 효고. 번호나 이름을 누르면 술마다 설명</p>'
+                    '<p class="note">효고의 큰 몫은 고베와 니시노미야에 걸친 나다의 큰 양조장들. 양조장 수와 효고의 몫은 국세청 「청주의 제조 상황」 2024 주조연도(2024년 7월부터 한 해) 통계.</p>'))
+    o.append(maker('지역별 이름난 술', '스물두 가지. 효모나 양조법의 출발점, 큰 상, 오랜 역사 가운데 하나를 자료로 확인한 술만. 순위가 아닌 지역 순서.'))
+    o.append(meishu.table())
+    o.append('<p class="note">720 mL, 세금 포함, 2026년 12월 22일 확인. 「전문점」은 양조장이 밝힌 값을 찾지 못한 술. 한국에서 파는 값과는 다름.</p>')
+    o.append(meishu.jeongjong())
+    o.append(maker('이름을 지키는 산지', '지리적 표시(GI)는 정해진 곳에서 정해진 방법으로 빚은 술만 쓸 수 있는 이름.'))
     gi_nl = numlist([(n, INK if k == 'pref' else (GI_C if k == 'local' else '#B98AAE'), f'{name}', f'{when} · {d}') for n, name, when, k, w, d in GI_SAKE])
     o.append(mapbox(gi_map(), side=gi_nl, below=legend([('현 전체가 범위', GI_C), ('2025년 10월 지정, 범위 미확인', GI_S)])
                     + '<p class="map-cap">국세청 「주류의 지리적 표시 일람」. 「니혼슈」라는 이름 자체가 2015년 12월 25일 일본 전체를 범위로 지정된 GI: 국내산 쌀과 쌀 코지로 일본 안에서 빚은 청주만 「日本酒」 표시 가능. '
@@ -764,6 +784,12 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다. 니혼�
     ('お酒のはなし【特集：清酒１】｜酒類総合研究所', 'https://www.nrib.go.jp/sake/story/pdf/SeishuNo01.pdf'),
     ('酒販サポートニュース なんでもQ&A（日本酒度, 平成19年12月）｜酒類総合研究所', 'https://www.nrib.go.jp/sake/distributor/pdf/syu16.pdf'),
     ('清酒の甘辛区分表示について｜酒類総合研究所', 'https://www.nrib.go.jp/data/pdf/nrt/2005_1.pdf'),
+    ('全国市販酒類調査結果 令和5年度調査分（日本酒度・酸度・グルコース・甘辛度の式, 2025年2月）｜国税庁', 'https://www.nta.go.jp/taxes/sake/shiori-gaikyo/seibun/2024/pdf/001.pdf'),
+    ('多くのひとが目安にしている日本酒度と甘口・辛口（菊正宗酒造総合研究所長ほか, 2025）｜講談社 ブルーバックス', 'https://gendai.media/articles/-/158124'),
+    ('What is “Sake Meter Value”?｜SAKE Street', 'https://sakestreet.com/en/media/what-is-sake-meter-value'),
+    ('日本酒度の目安の表｜楽天市場 日本酒コラム', 'https://event.rakuten.co.jp/market/sake/column-08/'),
+    ('日本酒の種類ガイド（日本酒度の表）｜MATCHA', 'https://matcha-jp.com/jp/19557'),
+    ('日本酒度の区分｜Smartlog', 'https://smartlog.jp/134397'),
     ('エヌリブ No.35「清酒酵母のなぞを探る」（2019）｜酒類総合研究所', 'https://www.nrib.go.jp/sake/nrib/pdf/NRIBNo35.pdf'),
     ('きょうかい酵母（清酒用）製品一覧｜日本醸造協会', 'https://www.jozo.or.jp/y62mxwe7/wp-content/pdf_uploads/yeast_seisyu_202608.pdf'),
     ('山田翼「生酛の歴史と未来」生物工学 96巻12号（2018）', 'https://www.sbj.or.jp/wp-content/uploads/file/sbj/9612/9612_yomoyama.pdf'),
@@ -869,7 +895,7 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다. 니혼�
 ]
 
 TOC = [('map', '두 갈래', PC), ('koji', '코지', KI), ('brew', '빚는 순서', SAKE), ('grade', '정미비율 · 여덟 이름', '#4D689A'),
-       ('rice', '쌀 · 물 · 효모', RICE), ('taste', '맛과 온도', '#A4402A'), ('sakemap', '니혼슈 지도', GI_C), ('shochu', '본격소주', SHO),
+       ('rice', '쌀 · 물 · 효모', RICE), ('taste', '맛과 온도', '#A4402A'), ('sakemap', '지도와 명주', GI_C), ('shochu', '본격소주', SHO),
        ('shochumap', '소주 지도', '#B65E33'), ('awamori', '아와모리', AWA), ('numbers', '숫자', INK2), ('drink', '마시는 법', '#C97A0A'),
        ('history', '연표', INK), ('next', '이어지는 이야기', INK)]
 
@@ -912,7 +938,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
     facts = [('22', '%', '청주의 상한(미만)'), ('45', '%', '단식 증류 소주의 상한'), ('8', '가지', '특정명칭'), ('28', '건', '지리적 표시(청주 23 · 증류주 5)')]
     facts_h = ''.join(f'<div><dt>{a}<small>{b}</small></dt><dd>{c}</dd></div>' for a, b, c in facts)
     toc_h = ''.join(f'<a href="#{i}"><i style="--c:{c}"></i>{t}</a>' for i, t, c in TOC)
-    src_h = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOURCES)
+    src_h = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOURCES + [x for x in meishu.SOURCES if x[1] not in {u for _t, u in SOURCES}])
     src_sec = (f'<section class="sec" id="sources"><div class="sec-h"><span class="no">출처</span><h2>수치와 사실의 근거</h2></div>'
                f'<p class="sec-lead">국세청과 국세국, 주류종합연구소, 농림수산성, 관광청, 현청, 양조장 공식 자료를 우선. 기사와 2차 자료에서 가져온 내용은 본문에 매체 이름을 함께 표시. '
                f'출처끼리 다른 수치는 범위로 표시하거나 빼고, 확인하지 못한 것은 본문에 그렇게 적음.</p>'
@@ -947,6 +973,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
 <span>술병 · 잔 · 코지 · 항아리 · 지도는 직접 그린 그래픽(지도 경계는 Natural Earth). 어느 회사의 로고도 사용하지 않음.</span></footer>
 </div>
+{meishu.pops()}
 </body>
 </html>
 '''
