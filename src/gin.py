@@ -511,7 +511,7 @@ SEARCH = ('욧빠라테(SK YOPPALATTE LAB)의 열한 번째 주제 진과 리큐
 
 def build(home='../index.html', sul_href='../sul/index.html', vodka_href='../vodka/index.html', brandy_href='../brandy/index.html', wine_href='../wine/index.html'):
     facts = [('37.5', '%', 'EU 진의 최소 도수'), ('100', 'g/L', 'EU 리큐르의 최소 당분'),
-             ('56', '가지', '예거마이스터의 재료'), ('40.8', '백만 상자', '세계 1위 진, 필리핀의 히네브라 산 미겔')]
+             ('56', '가지', '예거마이스터의 재료'), ('40.8', '백만 상자', '세계 1위 진, 필리핀의 히네브라\u00a0산\u00a0미겔')]
     return chap.page(key='gin', no='11', title='진과 리큐르: 향을 입힌 술, 달게 만든 술', h1='진과 <em>리큐르</em>',
                      sub='진은 노간주 열매로 향을 낸 <b>증류주</b>, 리큐르는 단맛을 넣은 <b>증류주</b>. 둘을 가르는 법의 단맛 문턱, 런던 드라이와 예네버르, 만드는 법, '
                          '진 광풍과 부활, 약초·쓴맛·오렌지 리큐르, 예거마이스터, 판매 순위와 칵테일까지 정리.',
