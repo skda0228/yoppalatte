@@ -282,8 +282,8 @@ def build(beer_href='https://skda0228.github.io/beer/', wine_href='wine/index.ht
 <div class="door-b">
 <p class="d-no">04 · WHISKY</p>
 <h2>위스키의 풍미</h2>
-<p class="d-desc">연기, 바닐라, 과일, 셰리의 향이 <b>어느 단계에서 오는지</b>를 따라가는 페이지. 곡물, 피트, 발효, 증류, 통, 기후와 시간, 병의 일곱 단계와 스코틀랜드 산지 지도, 나라별 규칙, 플레이버 휠로 정리.</p>
-<dl class="d-facts"><div><dt>7<small>단계</small></dt><dd>곡물에서 병까지</dd></div><div><dt>5<small>산지</small></dt><dd>스코틀랜드 법의 지명</dd></div><div><dt>6<small>나라</small></dt><dd>나라별 규칙 비교</dd></div></dl>
+<p class="d-desc">연기, 바닐라, 과일, 셰리의 향이 <b>어느 단계에서 오는지</b>를 따라가는 페이지. 곡물에서 병까지의 일곱 단계와 증류소마다 다른 미들컷, <b>나라별 위스키 일곱 쪽</b>, 플레이버 휠로 정리.</p>
+<dl class="d-facts"><div><dt>7<small>단계</small></dt><dd>곡물에서 병까지</dd></div><div><dt>7<small>쪽</small></dt><dd>스카치부터 한국까지 나라별</dd></div><div><dt>8<small>나라</small></dt><dd>나라별 규칙 비교</dd></div></dl>
 <p class="d-key"><b>그림 읽기</b>구리 증류기 둘, 쌓아 둔 통, 한 잔.&ensp; {key_wk}</p>
 <p class="d-go"><span>위스키의 풍미로 →</span></p>
 </div>

@@ -35,7 +35,14 @@ SK님과 함께하는 알콜여행~! 술을 잔과 지도, 도표로 정리해 �
 | `wine/argentina.html` | 아르헨티나: 안데스 고지대, 말벡, 대표 와인의 병 속 |
 | `wine/oceania.html` | 호주·뉴질랜드: 두 나라 한눈에, 산지 지도 두 장, 시라즈와 소비뇽 블랑, 대표 와인의 병 속 |
 | `wine/others.html` | 그 외: 독일, 포르투갈, 남아프리카공화국, 일본, 중국 그리고 더 |
-| `whisky/index.html` | 위스키의 풍미: 곡물에서 병까지 일곱 단계, 스코틀랜드 산지 지도, 나라별 규칙, 플레이버 휠 |
+| `whisky/index.html` | 위스키의 풍미: 곡물에서 병까지 일곱 단계, 증류소별 미들컷 견주기, 나라별 위스키 카드와 규칙, 플레이버 휠 |
+| `whisky/scotland.html` | 스코틀랜드: 산지 지도와 증류소 22곳, 대표 서른두 병 |
+| `whisky/usa.html` | 미국: 켄터키·테네시 지도, 매시빌 비교, 대표 스물여덟 병, 아메리칸 싱글 몰트 |
+| `whisky/japan.html` | 일본: 증류소 지도, 산토리·닛카와 새 증류소의 스물다섯 병, 표시 기준과 지리적 표시 |
+| `whisky/taiwan.html` | 대만: 카발란의 병과 솔리스트, STR 통, 난터우의 오마르 |
+| `whisky/india.html` | 인도: 암룻, 폴 존, 람푸르, 인드리, 당밀 위스키와 법 |
+| `whisky/korea.html` | 한국: 기원, 김창수, 역사, 한국 상표의 스카치와 화요, 수입과 법 |
+| `whisky/others.html` | 아일랜드, 캐나다와 그 외 나라의 스물아홉 병 |
 | `nihonshu/index.html` | 니혼슈와 본격소주: 코지 세 가지, 빚는 여덟 단계, 정미비율과 특정명칭, 일본·규슈 지도, 아와모리, 숫자, 마시는 법, 연표 |
 | `baijiu/index.html` | 바이주?백주?빼갈?: 이름의 유래(바이간얼, 화교와 중국집), 곡물, 곡, 고체 발효, 시루 증류, 저장과 블렌딩, 열두 향형, 산지 지도, 규칙과 시장, 마시는 법과 한국 |
 | `rum/index.html` | 열대의 술: 럼과 테킬라가 열대의 술인가, 사탕수수와 아가베, 메스칼, 숫자, 마시는 법 |
@@ -59,6 +66,8 @@ python3 src/build.py
 - `making.py`: 와인의 세계 「만드는 법」 구역의 그림(껍질을 걸러 내는 때, 샴페인의 아홉 단계, 포트와 셰리, 단맛을 모으는 네 길)
 - `geo.json`: 지도 윤곽(Natural Earth, 퍼블릭 도메인)을 미리 투영해 둔 자료. `make_geo.py`가 생성
 - `whisky.py`, `whisky_geo.json`(`make_whisky_geo.py`가 생성): 위스키의 풍미
+- `whisky_cuts.py`: 증류소별 미들컷 비교. `whisky_more.py`, `whisky_pops.py`: 증류소와 메이커 설명 창
+- `whisky_lands.py`: 나라별 위스키 쪽의 공용 틀. `whisky_scot.py`, `whisky_usa.py`, `whisky_japan.py`, `whisky_taiwan.py`, `whisky_india.py`, `whisky_korea.py`, `whisky_others.py`가 각 쪽의 내용. 지도는 `make_whisky_lands_geo.py`가 만드는 `whisky_lands_geo.json`(Natural Earth, 퍼블릭 도메인)
 - `nihonshu.py`, `nihonshu_geo.json`(`make_nihonshu_geo.py`가 Natural Earth 10m 행정구역에서 생성): 니혼슈와 본격소주
 - `baijiu.py`, `baijiu_geo.json`(`make_baijiu_geo.py`가 생성): 바이주?백주?빼갈?
 - `chap.py`: 07번부터의 주제가 함께 쓰는 틀(바이주 페이지의 틀을 따름). `rum.py`, `jeontongju.py`, `vodka.py`, `brandy.py`, `gin.py`가 각 주제의 내용. 지도 좌표는 `make_more_geo.py`가 만드는 `more_geo.json`(Natural Earth, 퍼블릭 도메인)

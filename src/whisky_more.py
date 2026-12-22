@@ -49,14 +49,17 @@ SCOT_LOC = simplify(WG['scot']['land'], 4)
 JP_LOC = simplify(''.join(v['d'] for k, v in NG['japan']['pref'].items() if k != 'JP-47'), 5)
 
 
-def symbols():
-    """위치 지도에 되풀이해 쓰는 윤곽. 페이지에 한 번만 둠."""
+def symbols(ids=None):
+    """위치 지도에 되풀이해 쓰는 윤곽. 페이지에 한 번만 둠. ids를 주면 그 설명 창에 쓰는 지도만."""
+    kinds = {p[5][0] for p in POPS if p[5] and (ids is None or p[0] in ids)}
+    if not kinds:
+        return ''
     w, h = WG['scot']['proj']['w'], WG['scot']['proj']['h']
     jw, jh = NG['japan']['proj']['w'], NG['japan']['proj']['h']
     return (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
-            f'<symbol id="loc-scot" viewBox="0 0 {w} {h:.0f}"><path d="{SCOT_LOC}" fill="#ECE6D6" stroke="#B9B09A" stroke-width="2"/></symbol>'
-            f'<symbol id="loc-jp" viewBox="0 0 {jw} {jh:.0f}"><path d="{JP_LOC}" fill="#E4EBF2" stroke="#A9B6C3" stroke-width="2"/></symbol>'
-            f'</defs></svg>')
+            + (f'<symbol id="loc-scot" viewBox="0 0 {w} {h:.0f}"><path d="{SCOT_LOC}" fill="#ECE6D6" stroke="#B9B09A" stroke-width="2"/></symbol>' if 'scot' in kinds else '')
+            + (f'<symbol id="loc-jp" viewBox="0 0 {jw} {jh:.0f}"><path d="{JP_LOC}" fill="#E4EBF2" stroke="#A9B6C3" stroke-width="2"/></symbol>' if 'jp' in kinds else '')
+            + '</defs></svg>')
 
 
 def locator(kind, lon, lat, color):
@@ -403,9 +406,11 @@ def pn(pid, label=None):
     return f'<button type="button" class="pn" data-pop="{pid}">{label or POPD[pid][1]}</button>'
 
 
-def pop_templates():
+def pop_templates(ids=None):
     o = []
     for pid, name, en, tag, col, loc, pic, facts, src in POPS:
+        if ids is not None and pid not in ids:
+            continue
         locs = locator(loc[0], loc[1], loc[2], col) if loc else ''
         dl = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts)
         o.append(f'<template id="pop-{pid}"><div class="pop-h" style="--c:{col}"><p class="pop-k">{tag}</p><h3>{name}</h3><p class="pop-en">{en}</p></div>'
@@ -432,35 +437,6 @@ def sub(t):
     return f'<small class="tsub">{t}</small>'
 
 
-def cut_compare_svg():
-    W, H = 720, 190
-    x0, x1 = 210, 700
-    rows = [('맥캘란', '맥캘란 측 설명', 16, COP), ('맥캘란', '디퍼즈 가이드', 15, COP), ('다른 증류소, 많게는', '디퍼즈 가이드', 24, '#8C7A66')]
-    o = [f'<svg class="wk-svg" viewBox="0 0 {W} {H}" role="img" aria-label="스피릿 스틸에서 나온 술 가운데 통에 담는 몫. 맥캘란 약 16%(맥캘란 측 설명), 15%(디퍼즈 가이드), 다른 증류소는 많게는 24%.">']
-    for t in (0, 25, 50, 75, 100):
-        x = x0 + (x1 - x0) * t / 100
-        o.append(f'<line x1="{x:.0f}" y1="22" x2="{x:.0f}" y2="160" stroke="#EEEAE0"/>')
-        o.append(tx(x, 176, f'{t}%', 10.5, 600, INK3, 'middle', MONO))
-    for i, (a, s, v, c) in enumerate(rows):
-        y = 34 + i * 44
-        o.append(f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="26" rx="6" fill="#F4F1EA" stroke="#DDD6C6"/>')
-        o.append(f'<rect x="{x0}" y="{y}" width="{(x1 - x0) * v / 100:.0f}" height="26" rx="6" fill="{tint(c, .45)}" stroke="{c}" stroke-width="1.8"/>')
-        o.append(tx(x0 + (x1 - x0) * v / 100 + 8, y + 18, f'약 {v}%' if i == 0 else f'{v}%', 13, 800, INK))
-        o.append(tx(x0 - 12, y + 12, a, 12.5, 800, INK, 'end'))
-        o.append(tx(x0 - 12, y + 26, s, 10, 600, INK2, 'end'))
-    o.append(tx(x1, 14, '회색 막대 = 스피릿 스틸 한 번에서 나온 술 전체', 10.5, 700, INK3, 'end'))
-    o.append('</svg>')
-    return ''.join(o)
-
-
-def macallan_block():
-    return chart('맥캘란의 미들컷: 통에 담는 몫', cut_compare_svg(), '한 번의 스피릿 증류에서 통으로 가는 하트(미들컷)의 비율',
-                 '미들컷은 초류와 후류를 떼어 낸 가운데 부분. 디퍼즈 가이드 설명으로 초류는 약 74~75%에서 나오기 시작하고, 하트로 넘어가는 컷은 보통 71~72%, 후류로 넘어가는 컷은 65~62%인데 증류소마다 크게 다름. '
-                 '위스키 매거진은 하트가 전체의 20%가 안 되는 곳도 있다고 설명. '
-                 f'{pn("macallan")}은 스피릿 스틸에서 나온 술의 <b>약 16%</b>만 통에 담고 이를 "파이니스트 컷"이라 부름. 이 수치와 "업계에서 가장 적은 편"이라는 말은 판매처(마스터 오브 몰트, 더 위스키 숍)가 옮긴 맥캘란 측 설명. '
-                 '지금의 맥캘란 공식 사이트에는 수치가 없고, "세계에서 가장 좁다"는 말을 뒷받침하는 독립 출처는 찾지 못함. 디퍼즈 가이드는 15%, 다른 곳은 많게는 24%까지 받는다고 적음.')
-
-
 # ── 일본 위스키 특집 ─────────────────────────────────────
 JP_DIST = [(1, 'yamazaki', 135.675, 34.893), (2, 'hakushu', 138.302, 35.827), (3, 'yoichi', 140.792, 43.187),
            (4, 'miyagikyo', 140.651, 38.308), (5, 'chichibu', 139.054, 36.047), (6, 'mars', 137.901, 35.748), (7, 'gotemba', 138.897, 35.337)]
@@ -469,10 +445,11 @@ JP_SUB = {'yamazaki': '1923 · 산토리 · 오사카', 'hakushu': '1973 · 산�
           'gotemba': '1973 · 기린 · 시즈오카'}
 
 
-def jp_map():
+def jp_map(more=(), mcol=None):
+    """more: (번호, 경도, 위도, dx, dy). 나라별 페이지에서 새 증류소를 더할 때."""
     m = NG['japan']
-    w, h = m['proj']['w'], 470
-    o = [f'<svg class="gmap wk-map" viewBox="0 0 {w} {h}" role="img" aria-label="일본 위스키 증류소 지도. 번호는 이 특집에 나오는 증류소.">',
+    w, h = m['proj']['w'], (613 if more else 470)
+    o = [f'<svg class="gmap wk-map" viewBox="0 0 {w} {h}" role="img" aria-label="일본 위스키 증류소 지도. 번호는 이 페이지에 나오는 증류소.">',
          f'<rect width="{w}" height="{h}" fill="#EDF3F5"/>']
     for iso, p in m['pref'].items():
         if iso == 'JP-47':
@@ -486,30 +463,17 @@ def jp_map():
             o.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + dx:.1f}" y2="{y + dy:.1f}" stroke="{INK}" stroke-width=".8"/>')
             o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{INK}"/>')
         o.append(badge(x + dx, y + dy, n, JPC, 9))
+    for n, lon, lat, dx, dy in more:
+        x, y = PJ(lon, lat)
+        if dx or dy:
+            o.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + dx:.1f}" y2="{y + dy:.1f}" stroke="{INK}" stroke-width=".8"/>')
+        o.append(badge(x + dx, y + dy, n, mcol or JPC, 9))
     o.append('</svg>')
     return ''.join(o)
 
 
-def japan_section(sec):
-    o = [sec('09', 'japan', '특집: 재패니즈 위스키',
-             '1923년 야마자키에서 시작해 100년. 스코틀랜드에서 배운 두 사람, <b>도리이 신지로와 다케츠루 마사타카</b>의 두 회사(산토리, 닛카)가 큰 줄기. '
-             '증류소와 술 이름을 누르면 조금 더 자세한 설명과 그림.')]
-    side = numlist([(n, JPC, pn(pid), JP_SUB[pid]) for n, pid, lon, lat in JP_DIST])
-    o.append(chart('이 특집에 나오는 증류소', mapbox(jp_map(), side), '직접 그린 지도. 오키나와는 뺌',
-                   '좌표는 위키백과, 세운 해와 주인은 각 회사 공식 사이트. 후지 고텐바는 기린이 밝힌 1973년(위키백과는 1972년).'))
-    o.append(chart('이름난 술', table(
-        ['술 · 만드는 곳', '한 줄'],
-        [[pn('yamazaki') + sub('산토리 야마자키'), '싱글 몰트. 미즈나라 통 원액도. 셰리 캐스크 2013이 「위스키 바이블 2015」 올해의 위스키'],
-         [pn('hakushu') + sub('산토리 하쿠슈'), '싱글 몰트. 남알프스 숲의 증류소, 나무 발효조'],
-         [pn('hibiki') + sub('산토리'), '블렌디드. 야마자키·하쿠슈 몰트와 치타 그레인. 21년이 WWA 블렌디드 최고상 4회'],
-         [pn('yoichi') + sub('닛카 요이치'), '싱글 몰트. 석탄 직화 증류'],
-         [pn('miyagikyo') + sub('닛카 미야기쿄'), '싱글 몰트. 증기 간접 가열, 불룩한 목'],
-         [pn('taketsuru') + sub('닛카'), '블렌디드 몰트. 요이치와 미야기쿄. WWA 블렌디드 몰트 최고상 10회'],
-         [pn('chichibu') + sub('벤처 위스키 지치부'), '싱글 몰트. 2008년 가동한 작은 증류소, 미즈나라 발효조'],
-         [pn('mars', '마르스 고마가타케') + sub('혼보 주조 마르스 신슈'), '싱글 몰트. 해발 798 m'],
-         [pn('gotemba') + sub('기린 후지 고텐바'), '그레인 증류기 셋. 후지산 지하수'],
-         ], minw=340), '상은 회사 발표와 주최 측 기록으로 확인한 것만'))
-    o.append(chart('「재패니즈 위스키」라고 쓰려면', table(
+def jp_rule_chart():
+    return chart('「재패니즈 위스키」라고 쓰려면', table(
         ['', '기준'],
         [['원료', '맥아 곡물, 그 밖의 곡류, 일본에서 뜬 물만. 맥아는 반드시 사용'],
          ['만드는 곳', '당화, 발효, 증류를 일본의 증류소에서'],
@@ -520,9 +484,7 @@ def japan_section(sec):
          ['표기', '"재패니즈 위스키"를 붙여 쓰고 사이에 다른 말을 넣지 않음'],
          ['시기', '2021년 4월 1일 시행. 그 전부터 쓰던 라벨은 2024년 3월 31일까지 유예'],
          ], minw=340), '일본양주주조조합 기준, 2021년 2월 12일 제정. 조합의 영문 공식 문서',
-        '조합에 든 회사에만 걸리는 자율 기준이고 모든 회사가 회원은 아니라는 것이 산토리의 설명. 법으로 정하려는 2026년 국세청 안은 08 나라별 규칙 참고.'))
-    o.append('</section>')
-    return ''.join(o)
+        '조합에 든 회사에만 걸리는 자율 기준이고 모든 회사가 회원은 아니라는 것이 산토리의 설명. 법으로 정하려는 2026년 국세청 안은 아래 상자.')
 
 
 # ── 카발란 솔리스트 특집 ─────────────────────────────────
@@ -553,14 +515,14 @@ def str_svg():
     return ''.join(o)
 
 
-def kavalan_section(sec):
-    o = [sec('10', 'kavalan', '특집: 대만 카발란 솔리스트',
+def kavalan_section(sec, no='10', sid='kavalan'):
+    o = [sec(no, sid, '특집: 카발란 솔리스트',
              '대만 북동부 이란현 위안산의 <b>카발란</b>은 2005년 완공, 2006년 생산을 시작한 킹카 그룹의 증류소. 스스로를 "세계 첫 아열대 위스키 증류소"라 부름. '
              '그 가운데 <b>솔리스트</b>는 통 하나에서 꺼낸 원액을 물을 타지 않은 도수 그대로 담는 시리즈.')]
     o.append('<div class="g2">' + box('솔리스트라는 이름',
                                       '통 하나(싱글 캐스크), 통에서 꺼낸 도수 그대로(캐스크 스트렝스), 냉각 여과 없이, 색을 더하지 않음(카발란 2025년 보도자료). '
                                       '통마다 도수가 달라 병마다 다름. 판매처 목록에는 57~59% 남짓이 많고, 한 예로 비뉴 바리크 한 병이 57.1%.')
-             + box('더운 곳에서 빨리', '아열대의 더위로 통 속 변화가 빠름. 스코틀랜드와의 차이는 06 기후와 시간 참고. '
+             + box('더운 곳에서 빨리', '아열대의 더위로 통 속 변화가 빠름. 스코틀랜드와의 차이는 <a href="index.html#climate">기후와 시간</a> 참고. '
                    '처음부터 스코틀랜드의 위스키 학자 <b>짐 스완</b> 박사가 생산을 지도(스피리츠 비즈니스). 솔리스트는 2009년 출시.') + '</div>')
     o.append(chart('솔리스트의 통', table(
         ['술 · 그 전에 담긴 술', '한 줄'],
@@ -573,7 +535,7 @@ def kavalan_section(sec):
         '카발란 공식 사이트는 이 환경에서 열리지 않아 보도자료와 기록으로 확인.'))
     o.append(chart('STR 통: 깎고, 굽고, 다시 태우기', str_svg(), '직접 그린 그림',
                    'STR은 Shaved, Toasted, Re-charred의 머리글자. 와인을 담았던 통을 이렇게 손질해 위스키를 담는 방식으로, 고(故) 짐 스완 박사의 고안(위스키 매거진). '
-                   '굽고 태우는 일의 뜻은 05 통 참고.'))
+                   '굽고 태우는 일의 뜻은 <a href="index.html#cask">통</a> 구역 참고.'))
     o.append('</section>')
     return ''.join(o)
 

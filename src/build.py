@@ -5,6 +5,7 @@
   sul/index.html    술이란 무엇인가 (sul.py). 첫 화면의 첫 카드에서 연결
   wine/*.html       와인의 세계 9쪽 (hub.py와 나라별 모듈. 호주·뉴질랜드는 oceania.py, 그 외는 others.py)
   whisky/index.html 위스키의 풍미 (whisky.py). 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json
+  whisky/{scotland,usa,japan,taiwan,india,korea,others}.html 나라별 위스키 (whisky_lands.py가 공용 틀, 내용은 whisky_scot.py 등)
   nihonshu/index.html 니혼슈와 본격소주 (nihonshu.py). 지도 좌표는 make_nihonshu_geo.py가 만든 nihonshu_geo.json
   baijiu/index.html 바이주 (baijiu.py). 지도 좌표는 make_baijiu_geo.py가 만든 baijiu_geo.json
   rum/index.html    열대의 술: 럼과 테킬라 (rum.py). 07번부터의 주제는 공용 틀 chap.py를 쓰고,
@@ -21,6 +22,9 @@ BEER = 'https://skda0228.github.io/beer/'
 PAGES = [('index.html', 'hub'), ('france.html', 'france'), ('italy.html', 'italy'), ('spain.html', 'spain'), ('usa.html', 'usa'),
          ('chile.html', 'chile'), ('argentina.html', 'argentina'), ('oceania.html', 'oceania'), ('others.html', 'others')]
 CHAPTERS = [('rum', rum), ('jeontongju', jeontongju), ('vodka', vodka), ('brandy', brandy), ('gin', gin)]          # 07번부터. (폴더 이름, 모듈)
+
+WHISKY_LANDS = [('scotland', 'whisky_scot'), ('usa', 'whisky_usa'), ('japan', 'whisky_japan'), ('taiwan', 'whisky_taiwan'),
+                ('india', 'whisky_india'), ('korea', 'whisky_korea'), ('others', 'whisky_others')]
 
 
 def put(rel, html):
@@ -42,6 +46,8 @@ if __name__ == '__main__':
     put('sul/index.html', nav(lib.fit_svgs(sul.build(home='../index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html',
                                                     more=[(f'../{k}/index.html',) + m.NEXT for k, m in CHAPTERS])), 'sul'))
     put('whisky/index.html', nav(lib.fit_svgs(whisky.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html')), 'whisky'))
+    for k, mod in WHISKY_LANDS:                                          # 나라별 위스키. 위쪽 바로가기는 나라 목록이라 nav를 거치지 않음
+        put(f'whisky/{k}.html', lib.fit_svgs(importlib.import_module(mod).build()))
     put('nihonshu/index.html', nav(lib.fit_svgs(nihonshu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', baijiu_href='../baijiu/index.html')), 'nihonshu'))
     put('baijiu/index.html', nav(lib.fit_svgs(baijiu.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html')), 'baijiu'))
     for k, m in CHAPTERS:
