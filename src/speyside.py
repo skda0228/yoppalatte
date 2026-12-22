@@ -65,7 +65,7 @@ def pops(p):
 def overview():
     li = ''.join(f'<li><i style="background:{c};width:13px;height:13px;margin:5px 5px 0"></i><span><a href="#a-{k}">{n}</a> <small style="display:inline">{len(MEM[k])}곳</small></span></li>' for k, n, c in AREA)
     return (f'<div class="mapwrap side" style="margin-top:26px"><div>{mp.overview().svg()}</div><div><ol class="nl solo ar-l">{li}</ol>{KEY}</div></div>'
-            '<p class="memo">위치는 좌표 그대로, 강과 해안은 단순화. 로즈아일만 대략의 자리. 북쪽 바다는 모레이 만.</p>')
+            '<p class="memo">위치는 좌표 그대로, 강과 해안은 단순화. 로즈아일만 대략의 자리. 북쪽 바다는 모레이&nbsp;만.</p>')
 
 
 KEY = ('<p class="key" style="margin-top:18px"><span><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#7B736C"/></svg>협회 지도에 있는 50곳</span>'

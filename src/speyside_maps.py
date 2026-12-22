@@ -31,10 +31,11 @@ def base():
     c = G['coast'][0]
     land = 'M' + 'L'.join(f'{x},{y}' for x, y in c) + 'L1700,100L1700,1400L-400,1400L-400,-60Z'
     st = lambda w: f'stroke-width="{w}" vector-effect="non-scaling-stroke"'
-    riv = ''.join(f'<path d="{v["d"]}" {st((1, 1.5, 2.1, 3.6)[v["w"]])}/>' for n, v in sorted(G['rivers'].items(), key=lambda q: q[1]['w']))
+    sr = lambda w: f'style="stroke-width:calc({w}px*var(--rk,1))" vector-effect="non-scaling-stroke"'      # 강의 굵기. 작은 돋보기에서는 --rk로 가늘게
+    riv = ''.join(f'<path d="{v["d"]}" {sr((1, 1.5, 2.1, 3.6)[v["w"]])}/>' for n, v in sorted(G['rivers'].items(), key=lambda q: q[1]['w']))
     return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
             f'<g id="spg"><path d="{land}" fill="{LAND}"/><path d="{G["region"]}" fill="{REG}" stroke="{LINE}" {st(1.4)} stroke-dasharray="5 3"/>'
-            f'<path d="{land}" fill="none" stroke="#B9CBD2" {st(1)}/><path d="{"".join(G["towns"].values())}" fill="{TOWN}"/><path d="{G["lakes"]}" fill="{WATER}"/><g fill="{WATER}" stroke="{WATER}" stroke-width="2.6" stroke-linejoin="round"><path id="spw" d="{G["wide"]}" vector-effect="non-scaling-stroke"/></g>'
+            f'<path d="{land}" fill="none" stroke="#B9CBD2" {st(1)}/><path d="{"".join(G["towns"].values())}" fill="{TOWN}"/><path d="{G["lakes"]}" fill="{WATER}"/><g fill="{WATER}" stroke="{WATER}" style="stroke-width:calc(2.6px*var(--rk,1))" stroke-linejoin="round"><path id="spw" d="{G["wide"]}" vector-effect="non-scaling-stroke"/></g>'
             f'<g fill="none" stroke="{WATER}" stroke-linecap="round" stroke-linejoin="round">{riv}</g></g>'
             f'<g id="spl"><path d="{G["loc"]}" fill="{REG}" stroke="{LINE}" stroke-width="6"/><path d="{G["rivers"]["River Spey"]["d"]}" fill="none" stroke="{WATER}" stroke-width="13" stroke-linejoin="round"/><g fill="{WATER}" stroke="{WATER}" stroke-width="1.4" clip-path="url(#spc)"><use href="#spw"/></g></g><clipPath id="spc"><path d="{G["loc"]}"/></clipPath></defs></svg>')
 
@@ -251,7 +252,7 @@ def uk(home='scotland.html', to='#map'):
     dots = ''.join(f'<circle cx="{cx + (a - gx) * gk:.1f}" cy="{cy + (b - gy) * gk:.1f}" r="2" fill="{c}"/>' for a, b in (P(v['lon'], v['lat']) for v in PL.values()))
     n, tw = '스페이사이드', 106
     o.append(f'<a href="{to}" class="uk-z" aria-label="스페이사이드 전체 지도로"><circle cx="{mx:.1f}" cy="{my:.1f}" r="{mr:.1f}" fill="#fff" fill-opacity=".45" stroke="{c}" stroke-width="1.4"/><path d="{G["loc"]}" transform="translate({mx:.1f} {my:.1f}) scale({mr * gk / r:.5f}) translate({-gx:.1f} {-gy:.1f})" fill="{c}"/>'
-             f'<clipPath id="ukc"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath><circle cx="{cx}" cy="{cy}" r="{r}" fill="#DCEAF0"/><g clip-path="url(#ukc)"><use href="#spg" transform="{tr}"/>'
+             f'<clipPath id="ukc"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath><circle cx="{cx}" cy="{cy}" r="{r}" fill="#DCEAF0"/><g clip-path="url(#ukc)" style="--rk:.32"><use href="#spg" transform="{tr}"/>'
              f'<path d="{G["region"]}" transform="{tr}" fill="{c}" fill-opacity=".2" stroke="{c}" stroke-width="1.4" vector-effect="non-scaling-stroke"/>{dots}</g>'
              f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#fff" stroke-width="5"/><circle class="lb" cx="{cx}" cy="{cy}" r="{r + 2.5}" fill="none" stroke="{c}" stroke-width="1.6"/>'
              f'<rect class="lb" x="{cx - tw / 2}" y="{cy + r - 12}" width="{tw}" height="28" rx="14" fill="#fff" stroke="{c}" stroke-width="1.4"/><text x="{cx}" y="{cy + r + 7}" font-size="14.5" font-weight="600" fill="{dk(c, .3)}" text-anchor="middle">{n}</text></a>')
