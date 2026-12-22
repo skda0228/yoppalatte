@@ -93,4 +93,4 @@ python3 src/build.py
 ### 순서 그림의 규칙
 
 - 만드는 순서처럼 이어지는 그림은 어느 폭에서나 한 줄. 칸 크기와 글자 줄 수는 모두 같게. 칸의 이름은 세 글자 안팎, 긴 설명은 누르면 열리는 창에.
-- `lib.flow`(칸이 dict면 창이 열림), `making.steps(run=…)`, `parts.stages`가 모두 이 규칙을 따르고, 폰에서 쓰는 짧은 이름은 `skin.py`의 `SHORT`.
+- 작은 아이콘은 `art.picto`와 `run_icons.py`. `lib.flow`(칸이 dict면 창이 열림), `making.steps(run=…)`, `parts.stages`가 모두 이 규칙을 따르고, 폰에서 쓰는 짧은 이름은 `skin.py`의 `SHORT`.

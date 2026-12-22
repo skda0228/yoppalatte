@@ -31,7 +31,7 @@ WHISKY = [('scotland', '스코틀랜드'), ('ireland', '아일랜드'), ('usa', 
 BEER = [('index', '맥주의 세계'), ('genealogy', '한일 맥주 계보도'), ('origin', '수입맥주 원산지')]
 INSIDE = {'whisky/speyside.html': ('scotland.html', '스코틀랜드')}        # 나라 쪽 안에 딸린 쪽: 길잡이에 한 칸 더
 SHORT = {'고체 발효': '발효', '시루 증류': '증류', '도기 저장': '저장', '기후와 시간': '시간', '술의 재료': '재료', '알코올의 탄생': '발효', '도수 올리기': '증류', '풍미와 부드러움': '숙성',
-         '1차 증류': '1차', '2차 증류': '2차', '참나무통': '통', '짜기·발효': '발효', '두 번 증류': '증류', '연속식 증류': '증류'}   # 폰의 한 줄 순서 그림에 쓰는 짧은 이름
+         '1차 증류': '첫 증류', '2차 증류': '재증류', '참나무통': '통', '짜기·발효': '발효', '두 번 증류': '증류', '연속식 증류': '증류'}   # 폰의 한 줄 순서 그림에 쓰는 짧은 이름
 UP_CSS = '''
 .tocup{display:flex;align-items:center;gap:10px;max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left))}
 .toc .tocup .wrap{flex:1;min-width:0;margin:0;padding:0 20px 0 0}
@@ -43,7 +43,7 @@ UP_CSS = '''
 '''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
-import photos
+import photos, run_icons
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP          # 페이지마다의 한 줄 소개와 예외
 
 
@@ -426,12 +426,12 @@ class Page:
 
     def mkrun(s, k):
         """그림이 있는 만드는 순서: 한 줄에는 그림과 짧은 이름, 창 안에 큰 그림과 글."""
-        names, lis = k.a['data-run'].split(','), k.els()
+        names, lis, c = [x.split(':') for x in k.a['data-run'].split(',')], k.els(), k.var('c') or s.pc
         its = []
-        for n, li in zip(names, lis):
+        for (n, ic), li in zip(names, lis):
             raw = next(x for x in li.kids if isinstance(x, Raw))
             pic, b, i = svg_skin(raw), li.find('b'), li.find('i')
-            its.append((n, '', pic, f'<h3>{b.inner().replace(ser(i), "")}</h3><div class="pics">{pic}</div><p>{li.els()[-1].inner()}</p>', li.has('key')))
+            its.append((n, '', run_icons.icon(ic, c), f'<h3>{b.inner().replace(ser(i), "")}</h3><div class="pics">{pic}</div><p>{li.els()[-1].inner()}</p>', li.has('key')))
         rest = ''.join(f'<p class="memo"><b>{li.find("b").inner().replace(ser(li.find("i")), "")}</b>. {li.els()[-1].inner()}</p>' for li in lis[len(names):])
         return f'<div class="flow" style="--c:{k.var("c") or s.pc}">{s.run(its, s.group())}<p class="memo">칸을 누르면 설명</p>{rest}</div>'
 
