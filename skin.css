@@ -265,6 +265,7 @@ dialog:focus{outline:none}
 .stages li+li::before{content:"";position:absolute;left:-13px;top:32px;width:8px;height:8px;border-right:2px solid var(--ink3);border-top:2px solid var(--ink3);transform:rotate(45deg)}
 .fork{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}
 .stages+.fork{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.memo+.fork{margin-top:20px}
 .fork .src{padding:18px 14px;border-radius:14px;background:var(--tint);text-align:center}
 .fork .src .pic{width:76px;height:76px;margin:0 auto 6px}
 .fork .src span{font-size:var(--t1);color:var(--ink2)}
