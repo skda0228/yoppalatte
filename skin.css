@@ -193,6 +193,8 @@ dialog::backdrop{background:rgba(43,38,35,.38)}
 .dlg-bar .pn-b{display:flex;gap:4px}
 .dlg-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:99px;font-size:var(--t2)}
 .dlg-bar button:hover{background:var(--tint)}
+dialog:focus{outline:none}
+.dlg-bar button:focus-visible{outline-width:2px;outline-offset:-4px;border-radius:99px}
 .dlg-bar .cnt{font-size:var(--t1);color:var(--ink3)}
 .dlg{padding:0 22px 30px}
 .dlg-h{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:18px}

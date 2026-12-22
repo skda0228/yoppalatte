@@ -6,6 +6,7 @@ function draw(id){var t=tpl(id);if(!t)return false;b.textContent='';b.appendChil
  d.setAttribute('aria-label',(b.querySelector('h3')||{}).textContent||'설명');
  at=list.indexOf(id);n.hidden=list.length<2||at<0;c.textContent=n.hidden?'':(at+1)+' / '+list.length;d.scrollTop=0;return true}
 function open(x){if(x.open)return;x.showModal?x.showModal():x.setAttribute('open','');
+ x.tabIndex=-1;x.focus({preventScroll:true});                                 // 첫 단추 대신 창에 초점. 테두리는 Tab으로 옮길 때만
  try{history.pushState({yo:1},'');pushed=true}catch(e){pushed=false}}
 function shut(x){if(!x.open)return;x.close?x.close():x.removeAttribute('open')}
 function leave(x){shut(x);if(pushed){pushed=false;try{history.back()}catch(e){}}}
