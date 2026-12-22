@@ -39,7 +39,8 @@ SK님과 함께하는 알콜여행~! 술을 잔과 지도, 도표로 정리해 �
 | `wine/oceania.html` | 호주·뉴질랜드: 두 나라 한눈에, 산지 지도 두 장, 시라즈와 소비뇽 블랑, 대표 와인의 병 속 |
 | `wine/others.html` | 그 외: 독일, 포르투갈, 남아프리카공화국, 일본, 중국 그리고 더 |
 | `whisky/index.html` | 위스키의 풍미: 곡물에서 병까지 일곱 단계, 증류소별 미들컷 견주기, 나라별 위스키 카드와 규칙, 플레이버 휠 |
-| `whisky/scotland.html` | 스코틀랜드: 산지 지도와 증류소 22곳, 대표 서른두 병 |
+| `whisky/scotland.html` | 스코틀랜드: 산지 지도와 증류소 22곳, 대표 스물한 병 |
+| `whisky/speyside.html` | 스페이사이드: 전체 지도와 아홉 지역 확대 지도, 증류소 55곳, 대표 스물일곱 병. 증류소의 글은 `src/speyside_data.py`, 위치는 `src/speyside_places.py` |
 | `whisky/ireland.html` | 아일랜드: 싱글 팟 스틸, 스카치와 다른 점, 대표 열두 병 |
 | `whisky/usa.html` | 미국: 켄터키·테네시 지도, 매시빌 비교, 대표 스물여덟 병, 아메리칸 싱글 몰트 |
 | `whisky/japan.html` | 일본: 증류소 지도, 산토리·닛카와 새 증류소의 스물다섯 병, 표시 기준과 지리적 표시 |

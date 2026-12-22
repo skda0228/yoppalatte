@@ -1,4 +1,4 @@
-"""위스키 나라별: 스코틀랜드. 산지 지도는 whisky.py의 scot_map(), 상품 자료는 2026년 12월에 읽은 메이커와 전문지 페이지."""
+"""위스키 나라별: 스코틀랜드. 산지 지도는 whisky.py의 scot_map(), SPEY는 speyside.py에서 사용. 상품 자료는 2026년 12월에 읽은 메이커와 전문지 페이지."""
 from whisky_lands import *
 
 C = INFO['scotland']['c']
@@ -166,8 +166,8 @@ def build():
     o.append('</section>')
 
     o.append(sec('02', 'speyside', '스페이사이드',
-                 '스페이 강을 따라 증류소가 가장 촘촘한 곳. 아래 열한 병은 <b>통의 차이</b>로 견주어 보기 좋은 짝. 셰리로 길들인 유럽 오크, 미국 오크, 버번 통, 럼 통, 솔레라 통.'))
-    o.append(shelf(SPEY, SP) + '</section>')
+                 '스페이 강을 따라 증류소가 가장 촘촘한 산지. 스카치 위스키 협회의 지도에 실린 증류소 셋 가운데 하나가 이곳.'))
+    o.append('<a class="door" href="speyside.html"><h3>스페이사이드 상세 지도</h3><p>아홉 지역의 확대 지도와 증류소 55곳. 맥캘란, 글렌피딕, 발베니, 글렌리벳을 비롯한 대표 병 스물일곱 가지도 이 쪽으로 모음.</p><b>지도 펼치기 →</b></a></section>')
     o.append(sec('03', 'highland', '하일랜드와 섬', '가장 넓은 산지. 북쪽 끝의 키 큰 증류기부터 항구의 작은 증류기, 스카이와 오크니의 연기까지 한 이름 아래.'))
     o.append(shelf(HIGH, HI) + '</section>')
     o.append(sec('04', 'islay', '아일라', '피트의 섬. 다만 브룩라디처럼 피트를 쓰지 않는 술도 있음. 같은 35 ppm이어도 라가불린과 쿨 일라가 다른 까닭은 <a href="index.html#cuts">미들컷</a> 참고.'))
@@ -187,8 +187,8 @@ def build():
     base = [s for s in wk.SOURCES if any(k in s[1] for k in ('legislation.gov.uk', 'scotch-whisky.org.uk', 'Technical_File', 'drinkhacker', 'most-heavily', 'what-does-ppm', 'laphroaig/process', 'naturalearth', 'how-to-make-whisky', 'longrow'))]
     dist = [s for s in wm.SOURCES if not any(k in s[1] for k in ('yoshu', 'suntory', 'nikka', 'gov-online', 'hombo', 'kirin', 'worldwhiskies', 'kyodo', 'spiritsbusiness', 'bevnet', 'shaved'))]
     return page('scotland', title='스카치 위스키', h1='산지와 통으로 읽는<br><em>스카치</em>',
-                sub='증류소 158곳의 나라. 다섯 산지를 지도에서 짚고, 이름난 증류소의 대표 병 <b>서른두 가지</b>가 어떤 통에서 몇 년을 보내고 어떤 맛이 나는지를 한 장씩 정리.',
+                sub='증류소 158곳의 나라. 다섯 산지를 지도에서 짚고, 이름난 증류소의 대표 병 <b>스물한 가지</b>가 어떤 통에서 몇 년을 보내고 어떤 맛이 나는지를 한 장씩 정리.',
                 facts=[('158', '곳', '운영 중인 증류소(2026.10)'), ('13.4', '억 병', '2025년 수출, 70 cl 기준'), ('3', '년', '최소 숙성'), ('5', '곳', '법이 지키는 산지')],
                 toc=[('map', '산지 지도', C), ('speyside', '스페이사이드', SP), ('highland', '하일랜드와 섬', HI), ('islay', '아일라', IS), ('south', '캠벨타운 · 로랜드', LO), ('blends', '블렌디드', BL)],
-                body=''.join(o), sources=base + srcs_of(SPEY, HIGH, ISLAY, SOUTH, BLENDS) + dist,
-                search='스카치 위스키 나라별 페이지. 스코틀랜드 다섯 산지 지도와 증류소 22곳, 대표 위스키 32병의 통, 숙성, 도수, 맛: 맥캘란 셰리 오크와 더블 캐스크, 글렌피딕 솔레라, 발베니 더블우드, 글렌리벳, 글렌파클라스 105, 아벨라워 아부나흐, 글렌모렌지, 글렌드로낙, 달모어, 오반, 탈리스커, 하일랜드 파크, 라프로익, 라가불린, 아드벡, 보모어, 브룩라디, 옥토모어, 쿨 일라, 스프링뱅크, 오켄토션, 조니 워커, 발렌타인, 시바스 리갈, 로얄 살루트.')
+                body=''.join(o), sources=base + srcs_of(HIGH, ISLAY, SOUTH, BLENDS) + dist,
+                search='스카치 위스키 나라별 페이지. 스코틀랜드 다섯 산지 지도와 증류소 22곳, 대표 위스키 21병의 통, 숙성, 도수, 맛: 글렌모렌지, 글렌드로낙, 달모어, 오반, 탈리스커, 하일랜드 파크, 라프로익, 라가불린, 아드벡, 보모어, 브룩라디, 옥토모어, 쿨 일라, 스프링뱅크, 오켄토션, 조니 워커, 발렌타인, 시바스 리갈, 로얄 살루트.')

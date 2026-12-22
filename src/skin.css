@@ -159,6 +159,13 @@ button.card:hover,a.card:hover{background:var(--tint2)}
 .land strong{display:block;margin-top:10px;font:var(--tw) var(--t4)/1.35 var(--title)}
 .land span{display:block;margin-top:2px;font-size:var(--t1);line-height:1.55;color:var(--ink2)}
 
+/* 딸린 쪽으로 가는 문 */
+.door{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:4px 24px;align-items:center;margin-top:26px;border-radius:18px;background:var(--tint);text-decoration:none;overflow:hidden;transition:background .15s}
+.door:hover{background:var(--tint2)}
+.door .scene{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.door>span{padding:16px 20px 14px 0}
+.door strong{display:block;font:var(--tw) var(--t4)/1.4 var(--title)}
+.door span span{display:block;margin-top:4px;font-size:var(--t2);line-height:1.6;color:var(--ink2)}
 /* 창 */
 dialog{width:min(600px,100%);max-width:none;max-height:min(86dvh,860px);margin:auto;padding:0;border:0;border-radius:22px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px rgba(43,38,35,.28)}
 dialog::backdrop{background:rgba(43,38,35,.38)}
@@ -496,6 +503,9 @@ table.ckt td,table.ckt thead th+th{text-align:center}
   .lands{grid-template-columns:repeat(2,1fr);gap:20px 12px}
   .land strong{font-size:var(--t3)}
   .cards{gap:10px}
+  .door{grid-template-columns:1fr}
+  .door .scene{aspect-ratio:2.1}
+  .door>span{padding:10px 18px 8px}
   .cards.steps{grid-template-columns:repeat(3,1fr);gap:8px}
   .cards.mini{grid-template-columns:repeat(3,1fr);gap:8px}
   .cards.mini.m2{grid-template-columns:repeat(2,1fr)}

@@ -27,6 +27,7 @@ CHAPS = [('sul', '술이란 무엇인가', 'sul/index.html', 'sul'), ('beer', '�
 WINE = [('france', '프랑스'), ('italy', '이탈리아'), ('spain', '스페인'), ('usa', '미국'), ('chile', '칠레'), ('argentina', '아르헨티나'), ('oceania', '호주·뉴질랜드'), ('others', '그 외')]
 WHISKY = [('scotland', '스코틀랜드'), ('ireland', '아일랜드'), ('usa', '미국'), ('japan', '일본'), ('taiwan', '대만'), ('india', '인도'), ('korea', '한국'), ('others', '그 외')]
 BEER = [('index', '맥주의 세계'), ('genealogy', '한일 맥주 계보도'), ('origin', '수입맥주 원산지')]
+INSIDE = {'whisky/speyside.html': ('scotland.html', '스코틀랜드')}        # 나라 쪽 안에 딸린 쪽: 길잡이에 한 칸 더
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP          # 페이지마다의 한 줄 소개와 예외
@@ -526,6 +527,9 @@ class Page:
                 (opens if len(k.text()) <= 90 else folds).append(f'<p class="memo">{k.inner()}</p>' if len(k.text()) <= 90 else s.fold('덧붙임', '', f'<p>{k.inner()}</p>'))
             elif k.has('cstrip'):
                 opens.append(s.strip(k))
+            elif k.has('door'):                               # 딸린 쪽으로 가는 큰 문 하나
+                h = k.a['href']
+                opens.append(f'<a class="door" href="{h}">{thumb(scene_of(s.dir + "/" + h), s.up)}<span><strong>{k.find("h3").inner()}</strong><span>{k.find("p").inner()}</span><b class="go">{k.find("b").inner()}</b></span></a>')
             elif k.has('kj', 'cgrid', 'wk-next', 'bj-next', 'nh-next', 'ch-next', 'su-next'):
                 opens.append(s.links(k))
             elif k.has('flow', 'mk'):
@@ -676,7 +680,7 @@ def look(pg, name, en, place, ft, c, node):
         elif '버번 통' in cask or '버번' in cask:
             liq = '#D9A044'
         shapes = {'usa': ['bourbon', 'wax', 'flask', 'round', 'square'], 'japan': ['decanter', 'malt', 'taper', 'round'], 'taiwan': ['taper', 'malt2', 'malt'], 'india': ['malt2', 'malt', 'islay'], 'korea': ['malt', 'taper', 'square', 'islay'],
-                  'ireland': ['islay', 'malt', 'bourbon', 'malt2'], 'scotland': ['malt', 'malt2', 'islay', 'taper'], 'others': ['malt', 'round', 'bourbon', 'taper', 'islay']}.get(pg.key, ['malt'])
+                  'ireland': ['islay', 'malt', 'bourbon', 'malt2'], 'scotland': ['malt', 'malt2', 'islay', 'taper'], 'speyside': ['malt', 'malt2', 'islay', 'taper'], 'others': ['malt', 'round', 'bourbon', 'taper', 'islay']}.get(pg.key, ['malt'])
         sh = pick(shapes, en or name)
         if '블렌디드' in place and pg.key in ('scotland', 'korea'):
             sh = pick(['square', 'decanter', 'round'], name)
@@ -752,6 +756,8 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
     crumb = f'<a href="{s.up}index.html">{YO}</a>'
     if s.key != 'index' and chap:
         crumb += f' <span aria-hidden="true">›</span> <a href="index.html">{chap[1]}</a>'
+    if s.path in INSIDE:
+        crumb += ' <span aria-hidden="true">›</span> <a href="%s">%s</a>' % INSIDE[s.path]
     nums = '<dl class="nums">' + ''.join(f'<div><dt>{tx(a)}</dt><dd>{tx(b)}</dd></div>' for a, b in facts) + '</dl>'
     around = ''
     if sibs and s.key != 'index':
