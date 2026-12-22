@@ -259,12 +259,14 @@ def spectrum_svg():
     val = {'jiang': ('60℃ 넘게(초안)', '돌벽 진흙 바닥', '피라진류·산'), 'jian': ('', '', ''), 'nong': ('자료마다 다름', '진흙 구덩이', '카프로산에틸'),
            'feng': ('58~62℃', '해마다 새 흙 구덩이', '아세트산에틸 + 카프로산에틸'), 'qing': ('중심 55℃ 이상', '땅에 묻은 항아리', '아세트산에틸·젖산에틸')}
     lab = ('곡 최고 온도', '발효 그릇', '중심 향 성분')
-    li = ''.join(f'<li style="--c:{ac(k)}"><b>{AR[k][0]} <small lang="zh">{AR[k][1]}</small></b><span>{subs[k]}</span>' + ''.join(f'<small>{a}: {v}</small>' for a, v in zip(lab, val[k]) if v) + '</li>' for k in ('jiang', 'jian', 'nong', 'feng', 'qing'))
+    on = ('jiang', 'jian', 'nong', 'feng', 'qing')
+    li = [dict(n=AR[k][0], s='겸향' if k == 'jian' else AR[k][0], c=c, t=AR[k][0], e=f'<span lang="zh">{AR[k][1]}</span>',
+               d=f'<p><b>{subs[k].replace("·", ", ")}</b></p>' + '<p>' + ('<br>'.join(f'{a}: {v}' for a, v in zip(lab, val[k]) if v) or '농향과 장향을 함께') + '</p>') for k, c in zip(on, parts.ramp('#E9CDBC', '#D3E7E5', 5, '#F6EFDD'))]
     off = [('fuyu', '대곡·소곡·부곡을 함께'), ('te', '쌀을 통째로, 홀수 탄소 에스터'), ('zhima', '3-메틸티오프로판올'),
            ('dong', '약초 130여 가지의 대곡·소곡'), ('lbg', '밀 대곡, 젖산에틸'), ('mi', '쌀 + 소곡, 반고체 발효'), ('chi', '쌀 + 큰 술떡, 돼지비계 숙성')]
-    lo = ''.join(f'<li style="--c:{ac(k)}"><b>{AR[k][0]} <small lang="zh">{AR[k][1]}</small></b><span>{d}</span></li>' for k, d in off)
-    return ('<p class="ends"><span>높은 온도로 띄운 곡, 돌벽 구덩이, 한 해 주기</span><span>땅에 묻은 항아리, 따로 찌고 두 번</span></p>'
-            f'<ol class="axis">{li}</ol><h4>축 바깥: 원료나 곡, 숙성이 아예 다른 갈래(진한 쪽부터)</h4><ul class="axis off">{lo}</ul>')
+    lo = [dict(n=AR[k][0], s={'lbg': '노백건'}.get(k, AR[k][0]), c=c, t=AR[k][0], e=f'<span lang="zh">{AR[k][1]}</span>', d=f'<p>{d}</p>') for (k, d), c in zip(off, parts.ramp('#F5E9E1', '#E8F1F2', 7))]
+    return (parts.band(li, '← 진하게', '가볍게 →', aria='향형의 축')
+            + '<h4>축 바깥: 원료나 곡, 숙성이 아예 다른 일곱 갈래</h4>' + parts.band(lo, '← 진한 쪽부터', '가벼운 쪽 →', aria='축 바깥의 향형'))
 
 
 # ── 09 산지 지도 ─────────────────────────────────────────

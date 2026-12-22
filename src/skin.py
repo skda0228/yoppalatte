@@ -256,6 +256,8 @@ class Page:
                 out.append(s.mapbox(k))
             elif k.has('flow') and k.find('.fl') and k.find('ol'):
                 out.append(s.flow(k))
+            elif k.has('bandbox'):
+                out.append(s.band(k))
             elif k.has('mk') and k.a.get('data-run'):
                 out.append(s.mkrun(k))
             elif k.has('stages'):
@@ -317,7 +319,7 @@ class Page:
         note = [x for x in k.els() if x.has('note')]
         rest = El('div', {}, [x for x in k.kids if x is not cap and x not in note])
         html = ''.join(ser(x) if isinstance(x, El) else x for x in rest.kids)
-        isvis = bool(re.search(r'<svg|class="hb|class="share|class="ag|class="dg|class="flow|class="mk|class="wk-mash|class="bj-mash|class="su-|class="bshape|class="sp"|class="picrow|class="cut3|class="stave|class="stages|class="fork|class="cells|class="nest|class="axis|class="chem', html))
+        isvis = bool(re.search(r'<svg|class="hb|class="share|class="ag|class="dg|class="flow|class="mk|class="wk-mash|class="bj-mash|class="su-|class="bshape|class="sp"|class="picrow|class="cut3|class="stave|class="stages|class="fork|class="cells|class="nest|class="axis|class="bandbox|class="chem', html))
         return (t.inner(), sub.inner() if sub else '', s.inside(rest), '<br>'.join(x.inner() for x in note), isvis)
 
     def winelist(s, w):
@@ -423,6 +425,18 @@ class Page:
                     its.append((li.find('b').inner(), li.find('small').inner(), '', '', li.has('on')))
             h += f'<div class="fl" style="--c:{c}"><b>{name.inner()}</b>{s.run(its, s.group())}</div>'
         return f'<div class="flow">{h}{"<p class=memo>칸을 누르면 설명</p>" if tap else ""}</div>'
+
+    def band(s, k):
+        """정도를 나타내는 가로 띠. 칸에 창의 글(template)이 있으면 단추로."""
+        g, tap = s.group(), False
+        for li in k.find('.bd').els():
+            t = next((x for x in li.kids if isinstance(x, Raw)), None)
+            if t is None:
+                li.kids = [El('div', {}, li.kids)]
+                continue
+            tap = True
+            li.kids = [El('button', {'type': 'button', 'data-pop': s.pop(re.sub(r'^<template[^>]*>|</template>$', '', t)), 'data-g': g}, [x for x in li.kids if x is not t])]
+        return ser(k) + ('<p class="memo">칸을 누르면 설명</p>' if tap else '')
 
     def mkrun(s, k):
         """그림이 있는 만드는 순서: 한 줄에는 그림과 짧은 이름, 창 안에 큰 그림과 글."""

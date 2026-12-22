@@ -191,6 +191,7 @@ dialog{width:min(600px,100%);max-width:none;max-height:min(86dvh,860px);margin:a
 dialog::backdrop{background:rgba(43,38,35,.38)}
 .dlg-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 20px;background:var(--paper)}
 .dlg-bar .pn-b{display:flex;gap:4px}
+.dlg-bar .pn-b[hidden]{display:none}
 .dlg-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:99px;font-size:var(--t2)}
 .dlg-bar button:hover{background:var(--tint)}
 dialog:focus{outline:none}
@@ -270,6 +271,30 @@ dialog:focus{outline:none}
 .fork ul{display:grid;gap:14px;padding-left:22px;border-left:2px solid var(--tint2)}
 .fork li{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}
 .fork li .pic{width:56px;height:56px;border-radius:12px}
+/* 정도: 가로 띠 하나. 칸 너비와 높이는 모두 같음 */
+.picrow .eg{position:relative}
+.picrow .eg::before{content:"";position:absolute;left:clamp(-7px,-1vw,-3px);top:0;bottom:0;border-left:1.5px dashed var(--line)}
+.picrow .eg b,.picrow .eg span{color:var(--pc)}
+.bandbox{--gp:3px}
+.bandbox .ends{margin-bottom:7px}
+.bd{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gp)}
+.bd li{display:grid}
+.bd button,.bd div{display:grid;align-content:center;justify-items:center;width:100%;min-height:46px;padding:5px 1px;border-radius:0;background:var(--b);color:var(--ink);text-align:center}
+.bd li:first-child>*{border-radius:10px 0 0 10px}
+.bd li:last-child>*{border-radius:0 10px 10px 0}
+.bd button:hover{box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.bd b{font:600 var(--t1)/1.3 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.bd small{font-size:var(--t1);line-height:1.35;letter-spacing:-.03em;color:var(--ink2);white-space:nowrap}
+.bandbox .ax{position:relative;height:20px;margin-top:6px;font-size:var(--t1);line-height:20px;letter-spacing:-.02em;color:var(--ink2)}
+.bandbox .ax span,.pins span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.pins{position:relative;height:40px;margin-bottom:4px;font-size:var(--t1);line-height:18px}
+.pins span{display:grid;justify-items:center;gap:5px}
+.pins b{font-weight:400;color:var(--ink2)}
+.pins i{width:13px;height:13px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 2px var(--paper)}
+.pins .on b{font-weight:600;color:var(--ink)}
+.pins .on i{background:var(--paper);box-shadow:inset 0 0 0 3.5px var(--pc)}
+.pins s{position:absolute;top:28.5px;height:2px;background:var(--pc);opacity:.35}
+.bandbox+h4,.bandbox+.memo+h4{margin-top:22px}
 .cells{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;text-align:center}
 .cells li{padding:14px 8px}
 .cells li:first-child{border-radius:10px 0 0 10px}
@@ -557,6 +582,9 @@ table.ckt td,table.ckt thead th+th{text-align:center}
   .steps{--gp:clamp(3px,1vw,6px)}
   .steps .card p,.stages.tap .tx>span,.stages.tap small,.lg{display:none}
   .sh{display:inline}
+  .bd .sh{font-size:.78rem;letter-spacing:-.05em}
+  .temps .ax{display:none}
+  .bd small{font-size:.78rem;letter-spacing:-.05em}
   .onph{display:block}
   .stages.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stages.duo li{grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center;align-content:start;text-align:center}

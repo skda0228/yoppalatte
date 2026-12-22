@@ -104,6 +104,40 @@ def cells(items, left='', right='', n=None):
     return h + f'<ul class="cells" style="--n:{n or len(items)}">' + ''.join(f'<li style="background:{lt(c, .62)}"><b>{a}</b><span>{b}</span></li>' for a, b, c in items) + '</ul>'
 
 
+def band(items, left='', right='', ticks=(), pins=(), aria='', line=True):
+    """정도를 나타내는 가로 띠 하나. 세로로 쌓지 않음. 칸은 모두 같은 너비.
+    items: dict(n=이름, s=폰에서 쓰는 짧은 이름, v=칸 아래 값, c=연한 바탕색, t=창 제목, e=원어, d=창의 글). d가 있으면 눌러서 창이 열림(skin.band).
+    ticks: (칸 경계의 자리, 글자). 자리는 0(왼쪽 끝)~칸 수. pins: (자리, 글자, 강조?) — 띠 위의 점. line=False면 점을 잇지 않음."""
+    n = len(items)
+    X = lambda v: f'{v / n * 100:.2f}%'
+    h = f'<div class="ends"><span>{left}</span><span>{right}</span></div>' if left or right else ''
+    if pins:
+        h += ('<div class="pins">' + (f'<s style="left:{X(pins[0][0])};right:{100 - pins[-1][0] / n * 100:.2f}%"></s>' if line else '')
+              + ''.join(f'<span{" class=on" if len(p) > 2 and p[2] else ""} style="left:{X(p[0])}"><b>{p[1]}</b><i></i></span>' for p in pins) + '</div>')
+    li = ''
+    for x in items:
+        s = x.get('s', x['n'])
+        li += (f'<li style="--b:{x["c"]}"><b class="lg">{x["n"]}</b><b class="sh">{s}</b>' + (f'<small>{x["v"]}</small>' if x.get('v') else '')
+               + (f'<template><h3>{x.get("t", x["n"])}</h3>{"<p class=en>" + x["e"] + "</p>" if x.get("e") else ""}{x["d"]}</template>' if x.get('d') else '') + '</li>')
+    ax = f'<div class="ax" aria-hidden="true">' + ''.join(f'<span style="left:{X(p)}">{t}</span>' for p, t in ticks) + '</div>' if ticks else ''
+    return f'<div class="bandbox" role="group" aria-label="{aria}">{h}<ol class="bd" style="--n:{n}">{li}</ol>{ax}</div>'
+
+
+def at(v, cuts):
+    """값 v가 놓일 자리. cuts: 칸 경계의 값들(양 끝 포함), 작은 값부터. 칸 너비가 모두 같으므로 칸 안에서만 비례."""
+    for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
+        if v <= b or i == len(cuts) - 2:
+            return i + max(0, min(1, (v - a) / (b - a)))
+
+
+def ramp(a, b, n, mid=None):
+    """연한 색 n개: a에서 b로(가운데 mid를 거쳐)."""
+    if mid:
+        h = n // 2
+        return [art.mix(a, mid, i / max(h, 1)) for i in range(h)] + ([mid] if n % 2 else []) + [art.mix(mid, b, (i + 1) / max(h, 1)) for i in range(h)]
+    return [art.mix(a, b, i / max(n - 1, 1)) for i in range(n)]
+
+
 def dots(rows, x1, ticks, unit='', tf=None):
     """점으로 찍는 값. rows: (이름, 덧말, [(값, 글자)], 색)."""
     P = lambda v: (tf(v) if tf else v) / (tf(x1) if tf else x1) * 100
