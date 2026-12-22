@@ -1,5 +1,5 @@
 """위스키 나라별 페이지의 공용 틀: 페이지 뼈대, 위아래 바로가기, 지도, 상품 카드(「대표 위스키의 병 속」), 설명 창 붙이기.
-나라별 내용은 whisky_scot.py, whisky_usa.py, whisky_japan.py, whisky_taiwan.py, whisky_india.py, whisky_korea.py, whisky_others.py.
+나라별 내용은 whisky_scot.py, whisky_ireland.py, whisky_usa.py, whisky_japan.py, whisky_taiwan.py, whisky_india.py, whisky_korea.py, whisky_others.py.
 중심 페이지는 whisky.py. 지도 좌표는 make_whisky_lands_geo.py가 만든 whisky_lands_geo.json(Natural Earth, 퍼블릭 도메인)."""
 import json, os, re
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, T, badge, sec, chart, box, table, cards, numlist,
@@ -17,10 +17,11 @@ with open(os.path.join(HERE, 'more_geo.json'), encoding='utf-8') as _f:
 
 YO = '<span class="yo" style="color:#C2452D">욧</span>빠라테'
 # (키, 나라 이름, 술 이름, 원어, 색)
-LANDS = [('scotland', '스코틀랜드', '스카치', 'SCOTCH', '#9A6418'), ('usa', '미국', '버번', 'BOURBON', '#A9283C'),
+LANDS = [('scotland', '스코틀랜드', '스카치', 'SCOTCH', '#9A6418'), ('ireland', '아일랜드', '아이리시', 'IRISH', '#2F7250'),
+         ('usa', '미국', '버번', 'BOURBON', '#A9283C'),
          ('japan', '일본', '재패니즈', 'JAPANESE', '#35679A'), ('taiwan', '대만', '타이완', 'TAIWANESE', '#A8541C'),
          ('india', '인도', '인디언', 'INDIAN', '#7A4E2A'), ('korea', '한국', '코리안', 'KOREAN', '#5B4A8A'),
-         ('others', '그 외', '그 외', 'AND MORE', '#2F7250')]
+         ('others', '그 외', '그 외', 'AND MORE', '#4C6A86')]
 INFO = {k: dict(ko=ko, sul=s, en=en, c=c, soft=tint(c, .1), line=tint(c, .28), file=f'{k}.html') for k, ko, s, en, c in LANDS}
 
 # 곡물 색: 버번 막대에 씀
@@ -101,7 +102,7 @@ def shape_icon(key, size=62):
         d, W, H = wm.simplify(MG['korea']['land']['KOR'], 6), 560, 698
     else:
         g = LG[key]
-        d, W, H = wm.simplify(g['land'][{'taiwan': 'TWN', 'india': 'IND'}[key]], 3), g['w'], g['h']
+        d, W, H = wm.simplify(g['land'][{'taiwan': 'TWN', 'india': 'IND', 'ireland': 'IRL'}[key]], 3), g['w'], g['h']
     return (f'<svg class="sil" viewBox="0 0 {W} {H:.0f}" width="{size}" height="{size}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
             f'<path d="{d}" fill="{c}"/></svg>')
 

@@ -1,5 +1,6 @@
 """와인의 세계 — 공통 부품(스타일, 지도, 도표).  내용은 hub.py와 나라별 파일에서 고친다."""
 import json, math, os, re
+import parts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(HERE, 'geo.json'), encoding='utf-8') as _f:
@@ -257,31 +258,8 @@ def dotrows(rows):
 
 
 def ranges(rows, x0, x1, ticks, unit='', refs=(), w=640, lw=150, rh=30, tickfmt=None, aria=''):
-    """구간 막대. rows: (이름, lo, hi, 색[, 값 글자]) · refs: (값, 글자)"""
-    pw = w - lw - 70
-    X = lambda v: lw + (v - x0) / (x1 - x0) * pw
-    top = 26 + (14 if refs else 0)
-    h = top + rh * len(rows) + 8
-    o = [f'<svg class="rg" viewBox="0 0 {w} {h}" role="img" aria-label="{aria}">']
-    for t in ticks:
-        o.append(f'<line x1="{X(t):.1f}" y1="{top - 6}" x2="{X(t):.1f}" y2="{h - 6}" stroke="{RULE}" stroke-width="1"/>')
-        o.append(T(X(t), top - 11, (tickfmt(t) if tickfmt else f'{t}{unit}'), 10.5, 500, INK3, 'middle', False, MONO))
-    for v, s in refs:
-        o.append(f'<line x1="{X(v):.1f}" y1="12" x2="{X(v):.1f}" y2="{h - 6}" stroke="{INK}" stroke-width="1" stroke-dasharray="3 3"/>')
-        o.append(T(X(v) + 4, 12, s, 10.5, 700, INK, 'start', True))
-    for i, r in enumerate(rows):
-        y = top + i * rh
-        lo, hi, c = r[1], r[2], r[3]
-        o.append(T(lw - 12, y + rh / 2 + 4, r[0], 12.5, 700, INK, 'end', False))
-        xa, xb = X(max(lo, x0)), X(min(hi, x1))
-        open_end = hi > x1
-        o.append(f'<rect x="{xa:.1f}" y="{y + 6}" width="{max(xb - xa, 3):.1f}" height="{rh - 12}" rx="5" fill="{c}"/>')
-        if open_end:
-            o.append(f'<path d="M{xb:.1f},{y + 6} l9,{(rh - 12) / 2} l-9,{(rh - 12) / 2} z" fill="{c}"/>')
-        if len(r) > 4:
-            o.append(T(xb + (14 if open_end else 7), y + rh / 2 + 4, r[4], 11, 700, INK2, 'start', False, MONO))
-    o.append('</svg>')
-    return ''.join(o)
+    """구간 막대. rows: (이름, lo, hi, 색[, 값 글자]) · refs: (값, 글자). 그리는 일은 parts.spanbars."""
+    return parts.spanbars([(r[0], '', r[1], min(r[2], x1), r[3], r[4] if len(r) > 4 else '', r[2] > x1) for r in rows], x0, x1, ticks, unit, refs, aria, tickfmt=tickfmt)
 
 
 def pyramid(levels, w=560, tier=48, aria=''):

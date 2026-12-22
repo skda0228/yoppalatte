@@ -3,6 +3,7 @@
 샤랑트식 두 번 증류, 나이 이름(VS·VSOP·XO), 아르마냑과 칼바도스, 세계의 브랜디(헤레스, 피스코, 그라파, 과일 증류주),
 역사, 숫자와 중국 관세, 마시는 법과 칵테일로 정리.
 그림은 모두 여기서 직접 그린 SVG. 프랑스 지도는 geo.json(와인의 세계와 같은 좌표). brandy/index.html 자리에 놓인다."""
+import parts
 from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint, gmap, pt
 import chap
@@ -21,28 +22,11 @@ OAK = '#8C5A2B'
 
 # ── 01 큰 이름과 작은 이름 ─────────────────────────────
 def nest_svg():
-    W, H = 900, 330
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="브랜디는 과실을 발효해 증류한 술의 큰 이름. 그 안에 포도주로 만든 것(코냑, 아르마냑, 브랜디 데 헤레스, 피스코), '
-         f'포도 찌꺼기로 만든 것(그라파, 마르, 오루호), 다른 과일로 만든 것(칼바도스, 키르슈, 슬리보비츠, 팔린카)이 있음. 코냑은 포도주 브랜디 가운데 한 산지의 이름.">']
-    o.append(f'<rect x="8" y="8" width="884" height="314" rx="22" fill="{tint(PC, .07)}" stroke="{PC}" stroke-width="2"/>')
-    o.append(tx(30, 42, '브랜디', 24, 900, PC, 'start', SERIF))
-    o.append(tx(122, 42, '과실(포도·사과·체리 …)을 발효해 증류한 술. 미국 법·한국 법·사전의 큰 이름', 12, 600, INK2))
-    cols = [(26, 330, '포도주로', '와인 브랜디', COG, [('코냑', COG, True), ('아르마냑', ARM, False), ('브랜디 데 헤레스', JER, False), ('피스코', PIS, False)]),
-            (372, 232, '포도 찌꺼기로', '포마스 브랜디', MARC, [('그라파', MARC, False), ('마르', MARC, False), ('오루호 · 치푸로', MARC, False)]),
-            (620, 254, '다른 과일로', '과일 브랜디', CAL, [('칼바도스 (사과·배)', CAL, False), ('키르슈 (체리)', '#A23B4B', False), ('슬리보비츠 (자두)', '#5E4C8A', False), ('팔린카', '#B07A1E', False)])]
-    for x, w, a, b, c, items in cols:
-        o.append(f'<rect x="{x}" y="62" width="{w}" height="246" rx="16" fill="#fff" stroke="{c}" stroke-width="1.6"/>')
-        o.append(tx(x + 16, 90, a, 16, 800, c, 'start', SERIF))
-        o.append(tx(x + 16, 110, b, 11.5, 600, INK3))
-        for i, (n, cc, hi) in enumerate(items):
-            y = 126 + i * 44
-            fill = tint(cc, .2 if hi else .1)
-            o.append(f'<rect x="{x + 14}" y="{y}" width="{w - 28}" height="34" rx="17" fill="{fill}" stroke="{cc}" stroke-width="{2.2 if hi else 1.2}"/>')
-            o.append(tx(x + 30, y + 22, n, 14 if hi else 13, 900 if hi else 700, cc, 'start', SERIF if hi else SANS))
-            if hi:
-                o.append(tx(x + w - 30, y + 22, '샤랑트의 한 산지', 11, 700, cc, 'end'))
-    o.append('</svg>')
-    return ''.join(o)
+    cols = [('포도주로', '와인 브랜디', COG, [('코냑', '샤랑트의 한 산지'), ('아르마냑', ''), ('브랜디 데 헤레스', ''), ('피스코', '')], '화이트'),
+            ('포도 찌꺼기로', '포마스 브랜디', MARC, [('그라파', ''), ('마르', ''), ('오루호·치푸로', '')], '포도'),
+            ('다른 과일로', '과일 브랜디', CAL, [('칼바도스', '사과·배'), ('키르슈', '체리'), ('슬리보비츠', '자두'), ('팔린카', '')], '사과')]
+    h = ''.join(f'<li>{parts._pic(p, c)}<b>{a}</b><span>{b}</span><ul>' + ''.join(f'<li{" class=on" if d.startswith("샤랑트") else ""}>{n}{f"<small>{d}</small>" if d else ""}</li>' for n, d in it) + '</ul></li>' for a, b, c, it, p in cols)
+    return f'<p class="nest-t"><b>브랜디</b> 과실(포도·사과·체리 …)을 발효해 증류한 술. 미국 법·한국 법·사전의 큰 이름</p><ul class="nest">{h}</ul>'
 
 
 # ── 03 프랑스 지도 ─────────────────────────────────────
@@ -80,31 +64,11 @@ def spot_list():
 
 # ── 04 만드는 법 ───────────────────────────────────────
 def still_svg():
-    W, H = 900, 300
-    steps_ = [('수확', '9월 중순~10월 중순', '위니 블랑 약 98%', '#7E8B3A'), ('와인', '약 9% (7~12%)', '보당·이산화황 금지', '#A08A3A'),
-              ('1차 증류', '브루이 28~32%', '첫 번째 “쇼프”', '#B97A2A'), ('2차 증류', '본 쇼프 70~72%', '법 상한 73.7%', COG),
-              ('참나무통', '2년 이상', '트롱세 · 리무쟁', OAK), ('병입', '40% 이상', '물로 희석, 캐러멜 허용', '#6E4A28')]
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="코냑 만드는 순서. 9월 중순에서 10월 중순 수확, 약 9%의 시큼한 와인, 샤랑트식 단식 증류기로 두 번 증류해 '
-         f'첫 번째는 28~32%의 브루이, 두 번째는 70~72%(법 상한 73.7%), 3월 31일까지 증류를 마치고 참나무통에서 2년 이상, 물로 희석해 40% 이상으로 병입.">']
-    bw, gap = 138, 13
-    for i, (a, b, c, col) in enumerate(steps_):
-        x = 8 + i * (bw + gap)
-        o.append(f'<rect x="{x}" y="34" width="{bw}" height="112" rx="16" fill="{tint(col, .13)}" stroke="{col}" stroke-width="1.8"/>')
-        o.append(tx(x + bw / 2, 24, f'0{i + 1}', 11, 700, col, 'middle', MONO))
-        o.append(tx(x + bw / 2, 76, a, 17, 800, col, 'middle', SERIF))
-        o.append(tx(x + bw / 2, 103, b, 12, 700, INK, 'middle'))
-        o.append(tx(x + bw / 2, 125, c, 11, 600, INK2, 'middle'))
-        if i:
-            o.append(f'<path d="M{x - gap + 2},90 h{gap - 5}" stroke="{INK3}" stroke-width="2"/>')
-    # 두 번 증류를 묶는 띠
-    x2 = 8 + 2 * (bw + gap)
-    o.append(f'<path d="M{x2 + 6},154 v10 h{2 * bw + gap - 12} v-10" fill="none" stroke="{COG}" stroke-width="2"/>')
-    o.append(tx(x2 + bw + gap / 2, 184, '샤랑트식 구리 단식 증류기, 직화 · 3월 31일까지', 12, 800, COG, 'middle'))
-    o.append(f'<rect x="8" y="206" width="{6 * bw + 5 * gap}" height="80" rx="14" fill="#fff" stroke="{RULE}" stroke-width="1.4" stroke-dasharray="5 4"/>')
-    o.append(tx(28, 236, '아르마냑은 대부분 한 번', 15, 800, ARM, 'start', SERIF))
-    o.append(tx(28, 262, '아르마냑식 연속 증류기(구리, 단 15개 이하)로 52~72.4%. 2012년 수치로 증류용 와인의 95%가 이 방식. 두 번 증류(65~72.4%)도 허용.', 11.5, 600, INK2))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.stages([('수확', '화이트', '#7E8B3A', '9월 중순~10월 중순', '위니 블랑 약 98%'), ('와인', '와인을 담았던', '#A08A3A', '약 9%(7~12%)', '보당·이산화황 금지'),
+                         ('1차 증류', '증류기', '#B97A2A', '브루이 28~32%', '첫 번째 “쇼프”'), ('2차 증류', '증류기', COG, '본 쇼프 70~72%', '법 상한 73.7%'),
+                         ('참나무통', '오크', OAK, '2년 이상', '트롱세·리무쟁'), ('병입', '코냑', '#6E4A28', '40% 이상', '물로 희석, 캐러멜 허용')],
+                        ['두 번 모두 샤랑트식 구리 단식 증류기, 직화. 3월 31일까지.',
+                         '<b>아르마냑은 대부분 한 번.</b> 아르마냑식 연속 증류기(구리, 단 15개 이하)로 52~72.4%. 2012년 수치로 증류용 와인의 95%가 이 방식. 두 번 증류(65~72.4%)도 허용.'])
 
 
 # ── 05 나이 이름 ───────────────────────────────────────
@@ -117,29 +81,9 @@ LADDER = [  # 이름, 색, [(해, 이름)]
 
 
 def ladder_svg():
-    W, H = 900, 380
-    x0, x1, yrs = 190, 870, 15
-    X = lambda v: x0 + v * (x1 - x0) / yrs
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="나이 이름의 최소 햇수. 코냑 VS 2년, VSOP 4년, 나폴레옹 6년, XO 10년, XXO 14년. 아르마냑 블랑슈는 숙성 없음, VS 1년, VSOP 4년, 나폴레옹 6년, XO 10년. '
-         f'칼바도스 VS 2년, 비외 3년, VSOP 4년, XO 6년. 브랜디 데 헤레스 솔레라 평균 6개월 넘게, 레세르바 1년, 그란 레세르바 3년. 가장 어린 원액 기준(헤레스는 평균).">']
-    for v in range(0, yrs + 1):
-        o.append(f'<line x1="{X(v):.1f}" y1="30" x2="{X(v):.1f}" y2="{H - 40}" stroke="{RULE}" stroke-width="{1.2 if v % 5 == 0 else .6}"/>')
-        if v % 2 == 0 or v == 15:
-            o.append(tx(X(v), H - 20, f'{v}년', 11, 600, INK3, 'middle', MONO))
-    for i, (nm, c, pts_) in enumerate(LADDER):
-        y = 78 + i * 78
-        o.append(tx(20, y + 5, nm, 15, 800, c, 'start', SERIF))
-        o.append(f'<line x1="{X(0):.1f}" y1="{y}" x2="{X(pts_[-1][0]):.1f}" y2="{y}" stroke="{tint(c, .45)}" stroke-width="4" stroke-linecap="round"/>')
-        for j, (v, lab) in enumerate(pts_):
-            x = X(v)
-            o.append(f'<circle cx="{x:.1f}" cy="{y}" r="7" fill="#fff" stroke="{c}" stroke-width="3"/>')
-            ly = y - 15 if j % 2 == 0 else y + 26
-            o.append(halo(x, ly, lab, 12.5, 800, c, 'middle'))
-    o.append(f'<path d="M{X(6):.1f},52 C{X(7):.1f},40 {X(9):.1f},40 {X(10) - 8:.1f},52" fill="none" stroke="{INK2}" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ar)"/>')
-    o.append(f'<defs><marker id="ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="{INK2}"/></marker></defs>')
-    o.append(tx(X(8), 34, '2018. 4. 1. XO 6년 → 10년', 11.5, 800, INK2, 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    f = lambda v: '6개월' if v == .5 else f'{v}년' if v else '없음'
+    return (parts.dots([(nm, '', [(v, f'{lab} {f(v)}') for v, lab in ps], c) for nm, c, ps in LADDER], 15, (0, 2, 4, 6, 8, 10, 12, 14), '년')
+            + '<p class="memo">2018. 4. 1. 코냑 XO 6년 → 10년. 가장 어린 원액 기준(헤레스는 평균)</p>')
 
 
 # ── 첫 화면 그림 ───────────────────────────────────────

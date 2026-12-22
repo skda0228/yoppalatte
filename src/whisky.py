@@ -1,6 +1,6 @@
 """욧빠라테 주제 04 — 위스키의 풍미.
 한 잔의 향과 맛이 어디서 오는지를 곡물과 피트 → 증류와 미들컷 → 통, 시간, 병의 순서로 풀고, 나라별 위스키로 이어지는 중심 페이지.
-나라별 일곱 쪽은 whisky_lands.py(공용 틀)와 whisky_scot.py 등, 증류소마다의 미들컷은 whisky_cuts.py.
+나라별 여덟 쪽은 whisky_lands.py(공용 틀)와 whisky_scot.py 등, 증류소마다의 미들컷은 whisky_cuts.py.
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json(Natural Earth, 퍼블릭 도메인).
 whisky/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import json, os
@@ -11,6 +11,7 @@ import whisky_lands as lands
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, num)
 
+import parts
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAMP = '2026.12.22'
 with open(os.path.join(HERE, 'whisky_geo.json'), encoding='utf-8') as _f:
@@ -65,29 +66,7 @@ def strength_svg():
             ('통에 넣을 때', '스카치: 물로 낮춰서', 60, 70, OAK, '60~70%'),
             ('통에 넣을 때', '버번: 법의 상한', 0, 62.5, OAK, '62.5% 이하'),
             ('병에 담을 때', '스카치 · 버번 · 일본 기준', 40, 40, BOT, '40% 이상')]
-    W, LW, RW, RH, TOP = 760, 190, 96, 40, 30
-    pw = W - LW - RW
-    X = lambda v: LW + v / 80 * pw
-    H = TOP + RH * len(rows) + 10
-    o = [f'<svg class="wk-svg" viewBox="0 0 {W} {H}" role="img" aria-label="위스키 도수의 계단. 워시 약 8~9%, 로 와인 약 23%, 뉴메이크 약 70%, '
-         f'스카치는 통에 넣기 전 60~70%로 낮추고, 버번은 62.5% 이하로 통에 넣고, 병에는 40% 이상.">']
-    for t in (0, 20, 40, 60, 80):
-        o.append(f'<line x1="{X(t):.1f}" y1="{TOP - 6}" x2="{X(t):.1f}" y2="{H - 8}" stroke="{RULE}"/>')
-        o.append(tx(X(t), TOP - 12, f'{t}%', 10.5, 500, INK3, 'middle', MONO))
-    for i, (a, b, lo, hi, c, lab) in enumerate(rows):
-        y = TOP + i * RH
-        o.append(tx(LW - 12, y + 17, a, 13, 700, INK, 'end'))
-        o.append(tx(LW - 12, y + 31, b, 10.5, 500, INK2, 'end'))
-        if lo == 0:      # 상한만 있는 경우: 0부터 상한까지 옅게, 끝에 선
-            o.append(f'<rect x="{X(0):.1f}" y="{y + 9}" width="{X(hi) - X(0):.1f}" height="{RH - 18}" rx="5" fill="{c}" fill-opacity=".22"/>')
-            o.append(f'<line x1="{X(hi):.1f}" y1="{y + 5}" x2="{X(hi):.1f}" y2="{y + RH - 5}" stroke="{c}" stroke-width="3"/>')
-        else:
-            o.append(f'<rect x="{X(0):.1f}" y="{y + 9}" width="{X(lo) - X(0):.1f}" height="{RH - 18}" rx="5" fill="{c}"/>')
-            if hi > lo:
-                o.append(f'<rect x="{X(lo) - 4:.1f}" y="{y + 9}" width="{X(hi) - X(lo) + 4:.1f}" height="{RH - 18}" rx="5" fill="{c}" fill-opacity=".45"/>')
-        o.append(tx(X(max(lo, hi)) + 9, y + 25, lab, 12, 700, c, 'start', MONO))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.spanbars(rows, 0, 80, (0, 20, 40, 60, 80), '%', base=True, aria='위스키 도수의 계단. 워시에서 병까지')
 
 
 # ── 02 곡물의 비율 ───────────────────────────────────────
@@ -121,140 +100,21 @@ PEATS = [  # (이름, 산지, 아래값, 위값, 덧말)
 
 
 def peat_svg():
-    W, LW, RH, TOP = 760, 168, 34, 28
-    pw = W - LW - 120
-    X = lambda v: LW + v / 320 * pw
-    H = TOP + RH * len(PEATS) + 34
-    o = [f'<svg class="wk-svg" viewBox="0 0 {W} {H}" role="img" aria-label="맥아의 페놀 함량(ppm). '
-         + ', '.join(f'{a} {e}' for a, b, c, d, e in PEATS) + '.">']
-    for t in (0, 50, 100, 150, 200, 250, 300):
-        o.append(f'<line x1="{X(t):.1f}" y1="{TOP - 6}" x2="{X(t):.1f}" y2="{TOP + RH * len(PEATS)}" stroke="{RULE}"/>')
-        o.append(tx(X(t), TOP - 12, f'{t}', 10.5, 500, INK3, 'middle', MONO))
-    o.append(tx(X(320), TOP - 12, 'ppm', 10.5, 700, INK3, 'end', MONO))
-    for i, (a, b, lo, hi, lab) in enumerate(PEATS):
-        y = TOP + i * RH
-        c = PEAT if lo < 100 else '#22302A'
-        o.append(tx(LW - 12, y + 15, a, 12.5, 700, INK, 'end'))
-        o.append(tx(LW - 12, y + 28, b, 10, 500, INK2, 'end'))
-        o.append(f'<rect x="{X(0):.1f}" y="{y + 8}" width="{X(lo) - X(0):.1f}" height="{RH - 16}" rx="4" fill="{c}"/>')
-        if hi > lo:
-            o.append(f'<rect x="{X(lo) - 3:.1f}" y="{y + 8}" width="{X(hi) - X(lo) + 3:.1f}" height="{RH - 16}" rx="4" fill="{c}" fill-opacity=".4"/>')
-        o.append(tx(X(hi) + 8, y + 22, lab, 11.5, 700, c, 'start', MONO))
-    y = TOP + RH * len(PEATS) + 22
-    o.append(f'<rect x="{X(0):.1f}" y="{y - 10}" width="{X(2) - X(0) + 2:.1f}" height="12" rx="2" fill="{PEAT}" fill-opacity=".5"/>')
-    o.append(tx(X(0) + 10, y, '수치는 맥아에 든 페놀의 양. 당화와 증류를 거치며 크게 줄어 병 속 술의 수치와는 다름', 11, 500, INK2))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.spanbars([(a, b, lo, hi, PEAT, lab) for a, b, lo, hi, lab in PEATS], 0, 320, (0, 100, 200, 300), '', base=True, aria='맥아의 페놀 함량(ppm)') + '<p class="memo">수치는 맥아에 든 페놀의 양. 당화와 증류를 거치며 크게 줄어 병 속 술의 수치와는 다름</p>'
 
 
 # ── 04 증류기 모양 ───────────────────────────────────────
 def stills_svg():
-    """목이 길고 좁은 증류기, 등불 모양, 짧고 넓은 양파 모양."""
-    W, H = 760, 300
-    cu, cu2 = '#C87A43', '#E6A776'
-    o = [f'<svg class="wk-svg" viewBox="0 0 {W} {H}" role="img" aria-label="증류기 모양 세 가지. 목이 길고 좁은 증류기는 무거운 증기가 되돌아가 가벼운 술, '
-         f'가운데가 잘록한 등불 모양, 짧고 넓은 양파 모양은 무거운 성분까지 넘어가 무겁고 기름진 술.">']
-    o.append(f'<defs><linearGradient id="wkcu" x1="0" x2="1"><stop offset="0" stop-color="{cu}"/><stop offset=".55" stop-color="{cu2}"/>'
-             f'<stop offset="1" stop-color="{cu}"/></linearGradient></defs>')
-    base = 250
-
-    def pot(cx, rw, rh, neck_w, neck_top, lyne_y, lantern=False):
-        top_y = base - rh * 2
-        body = (f'M{cx - rw},{base} C{cx - rw - 8},{base - rh * .9} {cx - rw * .8},{top_y + 10} {cx - neck_w},{top_y} '
-                f'L{cx - neck_w},{neck_top} L{cx + neck_w},{neck_top} L{cx + neck_w},{top_y} '
-                f'C{cx + rw * .8},{top_y + 10} {cx + rw + 8},{base - rh * .9} {cx + rw},{base} Z')
-        s = [f'<path d="{body}" fill="#D99160" stroke="#8A4A22" stroke-width="1.6" stroke-linejoin="round"/>']
-        if lantern:
-            ly = (top_y + neck_top) / 2 + 12
-            s.append(f'<ellipse cx="{cx}" cy="{ly}" rx="{neck_w + 14}" ry="16" fill="#D99160" stroke="#8A4A22" stroke-width="1.6"/>')
-        s.append(f'<path d="M{cx + neck_w},{neck_top + 8} Q{cx + neck_w + 40},{neck_top - 6} {cx + neck_w + 78},{lyne_y}" fill="none" '
-                 f'stroke="#8A4A22" stroke-width="7" stroke-linecap="round"/>')
-        s.append(f'<path d="M{cx + neck_w},{neck_top + 8} Q{cx + neck_w + 40},{neck_top - 6} {cx + neck_w + 78},{lyne_y}" fill="none" '
-                 f'stroke="{cu2}" stroke-width="3.6" stroke-linecap="round"/>')
-        s.append(f'<rect x="{cx - rw - 6}" y="{base}" width="{rw * 2 + 12}" height="8" rx="3" fill="#6B5446"/>')
-        return ''.join(s), top_y
-
-    items = [(130, 52, 34, 9, 38, 70, False, '목이 길고 좁은 증류기', '무거운 증기가 목에서 식어 되돌아감', '→ 가볍고 섬세한 술', '#2E6E8E'),
-             (380, 60, 40, 11, 70, 98, True, '등불 모양 증류기', '목 가운데가 잘록하게 부푼 모양', '→ 증류소마다 개성', STILL),
-             (630, 74, 44, 15, 128, 150, False, '짧고 넓은 증류기', '무거운 성분까지 넘어감', '→ 무겁고 기름진 술', DEEP)]
-    for cx, rw, rh, nw, nt, ly, lan, a, b, c_, col in items:
-        s, top_y = pot(cx, rw, rh, nw, nt, ly, lan)
-        o.append(s)
-        if not lan and nt < 60:   # 되돌아감(환류) 화살표
-            for k in range(3):
-                yy = nt + 30 + k * 26
-                o.append(f'<path d="M{cx - nw - 14},{yy} v16" stroke="#2E6E8E" stroke-width="2" marker-end="url(#wkar)" fill="none"/>')
-        o.append(tx(cx, 284, a, 13, 800, INK, 'middle'))
-        o.append(tx(cx, 299, c_, 11.5, 700, col, 'middle'))
-    o.insert(2, '<defs><marker id="wkar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
-                '<path d="M0,0 L8,4 L0,8 z" fill="#2E6E8E"/></marker></defs>')
-    o.append(tx(18, 22, '파란 화살표 = 목에서 식어 솥으로 되돌아가는 증기(환류)', 11, 600, '#2E6E8E'))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.stills3()
 
 
 def cut_svg():
-    """한 번의 증류에서 흘러나오는 술을 셋으로 나누는 컷."""
-    W, H = 760, 170
-    x0, x1 = 40, 720
-    xs = [x0, x0 + 120, x0 + 430, x1]
-    o = [f'<svg class="wk-svg" viewBox="0 0 {W} {H}" role="img" aria-label="두 번째 증류에서 흘러나오는 술을 초류, 중류(하트), 후류로 나눔. '
-         f'중류만 통에 담고 초류와 후류는 다음 증류로 되돌림.">']
-    parts = [('초류', 'FORESHOTS', '#C9B79A', '먼저 나오는 독한 부분'), ('중류 · 하트', 'HEART · MIDDLE CUT', STILL, '이 부분만 통에 담음'),
-             ('후류', 'FEINTS', '#8C7A66', '나중에 나오는 무거운 부분')]
-    for i, (a, en, c, d) in enumerate(parts):
-        o.append(f'<rect x="{xs[i]}" y="40" width="{xs[i + 1] - xs[i] - 4}" height="46" rx="8" fill="{tint(c, .3)}" stroke="{c}" stroke-width="{2.4 if i == 1 else 1.4}"/>')
-        o.append(tx((xs[i] + xs[i + 1]) / 2, 61, a, 14, 800, INK, 'middle'))
-        o.append(tx((xs[i] + xs[i + 1]) / 2, 77, en, 9.5, 600, INK2, 'middle', MONO))
-        o.append(tx((xs[i] + xs[i + 1]) / 2, 104, d, 11.5, 600, INK2, 'middle'))
-    for xc in (xs[1] - 2, xs[2] - 2):
-        o.append(f'<path d="M{xc},30 v66" stroke="{INK}" stroke-width="2" stroke-dasharray="4 3"/>')
-        o.append(tx(xc, 24, '컷', 11, 800, INK, 'middle'))
-    o.append(tx(x0, 20, '시간 →', 11, 700, INK3, 'start', MONO))
-    o.append(f'<path d="M{(xs[0] + xs[1]) / 2},118 q0,28 40,28 H{(xs[2] + xs[3]) / 2 - 40} q40,0 40,-28" fill="none" stroke="{INK3}" stroke-width="1.6"/>')
-    o.append(tx((xs[1] + xs[2]) / 2, 162, '초류와 후류는 다음 증류의 솥으로 되돌림', 12, 700, INK2, 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.cut3()
 
 
 # ── 05 통 ────────────────────────────────────────────────
 def stave_svg():
-    """통 널 한 장의 단면: 탄 층, 구운 층, 생나무."""
-    W, H = 760, 250
-    o = [f'<svg class="wk-svg" viewBox="0 0 {W} {H}" role="img" aria-label="통 널 단면. 안쪽부터 숯이 된 층(차), 열로 구운 층(토스트), 생나무. '
-         f'숯층은 황 화합물 같은 거친 성분을 걸러내고, 구운 층에서는 헤미셀룰로스가 당으로, 리그닌이 바닐린과 과이어콜로 바뀜. 술이 나무 속을 드나들며 성분을 녹여냄.">']
-    layers = [(60, 56, '#2B211B', '숯층 · 차', 'CHAR', '#fff'), (116, 70, '#9A5A2B', '구운 층 · 토스트', 'TOAST', '#fff'),
-              (186, 230, '#E3C79E', '생나무', 'OAK', INK)]
-    o.append(f'<rect x="0" y="40" width="60" height="150" fill="#F3C552" fill-opacity=".55"/>')
-    o.append(tx(30, 112, '술', 15, 800, DEEP, 'middle'))
-    o.append(tx(30, 130, 'SPIRIT', 9, 600, DEEP, 'middle', MONO))
-    for x, w, c, a, en, tc in layers:
-        o.append(f'<rect x="{x}" y="40" width="{w}" height="150" fill="{c}"/>')
-        o.append(tx(x + w / 2, {'CHAR': 16, 'TOAST': 32}.get(en, 30), a, 12, 800, INK, 'middle'))
-        o.append(tx(x + w / 2, 205, en, 9.5, 700, INK3, 'middle', MONO))
-    for k in range(9):   # 나뭇결
-        yy = 52 + k * 16
-        o.append(f'<path d="M190,{yy} C260,{yy - 6} 330,{yy + 6} 414,{yy}" fill="none" stroke="#C9A877" stroke-width="1"/>')
-    o.append(f'<path d="M20,70 C80,60 120,84 170,76" fill="none" stroke="{DEEP}" stroke-width="2" marker-end="url(#wkar2)"/>')
-    o.append(f'<path d="M170,160 C120,166 80,150 24,158" fill="none" stroke="{DEEP}" stroke-width="2" marker-end="url(#wkar2)"/>')
-    o.insert(1, f'<defs><marker id="wkar2" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
-                f'<path d="M0,0 L8,4 L0,8 z" fill="{DEEP}"/></marker></defs>')
-    notes = [(116 - 28, 228, '거름', '숯이 황 화합물 같은 거친 성분을 붙잡음'),
-             (151, 242, '단맛', '열이 헤미셀룰로스를 당으로 바꿈(캐러멜 같은 층)'),
-             (151, 256, '향', '리그닌이 바닐린, 과이어콜로 바뀜')]
-    xs = 436
-    rows = [('숯층', '거름', '황 화합물(예: 다이메틸 설파이드)처럼 거친 성분을 붙잡아 줄임', '#2B211B'),
-            ('구운 층', '단맛', '열이 헤미셀룰로스를 당으로 바꿈. 숯층 아래 캐러멜 같은 층', '#9A5A2B'),
-            ('구운 층', '향', '리그닌이 바닐린(바닐라), 과이어콜(연기) 같은 성분으로 바뀜', '#9A5A2B'),
-            ('생나무', '향 · 떫음', '오크 락톤(코코넛 같은 향), 타닌이 술에 녹아듦', '#B88A55')]
-    for i, (a, b, d, c) in enumerate(rows):
-        y = 52 + i * 40
-        o.append(f'<rect x="{xs}" y="{y - 12}" width="8" height="32" rx="2" fill="{c}"/>')
-        o.append(tx(xs + 18, y, f'{a} · {b}', 12.5, 800, INK))
-        o.append(tx(xs + 18, y + 16, d, 10.5, 500, INK2))
-    o.append(tx(20, 236, '술은 통 안에서 나무 속으로 스며들었다 나오기를 거듭하며 성분을 녹여냄', 11, 600, INK2))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.stave()
 
 
 CASKS = [  # (이름, 원어, 아래 L, 위 L, 덧말)
@@ -268,29 +128,7 @@ CASKS = [  # (이름, 원어, 아래 L, 위 L, 덧말)
 
 
 def casks_svg():
-    W, LW, RH, TOP = 760, 190, 38, 40
-    pw = W - LW - 150
-    X = lambda v: LW + v / 700 * pw
-    H = TOP + RH * len(CASKS) + 12
-    o = [f'<svg class="wk-svg" viewBox="0 0 {W} {H}" role="img" aria-label="통의 크기. '
-         + ', '.join(f'{a} {e}' for a, b, c, d, e in CASKS) + '. 스카치, 아일랜드, 일본, 캐나다 규칙의 상한은 700 L.">']
-    for t in (0, 100, 200, 300, 400, 500, 600, 700):
-        o.append(f'<line x1="{X(t):.1f}" y1="{TOP - 6}" x2="{X(t):.1f}" y2="{H - 8}" stroke="{RULE}"/>')
-        o.append(tx(X(t), TOP - 12, f'{t}', 10.5, 500, INK3, 'middle', MONO))
-    o.append(f'<line x1="{X(700):.1f}" y1="14" x2="{X(700):.1f}" y2="{H - 8}" stroke="{INK}" stroke-dasharray="4 3" stroke-width="1.4"/>')
-    o.append(tx(X(700) - 6, 18, '법의 상한 700 L', 11, 800, INK, 'end'))
-    for i, (a, b, lo, hi, lab) in enumerate(CASKS):
-        y = TOP + i * RH
-        o.append(tx(LW - 12, y + 17, a, 13, 700, INK, 'end'))
-        o.append(tx(LW - 12, y + 31, b, 10, 500, INK3, 'end', MONO))
-        o.append(f'<rect x="{X(0):.1f}" y="{y + 9}" width="{X(lo) - X(0):.1f}" height="{RH - 18}" rx="10" fill="{OAK}"/>')
-        for k in (0.33, 0.66):
-            o.append(f'<line x1="{X(lo * k):.1f}" y1="{y + 9}" x2="{X(lo * k):.1f}" y2="{y + RH - 9}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>')
-        if hi > lo:
-            o.append(f'<rect x="{X(lo) - 6:.1f}" y="{y + 9}" width="{X(hi) - X(lo) + 6:.1f}" height="{RH - 18}" rx="10" fill="{OAK}" fill-opacity=".3"/>')
-        o.append(tx(X(hi) + 8, y + 24, lab, 11, 700, OAK, 'start'))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.cask_sizes(CASKS)
 
 
 # ── 06 기후 ──────────────────────────────────────────────
@@ -304,29 +142,7 @@ ANGEL = [  # (이름, 덧말, 아래, 위, 색, 글자, 열린 끝)
 
 
 def angel_svg():
-    W, LW, RH, TOP = 760, 200, 36, 30
-    pw = W - LW - 200
-    X = lambda v: LW + v / 12 * pw
-    H = TOP + RH * len(ANGEL) + 10
-    o = [f'<svg class="wk-svg" viewBox="0 0 {W} {H}" role="img" aria-label="1년에 통에서 날아가는 양(천사의 몫). '
-         + ', '.join(f'{a} {b} {f}' for a, b, c, d, e, f, g in ANGEL) + '.">']
-    for t in (0, 2, 4, 6, 8, 10, 12):
-        o.append(f'<line x1="{X(t):.1f}" y1="{TOP - 6}" x2="{X(t):.1f}" y2="{H - 8}" stroke="{RULE}"/>')
-        o.append(tx(X(t), TOP - 12, f'{t}%', 10.5, 500, INK3, 'middle', MONO))
-    for i, (a, b, lo, hi, c, lab, op) in enumerate(ANGEL):
-        y = TOP + i * RH
-        o.append(tx(LW - 12, y + 16, a, 13, 700, INK, 'end'))
-        o.append(tx(LW - 12, y + 30, b, 10, 500, INK2, 'end'))
-        o.append(f'<rect x="{X(0):.1f}" y="{y + 9}" width="{X(lo) - X(0):.1f}" height="{RH - 18}" rx="5" fill="{c}"/>')
-        if hi > lo:
-            o.append(f'<rect x="{X(lo) - 4:.1f}" y="{y + 9}" width="{X(hi) - X(lo) + 4:.1f}" height="{RH - 18}" rx="5" fill="{c}" fill-opacity=".35"/>')
-        xe = X(hi)
-        if op:
-            o.append(f'<path d="M{xe:.1f},{y + 9} l10,{(RH - 18) / 2} l-10,{(RH - 18) / 2} z" fill="{c}" fill-opacity=".35"/>')
-            xe += 10
-        o.append(tx(xe + 8, y + 23, lab, 11.5, 700, c, 'start'))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.spanbars(ANGEL, 0, 12, (0, 2, 4, 6, 8, 10, 12), '%', base=True, aria='1년에 통에서 날아가는 양(천사의 몫)')
 
 
 # ── 07 스코틀랜드 지도 ───────────────────────────────────
@@ -449,8 +265,8 @@ WHEEL_FROM = {'곡물': '곡물', '피트': '피트', '후류': '증류의 컷',
 
 def wheel_svg():
     import math
-    W, H, cx, cy, r0, r1 = 520, 440, 260, 220, 62, 170
-    o = [f'<svg class="wk-svg wk-wheel" viewBox="0 0 {W} {H}" role="img" aria-label="위스키 맛을 말하는 여덟 갈래: '
+    W, H, cx, cy, r0, r1 = 400, 400, 200, 200, 58, 194
+    o = [f'<svg class="wk-svg wk-wheel" style="max-width:440px;display:block;margin:0 auto" viewBox="0 0 {W} {H}" role="img" aria-label="위스키 맛을 말하는 여덟 갈래: '
          + ', '.join(f'{a}({b})' for a, b, c in WHEEL) + '.">']
     n = len(WHEEL)
     for i, (a, b, c) in enumerate(WHEEL):
@@ -461,13 +277,10 @@ def wheel_svg():
                  f'A{r0},{r0} 0 0 0 {ax:.1f},{ay:.1f} Z" fill="{tint(c, .28)}" stroke="#fff" stroke-width="2.5"/>')
         tm = (t0 + t1) / 2
         lx, ly = p((r0 + r1) / 2 + 4, tm)
-        o.append(tx(lx, ly - 2, a, 15, 800, INK, 'middle'))
-        o.append(tx(lx, ly + 13, b.split(' · ')[0], 9.5, 600, INK2, 'middle', MONO))
+        o.append(tx(lx, ly - 4, a, 17, 800, INK, 'middle'))
+        o.append(tx(lx, ly + 13, b.split(' · ')[0], 11.5, 600, INK2, 'middle', MONO))
         if a in WHEEL_FROM:
-            ox, oy = p(r1 + 26, tm)
-            anc = 'start' if math.cos(tm) > .2 else ('end' if math.cos(tm) < -.2 else 'middle')
-            o.append(tx(ox, oy + 4, '← ' + WHEEL_FROM[a] if anc == 'start' else (WHEEL_FROM[a] + ' →' if anc == 'end' else WHEEL_FROM[a]),
-                        11, 700, c, anc))
+            o.append(tx(lx, ly + 31, WHEEL_FROM[a], 11.5, 700, c, 'middle'))
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r0 - 6}" fill="{PS}" stroke="{PL}"/>')
     o.append(tx(cx, cy - 3, '한 잔의', 12, 700, INK2, 'middle'))
     o.append(tx(cx, cy + 15, '여덟 갈래', 15, 900, PC, 'middle'))
@@ -560,12 +373,13 @@ def head(sid, title, lead=''):
 # 나라 카드: (키, 옛 바로가기 이름, 설명, (수치 이름, 값) 둘, 태그)
 LAND_CARDS = [
     ('scotland', 'scotland', '하일랜드, 스페이사이드, 아일라, 로랜드, 캠벨타운. 증류소 22곳의 지도와 대표 서른두 병.', ('숙성', '3년 이상'), ('원료', '맥아 보리'), ['맥캘란', '글렌피딕', '라프로익', '조니 워커']),
+    ('ireland', '', '세 번 증류와 생보리. 싱글 팟 스틸의 고향, 대표 열두 병과 스카치와 다른 점.', ('숙성', '3년 이상'), ('증류', '세 번이 전통'), ['제임슨', '레드브레스트', '부시밀스', '코네마라']),
     ('usa', '', '버번의 곡물 배합과 새 오크통, 숯으로 거르는 테네시. 켄터키 지도와 스물여덟 병.', ('버번', '옥수수 51%'), ('통', '새 오크'), ['메이커스 마크', '버팔로 트레이스', '잭 다니엘스']),
     ('japan', 'japan', '산토리와 닛카의 두 기둥, 지치부 뒤로 이어진 새 증류소들. 대표 스물다섯 병.', ('업계 기준', '3년 이상'), ('시작', '1923년'), ['야마자키', '히비키', '요이치', '이치로즈']),
     ('taiwan', 'kavalan', '아열대에서 빨리 익는 카발란과 솔리스트 특집, 리치주 통까지 쓰는 오마르.', ('숙성', '2년 이상'), ('카발란', '2005년'), ['카발란', '솔리스트', '오마르']),
     ('india', '', '여섯줄보리와 욕심 많은 천사. 싱글 몰트 네 곳과 당밀 위스키의 속사정.', ('천사의 몫', '8~15%'), ('첫 몰트', '2004년'), ['암룻', '폴 존', '람푸르', '인드리']),
     ('korea', 'korea', '다시 끓는 증류기. 기원과 김창수위스키, 한국 상표의 스카치와 화요, 수입과 법.', ('숙성', '1년 이상'), ('새 출발', '2020년'), ['기원', '김창수', '골든블루', '화요']),
-    ('others', '', '생보리의 아일랜드, 섞는 솜씨의 캐나다, 웨일스에서 태즈메이니아까지.', ('소개', '29병'), ('산지', '13곳'), ['제임슨', '레드브레스트', '크라운 로열', '스타워드']),
+    ('others', '', '섞는 솜씨의 캐나다, 웨일스에서 태즈메이니아까지.', ('소개', '17병'), ('캐나다', '3년 이상'), ['크라운 로열', '롯 넘버 40', '펜더린', '스타워드']),
 ]
 
 
@@ -837,7 +651,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
               '맥캘란 16%, 글렌피딕, 기원, 라가불린, 쿨 일라, 스프링뱅크 등 증류소별 미들컷 비교, '
               '오크통(미국 화이트 오크, 유럽 오크, 미즈나라), 토스트와 차, 버번 통과 셰리 통, 통 크기, 천사의 몫과 기후, 캐러멜 색소, '
               '나라별 위스키(스코틀랜드, 미국 버번, 일본, 대만, 인도, 한국, 아일랜드·캐나다와 그 외)와 나라별 규칙, 플레이버 휠.')
-    facts = [('7', '단계', '곡물에서 병까지'), ('7', '쪽', '나라별 위스키 페이지'), ('700', 'L', '통의 상한(스카치)'), ('3', '년', '스카치의 최소 숙성')]
+    facts = [('7', '단계', '곡물에서 병까지'), ('8', '쪽', '나라별 위스키 페이지'), ('700', 'L', '통의 상한(스카치)'), ('3', '년', '스카치의 최소 숙성')]
     facts_h = ''.join(f'<div><dt>{a}<small>{b}</small></dt><dd>{c}</dd></div>' for a, b, c in facts)
     toc_h = ''.join(f'<a href="#{i}"><i style="--c:{c}"></i>{t}</a>' for i, t, c in TOC)
     _seen = {u for t, u in SOURCES}
@@ -868,7 +682,7 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 <div class="wrap">
 <header class="phero">
 <div><p class="ph-kicker"><a href="{home}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · 주제 04</p><h1><em>위스키</em>의 풍미</h1>
-<p class="sub">같은 위스키라도 연기, 바닐라, 과일, 셰리의 향이 제각각. 그 향이 <b>곡물, 피트, 발효, 증류, 통, 기후와 시간, 병</b>의 어느 단계에서 오는지를 도표로 따라가고, 나라별 위스키 일곱 쪽으로 이어지는 페이지.</p></div>
+<p class="sub">같은 위스키라도 연기, 바닐라, 과일, 셰리의 향이 제각각. 그 향이 <b>곡물, 피트, 발효, 증류, 통, 기후와 시간, 병</b>의 어느 단계에서 오는지를 도표로 따라가고, 나라별 위스키 여덟 쪽으로 이어지는 페이지.</p></div>
 <dl class="ph-facts">{facts_h}</dl>
 </header>
 <nav class="toc" aria-label="이 페이지 차례">{toc_h}</nav>

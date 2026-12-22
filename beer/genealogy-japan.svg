@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="gene jp" width="1340" height="2305" viewBox="0 84 1340 2305" role="img" aria-label="일본 맥주 6개 회사 계보도. 기린은 1870년부터 끊기지 않는 독자 노선을 유지한다. 삿포로·에비스·아사히는 1906년 대일본맥주로 합병되어 회색 줄기가 되었다가 1949년 GHQ 명령으로 삿포로와 아사히 둘로 분할된다. 에비스는 1943년 상표가 소멸했다가 1971년 삿포로 산하로 부활한다. 산토리는 1963년, 오리온은 1957년에 합류한다. 오리온은 2019년 노무라홀딩스·칼라일 그룹에 매각되고 2025년 상장해 독립 법인으로 남는다. 여섯 계보는 각자의 대표 제품으로 이어진다."><style>svg{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}</style><rect x="0" y="84" width="1340" height="2305" fill="#FFFEFC"/>
+
+<path d="M230 200 L230 2010" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#54A275"/>
+<path d="M430 350 L430 600 C430 660 560 640 560 700" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#5795D2"/>
+<path d="M560 940 C560 1000 430 980 430 1040 L430 2010" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#5795D2"/>
+<path d="M560 440 L560 700" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#D6B260"/>
+<path d="M430 1360 C430 1410 560 1390 560 1440 L560 2010" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#D6B260"/>
+<path d="M690 520 L690 600 C690 660 560 640 560 700" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#E0636B"/>
+<path d="M560 940 C560 1000 690 980 690 1040 L690 2010" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#E0636B"/>
+<path d="M560 700 L560 940" fill="none" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" stroke="#A6ABB1"/>
+<path d="M840 1120 L840 1200" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 11" opacity=".75" stroke="#9B79BD"/>
+<path d="M840 1200 L840 2010" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#9B79BD"/>
+<path d="M980 1080 L980 2010" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#EEA35E"/>
+
+<line x1="150" y1="200" x2="1310" y2="200" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="206" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1870</text>
+<line x1="150" y1="350" x2="1310" y2="350" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="356" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1876</text>
+<line x1="150" y1="440" x2="1310" y2="440" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="446" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1887</text>
+<line x1="150" y1="520" x2="1310" y2="520" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="526" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1889</text>
+<line x1="150" y1="700" x2="1310" y2="700" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="706" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1906</text>
+<line x1="150" y1="860" x2="1310" y2="860" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="866" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1943</text>
+<line x1="150" y1="940" x2="1310" y2="940" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="946" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1949</text>
+<line x1="150" y1="1080" x2="1310" y2="1080" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="1086" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1957</text>
+<line x1="150" y1="1200" x2="1310" y2="1200" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="1206" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1963</text>
+<line x1="150" y1="1360" x2="1310" y2="1360" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="1366" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1971</text>
+<line x1="150" y1="1470" x2="1310" y2="1470" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="1476" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1977</text>
+<line x1="150" y1="1580" x2="1310" y2="1580" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="1586" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1987</text>
+<line x1="150" y1="1690" x2="1310" y2="1690" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="1696" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">1990</text>
+<line x1="150" y1="1800" x2="1310" y2="1800" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="1806" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">2003</text>
+<line x1="150" y1="1910" x2="1310" y2="1910" stroke="#EBE6DF" stroke-width="1.5" stroke-dasharray="2 7"/><text x="128" y="1916" text-anchor="end" font-size="19px" font-weight="600" fill="#2B2623">2019</text>
+
+
+<circle cx="230" cy="200" r="34" fill="#FFFEFC" stroke-width="5" stroke="#54A275"/>
+<g transform="translate(230,200)">
+  <rect x="-16" y="-4" width="26" height="18" rx="1.5" fill="#54A275"/>
+  <rect x="-9" y="-16" width="6" height="12" fill="#54A275"/>
+  <path d="M-6 -20 q4 -5 0 -9" fill="none" stroke="#54A275" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="-11" y="2" width="5" height="6" fill="#FFFEFC"/>
+  <rect x="-2" y="2" width="5" height="6" fill="#FFFEFC"/>
+</g>
+<text x="286" y="182" font-size="17.6px" font-weight="600" fill="#2B2623">1870 · 스프링 밸리 브루어리</text>
+<text x="286" y="203" font-size="14.4px" fill="#5C5550">미국인 윌리엄 코플랜드가 요코하마에 세운</text>
+<text x="286" y="221" font-size="14.4px" fill="#5C5550">일본 최초의 상업용 양조장. 기린맥주의 모태.</text>
+
+<circle cx="430" cy="350" r="30" fill="#FFFEFC" stroke-width="5" stroke="#5795D2"/>
+<path d="M430 333 l5.3 10.7 11.8 1.7 -8.5 8.3 2 11.8 -10.6 -5.6 -10.6 5.6 2 -11.8 -8.5 -8.3 11.8 -1.7 z" fill="#5795D2"/>
+<text x="478" y="342" font-size="17.6px" font-weight="600" fill="#2B2623">1876 · 삿포로 (개척사 맥주 양조소)</text>
+<text x="478" y="362" font-size="14.4px" fill="#5C5550">홋카이도 개척사가 세운 관영 양조장. 북극성 로고의 유래.</text>
+
+<circle cx="560" cy="440" r="30" fill="#FFFEFC" stroke-width="5" stroke="#D6B260"/>
+<g transform="translate(560,440)">
+  <path d="M-6 -14 h12 v5 l3 6 v14 a3 3 0 0 1 -3 3 h-12 a3 3 0 0 1 -3 -3 v-14 l3 -6 z" fill="#D6B260"/>
+  <rect x="-5" y="0" width="10" height="8" fill="#FFFEFC"/>
+</g>
+<text x="608" y="432" font-size="17.6px" font-weight="600" fill="#2B2623">1887 · 에비스 (일본맥주양조회사)</text>
+<text x="608" y="452" font-size="14.4px" fill="#5C5550">미쓰이 자본. <tspan style="font-weight:600">1890년 에비스 출시</tspan>, 훗날 도쿄 지명이 됨.</text>
+
+<circle cx="690" cy="520" r="30" fill="#FFFEFC" stroke-width="5" stroke="#E0636B"/>
+<g transform="translate(690,520)">
+  <circle cx="0" cy="2" r="8" fill="#E0636B"/>
+  <path d="M0 -14 v5 M-11 -9 l3.5 3.5 M11 -9 l-3.5 3.5 M-15 2 h5 M15 2 h-5" stroke="#E0636B" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+<text x="738" y="512" font-size="17.6px" font-weight="600" fill="#2B2623">1889 · 아사히 (오사카맥주회사)</text>
+<text x="738" y="532" font-size="14.4px" fill="#5C5550">1892년 아사히 맥주 출시. 서일본 기반.</text>
+
+<circle cx="560" cy="700" r="44" fill="#FFFEFC" stroke-width="6" stroke="#A6ABB1"/>
+<g transform="translate(560,700)">
+  <path d="M-19 -20 q-7 20 0 40 h38 q7 -20 0 -40 z" fill="#A6ABB1"/>
+  <path d="M-21 -12 h42 M-21 12 h42" stroke="#FFFEFC" stroke-width="3.5"/>
+  <path d="M-7 -20 v40 M7 -20 v40" stroke="#FFFEFC" stroke-width="1.6" opacity=".55"/>
+</g>
+<text x="622" y="686" font-size="17.6px" font-weight="600" fill="#2B2623">1906 · 대일본맥주 주식회사 탄생</text>
+<text x="622" y="707" font-size="14.4px" fill="#5C5550">삿포로 · 에비스 · 아사히 3사가 합병해 점유율 70%가 넘는</text>
+<text x="622" y="725" font-size="14.4px" fill="#5C5550">독점 기업이 됨. 세 브랜드는 43년간 개별 회사로 존재하지 않음.</text>
+
+<circle cx="230" cy="740" r="13" fill="#FFFEFC" stroke="#54A275" stroke-width="5"/>
+<text x="272" y="748" font-size="16.5px" font-weight="600" fill="#2B2623">1907 · 기린맥주(주) 독립</text>
+<text x="272" y="769" font-size="14.4px" fill="#5C5550">합병 카르텔에 참여하지 않고</text>
+<text x="272" y="787" font-size="14.4px" fill="#5C5550">미쓰비시 자본으로 새 출발.</text>
+<text x="272" y="805" font-size="14.4px" fill="#5C5550">156년간 한 번도 합병·분할되지</text>
+<text x="272" y="823" font-size="14.4px" fill="#5C5550">않은 유일한 계보.</text>
+
+<rect x="548" y="848" width="24" height="24" rx="4" fill="#D6B260" stroke="#FFFEFC" stroke-width="4"/>
+<text x="600" y="856" font-size="16.5px" font-weight="600" fill="#2B2623">1943 · 에비스 상표 소멸</text>
+<text x="600" y="876" font-size="14.4px" fill="#5C5550">전시 브랜드 통제령으로 이름 말소.</text>
+
+<circle cx="560" cy="940" r="42" fill="#FFFEFC" stroke-width="6" stroke="#A6ABB1"/>
+<g transform="translate(560,940) rotate(-30)">
+  <rect x="-4" y="-20" width="8" height="26" rx="2" fill="#A6ABB1"/>
+  <rect x="-15" y="-26" width="30" height="11" rx="3" fill="#A6ABB1"/>
+  <rect x="-16" y="12" width="32" height="7" rx="2.5" fill="#A6ABB1"/>
+</g>
+<text x="620" y="928" font-size="17.6px" font-weight="600" fill="#2B2623">1949 · GHQ에 의한 강제 분할</text>
+<text x="620" y="949" font-size="14.4px" fill="#5C5550">과도경제력집중배제법에 의해 대일본맥주가</text>
+<text x="620" y="967" font-size="14.4px" fill="#5C5550">닛폰맥주(1964년 삿포로맥주로 개명)와 아사히맥주 두 갈래로 분할.</text>
+
+<circle cx="980" cy="1080" r="30" fill="#FFFEFC" stroke-width="5" stroke="#EEA35E"/>
+<g transform="translate(980,1080)">
+  <path d="M0 14 q-2 -10 1 -18" stroke="#EEA35E" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M1 -5 q-12 -6 -16 0 M1 -5 q12 -6 16 0 M1 -5 q-6 -12 -1 -15 M1 -5 q9 -9 14 -7" stroke="#EEA35E" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+</g>
+<path d="M1012 1080 H1065" stroke="#EEA35E" stroke-width="2.4" stroke-dasharray="3 6" fill="none"/>
+<text x="1075" y="1058" font-size="16.5px" font-weight="600" fill="#D47B29">1957 · 오리온 맥주</text>
+<text x="1075" y="1078" font-size="14.4px" fill="#5C5550">미군정기 오키나와 나고시에서</text>
+<text x="1075" y="1096" font-size="14.4px" fill="#5C5550">창업. 본토와 다른 시장에서</text>
+<text x="1075" y="1114" font-size="14.4px" fill="#5C5550">독자 노선. 1959년 공모로</text>
+<text x="1075" y="1132" font-size="14.4px" fill="#5C5550">사명 ‘오리온’ 확정.</text>
+
+<circle cx="840" cy="1200" r="30" fill="#FFFEFC" stroke-width="5" stroke="#9B79BD"/>
+<g transform="translate(840,1200)">
+  <path d="M-13 -12 h9 v6 l3 5 v13 h-15 v-13 l3 -5 z" fill="#9B79BD"/>
+  <path d="M4 -2 h11 v18 h-11 z" fill="#9B79BD"/>
+  <rect x="5" y="-1" width="9" height="5" fill="#FFFEFC"/>
+</g>
+<path d="M872 1200 H1065" stroke="#9B79BD" stroke-width="2.4" stroke-dasharray="3 6" fill="none" opacity="1"/>
+<text x="1075" y="1176" font-size="16.5px" font-weight="600" fill="#724A99">1963 · 산토리 진출</text>
+<text x="1075" y="1196" font-size="14.4px" fill="#5C5550">1899년 토리이 상점으로 시작해</text>
+<text x="1075" y="1214" font-size="14.4px" fill="#5C5550">위스키에 집중하다, 창업 64년</text>
+<text x="1075" y="1232" font-size="14.4px" fill="#5C5550">만에 맥주 양조 시작. 4대 체제 완성.</text>
+
+<circle cx="430" cy="1360" r="26" fill="#FFFEFC" stroke-width="5" stroke="#D6B260"/>
+<g transform="translate(430,1360)">
+  <path d="M-5 -12 h10 v4 l2.5 5 v12 h-15 v-12 l2.5 -5 z" fill="#D6B260"/>
+</g>
+<text x="468" y="1300" font-size="16.5px" font-weight="600" fill="#2B2623">1971 · 에비스 부활</text>
+<text x="468" y="1320" font-size="14.4px" fill="#5C5550">1943년 사라진 브랜드가</text>
+<text x="468" y="1339" font-size="14.4px" fill="#5C5550">28년 만에 삿포로의</text>
+<text x="468" y="1358" font-size="14.4px" fill="#5C5550">프리미엄 라인으로 재출시.</text>
+
+<circle cx="430" cy="1470" r="26" fill="#FFFEFC" stroke-width="5" stroke="#5795D2"/>
+<g transform="translate(430,1470)">
+  <path d="M-8 -11 h16 l-2 22 h-12 z" fill="#5795D2"/>
+  <rect x="-9" y="-13" width="18" height="4" rx="1.5" fill="#5795D2"/>
+  <rect x="-8" y="-3" width="16" height="8" fill="#FFFEFC"/>
+</g>
+<path d="M462 1470 H1065" stroke="#5795D2" stroke-width="2.4" stroke-dasharray="3 6" fill="none"/>
+<text x="1075" y="1450" font-size="16.5px" font-weight="600" fill="#226BB2">1977 · 삿포로 흑라벨</text>
+<text x="1075" y="1470" font-size="14.4px" fill="#5C5550">「삿포로 びん生」으로 발매.</text>
+<text x="1075" y="1488" font-size="14.4px" fill="#5C5550">검은 라벨에서 온 애칭 ‘쿠로라벨’이</text>
+<text x="1075" y="1506" font-size="14.4px" fill="#5C5550">굳어져 1989년 정식 상품명 채택.</text>
+
+<circle cx="690" cy="1580" r="26" fill="#FFFEFC" stroke-width="5" stroke="#E0636B"/>
+<g transform="translate(690,1580)">
+  <path d="M-8 -11 h16 l-2 22 h-12 z" fill="#E0636B"/>
+  <rect x="-9" y="-13" width="18" height="4" rx="1.5" fill="#E0636B"/>
+</g>
+<path d="M722 1580 H1065" stroke="#E0636B" stroke-width="2.4" stroke-dasharray="3 6" fill="none" opacity="1"/>
+<text x="1075" y="1560" font-size="16.5px" font-weight="600" fill="#C43038">1987 · 수퍼드라이</text>
+<text x="1075" y="1580" font-size="14.4px" fill="#5C5550">카라구치(辛口) 혁명. 만년 하위</text>
+<text x="1075" y="1598" font-size="14.4px" fill="#5C5550">아사히가 1990년대 기린을 제치고</text>
+<text x="1075" y="1616" font-size="14.4px" fill="#5C5550">1위 등극.</text>
+
+<circle cx="230" cy="1690" r="26" fill="#FFFEFC" stroke-width="5" stroke="#54A275"/>
+<g transform="translate(230,1690)">
+  <path d="M-8 -11 h16 l-2 22 h-12 z" fill="#54A275"/>
+  <rect x="-9" y="-13" width="18" height="4" rx="1.5" fill="#54A275"/>
+  <path d="M-6 1 h12" stroke="#FFFEFC" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M262 1690 H1065" stroke="#54A275" stroke-width="2.4" stroke-dasharray="3 6" fill="none"/>
+<text x="1075" y="1670" font-size="16.5px" font-weight="600" fill="#1E7944">1990 · 이치방시보리</text>
+<text x="1075" y="1690" font-size="14.4px" fill="#5C5550">첫 번째 맥즙(一番搾り)만 쓰는 제조법.</text>
+<text x="1075" y="1708" font-size="14.4px" fill="#5C5550">쓴맛이 적고 깔끔해, 기린 라거와 나란한</text>
+<text x="1075" y="1726" font-size="14.4px" fill="#5C5550">양대 간판이 됨.</text>
+
+<circle cx="840" cy="1800" r="26" fill="#FFFEFC" stroke-width="5" stroke="#9B79BD"/>
+<g transform="translate(840,1800)">
+  <path d="M-8 -11 h16 l-2 22 h-12 z" fill="#9B79BD"/>
+  <rect x="-9" y="-13" width="18" height="4" rx="1.5" fill="#9B79BD"/>
+  <path d="M-5 2 l5 -5 5 5 -5 5 z" fill="#FFFEFC"/>
+</g>
+<path d="M872 1800 H1065" stroke="#9B79BD" stroke-width="2.4" stroke-dasharray="3 6" fill="none"/>
+<text x="1075" y="1780" font-size="16.5px" font-weight="600" fill="#724A99">2003 · 더 프리미엄 몰츠</text>
+<text x="1075" y="1800" font-size="14.4px" fill="#5C5550">맥아 100% 프리미엄 노선. 가장 늦게</text>
+<text x="1075" y="1818" font-size="14.4px" fill="#5C5550">합류한 산토리의 고급 시장 공략.</text>
+
+<circle cx="980" cy="1910" r="26" fill="#FFFEFC" stroke-width="5" stroke="#EEA35E"/>
+<g transform="translate(980,1910)">
+  <path d="M-13 -2 l7 -6 6 5 6 -5 7 6 -13 10 z" fill="#EEA35E"/>
+</g>
+<text x="1075" y="1894" font-size="16.5px" font-weight="600" fill="#D47B29">2019 · 오리온 매각</text>
+<text x="1075" y="1914" font-size="14.4px" fill="#5C5550">노무라홀딩스·칼라일이 공동 인수.</text>
+<text x="1075" y="1932" font-size="14.4px" fill="#5C5550">아사히와는 자본·유통 제휴만 유지.</text>
+<text x="1075" y="1950" font-size="14.4px" fill="#5C5550">2025년 9월 도쿄증시 프라임 상장.</text>
+
+<circle cx="230" cy="2041" r="33" fill="#FFFEFC" stroke-width="5" stroke="#54A275"/>
+<g transform="translate(230,2041)"><path d="M-11 -17 h22 v34 h-22 z" fill="#54A275"/><rect x="-12" y="-19" width="24" height="4" rx="1.5" fill="#54A275"/><path d="M-8 -2 h16" stroke="#FFFEFC" stroke-width="3.4" stroke-linecap="round"/></g>
+<circle cx="430" cy="2041" r="33" fill="#FFFEFC" stroke-width="5" stroke="#5795D2"/>
+<g transform="translate(430,2041)"><path d="M-9 -18 h18 v6 l3 7 v22 h-24 v-22 l3 -7 z" fill="#5795D2"/><path d="M0 -2 l2.6 5.3 5.9 .9 -4.3 4.1 1 5.9 -5.2 -2.8 -5.2 2.8 1 -5.9 -4.3 -4.1 5.9 -.9 z" fill="#FFFEFC"/></g>
+<circle cx="560" cy="2041" r="33" fill="#FFFEFC" stroke-width="5" stroke="#D6B260"/>
+<g transform="translate(560,2041)"><path d="M-9 -18 h18 v6 l3 7 v22 h-24 v-22 l3 -7 z" fill="#D6B260"/><path d="M-6 4 l6 -6 6 6 -6 6 z" fill="#FFFEFC"/></g>
+<circle cx="690" cy="2041" r="33" fill="#FFFEFC" stroke-width="5" stroke="#E0636B"/>
+<g transform="translate(690,2041)"><path d="M-11 -17 h22 v34 h-22 z" fill="#E0636B"/><rect x="-12" y="-19" width="24" height="4" rx="1.5" fill="#E0636B"/><path d="M-7 6 l7 -10 7 10" fill="none" stroke="#FFFEFC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="840" cy="2041" r="33" fill="#FFFEFC" stroke-width="5" stroke="#9B79BD"/>
+<g transform="translate(840,2041)"><path d="M-10 -13 h20 l-3 30 h-14 z" fill="#9B79BD"/><path d="M-11 -16 q11 -7 22 0 q-11 6 -22 0 z" fill="#9B79BD"/><path d="M-6 -4 h12" stroke="#FFFEFC" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="980" cy="2041" r="33" fill="#FFFEFC" stroke-width="5" stroke="#EEA35E"/>
+<g transform="translate(980,2041)"><path d="M-9 -18 h18 v6 l3 7 v22 h-24 v-22 l3 -7 z" fill="#EEA35E"/><circle cx="0" cy="3" r="5.5" fill="#FFFEFC"/></g>
+<text x="230" y="2109" text-anchor="middle" font-size="16.0px" font-weight="600" fill="#1E7944">기린</text>
+<text x="230" y="2129" text-anchor="middle" font-size="14.4px" fill="#5C5550">이치방시보리</text>
+<text x="430" y="2109" text-anchor="middle" font-size="16.0px" font-weight="600" fill="#226BB2">삿포로</text>
+<text x="430" y="2129" text-anchor="middle" font-size="14.4px" fill="#5C5550">블랙라벨</text>
+<text x="560" y="2109" text-anchor="middle" font-size="16.0px" font-weight="600" fill="#B88D2B">에비스</text>
+<text x="560" y="2129" text-anchor="middle" font-size="14.4px" fill="#5C5550">에비스 프리미엄</text>
+<text x="690" y="2109" text-anchor="middle" font-size="16.0px" font-weight="600" fill="#C43038">아사히</text>
+<text x="690" y="2129" text-anchor="middle" font-size="14.4px" fill="#5C5550">수퍼드라이</text>
+<text x="840" y="2109" text-anchor="middle" font-size="16.0px" font-weight="600" fill="#724A99">산토리</text>
+<text x="840" y="2129" text-anchor="middle" font-size="14.4px" fill="#5C5550">더 프리미엄 몰츠</text>
+<text x="980" y="2109" text-anchor="middle" font-size="16.0px" font-weight="600" fill="#D47B29">오리온</text>
+<text x="980" y="2129" text-anchor="middle" font-size="14.4px" fill="#5C5550">오리온 드래프트</text>
+
+<text x="128" y="2193" text-anchor="end" font-size="12.6px" fill="#7B736C">맛의 결</text>
+<text x="230" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">첫 맥즙만 사용</text>
+<text x="230" y="2193" text-anchor="middle" font-size="12.8px" fill="#5C5550">쓴맛 적고 깔끔</text>
+<text x="230" y="2210" text-anchor="middle" font-size="12.8px" fill="#5C5550">부드러운 목넘김</text>
+<text x="430" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">홉 향이 은은한</text>
+<text x="430" y="2193" text-anchor="middle" font-size="12.8px" fill="#5C5550">정통 독일식 라거</text>
+<text x="430" y="2210" text-anchor="middle" font-size="12.8px" fill="#5C5550">균형과 절제</text>
+<text x="560" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">맥아 100% 사용</text>
+<text x="560" y="2193" text-anchor="middle" font-size="12.8px" fill="#5C5550">진한 몰트 단맛</text>
+<text x="560" y="2210" text-anchor="middle" font-size="12.8px" fill="#5C5550">묵직한 바디</text>
+<text x="690" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">카라구치(辛口)</text>
+<text x="690" y="2193" text-anchor="middle" font-size="12.8px" fill="#5C5550">단맛 없이 예리한</text>
+<text x="690" y="2210" text-anchor="middle" font-size="12.8px" fill="#5C5550">드라이한 뒷맛</text>
+<text x="840" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">유럽산 아로마 홉</text>
+<text x="840" y="2193" text-anchor="middle" font-size="12.8px" fill="#5C5550">화사한 향과</text>
+<text x="840" y="2210" text-anchor="middle" font-size="12.8px" fill="#5C5550">크리미한 거품</text>
+<text x="980" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">가볍고 산뜻한</text>
+<text x="980" y="2193" text-anchor="middle" font-size="12.8px" fill="#5C5550">저도수 청량 라거</text>
+<text x="980" y="2210" text-anchor="middle" font-size="12.8px" fill="#5C5550">무더위용 설계</text>
+<line x1="150" y1="2217" x2="1310" y2="2217" stroke="#EBE6DF" stroke-width="1.5"/>
+<text x="128" y="2249" text-anchor="end" font-size="12.6px" fill="#7B736C">점유율</text>
+<rect x="185.8" y="2233" width="88.4" height="9" rx="4.5" fill="#54A275"/>
+<text x="230" y="2269" text-anchor="middle" font-size="15.0px" font-weight="600" fill="#1E7944">34%</text>
+<rect x="415.7" y="2233" width="28.6" height="9" rx="4.5" fill="#5795D2"/>
+<text x="430" y="2269" text-anchor="middle" font-size="15.0px" font-weight="600" fill="#226BB2">11%</text>
+<text x="560" y="2251" text-anchor="middle" font-size="12.6px" fill="#7B736C">삿포로에 포함</text>
+<rect x="643.2" y="2233" width="93.6" height="9" rx="4.5" fill="#E0636B"/>
+<text x="690" y="2269" text-anchor="middle" font-size="15.0px" font-weight="600" fill="#C43038">36%</text>
+<rect x="819.2" y="2233" width="41.6" height="9" rx="4.5" fill="#9B79BD"/>
+<text x="840" y="2269" text-anchor="middle" font-size="15.0px" font-weight="600" fill="#724A99">16%</text>
+<rect x="978.7" y="2233" width="2.6" height="9" rx="4.5" fill="#EEA35E"/>
+<text x="980" y="2269" text-anchor="middle" font-size="15.0px" font-weight="600" fill="#D47B29">1%</text>
+<text x="150" y="2309" font-size="12.6px" fill="#7B736C">세로축은 사건 순서, 연도 간격은 등간격이 아님 · 아이콘·제품 그림은 브랜드 로고가 아닌 자체 제작</text>
+<text x="150" y="2329" font-size="12.6px" fill="#7B736C">점유율은 맥주계 음료(ビール類) 기준 2025년 중반 근사치 · 에비스는 삿포로 실적에 포함</text>
+<text x="150" y="2349" font-size="12.6px" fill="#7B736C">2025년 말 아사히 사이버 공격에 따른 일시적 변동 제외 · 오리온은 독립 법인(아사히와 자본·유통 제휴, 2025년 상장)</text>
+
+<text x="150" y="114" font-weight="600" fill="#7B736C" font-size="13px">SK YOPPALATTE LAB</text>
+<text x="1310" y="2379" text-anchor="end" font-weight="600" fill="#7B736C" font-size="13px">SK YOPPALATTE LAB</text>
+</svg>

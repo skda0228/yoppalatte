@@ -1,6 +1,7 @@
 """07~11 챕터 공용 틀: 페이지 뼈대, 위쪽 바로가기, 공용 스타일, 작은 그림 도구, 지도.
 바이주(06) 페이지의 틀을 그대로 따름. 지도 좌표는 make_more_geo.py가 만든 more_geo.json(Natural Earth, 퍼블릭 도메인)."""
 import json, os, re, zlib
+import parts
 from lib import FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -58,35 +59,8 @@ def halo(x, y, s, size=12, weight=700, fill=INK, anchor='start', font=SANS):
 
 
 def spans(rows, x0, x1, ticks, unit='', W=760, LW=210, RW=210, RH=36, aria='', tickfmt=None):
-    """구간 막대. rows: (이름, 덧말, lo, hi, 색, 글자, 열린 끝). 바이주 페이지와 같은 꼴."""
-    pw = W - LW - RW
-    X = lambda v: LW + (v - x0) / (x1 - x0) * pw
-    TOP = 30
-    H = TOP + RH * len(rows) + 10
-    gid = 'sp' + str(zlib.crc32((aria + str(rows)).encode()) % 100000)
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="{aria}">']
-    for t in ticks:
-        o.append(f'<line x1="{X(t):.1f}" y1="{TOP - 6}" x2="{X(t):.1f}" y2="{H - 8}" stroke="{RULE}"/>')
-        o.append(tx(X(t), TOP - 12, tickfmt(t) if tickfmt else f'{t}{unit}', 10.5, 500, INK3, 'middle', MONO))
-    for i, (a, b, lo, hi, c, lab, op) in enumerate(rows):
-        y = TOP + i * RH
-        o.append(tx(LW - 12, y + (16 if b else 22), a, 12.5, 700, INK, 'end'))
-        if b:
-            o.append(tx(LW - 12, y + 30, b, 10, 500, INK2, 'end'))
-        xa, xb = X(lo), X(hi)
-        if hi > lo:
-            o.append(f'<rect x="{xa:.1f}" y="{y + 9}" width="{xb - xa:.1f}" height="{RH - 18}" rx="5" fill="{c}"/>')
-        else:
-            o.append(f'<rect x="{xa - 2:.1f}" y="{y + 9}" width="4" height="{RH - 18}" rx="2" fill="{c}"/>')
-        if op:
-            o.append(f'<defs><linearGradient id="{gid}f{i}" x1="0" x2="1"><stop offset="0" stop-color="{c}" stop-opacity=".55"/>'
-                     f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></linearGradient></defs>')
-            o.append(f'<rect x="{xb:.1f}" y="{y + 9}" width="34" height="{RH - 18}" fill="url(#{gid}f{i})"/>')
-            o.append(f'<path d="M{xb + 30:.1f},{y + 11} l8,{(RH - 22) / 2} l-8,{(RH - 22) / 2}" fill="none" stroke="{c}" stroke-width="2"/>')
-            xb += 42
-        o.append(tx(xb + 8, y + 23, lab, 11.5, 700, c, 'start'))
-    o.append('</svg>')
-    return ''.join(o)
+    """구간 막대. rows: (이름, 덧말, lo, hi, 색, 글자, 열린 끝). 그리는 일은 parts.spanbars."""
+    return parts.spanbars(rows, x0, x1, ticks, unit, aria=aria, tickfmt=tickfmt)
 
 
 def ot(s, lang='und'):

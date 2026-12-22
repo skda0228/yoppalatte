@@ -2,6 +2,7 @@
 언론이 "보드카 전쟁"이라 부른 EU 정의 싸움(2005~2008)을 줄기로, 보드카 벨트와 와인 벨트, 법이 말하는 보드카(EU·미국·폴란드·한국),
 만드는 법, 근거 없는 세 이야기(폴란드-소련 재판, 이시도르 수도사, 멘델레예프 40도), 국가의 술 러시아, 상표와 제재의 싸움, 숫자, 칵테일로 정리.
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 more_geo.json(Natural Earth, 퍼블릭 도메인). vodka/index.html 자리에 놓인다."""
+import parts
 from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
 import chap
@@ -54,68 +55,23 @@ def gi_list():
 
 # ── 03 2008년의 타협 ───────────────────────────────────
 def routes_svg():
-    W, H = 900, 270
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="2008년 EU 규칙의 두 길. 감자나 곡물, 또는 둘로만 만들면 그냥 보드카. 그 밖의 농산물(당밀, 사과, 포도 등)로 만들면 보드카라 부를 수는 있지만 '
-         f'같은 시야에 무엇으로 만들었는지 표시해야 함.">']
-    rows = [(26, '감자 · 곡물', '또는 둘 다', GRAIN, '보드카', '그대로', BELT),
-            (148, '그 밖의 농산물', '당밀 · 사과 · 포도 · 사탕무 …', LIB, '보드카', '+ “produced from …” 원료 표시', LIB)]
-    for y, a, b, c, n, lab, lc in rows:
-        o.append(f'<rect x="20" y="{y}" width="260" height="96" rx="16" fill="{tint(c, .14)}" stroke="{c}" stroke-width="1.8"/>')
-        o.append(tx(150, y + 44, a, 18, 800, c, 'middle', SERIF))
-        o.append(tx(150, y + 70, b, 11.5, 600, INK2, 'middle'))
-        o.append(f'<path d="M282,{y + 48} H500" stroke="{INK3}" stroke-width="2"/><path d="M496,{y + 42} l10,6 l-10,6 z" fill="{INK3}"/>')
-        o.append(tx(392, y + 40, '발효 · 증류', 11, 700, INK3, 'middle'))
-        # 병
-        bx = 540
-        o.append(f'<path d="M{bx + 14},{y + 6} h18 v18 q14,8 14,24 v42 q0,6 -6,6 h-48 q-6,0 -6,-6 v-42 q0,-16 14,-24 z" fill="#F4F7FA" stroke="{PC}" stroke-width="1.6"/>')
-        o.append(f'<rect x="{bx + 2}" y="{y + 50}" width="42" height="22" rx="3" fill="#fff" stroke="{PC}" stroke-width="1"/>')
-        o.append(tx(bx + 23, y + 65, n, 10, 800, PC, 'middle'))
-        o.append(tx(620, y + 44, n, 18, 900, PC, 'start', SERIF))
-        o.append(tx(620, y + 70, lab, 12.5, 700, lc))
-    o.append(tx(450, 262, '규정 (EC) No 110/2008, 지금은 (EU) 2019/787 부속서 I 15번. 원료 표시는 법적 이름과 같은 시야에.', 11, 600, INK3, 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    return (parts.stages([('감자·곡물', '감자', GRAIN, '또는 둘 다', ''), ('발효·증류', '증류기', PC, '', ''), ('보드카', '보드카', BELT, '그대로', '')])
+            + parts.stages([('그 밖의 농산물', '사과', LIB, '당밀·사과·포도·사탕무 …', ''), ('발효·증류', '증류기', PC, '', ''), ('보드카', '보드카', LIB, '+ “produced from …” 원료 표시', '')],
+                           ['규정 (EC) No 110/2008, 지금은 (EU) 2019/787 부속서 I 15번. 원료 표시는 법적 이름과 같은 시야에.']))
 
 
 # ── 04 한국 법: 숯 한 겹 ─────────────────────────────────
 def korea_svg():
-    W, H = 900, 250
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="한국 주세법에서 주정을 물로 희석하면 소주, 자작나무숯으로 여과해 무색 투명하게 만들면 일반증류주(보드카 쪽)로 갈림.">']
-    o.append(f'<rect x="20" y="78" width="230" height="92" rx="16" fill="{tint(PC, .12)}" stroke="{PC}" stroke-width="1.8"/>')
-    o.append(tx(135, 116, '주정', 20, 900, PC, 'middle', SERIF))
-    o.append(tx(135, 142, '알코올분 85도 이상으로 증류', 11.5, 600, INK2, 'middle'))
-    for y, a, b, c, lab in [(24, '소주', '“주정 또는 곡물주정을 물로 희석한 것”', '#3F7590', '물로 희석'),
-                            (146, '일반증류주', '“자작나무숯으로 여과하여 무색·투명하게 제성한 것”', BELT, '자작나무숯 여과')]:
-        o.append(f'<path d="M252,124 C330,124 330,{y + 40} 410,{y + 40}" fill="none" stroke="{c}" stroke-width="2.2"/>')
-        o.append(tx(330, y + 30 if y < 100 else y + 62, lab, 12, 800, c, 'middle'))
-        o.append(f'<rect x="412" y="{y}" width="468" height="80" rx="16" fill="{tint(c, .12)}" stroke="{c}" stroke-width="1.8"/>')
-        o.append(tx(432, y + 34, a, 18, 900, c, 'start', SERIF))
-        o.append(tx(432, y + 60, b, 11.5, 600, INK2))
-    o.append(tx(450, 244, '주세법 [별표] 주류의 종류별 세부 내용. 별표에는 “보드카”라는 낱말이 없음. 소주 정의는 자작나무숯으로 여과한 것을 뺌.', 11, 600, INK3, 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    return (parts.fork(('주정', '발효', PC, '알코올분 85도 이상으로 증류'),
+                       [('소주', '물', '#3F7590', '물로 희석', '“주정 또는 곡물주정을 물로 희석한 것”'), ('일반증류주', '숯', BELT, '자작나무숯 여과', '“자작나무숯으로 여과하여 무색·투명하게 제성한 것”')])
+            + '<p class="memo">주세법 [별표] 주류의 종류별 세부 내용. 별표에는 “보드카”라는 낱말이 없음. 소주 정의는 자작나무숯으로 여과한 것을 뺌.</p>')
 
 
 # ── 05 만드는 법 ───────────────────────────────────────
 def make_svg():
-    W, H = 900, 240
-    steps_ = [('원료', '곡물 · 감자 · 당밀 · 포도 …', GRAIN), ('발효', '효모로 술덧', '#8A7A4A'), ('연속식 증류', '95~97%까지', PC),
-              ('여과', '숯 · 은 · 석영 …', BELT), ('희석', '물로 40% 안팎', '#3F7590')]
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="보드카 만드는 순서. 원료, 발효, 연속식 증류로 95~97%, 숯 등으로 여과, 물로 희석해 40% 안팎. 나무통 숙성은 없음.">']
-    bw, gap = 160, 14
-    for i, (a, b, c) in enumerate(steps_):
-        x = 14 + i * (bw + gap)
-        o.append(f'<rect x="{x}" y="40" width="{bw}" height="96" rx="16" fill="{tint(c, .14)}" stroke="{c}" stroke-width="1.8"/>')
-        o.append(tx(x + bw / 2, 26, f'0{i + 1}', 11, 700, c, 'middle', MONO))
-        o.append(tx(x + bw / 2, 84, a, 17, 800, c, 'middle', SERIF))
-        o.append(tx(x + bw / 2, 110, b, 11.5, 600, INK2, 'middle'))
-        if i:
-            o.append(f'<path d="M{x - gap + 2},88 h{gap - 6}" stroke="{INK3}" stroke-width="2"/>')
-    o.append(f'<rect x="14" y="160" width="{5 * bw + 4 * gap}" height="54" rx="14" fill="#fff" stroke="{RULE}" stroke-width="1.4" stroke-dasharray="5 4"/>')
-    o.append(tx(14 + (5 * bw + 4 * gap) / 2, 186, '나무통 숙성 없음', 15, 800, LIB, 'middle', SERIF))
-    o.append(tx(14 + (5 * bw + 4 * gap) / 2, 205, '미국: 나무통에 숙성·보관 금지. EU: 색을 넣을 수 없음.', 11.5, 600, INK2, 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.stages([('원료', '감자', GRAIN, '곡물·감자·당밀·포도 …', ''), ('발효', '발효', '#8A7A4A', '효모로 술덧', ''), ('연속식 증류', '연속식', PC, '95~97%까지', ''),
+                         ('여과', '숯', BELT, '숯·은·석영 …', ''), ('희석', '물', '#3F7590', '물로 40% 안팎', '')],
+                        ['<b>나무통 숙성 없음.</b> 미국: 나무통에 숙성·보관 금지. EU: 색을 넣을 수 없음.'])
 
 
 # ── 첫 화면 그림 ───────────────────────────────────────

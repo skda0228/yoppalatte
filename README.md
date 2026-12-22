@@ -7,7 +7,7 @@ SK님과 함께하는 알콜여행~! 술을 잔과 지도, 도표로 정리해 �
 | 문 | 가는 곳 |
 | --- | --- |
 | 술이란 무엇인가 | 이 저장소의 `sul/`. 욧빠라테의 첫 번째 주제 |
-| 맥주저장창고 | 맥주 사이트(맥주의 세계). 다른 저장소 `beer`에 위치 |
+| 맥주저장창고 | 이 저장소의 `beer/`. 2026-12-22에 맥주 사이트(저장소 `beer`)에서 옮겨 옴 |
 | 와인의 세계 | 이 저장소의 `wine/` |
 | 위스키의 풍미 | 이 저장소의 `whisky/` |
 | 니혼슈와 본격소주 | 이 저장소의 `nihonshu/` |
@@ -26,6 +26,9 @@ SK님과 함께하는 알콜여행~! 술을 잔과 지도, 도표로 정리해 �
 | --- | --- |
 | `index.html` | 욧빠라테 첫 화면. 첫 카드 「술이란 무엇인가」와 주제별 문(02 맥주저장창고부터 11 진과 리큐르까지) |
 | `sul/index.html` | 술이란 무엇인가: 당, 발효, 증류, 숙성, 병과 잔의 다섯 단계와 술의 갈래를 그린 거꾸로 선 나무(발효주, 증류주, 맨 아래 더한 술 띠, 잎의 번호는 챕터로 가는 링크) |
+| `beer/index.html` | 맥주의 세계: 세 갈래, 스타일 지도, 14개 스타일과 브랜드 44곳, 세계 맥주 그룹, 숫자 읽는 법 |
+| `beer/genealogy.html` | 한일 맥주 계보도: 일본 150년과 한국 90년의 계보 그림, 1933년의 연결, 그림 내려받기 |
+| `beer/origin.html` | 수입맥주 원산지: 국내 라이선스, 해외 완제품, 제3국 생산과 검증 결과 |
 | `wine/index.html` | 와인의 세계: 큰 갈래, 만드는 법, 세계 지도와 생산·소비량(1인당 소비량, 6년 추이, 한국 수입), 품종, 나라별 요약, 등급과 라벨, 연표, 마시는 법 |
 | `wine/france.html` | 프랑스: 산지 지도, AOC, 보르도·부르고뉴·샹파뉴, 이름난 와인, 대표 와인의 병 속(샤토 디켐의 포도와 만드는 법 포함) |
 | `wine/italy.html` | 이탈리아: 20개 주 지도, DOCG·DOC·IGT, 숙성 규정(오크통 기간 포함), 슈퍼 투스칸, 대표 와인의 병 속 |
@@ -37,18 +40,20 @@ SK님과 함께하는 알콜여행~! 술을 잔과 지도, 도표로 정리해 �
 | `wine/others.html` | 그 외: 독일, 포르투갈, 남아프리카공화국, 일본, 중국 그리고 더 |
 | `whisky/index.html` | 위스키의 풍미: 곡물에서 병까지 일곱 단계, 증류소별 미들컷 견주기, 나라별 위스키 카드와 규칙, 플레이버 휠 |
 | `whisky/scotland.html` | 스코틀랜드: 산지 지도와 증류소 22곳, 대표 서른두 병 |
+| `whisky/ireland.html` | 아일랜드: 싱글 팟 스틸, 스카치와 다른 점, 대표 열두 병 |
 | `whisky/usa.html` | 미국: 켄터키·테네시 지도, 매시빌 비교, 대표 스물여덟 병, 아메리칸 싱글 몰트 |
 | `whisky/japan.html` | 일본: 증류소 지도, 산토리·닛카와 새 증류소의 스물다섯 병, 표시 기준과 지리적 표시 |
 | `whisky/taiwan.html` | 대만: 카발란의 병과 솔리스트, STR 통, 난터우의 오마르 |
 | `whisky/india.html` | 인도: 암룻, 폴 존, 람푸르, 인드리, 당밀 위스키와 법 |
 | `whisky/korea.html` | 한국: 기원, 김창수, 역사, 한국 상표의 스카치와 화요, 수입과 법 |
-| `whisky/others.html` | 아일랜드, 캐나다와 그 외 나라의 스물아홉 병 |
+| `whisky/others.html` | 캐나다와 그 외 나라의 열일곱 병 |
 | `nihonshu/index.html` | 니혼슈와 본격소주: 코지 세 가지, 빚는 여덟 단계, 정미비율과 특정명칭, 일본·규슈 지도, 아와모리, 숫자, 마시는 법, 연표 |
 | `baijiu/index.html` | 바이주?백주?빼갈?: 이름의 유래(바이간얼, 화교와 중국집), 곡물, 곡, 고체 발효, 시루 증류, 저장과 블렌딩, 열두 향형, 산지 지도, 규칙과 시장, 마시는 법과 한국 |
 | `rum/index.html` | 열대의 술: 럼과 테킬라가 열대의 술인가, 사탕수수와 아가베, 메스칼, 숫자, 마시는 법 |
 | `jeontongju/index.html` | 한국 전통주: 법의 전통주, 주세법의 이름, 누룩과 빚기, 지도, 무형유산과 명인, 역사, 숫자, 철 따라 마시는 술 |
 | `vodka/index.html` | 보드카 전쟁: 보드카 벨트, EU의 정의 다툼, 법의 정의, 만드는 법, 역사, 상표와 제재, 숫자, 칵테일 |
 | `brandy/index.html` | 브랜디와 코냑: 큰 이름과 작은 이름, 법의 정의, 코냑 산지, 두 번 증류, 나이 이름, 아르마냑과 칼바도스, 세계의 브랜디, 역사, 숫자, 칵테일 |
+| `skin.css`, `skin.js`, `img/` | 모든 쪽이 함께 쓰는 스타일, 누르기 동작, 풍경 그림. `src/`에서 생성 |
 | `gin/index.html` | 진과 리큐르: 진은 리큐르인가, 법의 정의, 진의 여러 얼굴, 만드는 법, 진 광풍과 부활, 리큐르의 집안, 예거마이스터, 숫자, 칵테일 |
 
 ## 만드는 법
@@ -59,19 +64,22 @@ SK님과 함께하는 알콜여행~! 술을 잔과 지도, 도표로 정리해 �
 python3 src/build.py
 ```
 
-- `landing.py`: 첫 화면의 글과 선반 그림(맥주잔 14개·나무통 3개, 와인잔 10개·병 8개)
-- `sul.py`: 「술이란 무엇인가」의 글과 그림(다섯 단계, 거꾸로 선 나무). 첫 화면의 작은 나무 그림도 여기서 생성
+- `skin.py`, `skin_pages.py`: 디자인 층. 내용 모듈이 만든 쪽을 같은 틀에 앉힘(머리 그림, 차례, 접힌 설명, 누르면 열리는 창). 어떤 도표를 펴 둘지도 여기서 결정
+- `skin.css`: 글자 크기 여섯 단계, 굵기 두 단계, 색과 간격. `skin.js`: 창 열고 닫기, 이전·다음, 뒤로 가기, 주소로 바로 열기
+- `art.py`, `scenes.py`, `parts.py`: 직접 그린 병·잔·재료 그림, 쪽마다의 풍경, 휴대폰에서도 읽히는 도표 부품
+- `landing.py`: 첫 화면의 글과 카드
+- `beer.py`: 맥주저장창고 세 쪽. 사실은 `beer_data.py`와 `beer_origin_data.py`, 계보 그림 원본은 `beer_tree_jp.svg`와 `beer_tree_kr.svg`. 계보 그림을 고치면 `make_beer_png.py`로 PNG도 다시 생성
+- `sul.py`: 「술이란 무엇인가」의 글과 그림(다섯 단계, 거꾸로 선 나무).
 - `lib.py`: 와인 쪽 공통 스타일과 도표·지도 함수
 - `hub.py`와 나라별 모듈: 와인 쪽 각 페이지의 내용
 - `making.py`: 와인의 세계 「만드는 법」 구역의 그림(껍질을 걸러 내는 때, 샴페인의 아홉 단계, 포트와 셰리, 단맛을 모으는 네 길)
 - `geo.json`: 지도 윤곽(Natural Earth, 퍼블릭 도메인)을 미리 투영해 둔 자료. `make_geo.py`가 생성
 - `whisky.py`, `whisky_geo.json`(`make_whisky_geo.py`가 생성): 위스키의 풍미
 - `whisky_cuts.py`: 증류소별 미들컷 비교. `whisky_more.py`, `whisky_pops.py`: 증류소와 메이커 설명 창
-- `whisky_lands.py`: 나라별 위스키 쪽의 공용 틀. `whisky_scot.py`, `whisky_usa.py`, `whisky_japan.py`, `whisky_taiwan.py`, `whisky_india.py`, `whisky_korea.py`, `whisky_others.py`가 각 쪽의 내용. 지도는 `make_whisky_lands_geo.py`가 만드는 `whisky_lands_geo.json`(Natural Earth, 퍼블릭 도메인)
+- `whisky_lands.py`: 나라별 위스키 쪽의 공용 틀. `whisky_scot.py`, `whisky_ireland.py`, `whisky_usa.py`, `whisky_japan.py`, `whisky_taiwan.py`, `whisky_india.py`, `whisky_korea.py`, `whisky_others.py`가 각 쪽의 내용. 지도는 `make_whisky_lands_geo.py`가 만드는 `whisky_lands_geo.json`(Natural Earth, 퍼블릭 도메인)
 - `nihonshu.py`, `nihonshu_geo.json`(`make_nihonshu_geo.py`가 Natural Earth 10m 행정구역에서 생성): 니혼슈와 본격소주
 - `baijiu.py`, `baijiu_geo.json`(`make_baijiu_geo.py`가 생성): 바이주?백주?빼갈?
 - `chap.py`: 07번부터의 주제가 함께 쓰는 틀(바이주 페이지의 틀을 따름). `rum.py`, `jeontongju.py`, `vodka.py`, `brandy.py`, `gin.py`가 각 주제의 내용. 지도 좌표는 `make_more_geo.py`가 만드는 `more_geo.json`(Natural Earth, 퍼블릭 도메인)
-- `beer_glasses.json`: 맥주 사이트 첫 화면의 잔 그림 14개를 옮겨 둔 것
 
 ## 자료와 그림
 

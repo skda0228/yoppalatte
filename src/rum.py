@@ -2,6 +2,7 @@
 '열대'라는 말이 두 술에 맞는지(위도와 기후)부터 확인하고, 사탕수수와 용설란, 럼과 테킬라·메스칼의 규칙과 만드는 법,
 산지 지도, 역사, 숫자, 마시는 법으로 정리. 그림은 모두 여기서 직접 그린 SVG.
 지도 좌표는 make_more_geo.py가 만든 more_geo.json(Natural Earth, 퍼블릭 도메인). rum/index.html 자리에 놓인다."""
+import parts
 from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
 import math
@@ -99,45 +100,20 @@ def alt_svg():
 
 # ── 럼 만드는 법 ────────────────────────────────────────
 def rum_flow_svg():
-    W, H = 900, 250
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="럼 만드는 길. 사탕수수에서 설탕을 만들고 남은 당밀 또는 사탕수수 즙을 발효해 단식 또는 연속식 증류기로 증류, 나무통에서 익혀 병에 담음.">']
-    boxes = [('사탕수수', '베어 즙을 짬', CANE, 20), ('당밀 · 즙', '설탕 만들고 남은 당밀이 대부분', RUM, 190),
-             ('발효', '하루~2주', '#C08A1E', 360), ('증류', '단식(구리 솥) / 연속식(탑)', '#8A5A44', 530), ('숙성 · 병', '나무통 / 색은 캐러멜만(EU)', '#6B4A2F', 700)]
-    for i, (a, b, c, x) in enumerate(boxes):
-        o.append(f'<rect x="{x}" y="70" width="160" height="96" rx="14" fill="{tint(c, .16)}" stroke="{c}" stroke-width="1.6"/>')
-        o.append(tx(x + 80, 108, a, 15, 800, c, 'middle', SERIF))
-        words = b.split(' / ') if ' / ' in b else [b]
-        for j, w in enumerate(words):
-            o.append(tx(x + 80, 132 + j * 15, w, 10.5, 600, INK2, 'middle'))
-        if i < len(boxes) - 1:
-            o.append(f'<path d="M{x + 162},118 h6" stroke="{INK3}" stroke-width="2"/><path d="M{x + 168},113 l6,5 l-6,5 z" fill="{INK3}"/>')
-    o.append(tx(270, 52, '설탕 공장의 부산물', 11, 700, RUM, 'middle'))
-    o.append(tx(270, 196, '마르티니크 AOC·카샤사는 즙만', 11, 700, CANE, 'middle'))
-    o.append(tx(610, 52, '단식: 1회차 20%대 → 2회차 70% 넘게', 11, 700, '#8A5A44', 'middle'))
-    o.append(tx(780, 196, '증발: 연 6%(스코틀랜드 3%)', 11, 600, INK2, 'middle'))
-    o.append(tx(780, 212, '다른 자료: 10% 넘게 대 1~2%', 10, 500, INK3, 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.stages([('사탕수수', '사탕수수', CANE, '베어 즙을 짬', ''),
+                         ('당밀·즙', '항아리', RUM, '설탕 만들고 남은 당밀이 대부분', '설탕 공장의 부산물. 마르티니크 AOC·카샤사는 즙만'),
+                         ('발효', '발효', '#C08A1E', '하루~2주', ''),
+                         ('증류', '증류기', '#8A5A44', '단식(구리 솥) 또는 연속식(탑)', '단식: 1회차 20%대 → 2회차 70% 넘게'),
+                         ('숙성·병', '오크', '#6B4A2F', '나무통. 색은 캐러멜만(EU)', '증발: 연 6%(스코틀랜드 3%). 다른 자료: 10% 넘게 대 1~2%')])
 
 
 def teq_flow_svg():
-    W, H = 900, 250
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="테킬라 만드는 길. 푸른 용설란을 6~8년 키워 잎을 쳐내고 심(피냐)을 구워 짠 즙을 발효해 두 번 증류, 필요하면 오크통에서 익힘.">']
-    boxes = [('재배', '6~8년', CANE, 10), ('지마', '잎을 쳐내고 심(피냐)만', '#5E8C4E', 158), ('굽기', '벽돌 가마 24~48시간 / 압력솥 약 7시간', '#B4622D', 306),
-             ('짜기 · 발효', '돌바퀴 또는 롤러 / 24~96시간', '#C08A1E', 454), ('두 번 증류', '20~25% / → 55~75%', '#8A5A44', 602), ('숙성', '오크통 / 블랑코는 2개월 미만', AGV, 750)]
-    for i, (a, b, c, x) in enumerate(boxes):
-        o.append(f'<rect x="{x}" y="70" width="138" height="104" rx="14" fill="{tint(c, .16)}" stroke="{c}" stroke-width="1.6"/>')
-        o.append(tx(x + 69, 106, a, 14.5, 800, c, 'middle', SERIF))
-        for j, w in enumerate(b.split(' / ')):
-            o.append(tx(x + 69, 130 + j * 15, w, 10.2, 600, INK2, 'middle'))
-        if i < len(boxes) - 1:
-            o.append(f'<path d="M{x + 140},122 h4" stroke="{INK3}" stroke-width="2"/><path d="M{x + 144},117 l5,5 l-5,5 z" fill="{INK3}"/>')
-    o.append(tx(227, 52, '피냐 평균 32 kg(10~100 kg)', 11, 700, '#5E8C4E', 'middle'))
-    o.append(tx(227, 200, '1 L에 피냐 약 7 kg(100% 용설란)', 10.5, 600, INK2, 'middle'))
-    o.append(tx(375, 200, '익히면 이눌린이 당으로', 10.5, 600, INK2, 'middle'))
-    o.append(tx(671, 52, '적어도 두 번 증류', 11, 700, '#8A5A44', 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.stages([('재배', '용설란', CANE, '6~8년', ''),
+                         ('지마', '피냐', '#5E8C4E', '잎을 쳐내고 심(피냐)만', '피냐 평균 32 kg(10~100 kg). 1 L에 피냐 약 7 kg(100% 용설란)'),
+                         ('굽기', '가마', '#B4622D', '벽돌 가마 24~48시간, 압력솥 약 7시간', '익히면 이눌린이 당으로'),
+                         ('짜기·발효', '발효', '#C08A1E', '돌바퀴 또는 롤러, 24~96시간', ''),
+                         ('두 번 증류', '증류기', '#8A5A44', '20~25% → 55~75%', '적어도 두 번 증류'),
+                         ('숙성', '오크', AGV, '오크통', '블랑코는 2개월 미만')])
 
 
 def rum_art(W=640, H=300):

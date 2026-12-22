@@ -1,33 +1,38 @@
 #!/usr/bin/env python3
-"""욧빠라테 사이트를 만든다.   python3 src/build.py [맥주 주소]
+"""욧빠라테 사이트를 만든다.   python3 src/build.py
 
   index.html        욧빠라테 첫 화면 (landing.py)
   sul/index.html    술이란 무엇인가 (sul.py). 첫 화면의 첫 카드에서 연결
   wine/*.html       와인의 세계 9쪽 (hub.py와 나라별 모듈. 호주·뉴질랜드는 oceania.py, 그 외는 others.py)
   whisky/index.html 위스키의 풍미 (whisky.py). 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json
-  whisky/{scotland,usa,japan,taiwan,india,korea,others}.html 나라별 위스키 (whisky_lands.py가 공용 틀, 내용은 whisky_scot.py 등)
+  whisky/{scotland,ireland,usa,japan,taiwan,india,korea,others}.html 나라별 위스키 (whisky_lands.py가 공용 틀, 내용은 whisky_scot.py 등)
   nihonshu/index.html 니혼슈와 본격소주 (nihonshu.py). 지도 좌표는 make_nihonshu_geo.py가 만든 nihonshu_geo.json
   baijiu/index.html 바이주 (baijiu.py). 지도 좌표는 make_baijiu_geo.py가 만든 baijiu_geo.json
   rum/index.html    열대의 술: 럼과 테킬라 (rum.py). 07번부터의 주제는 공용 틀 chap.py를 쓰고,
                     지도 좌표는 make_more_geo.py가 만든 more_geo.json
 
-맥주저장창고(맥주 사이트)는 다른 저장소에 있다. 맥주 주소를 안 주면 공개 맥주 사이트 주소를 쓴다.
+  beer/{index,genealogy,origin}.html 맥주저장창고 세 쪽 (beer.py). 2026-12-22에 맥주 사이트(skda0228/beer)에서 옮겨 옴
+
 지도 좌표(geo.json)를 다시 만들려면 make_geo.py를 먼저 돌린다."""
 import importlib, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import lib, landing, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka, brandy, gin
+import lib, skin, landing, beer as beer_pages, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka, brandy, gin
 ROOT = os.path.dirname(HERE)
 BEER = 'https://skda0228.github.io/beer/'
 PAGES = [('index.html', 'hub'), ('france.html', 'france'), ('italy.html', 'italy'), ('spain.html', 'spain'), ('usa.html', 'usa'),
          ('chile.html', 'chile'), ('argentina.html', 'argentina'), ('oceania.html', 'oceania'), ('others.html', 'others')]
 CHAPTERS = [('rum', rum), ('jeontongju', jeontongju), ('vodka', vodka), ('brandy', brandy), ('gin', gin)]          # 07번부터. (폴더 이름, 모듈)
 
-WHISKY_LANDS = [('scotland', 'whisky_scot'), ('usa', 'whisky_usa'), ('japan', 'whisky_japan'), ('taiwan', 'whisky_taiwan'),
+WHISKY_LANDS = [('scotland', 'whisky_scot'), ('ireland', 'whisky_ireland'), ('usa', 'whisky_usa'), ('japan', 'whisky_japan'), ('taiwan', 'whisky_taiwan'),
                 ('india', 'whisky_india'), ('korea', 'whisky_korea'), ('others', 'whisky_others')]
 
 
 def put(rel, html):
+    if rel != 'index.html' and not rel.startswith('beer/'):              # 디자인 층. 첫 화면(landing.py)과 맥주(beer.py)는 새 틀을 직접 사용
+        html, log = skin.skin(rel, html)
+        if log:
+            print('   낯선 조각:', rel, sorted(set(log)))
     with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
         f.write(html)
     print(f'{rel:22s} {len(html.encode()) / 1024:7.1f} KB')
@@ -35,14 +40,16 @@ def put(rel, html):
 
 if __name__ == '__main__':
     beer = sys.argv[1] if len(sys.argv) > 1 else BEER
-    for d in ['wine', 'sul', 'whisky', 'nihonshu', 'baijiu'] + [k for k, _m in CHAPTERS]:
+    for d in ['beer', 'wine', 'sul', 'whisky', 'nihonshu', 'baijiu'] + [k for k, _m in CHAPTERS]:
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
     chap.NAV[1] = ('beer', '맥주저장창고', beer)
     keys = ['sul', 'beer', 'wine', 'whisky', 'nihonshu', 'baijiu'] + [k for k, _m in CHAPTERS]
     nav = lambda html, cur: chap.set_nav(html, keys, '../', cur)         # 모든 주제 페이지의 위쪽 바로가기를 같은 목록으로
-    names = {k: n for k, n, _h in chap.NAV}
-    put('index.html', chap.set_nav(landing.build(beer_href=beer, wine_href='wine/index.html', sul_href='sul/index.html', whisky_href='whisky/index.html', nihonshu_href='nihonshu/index.html', baijiu_href='baijiu/index.html',
-                                                 more=[(names[k], f'{k}/index.html', m.door(f'{k}/index.html'), m.ART_WORDS) for k, m in CHAPTERS]), keys, ''))
+    put('index.html', landing.build())
+    for k in ('index', 'genealogy', 'origin'):
+        put(f'beer/{k}.html', getattr(beer_pages, k)())
+    for f, t in beer_pages.tree_files().items():                         # 내려받기용 계보 그림
+        open(os.path.join(ROOT, f), 'w', encoding='utf-8').write(t)
     put('sul/index.html', nav(lib.fit_svgs(sul.build(home='../index.html', beer_href=beer, wine_href='../wine/index.html', whisky_href='../whisky/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html',
                                                     more=[(f'../{k}/index.html',) + m.NEXT for k, m in CHAPTERS])), 'sul'))
     put('whisky/index.html', nav(lib.fit_svgs(whisky.build(home='../index.html', sul_href='../sul/index.html', beer_href=beer, wine_href='../wine/index.html', nihonshu_href='../nihonshu/index.html', baijiu_href='../baijiu/index.html')), 'whisky'))
@@ -55,4 +62,5 @@ if __name__ == '__main__':
     lib.HOME = '../index.html'            # 와인 쪽 왼쪽 위 상표가 욧빠라테로 돌아간다
     for fn, mod in PAGES:
         put('wine/' + fn, importlib.import_module(mod).build())
+    skin.assets(ROOT)                                                    # skin.css, skin.js, img/*.svg
     open(os.path.join(ROOT, '.nojekyll'), 'w').close()

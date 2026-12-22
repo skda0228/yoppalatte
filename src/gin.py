@@ -3,6 +3,7 @@
 런던 진·플리머스·예네버르·올드 톰·슬로 진, 만드는 법과 식물, 예네버르에서 진 광풍과 런던 드라이, 진의 부활까지의 역사,
 리큐르의 집안(약초·쓴맛·오렌지·아니스·견과와 과일), 예거마이스터, 판매 순위, 칵테일로 정리.
 그림은 모두 여기서 직접 그린 SVG. 유럽 지도는 more_geo.json(Natural Earth). gin/index.html 자리에 놓인다."""
+import parts
 from math import sqrt
 from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
@@ -30,88 +31,24 @@ def gx(v):
 
 
 def sugar_svg():
-    W, H = 900, 490
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="EU 증류주 규정의 단맛 문턱. 위는 상한: 런던 진과 드라이 진 1 L에 0.1 g 이하, 보드카 8 g, 럼과 예네버르 20 g, 파스티스 100 g 미만. '
-         f'아래는 리큐르의 하한: 체리 리큐르 70 g, 용담·쓴쑥 리큐르 80 g, 리큐르 일반 100 g, 달걀 리큐르 150 g, 크렘 드와 마라스키노 250 g, 삼부카 350 g, 크렘 드 카시스 400 g 넘게. '
-         f'예거마이스터는 스웨덴 판매처 표시로 122 g. 0.1 g과 100 g 사이는 드라이 진도 리큐르도 아닌 빈틈, 올드 톰 진이 약 35 g.">']
-    o.append(tx(20, 30, '단맛 상한: 이보다 적게', 14, 800, GIN, 'start', SERIF))
-    o.append(tx(880, 30, '진 쪽', 12, 700, INK3, 'end'))
-    tops = [('런던 진 · 드라이 진', .1, '≤ 0.1', GIN), ('보드카', 8, '≤ 8', '#34598A'), ('럼', 20, '≤ 20', '#A0522D'),
-            ('예네버르(지리적 표시)', 20, '≤ 20', GEN), ('파스티스', 100, '< 100', ANI)]
-    for i, (n, v, lab, c) in enumerate(tops):
-        y = 48 + i * 28
-        x = gx(v)
-        o.append(f'<rect x="82" y="{y}" width="{max(x - 82, 3):.1f}" height="18" rx="4" fill="{tint(c, .35)}" stroke="{c}" stroke-width="1.2"/>')
-        o.append(tx(x + 8, y + 14, f'{n}  {lab}', 12, 700, c))
-    # 빈틈
-    ay = 234
-    o.append(f'<rect x="{gx(.1):.1f}" y="{ay - 26}" width="{gx(100) - gx(.1):.1f}" height="52" fill="{tint(GEN, .14)}"/>')
-    o.append(tx((gx(.1) + gx(100)) / 2, ay - 32, '빈틈: 드라이 진도 리큐르도 아닌 자리', 12, 800, GEN, 'middle'))
-    # 축
-    o.append(f'<path d="M82,{ay} H852" stroke="{INK}" stroke-width="2"/>')
-    for v in (0, 1, 10, 20, 50, 100, 150, 200, 250, 300, 400):
-        x = gx(v)
-        o.append(f'<path d="M{x:.1f},{ay - 5} v10" stroke="{INK}" stroke-width="1.4"/>')
-        o.append(tx(x, ay + 22, f'{v}', 11, 700, INK2, 'middle', MONO))
-    o.append(tx(860, ay + 22, 'g/L', 11, 700, INK2, 'start', MONO))
-    x = gx(35)
-    o.append(f'<circle cx="{x:.1f}" cy="{ay}" r="7" fill="{GEN}" stroke="#fff" stroke-width="2"/>')
-    o.append(tx(x, ay + 40, '올드 톰 약 35', 11.5, 800, GEN, 'middle'))
-    # 리큐르 하한
-    o.append(tx(20, ay + 70, '리큐르 하한: 이보다 많이', 14, 800, LIQ, 'start', SERIF))
-    o.append(tx(880, ay + 70, '리큐르 쪽 (도수 15% 이상)', 12, 700, INK3, 'end'))
-    lows = [('체리 리큐르(체리 증류주만)', 70), ('용담 · 쓴쑥 리큐르', 80), ('리큐르 일반 · 노치노', 100), ('달걀 리큐르', 150),
-            ('크렘 드 … · 마라스키노', 250), ('삼부카', 350), ('크렘 드 카시스', 400)]
-    for i, (n, v) in enumerate(lows):
-        y = ay + 84 + i * 22
-        x = gx(v)
-        c = LIQ if v == 100 else tint(LIQ, .75)
-        o.append(f'<rect x="{x:.1f}" y="{y}" width="{852 - x:.1f}" height="15" rx="4" fill="{tint(LIQ, .2 if v == 100 else .12)}" stroke="{c}" stroke-width="{1.6 if v == 100 else 1}"/>')
-        o.append(tx(x - 8, y + 12, f'{n}  {v if v < 400 else "400 넘게"}', 11.5, 800 if v == 100 else 600, LIQ if v == 100 else INK2, 'end'))
-    # 예거마이스터
-    x = gx(122)
-    o.append(f'<path d="M{x:.1f},{ay + 8} V{H - 16}" stroke="{JAG}" stroke-width="2" stroke-dasharray="5 4"/>')
-    o.append(f'<circle cx="{x:.1f}" cy="{ay}" r="7" fill="{JAG}" stroke="#fff" stroke-width="2"/>')
-    o.append(tx(x + 8, H - 6, '예거마이스터 122 (스웨덴 국영 판매처 표시)', 11.5, 800, JAG, 'start'))
-    o.append('</svg>')
-    return ''.join(o)
+    r = lambda v: sqrt(v)
+    tops = [('런던 진·드라이 진', .1, '0.1 이하', GIN), ('보드카', 8, '8 이하', '#34598A'), ('럼', 20, '20 이하', '#A0522D'), ('예네버르(지리적 표시)', 20, '20 이하', GEN), ('파스티스', 100, '100 미만', ANI)]
+    lows = [('체리 리큐르', '체리 증류주만', 70), ('용담·쓴쑥 리큐르', '', 80), ('리큐르 일반·노치노', '', 100), ('달걀 리큐르', '', 150), ('크렘 드 …·마라스키노', '', 250), ('삼부카', '', 350), ('크렘 드 카시스', '', 400)]
+    tk = (0, 10, 50, 100, 200, 300, 400)
+    ax = lambda t: f'{t * t:.0f}'
+    T = [r(t) for t in tk]
+    return ('<h4>상한: 이보다 적게. 진 쪽</h4>' + parts.spanbars([(a, '', 0, r(v), c, lab) for a, v, lab, c in tops], 0, r(420), T, tickfmt=ax, aria='단맛 상한')
+            + '<h4>리큐르 하한: 이보다 많이. 도수 15% 이상</h4>' + parts.spanbars([(a, b, r(v), r(420), LIQ, f'{v}부터' if v < 400 else '400 넘게') for a, b, v in lows], 0, r(420), T, tickfmt=ax, aria='리큐르의 단맛 하한')
+            + '<h4>두 병의 자리</h4>' + parts.dots([('올드 톰 진', '드라이 진도 리큐르도 아닌 빈틈(0.1~100 g/L)', [(35, '약 35')], GEN), ('예거마이스터', '스웨덴 국영 판매처 표시', [(122, '122')], JAG)], 420, tk, tf=r)
+            + '<p class="memo">단위 g/L, 눈금은 제곱근 비례</p>')
 
 
 # ── 04 만드는 법 ───────────────────────────────────────
 def still_svg():
-    W, H = 900, 330
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="진 만드는 순서. 약 96%의 중성 주정을 약 50%로 묽힘. 식물을 담가 최대 48시간 우린 뒤 단식 증류기로 증류하거나, '
-         f'증류기 안 바구니에 식물을 두고 증기만 지나가게 함. 머리와 꼬리를 잘라 내고 몸통만. 원샷은 물만 더해 병입, 멀티샷은 진한 원액에 중성 주정을 더해 늘림(국제 브랜드 대부분). '
-         f'증류 없이 추출물이나 우림으로 향을 내는 콜드 컴파운드 진도 있음.">']
-    def boxy(x, y, w, h, a, b, c, col):
-        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{tint(col, .13)}" stroke="{col}" stroke-width="1.8"/>')
-        o.append(tx(x + w / 2, y + h / 2 - 8, a, 15.5, 800, col, 'middle', SERIF))
-        o.append(tx(x + w / 2, y + h / 2 + 13, b, 11.5, 700, INK, 'middle'))
-        if c:
-            o.append(tx(x + w / 2, y + h / 2 + 31, c, 10.5, 600, INK2, 'middle'))
-    def arrow(x1, y1, x2, y2):
-        o.append(f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{INK3}" stroke-width="2"/>')
-        o.append(f'<circle cx="{x2}" cy="{y2}" r="3.5" fill="{INK3}"/>')
-    boxy(8, 92, 150, 104, '중성 주정', '약 96%', '이미 만든 주정', LAW)
-    boxy(186, 92, 140, 104, '물로 묽힘', '약 50%', '식물을 넣기 전', '#5B8AA6')
-    boxy(356, 22, 180, 104, '우려서 증류', '식물을 담가 최대 48시간', '그다음 단식 증류기', GIN)
-    boxy(356, 162, 180, 104, '증기로 향', '증류기 안 바구니에 식물', '증기만 식물을 지나감', JUN)
-    boxy(566, 92, 140, 104, '몸통만', '머리와 꼬리는 버림', '', '#7A6A3A')
-    boxy(736, 22, 156, 104, '원샷', '정한 비율로 증류', '물만 더해 병입', GIN)
-    boxy(736, 162, 156, 104, '멀티샷', '진한 원액을 증류', '중성 주정으로 늘림', JUN)
-    arrow(158, 144, 184, 144)
-    arrow(326, 136, 354, 76)
-    arrow(326, 152, 354, 212)
-    arrow(536, 76, 564, 132)
-    arrow(536, 212, 564, 156)
-    arrow(706, 132, 734, 76)
-    arrow(706, 156, 734, 212)
-    o.append(tx(814, 286, '국제 브랜드 대부분은 멀티샷', 11.5, 800, JUN, 'middle'))
-    o.append(f'<rect x="8" y="276" width="600" height="46" rx="12" fill="#fff" stroke="{RULE}" stroke-width="1.4" stroke-dasharray="5 4"/>')
-    o.append(tx(24, 297, '콜드 컴파운드 진', 13, 800, GEN, 'start', SERIF))
-    o.append(tx(24, 314, '증류 없이 추출물이나 우림으로 향. 흔히 35~47%. EU로 치면 20번 「진」이고 증류 진은 아님(이 페이지의 해석).', 11, 600, INK2))
-    o.append('</svg>')
-    return ''.join(o)
+    return (parts.stages([('중성 주정', '발효', LAW, '약 96%', '이미 만든 주정'), ('물로 묽힘', '물', '#5B8AA6', '약 50%', '식물을 넣기 전')])
+            + parts.stages([('우려서 증류', '증류기', GIN, '식물을 담가 최대 48시간', '그다음 단식 증류기'), ('또는 증기로 향', '노간주', JUN, '증류기 안 바구니에 식물', '증기만 식물을 지나감')])
+            + parts.stages([('몸통만', '컷', '#7A6A3A', '머리와 꼬리는 버림', ''), ('원샷', '진 ', GIN, '정한 비율로 증류', '물만 더해 병입'), ('또는 멀티샷', '진 ', JUN, '진한 원액을 증류', '중성 주정으로 늘림. 국제 브랜드 대부분')],
+                           ['<b>콜드 컴파운드 진.</b> 증류 없이 추출물이나 우림으로 향. 흔히 35~47%. EU로 치면 20번 「진」이고 증류 진은 아님(이 페이지의 해석).']))
 
 
 # ── 07 고장 지도 ───────────────────────────────────────

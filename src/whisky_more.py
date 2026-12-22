@@ -78,14 +78,17 @@ def locator(kind, lon, lat, color):
 
 
 # ── 증류기 그림 ──────────────────────────────────────────
+CU, CUD = '#C97B47', '#A9612F'
+
+
 def still_svg(neck='mid', shape='onion', lyne='flat', purifier=False, fire=False, worm=False, ball=False, lantern=False,
               label='', triple=False, small=False, big=False, column=False):
     W, H = 240, 160
     o = [f'<svg class="pop-still" viewBox="0 0 {W} {H}" role="img" aria-label="직접 그린 증류기 그림. {label}">']
     if triple:
         for i, x in enumerate((40, 112, 184)):
-            o.append(f'<ellipse cx="{x}" cy="104" rx="24" ry="20" fill="{COP_S}" stroke="{COP}" stroke-width="2"/>')
-            o.append(f'<path d="M{x - 7},86 L{x - 4},58 h8 L{x + 7},86 Z" fill="{COP_S}" stroke="{COP}" stroke-width="2"/>')
+            o.append(f'<ellipse cx="{x}" cy="104" rx="24" ry="20" fill="{CU}"/>')
+            o.append(f'<path d="M{x - 7},86 L{x - 4},58 h8 L{x + 7},86 Z" fill="{CU}"/>')
             o.append(tx(x, 142, ('워시', '중간', '스피릿')[i], 11, 800, INK, 'middle'))
             if i < 2:
                 o.append(f'<path d="M{x + 4},60 q30,-10 40,24" fill="none" stroke="{COP}" stroke-width="2"/>')
@@ -94,7 +97,7 @@ def still_svg(neck='mid', shape='onion', lyne='flat', purifier=False, fire=False
         return ''.join(o)
     if column:
         for x, hh in ((60, 110), (110, 110)):
-            o.append(f'<rect x="{x - 14}" y="{140 - hh}" width="28" height="{hh}" rx="6" fill="#E6ECF1" stroke="#6B8296" stroke-width="2"/>')
+            o.append(f'<rect x="{x - 14}" y="{140 - hh}" width="28" height="{hh}" rx="6" fill="#B9CAD5"/>')
             for yy in range(40, 135, 14):
                 o.append(f'<line x1="{x - 14}" y1="{yy}" x2="{x + 14}" y2="{yy}" stroke="#9FB0BF" stroke-width="1"/>')
         o.append(f'<path d="M74,40 h22" stroke="#6B8296" stroke-width="2"/>')
@@ -109,44 +112,47 @@ def still_svg(neck='mid', shape='onion', lyne='flat', purifier=False, fire=False
     if shape == 'pear':
         o.append(f'<path d="M{cx - rx},{cy + 6} C{cx - rx},{base + 2} {cx + rx},{base + 2} {cx + rx},{cy + 6} '
                  f'C{cx + rx},{cy - 10} {cx + 12},{top - 4} {cx + 10},{top} H{cx - 10} C{cx - 12},{top - 4} {cx - rx},{cy - 10} {cx - rx},{cy + 6} Z" '
-                 f'fill="{COP_S}" stroke="{COP}" stroke-width="2.2"/>')
+                 f'fill="{CU}"/>')
     else:
-        o.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{COP_S}" stroke="{COP}" stroke-width="2.2"/>')
+        o.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{CU}"/>')
+    o.append(f'<path d="M{cx + 6},{cy - ry + 3} A{rx},{ry} 0 0 1 {cx + 6},{cy + ry - 1} Q{cx + rx * .72:.0f},{cy} {cx + 6},{cy - ry + 3} Z" fill="{CUD}" opacity=".55"/>'
+             f'<path d="M{cx - rx + 9},{cy + 4} Q{cx - rx + 9},{cy - ry * .5:.0f} {cx - rx * .3:.0f},{cy - ry * .72:.0f}" fill="none" stroke="#F0C4A0" stroke-width="4" stroke-linecap="round"/>'
+             f'<rect x="{cx - rx + 4}" y="{base - 1}" width="{2 * rx - 8}" height="5" rx="2.5" fill="{CUD}"/>')
     nh = {'short': 26, 'mid': 46, 'tall': 72}[neck]
     y0 = top
     if lantern:
         o.append(f'<path d="M{cx - 11},{y0} C{cx - 22},{y0 - 4} {cx - 22},{y0 - 20} {cx - 10},{y0 - 24} H{cx + 10} '
-                 f'C{cx + 22},{y0 - 20} {cx + 22},{y0 - 4} {cx + 11},{y0} Z" fill="{COP_S}" stroke="{COP}" stroke-width="2"/>')
+                 f'C{cx + 22},{y0 - 20} {cx + 22},{y0 - 4} {cx + 11},{y0} Z" fill="{CU}"/>')
         y0 -= 24
         nh -= 14
     yt = y0 - nh
-    o.append(f'<path d="M{cx - 10},{y0} L{cx - 5},{yt} h10 L{cx + 10},{y0} Z" fill="{COP_S}" stroke="{COP}" stroke-width="2"/>')
+    o.append(f'<path d="M{cx - 10},{y0} L{cx - 5},{yt} h10 L{cx + 10},{y0} Z" fill="{CU}"/>')
     if ball:
-        o.append(f'<circle cx="{cx}" cy="{y0 - 8}" r="12" fill="{COP_S}" stroke="{COP}" stroke-width="2"/>')
+        o.append(f'<circle cx="{cx}" cy="{y0 - 8}" r="12" fill="{CU}"/>')
     ex = 176
     if lyne == 'down':
-        o.append(f'<path d="M{cx + 4},{yt + 2} L{ex},{yt + 26}" stroke="{COP}" stroke-width="3" fill="none" stroke-linecap="round"/>')
+        o.append(f'<path d="M{cx + 4},{yt + 2} L{ex},{yt + 26}" stroke="{CU}" stroke-width="7" fill="none" stroke-linecap="round"/>')
         ey = yt + 26
     elif lyne == 'up':
-        o.append(f'<path d="M{cx + 4},{yt + 2} L{ex},{yt - 12}" stroke="{COP}" stroke-width="3" fill="none" stroke-linecap="round"/>')
+        o.append(f'<path d="M{cx + 4},{yt + 2} L{ex},{yt - 12}" stroke="{CU}" stroke-width="7" fill="none" stroke-linecap="round"/>')
         ey = yt - 12
     elif lyne == 'ubend':
         o.append(f'<path d="M{cx + 4},{yt + 2} H{cx + 36} q8,0 8,10 v12 q0,10 10,10 h6 q10,0 10,-10 v-12 q0,-10 8,-10 H{ex}" '
-                 f'stroke="{COP}" stroke-width="3" fill="none" stroke-linecap="round"/>')
+                 f'stroke="{CU}" stroke-width="7" fill="none" stroke-linecap="round"/>')
         o.append(f'<path d="M{cx + 59},{yt + 34} C{cx + 59},{yt + 60} {cx + 30},{yt + 70} {cx + 16},{top + 8}" stroke="{COP}" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/>')
         o.append(tx(cx + 66, yt + 52, '되돌림관', 9.5, 700, INK2))
         ey = yt + 2
     else:
-        o.append(f'<path d="M{cx + 4},{yt + 2} H{ex}" stroke="{COP}" stroke-width="3" fill="none" stroke-linecap="round"/>')
+        o.append(f'<path d="M{cx + 4},{yt + 2} H{ex}" stroke="{CU}" stroke-width="7" fill="none" stroke-linecap="round"/>')
         ey = yt + 2
     if purifier:
         px = cx + 58
         py = yt + 2 + (ey - yt - 2) * (px - cx) / (ex - cx)
-        o.append(f'<rect x="{px - 7}" y="{py - 12}" width="14" height="24" rx="4" fill="#fff" stroke="{COP}" stroke-width="2"/>')
+        o.append(f'<rect x="{px - 7}" y="{py - 12}" width="14" height="24" rx="4" fill="#E7B48C"/>')
         o.append(f'<path d="M{px},{py + 12} C{px},{py + 40} {cx + 30},{top + 20} {cx + 18},{top + 10}" stroke="{COP}" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/>')
         o.append(tx(px + 10, py - 14, '정류기', 9.5, 700, INK2))
     if worm:
-        o.append(f'<rect x="{ex}" y="{min(ey, 60) - 6}" width="52" height="{base - min(ey, 60) + 6}" rx="6" fill="#E3EEF3" stroke="#7E9AAA" stroke-width="1.6"/>')
+        o.append(f'<rect x="{ex}" y="{min(ey, 60) - 6}" width="52" height="{base - min(ey, 60) + 6}" rx="6" fill="#CFE2EA"/>')
         yy = min(ey, 60) + 6
         coil = f'M{ex + 6},{ey}'
         while yy < base - 10:
@@ -155,7 +161,7 @@ def still_svg(neck='mid', shape='onion', lyne='flat', purifier=False, fire=False
         o.append(f'<path d="{coil}" fill="none" stroke="{COP}" stroke-width="2"/>')
         o.append(tx(ex + 26, base + 16, '웜 텁', 10, 700, INK2, 'middle'))
     else:
-        o.append(f'<rect x="{ex}" y="{ey - 4}" width="20" height="{base - ey + 4}" rx="8" fill="#EEF1F3" stroke="#8D9AA4" stroke-width="1.6"/>')
+        o.append(f'<rect x="{ex}" y="{ey - 4}" width="20" height="{base - ey + 4}" rx="6" fill="#AFC0C9"/>')
         o.append(tx(ex + 10, base + 16, '냉각기', 10, 700, INK2, 'middle'))
     if fire:
         for fx in (cx - 18, cx, cx + 18):
@@ -189,12 +195,12 @@ def cask_svg(inner, col, note=''):
     """통 하나. 안쪽 띠의 색은 그 전에 담겼던 술."""
     W, H = 240, 160
     o = [f'<svg class="pop-still" viewBox="0 0 {W} {H}" role="img" aria-label="직접 그린 통 그림. 그 전에 담긴 술: {inner}">',
-         f'<path d="M60,28 C46,60 46,100 60,132 H180 C194,100 194,60 180,28 Z" fill="#EADBC8" stroke="#7A4E2A" stroke-width="2.2"/>',
+         f'<path d="M60,28 C46,60 46,100 60,132 H180 C194,100 194,60 180,28 Z" fill="#C08A55"/>',
          f'<path d="M66,34 C54,62 54,98 66,126 H174 C186,98 186,62 174,34 Z" fill="{tint(col, .45)}" stroke="none"/>']
     for x in (92, 120, 148):
-        o.append(f'<line x1="{x}" y1="30" x2="{x}" y2="130" stroke="#B9987A" stroke-width="1"/>')
+        o.append(f'<line x1="{x}" y1="30" x2="{x}" y2="130" stroke="#A87545" stroke-opacity=".35" stroke-width="1.5"/>')
     for y in (48, 112):
-        o.append(f'<path d="M52,{y} H188" stroke="#7A4E2A" stroke-width="3"/>')
+        o.append(f'<path d="M52,{y} H188" stroke="#6E6058" stroke-width="5"/>')
     o.append(tx(120, 84, inner, 13, 800, INK, 'middle'))
     if note:
         o.append(tx(120, 152, note, 10, 700, INK2, 'middle'))

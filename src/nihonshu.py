@@ -3,6 +3,7 @@
 법의 정의, 코지 세 가지, 만드는 순서, 정미비율과 여덟 이름, 쌀·물·효모, 맛의 지표와 온도, 산지 지도, 숫자, 마시는 법, 연표.
 그림은 모두 여기서 직접 그린 SVG. 지도 좌표는 make_nihonshu_geo.py가 만든 nihonshu_geo.json(Natural Earth, 퍼블릭 도메인).
 nihonshu/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
+import parts
 import json, math, os
 from lib import blend
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
@@ -50,69 +51,18 @@ def strength_svg():
 # ── 02 코지 ─────────────────────────────────────────────
 def koji_svg():
     """쌀알에 핀 곰팡이 세 가지. 직접 그린 그림."""
-    W, H = 660, 190
-    o = [f'<svg class="nh-svg" viewBox="0 0 {W} {H}" role="img" aria-label="황국, 흑국, 백국. 찐 쌀알 위에 곰팡이가 핀 모양을 세 색으로 그린 그림">']
-    for i, (name, sci, col, spore) in enumerate((('황국', 'Aspergillus oryzae', KI, '#E9D37A'),
-                                                 ('흑국', 'A. luchuensis', KURO, '#4A4A4A'),
-                                                 ('백국', 'A. luchuensis mut. kawachii', SHIRO, '#D9DEE2'))):
-        cx = 110 + i * 220
-        o.append(f'<ellipse cx="{cx}" cy="96" rx="58" ry="30" fill="#FBF8EF" stroke="{INK}" stroke-width="1.4"/>')
-        o.append(f'<ellipse cx="{cx - 6}" cy="98" rx="20" ry="9" fill="#EFE7D2"/>')
-        for k in range(15):
-            a = math.pi * (k / 14)
-            x0 = cx + math.cos(a) * 48
-            y0 = 92 - math.sin(a) * 22
-            x1 = cx + math.cos(a) * 62
-            y1 = 92 - math.sin(a) * 52
-            o.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{col}" stroke-width="1.2"/>')
-            o.append(f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="5.2" fill="{spore}" stroke="{col}" stroke-width="1"/>')
-        o.append(T(cx, 152, name, 16, 800, col if col != SHIRO else '#5E676E', 'middle', False, SANS))
-        o.append(T(cx, 171, sci, 10.5, 500, INK2, 'middle', False, SANS, 'font-style="italic"'))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.koji_grains([('황국', 'Aspergillus oryzae', KI, '#E9D37A'), ('흑국', 'A. luchuensis', KURO, '#6A6A6A'), ('백국', 'A. luchuensis mut. kawachii', '#9AA3A9', '#D9DEE2')])
 
 
 # ── 04 정미비율 ──────────────────────────────────────────
 def polish_svg():
-    rows = [(100, '현미', '깎지 않은 쌀', INK3), (70, '70% 이하', '혼조조', '#6F86AE'), (60, '60% 이하', '긴조 · 도쿠베쓰', '#4D689A'),
-            (50, '50% 이하', '다이긴조', SAKE), (35, '35%', '하쿠쓰루의 야마다니시키', '#1E3358')]
-    W, H = 700, 210
-    o = [f'<svg class="nh-svg scroll" viewBox="0 0 {W} {H}" role="img" aria-label="정미비율. 현미 무게를 100으로 할 때 남긴 백미의 비율. '
-         '70% 이하는 혼조조, 60% 이하는 긴조, 50% 이하는 다이긴조. 35%까지 깎은 예도 있음.">']
-    R = 44
-    for i, (p, a, b, c) in enumerate(rows):
-        cx = 70 + i * 140
-        s = (p / 100) ** (1 / 3)   # 무게는 부피, 크기는 세제곱근
-        o.append(f'<ellipse cx="{cx}" cy="86" rx="{R * 1.25:.1f}" ry="{R * .82:.1f}" fill="none" stroke="{INK3}" stroke-width="1.2" stroke-dasharray="3 3"/>')
-        o.append(f'<ellipse cx="{cx}" cy="86" rx="{R * 1.25 * s:.1f}" ry="{R * .82 * s:.1f}" fill="#FBF8EF" stroke="{c}" stroke-width="2.2"/>')
-        o.append(f'<ellipse cx="{cx}" cy="86" rx="{R * .5 * s:.1f}" ry="{R * .3 * s:.1f}" fill="#E7DCC0"/>')
-        o.append(T(cx, 160, f'{p}%' if p < 100 else '100', 20, 800, c, 'middle', False, SERIF))
-        o.append(T(cx, 180, a, 12, 700, INK, 'middle', False))
-        o.append(T(cx, 197, b, 10.5, 500, INK2, 'middle', False))
-    o.append(tx(4, 18, '점선 = 깎기 전 현미 · 가운데 짙은 곳 = 심백(心白)', 11, 600, INK2))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.polished([(100, '현미', '깎지 않은 쌀'), (70, '70% 이하', '혼조조'), (60, '60% 이하', '긴조·도쿠베쓰'), (50, '50% 이하', '다이긴조'), (35, '35%', '하쿠쓰루의 야마다니시키')])
 
 
 # ── 06 맛의 지표와 온도 ─────────────────────────────────
 def av_svg():
     """감신 4단계 (AV = G − A)."""
-    W, H = 680, 120
-    x0, x1, L, R = -0.6, 2.6, 30, W - 30
-    X = lambda v: L + (v - x0) / (x1 - x0) * (R - L)
-    bands = [(-0.6, 0.25, '신구치(辛口)', '0.2 이하', '#2F4B7C'), (0.25, 1.05, '야야 신구치', '0.3~1.0', '#6F86AE'),
-             (1.05, 1.85, '야야 아마구치', '1.1~1.8', '#D9A54A'), (1.85, 2.6, '아마구치(甘口)', '1.9 이상', '#C97A0A')]
-    o = [f'<svg class="nh-svg scroll" viewBox="0 0 {W} {H}" role="img" aria-label="감신 4단계. AV는 포도당 값에서 산도를 뺀 값. '
-         '0.2 이하 신구치, 0.3~1.0 야야 신구치, 1.1~1.8 야야 아마구치, 1.9 이상 아마구치.">']
-    for a, b, n, r, c in bands:
-        o.append(f'<rect x="{X(a):.1f}" y="30" width="{X(b) - X(a) - 2:.1f}" height="34" rx="6" fill="{tint(c, .3)}" stroke="{c}" stroke-width="1.6"/>')
-        o.append(T((X(a) + X(b)) / 2, 52, n, 12.5, 800, INK, 'middle', False))
-        o.append(T((X(a) + X(b)) / 2, 84, f'AV {r}', 11.5, 700, INK2, 'middle', False, MONO))
-    o.append(tx(L, 18, '← 더 드라이', 11, 700, INK2))
-    o.append(tx(R, 18, '더 달게 →', 11, 700, INK2, 'end'))
-    o.append(tx(W / 2, 108, 'AV = G(포도당 g/100 mL) − A(산도)', 11.5, 700, INK, 'middle', MONO))
-    o.append('</svg>')
-    return ''.join(o)
+    return parts.cells([('신구치(辛口)', 'AV 0.2 이하', '#2F4B7C'), ('야야 신구치', 'AV 0.3~1.0', '#6F86AE'), ('야야 아마구치', 'AV 1.1~1.8', '#D9A54A'), ('아마구치(甘口)', 'AV 1.9 이상', '#C97A0A')], '← 더 드라이', '더 달게 →') + '<p class="memo">AV = G(포도당 g/100 mL) − A(산도)</p>'
 
 
 TEMPS = [(5, '유키비에', '雪冷え', 'cold'), (10, '하나비에', '花冷え', 'cold'), (15, '스즈비에', '涼冷え', 'cold'),
@@ -121,31 +71,10 @@ TEMPS = [(5, '유키비에', '雪冷え', 'cold'), (10, '하나비에', '花冷�
 
 
 def temp_svg():
-    W, H = 680, 170
-    L, R = 40, W - 30
-    X = lambda v: L + v / 60 * (R - L)
-    o = [f'<svg class="nh-svg scroll" viewBox="0 0 {W} {H}" role="img" aria-label="니혼슈 온도의 이름. 차게: 5도 유키비에, 10도 하나비에, 15도 스즈비에. '
-         '데워서: 30도 히나타칸, 35도 히토하다칸, 40도 누루칸, 45도 조칸, 50도 아쓰칸, 55도 이상 도비키리칸.">',
-         '<defs><linearGradient id="nhtemp" x1="0" x2="1"><stop offset="0" stop-color="#5B8FC6"/><stop offset=".42" stop-color="#E7E2D4"/>'
-         '<stop offset="1" stop-color="#C8553A"/></linearGradient></defs>',
-         f'<rect x="{L}" y="78" width="{R - L}" height="14" rx="7" fill="url(#nhtemp)"/>']
-    for t in range(0, 61, 10):
-        o.append(f'<line x1="{X(t):.1f}" y1="94" x2="{X(t):.1f}" y2="100" stroke="{INK3}"/>')
-        o.append(T(X(t), 114, f'{t}℃', 10.5, 500, INK3, 'middle', False, MONO))
-    for i, (t, ko, ja, k) in enumerate(TEMPS):
-        x = X(t)
-        up = k == 'cold' or i % 2 == 1
-        c = '#2F5E92' if k == 'cold' else '#A4402A'
-        y = 54 if up else 140
-        y2 = 70 if up else 128
-        o.append(f'<circle cx="{x:.1f}" cy="85" r="4.5" fill="#fff" stroke="{c}" stroke-width="2"/>')
-        o.append(f'<line x1="{x:.1f}" y1="{78 if up else 92}" x2="{x:.1f}" y2="{y2}" stroke="{c}" stroke-width="1"/>')
-        o.append(T(x, y - 16 if up else y, ko, 11.5, 800, c, 'middle', True))
-        o.append(T(x, y - 2 if up else y + 14, f'{ja} {t}℃{"+" if t == 55 else ""}', 10, 600, INK2, 'middle', True))
-    o.append(T(L, 14, '차게 마시는 이름 (冷)', 11, 800, '#2F5E92', 'start', False))
-    o.append(T(R, 14, '데워 마시는 이름 (燗)', 11, 800, '#A4402A', 'end', False))
-    o.append('</svg>')
-    return ''.join(o)
+    import art
+    col = lambda t: art.mix('#5B8FC6', '#E7E2D4', min(t / 25, 1)) if t < 25 else art.mix('#E7D9C4', '#C8553A', (t - 25) / 30)
+    f = lambda k: [(f'{t}℃{"+" if t == 55 else ""}', f'{ko}<br><small lang="ja">{ja}</small>', col(t)) for t, ko, ja, g in TEMPS if g == k]
+    return '<h4>차게 마시는 이름(冷)</h4>' + parts.cells(f('cold')) + '<h4>데워 마시는 이름(燗)</h4>' + parts.cells(f('hot'))
 
 
 # ── 07 니혼슈 지도 ───────────────────────────────────────

@@ -2,6 +2,7 @@
 법이 말하는 '전통주'(전통주산업법)와 주세법의 이름(탁주·약주·청주·소주), 누룩과 밑술·덧술, 한 독에서 갈라지는 술,
 대표 술 지도, 무형유산과 명인, 역사, 숫자, 철 따라 마시는 술로 정리. 그림은 모두 여기서 직접 그린 SVG.
 지도 좌표는 make_more_geo.py가 만든 more_geo.json(Natural Earth, 퍼블릭 도메인). jeontongju/index.html 자리에 놓인다."""
+import parts
 from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
 import chap
@@ -18,84 +19,25 @@ LAW = '#5B6B7A'
 
 # ── 01 법이 말하는 전통주 ───────────────────────────────
 def gates_svg():
-    """전통주산업법 제2조제2호의 세 갈래."""
-    W, H = 900, 300
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="전통주산업법이 정한 전통주의 세 갈래. 가목 주류부문 무형유산 보유자의 술, '
-         f'나목 주류부문 대한민국식품명인의 술, 다목 농업경영체가 직접 생산하거나 지역 농산물을 주원료로 만든 지역특산주.">']
-    o.append(f'<rect x="300" y="14" width="300" height="56" rx="14" fill="{PS}" stroke="{PC}" stroke-width="1.8"/>')
-    o.append(tx(450, 40, '전통주', 20, 900, PC, 'middle', SERIF))
-    o.append(tx(450, 60, '전통주산업법 제2조제2호', 11, 600, INK2, 'middle'))
-    cols = [('가목', '무형유산 보유자의 술', '주류부문 국가·시도무형유산', '보유자가 면허를 받아 만든 술', YAK, 20),
-            ('나목', '식품명인의 술', '주류부문 대한민국식품명인이', '면허를 받아 만든 술', HYANG, 310),
-            ('다목', '지역특산주', '농업경영체·생산자단체가 직접 생산하거나', '제조장 지역 농산물을 주원료로 만든 술', TAK, 600)]
-    for a, b, c, d, col, x in cols:
-        o.append(f'<path d="M450,70 C450,100 {x + 140},96 {x + 140},124" fill="none" stroke="{INK3}" stroke-width="1.6"/>')
-        o.append(f'<rect x="{x}" y="126" width="280" height="110" rx="14" fill="{tint(col, .14)}" stroke="{col}" stroke-width="1.6"/>')
-        o.append(tx(x + 18, 154, a, 12, 700, col, 'start', MONO))
-        o.append(tx(x + 18, 180, b, 16, 800, INK, 'start', SERIF))
-        o.append(tx(x + 18, 204, c, 11, 600, INK2))
-        o.append(tx(x + 18, 220, d, 11, 600, INK2))
-    o.append(tx(160, 262, '“민속주”라고 흔히 부르는 쪽(면허·통계·언론의 말)', 11.5, 700, INK2, 'middle'))
-    o.append(f'<path d="M30,248 h560" stroke="{INK3}" stroke-width="1" stroke-dasharray="3 3"/>')
-    o.append(tx(740, 262, '2023년 전통주 면허의 97%(언론)', 11.5, 700, TAK, 'middle'))
-    o.append(tx(450, 290, '조문은 술의 종류보다 만든 사람과 원료로 나눔.', 11, 600, INK3, 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    return (parts.fork(('전통주', '항아리', PC, '전통주산업법 제2조제2호'),
+                       [('무형유산 보유자의 술', '막걸리', YAK, '가목. 주류부문 국가·시도무형유산', '보유자가 면허를 받아 만든 술'),
+                        ('식품명인의 술', '메달', HYANG, '나목. 주류부문 대한민국식품명인', '면허를 받아 만든 술'),
+                        ('지역특산주', '쌀', TAK, '다목. 농업경영체·생산자단체가 직접 생산하거나', '제조장 지역 농산물을 주원료로 만든 술. 2023년 전통주 면허의 97%(언론)')])
+            + '<p class="memo">“민속주”는 흔히 가목과 나목을 부르는 말(면허·통계·언론의 말). 조문은 술의 종류보다 만든 사람과 원료로 나눔.</p>')
 
 
 # ── 02 주세법의 이름: 누룩 1% ────────────────────────────
 def nuruk_svg():
-    """쌀과 누룩으로 빚은 맑은 술이 법에서 약주가 되는지 청주가 되는지."""
-    W, H = 860, 210
-    L, R = 80, 820
-    X = lambda p: L + p / 3 * (R - L)
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="쌀로 빚어 거른 맑은 술의 법적 이름. 쌀 무게 대비 누룩 1% 미만이면 청주, 쌀만 쓰고 누룩 1% 이상이면 약주.">']
-    o.append(f'<rect x="{L}" y="70" width="{X(1) - L:.1f}" height="54" rx="10" fill="{tint(YAK, .22)}" stroke="{YAK}" stroke-width="1.6"/>')
-    o.append(f'<rect x="{X(1):.1f}" y="70" width="{R - X(1):.1f}" height="54" rx="10" fill="{tint(TAK, .2)}" stroke="{TAK}" stroke-width="1.6"/>')
-    o.append(tx((L + X(1)) / 2, 102, '청주', 18, 900, '#8A6512', 'middle', SERIF))
-    o.append(tx((X(1) + R) / 2, 102, '약주', 18, 900, '#6E5E3A', 'middle', SERIF))
-    o.append(f'<line x1="{X(1):.1f}" y1="56" x2="{X(1):.1f}" y2="140" stroke="#B5402C" stroke-width="2.6"/>')
-    o.append(tx(X(1), 48, '누룩 1%', 13, 800, '#B5402C', 'middle'))
-    for p in (0, 1, 2, 3):
-        o.append(tx(X(p), 156, f'{p}%', 10.5, 500, INK3, 'middle', MONO))
-    o.append(tx(L, 176, '쌀 무게에 대한 누룩의 비율', 11, 600, INK2))
-    o.append(tx((L + X(1)) / 2, 30, '누룩은 아주 조금, 주로 입국(粒麴)', 11, 700, '#8A6512', 'middle'))
-    o.append(tx((X(1) + R) / 2, 30, '전통 누룩으로 빚은 맑은 술은 여기', 11, 700, '#6E5E3A', 'middle'))
-    o.append(tx(W / 2, 202, '주세법 시행령 별표 3. 청주는 “쌀의 합계중량을 기준으로 누룩을 100분의 1 미만”, 쌀만 쓴 약주는 “100분의 1 이상”.', 10.5, 600, INK3, 'middle'))
-    o.append('</svg>')
-    return ''.join(o)
+    return (parts.cells([('청주', '누룩 1% 미만. 누룩은 아주 조금, 주로 입국(粒麴)', YAK), ('약주', '누룩 1% 이상. 전통 누룩으로 빚은 맑은 술은 여기', TAK)], '누룩 적게', '누룩 많이')
+            + '<p class="memo">쌀 무게에 대한 누룩의 비율. 주세법 시행령 별표 3. 청주는 “쌀의 합계중량을 기준으로 누룩을 100분의 1 미만”, 쌀만 쓴 약주는 “100분의 1 이상”.</p>')
 
 
 # ── 03 한 독에서 갈라지는 술 ─────────────────────────────
 def dok_svg():
-    W, H = 900, 360
-    o = [f'<svg class="ch-svg" viewBox="0 0 {W} {H}" role="img" aria-label="누룩과 쌀과 물로 밑술을 빚고 덧술을 더해 익힌 한 독의 술덧에서, 용수로 떠낸 맑은 술(약주·청주), '
-         f'막 거른 막걸리(탁주), 소줏고리로 증류한 소주, 약주에 소주를 섞은 과하주가 갈라져 나옴.">']
-    left = [('누룩 · 쌀 · 물', '누룩: 밀·쌀·녹두·보리', PC, 20), ('밑술', '효모를 늘림', '#A0703A', 150), ('덧술', '두 번이면 이양주, 세 번이면 삼양주', '#B88A4C', 280)]
-    for a, b, c, y in left:
-        o.append(f'<rect x="20" y="{y}" width="230" height="74" rx="14" fill="{tint(c, .15)}" stroke="{c}" stroke-width="1.6"/>')
-        o.append(tx(135, y + 33, a, 15, 800, c, 'middle', SERIF))
-        o.append(tx(135, y + 54, b, 10.5, 600, INK2, 'middle'))
-    for y in (94, 224):
-        o.append(f'<path d="M135,{y} v46" stroke="{INK3}" stroke-width="2"/><path d="M129,{y + 46} l6,9 l6,-9 z" fill="{INK3}"/>')
-    # 독
-    o.append(f'<path d="M300,170 q0,-40 40,-48 h80 q40,8 40,48 v96 q0,46 -40,52 h-80 q-40,-6 -40,-52 z" fill="#E8D7BE" stroke="#7A5530" stroke-width="2"/>')
-    o.append(f'<ellipse cx="380" cy="126" rx="44" ry="8" fill="#C9AE86" stroke="#7A5530" stroke-width="1.6"/>')
-    o.append(tx(380, 224, '익은 술덧', 15, 800, '#5E3F1E', 'middle', SERIF))
-    o.append(tx(380, 244, '당화와 발효가 한 독에서', 10.5, 600, INK2, 'middle'))
-    o.append(tx(380, 260, '동시에(병행복발효)', 10.5, 600, INK2, 'middle'))
-    o.append(f'<path d="M250,317 C280,317 280,280 300,270" fill="none" stroke="{INK3}" stroke-width="2"/>')
-    outs = [('맑은 술', '용수를 박고 떠냄 → 약주(법), 누룩 1% 미만이면 청주', YAK, 30),
-            ('막걸리', '막 걸러 뿌연 술 → 탁주(법). 보통 6~8%', TAK, 112),
-            ('소주', '맑은 술을 소줏고리로 증류. 40도 안팎', SOJU, 194),
-            ('과하주', '약주에 소주를 섞어 여름을 나게 한 술', GWA, 276)]
-    for a, b, c, y in outs:
-        o.append(f'<path d="M462,{min(max(y + 30, 150), 300)} C520,{min(max(y + 30, 150), 300)} 520,{y + 32} 560,{y + 32}" fill="none" stroke="{c}" stroke-width="2"/>')
-        o.append(f'<rect x="562" y="{y}" width="318" height="64" rx="14" fill="{tint(c, .14)}" stroke="{c}" stroke-width="1.6"/>')
-        o.append(tx(582, y + 28, a, 15, 800, c, 'start', SERIF))
-        o.append(tx(582, y + 49, b, 10.5, 600, INK2))
-    o.append('</svg>')
-    return ''.join(o)
+    return (parts.stages([('누룩·쌀·물', '누룩', PC, '누룩: 밀·쌀·녹두·보리', ''), ('밑술', '발효', '#A0703A', '효모를 늘림', ''), ('덧술', '쌀', '#B88A4C', '두 번이면 이양주, 세 번이면 삼양주', '')])
+            + parts.fork(('익은 술덧', '항아리', '#A0703A', '당화와 발효가 한 독에서 동시에(병행복발효)'),
+                         [('맑은 술', '사발맑은', YAK, '용수를 박고 떠냄', '약주(법), 누룩 1% 미만이면 청주'), ('막걸리', '사발', TAK, '막 걸러 뿌연 술', '탁주(법). 보통 6~8%'),
+                          ('소주', '증류기', SOJU, '맑은 술을 소줏고리로 증류', '40도 안팎'), ('과하주', '소주', GWA, '약주에 소주를 섞음', '여름을 나게 한 술')]))
 
 
 # ── 04 지도 ───────────────────────────────────────────

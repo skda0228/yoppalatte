@@ -8,6 +8,7 @@ from lib import blend
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, flow, timeline, hbar, num)
 
+import parts
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAMP = '2026.12.17'
 with open(os.path.join(HERE, 'baijiu_geo.json'), encoding='utf-8') as _f:
@@ -47,34 +48,8 @@ def P(lon, lat):
 
 
 def spans(rows, x0, x1, ticks, unit='', W=760, LW=210, RW=210, RH=36, aria=''):
-    """구간 막대. rows: (이름, 덧말, lo, hi, 색, 글자, 열린 끝)"""
-    pw = W - LW - RW
-    X = lambda v: LW + (v - x0) / (x1 - x0) * pw
-    TOP = 30
-    H = TOP + RH * len(rows) + 10
-    o = [f'<svg class="bj-svg" viewBox="0 0 {W} {H}" role="img" aria-label="{aria}">']
-    for t in ticks:
-        o.append(f'<line x1="{X(t):.1f}" y1="{TOP - 6}" x2="{X(t):.1f}" y2="{H - 8}" stroke="{RULE}"/>')
-        o.append(tx(X(t), TOP - 12, f'{t}{unit}', 10.5, 500, INK3, 'middle', MONO))
-    for i, (a, b, lo, hi, c, lab, op) in enumerate(rows):
-        y = TOP + i * RH
-        o.append(tx(LW - 12, y + (16 if b else 22), a, 12.5, 700, INK, 'end'))
-        if b:
-            o.append(tx(LW - 12, y + 30, b, 10, 500, INK2, 'end'))
-        xa, xb = X(lo), X(hi)
-        if hi > lo:
-            o.append(f'<rect x="{xa:.1f}" y="{y + 9}" width="{xb - xa:.1f}" height="{RH - 18}" rx="5" fill="{c}"/>')
-        else:
-            o.append(f'<rect x="{xa - 2:.1f}" y="{y + 9}" width="4" height="{RH - 18}" rx="2" fill="{c}"/>')
-        if op:
-            o.append(f'<rect x="{xb:.1f}" y="{y + 9}" width="34" height="{RH - 18}" fill="url(#bjfade{i})"/>')
-            o.append(f'<defs><linearGradient id="bjfade{i}" x1="0" x2="1"><stop offset="0" stop-color="{c}" stop-opacity=".55"/>'
-                     f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></linearGradient></defs>')
-            o.append(f'<path d="M{xb + 30:.1f},{y + 11} l8,{(RH - 22) / 2} l-8,{(RH - 22) / 2}" fill="none" stroke="{c}" stroke-width="2"/>')
-            xb += 42
-        o.append(tx(xb + 8, y + 23, lab, 11.5, 700, c, 'start'))
-    o.append('</svg>')
-    return ''.join(o)
+    """구간 막대. rows: (이름, 덧말, lo, hi, 색, 글자, 열린 끝). 그리는 일은 parts.spanbars."""
+    return parts.spanbars(rows, x0, x1, ticks, unit, aria=aria)
 
 
 # ── 01 한 잔까지의 일곱 단계 ─────────────────────────────
@@ -103,39 +78,9 @@ def strength_svg():
             ('병에 담을 때', '품질 통칙 초안의 범위', 'bar', 18, 68, BOT, '18~68%'),
             ('마오타이', '페이톈 등', 'pts', 43, 53, '#7E2F14', '53% · 43%'),
             ('궈자오 1573', '루저우라오자오', 'pts', 38, 52, '#C08A1E', '52% · 38%')]
-    W, LW, RW, RH, TOP = 760, 200, 110, 40, 30
-    pw = W - LW - RW
-    X = lambda v: LW + v / 80 * pw
-    H = TOP + RH * len(rows) + 10
-    o = [f'<svg class="bj-svg" viewBox="0 0 {W} {H}" role="img" aria-label="바이주 도수의 계단. 발효를 마친 술덧 약 4%, 시루에서 받은 원주 60~70%, '
-         f'장향 기주 50% 이상(표준 초안), 병에 담을 때 18~68%(품질 통칙 초안), 마오타이 53%와 43%, 궈자오 1573 52%와 38%.">']
-    for t in (0, 20, 40, 60, 80):
-        o.append(f'<line x1="{X(t):.1f}" y1="{TOP - 6}" x2="{X(t):.1f}" y2="{H - 8}" stroke="{RULE}"/>')
-        o.append(tx(X(t), TOP - 12, f'{t}%', 10.5, 500, INK3, 'middle', MONO))
-    for i, (a, b, kind, lo, hi, c, lab) in enumerate(rows):
-        y = TOP + i * RH
-        o.append(tx(LW - 12, y + 17, a, 13, 700, INK, 'end'))
-        o.append(tx(LW - 12, y + 31, b, 10.5, 500, INK2, 'end'))
-        if kind == 'bar':
-            if lo == hi:
-                o.append(f'<rect x="{X(0):.1f}" y="{y + 9}" width="{X(lo) - X(0):.1f}" height="{RH - 18}" rx="5" fill="{c}"/>')
-                xe = X(lo)
-            else:
-                o.append(f'<rect x="{X(0):.1f}" y="{y + 9}" width="{X(lo) - X(0):.1f}" height="{RH - 18}" rx="5" fill="{c}" fill-opacity=".22"/>')
-                o.append(f'<rect x="{X(lo):.1f}" y="{y + 9}" width="{X(hi) - X(lo):.1f}" height="{RH - 18}" rx="5" fill="{c}"/>')
-                xe = X(hi)
-        elif kind == 'min':
-            o.append(f'<rect x="{X(lo):.1f}" y="{y + 9}" width="{X(80) - X(lo):.1f}" height="{RH - 18}" rx="5" fill="{c}" fill-opacity=".28"/>')
-            o.append(f'<line x1="{X(lo):.1f}" y1="{y + 5}" x2="{X(lo):.1f}" y2="{y + RH - 5}" stroke="{c}" stroke-width="3"/>')
-            xe = X(80)
-        else:
-            o.append(f'<line x1="{X(0):.1f}" y1="{y + RH / 2}" x2="{X(hi):.1f}" y2="{y + RH / 2}" stroke="{c}" stroke-opacity=".3" stroke-width="2"/>')
-            for v in (lo, hi):
-                o.append(f'<circle cx="{X(v):.1f}" cy="{y + RH / 2}" r="7" fill="{c}" stroke="#fff" stroke-width="2"/>')
-            xe = X(hi) + 4
-        o.append(tx(xe + 9, y + 25, lab, 12, 700, c, 'start', MONO))
-    o.append('</svg>')
-    return ''.join(o)
+    bars = [(a, s, 0 if lo == hi else lo, 80 if k == 'min' else hi, c, lab, k == 'min') for a, s, k, lo, hi, c, lab in rows if k != 'pts']
+    return (parts.spanbars(bars, 0, 80, (0, 20, 40, 60, 80), '%', aria='바이주 도수의 계단')
+            + parts.dots([(a, s, [(lo, f'{lo}%'), (hi, f'{hi}%')], c) for a, s, k, lo, hi, c, lab in rows if k == 'pts'], 80, (0, 20, 40, 60, 80), '%'))
 
 
 # ── 02 곡물의 비율 ───────────────────────────────────────
@@ -310,49 +255,16 @@ def cut_svg():
 
 # ── 08 향형 스펙트럼 ─────────────────────────────────────
 def spectrum_svg():
-    W, H = 760, 420
-    keys = ['jiang', 'jian', 'nong', 'feng', 'qing']
-    xs = [175, 295, 420, 555, 685]
-    y = 118
-    o = [f'<svg class="bj-svg" viewBox="0 0 {W} {H}" role="img" aria-label="향형의 축. 왼쪽부터 장향, 농장겸향, 농향, 봉향, 청향. 왼쪽으로 갈수록 곡을 높은 온도로 띄우고 돌 구덩이, '
-         f'오른쪽으로 갈수록 낮은 온도의 곡과 땅에 묻은 항아리. 축 바깥에 진한 쪽부터 복욱향, 특향, 지마향, 동향, 노백건향, 미향, 시향.">']
-    o.append(f'<defs><linearGradient id="bjax" x1="0" x2="1"><stop offset="0" stop-color="{ac("jiang")}"/><stop offset=".5" stop-color="{ac("nong")}"/>'
-             f'<stop offset="1" stop-color="{ac("qing")}"/></linearGradient></defs>')
-    o.append(f'<rect x="{xs[0]}" y="{y - 5}" width="{xs[-1] - xs[0]}" height="10" rx="5" fill="url(#bjax)"/>')
-    subs = {'jiang': '마오타이 · 랑주 · 시주', 'jian': '바이윈볜', 'nong': '우량예 · 루저우라오자오', 'feng': '시펑주', 'qing': '펀주 · 얼궈터우'}
-    for k, xx in zip(keys, xs):
-        a, b, c = AR[k]
-        o.append(f'<circle cx="{xx}" cy="{y}" r="{20 if k in ("jiang", "nong", "qing") else 14}" fill="{c}" stroke="#fff" stroke-width="3"/>')
-        o.append(tx(xx, y - 34, a, 15 if k in ('jiang', 'nong', 'qing') else 13, 900, c, 'middle'))
-        o.append(tx(xx, y - 50, b, 11, 600, INK3, 'middle', SERIF))
-        o.append(tx(xx, y + 42, subs[k], 10.5, 600, INK2, 'middle'))
-    # 축의 두 끝 설명
-    o.append(tx(18, 24, '← 높은 온도로 띄운 곡 · 돌벽 구덩이 · 한 해 주기', 11.5, 700, ac('jiang')))
-    o.append(tx(W - 14, 24, '땅에 묻은 항아리 · 따로 찌고 두 번 →', 11.5, 700, ac('qing'), 'end'))
-    rows = [('곡 최고 온도', '60℃ 넘게(초안)', '', '자료마다 다름', '58~62℃', '중심 55℃ 이상'),
-            ('발효 그릇', '돌벽 진흙 바닥', '', '진흙 구덩이', '해마다 새 흙 구덩이', '땅에 묻은 항아리'),
-            ('중심 향 성분', '피라진류 · 산', '', '카프로산에틸', '아세트산에틸 + 카프로산에틸', '아세트산에틸 · 젖산에틸')]
-    for r, row in enumerate(rows):
-        yy = 196 + r * 22
-        o.append(tx(18, yy, row[0], 10.5, 800, INK3))
-        for k, (xx, v) in enumerate(zip(xs, row[1:])):
-            if v:
-                o.append(tx(xx, yy, v, 10, 600, INK2, 'middle'))
-    # 축 바깥
-    oy = 282
-    o.append(f'<rect x="12" y="{oy}" width="{W - 24}" height="126" rx="14" fill="#F7F6F1" stroke="{RULE}"/>')
-    o.append(tx(28, oy + 24, '축 바깥: 원료나 곡, 숙성이 아예 다른 갈래 (진한 쪽부터)', 12, 800, INK))
+    subs = {'jiang': '마오타이·랑주·시주', 'jian': '바이윈볜', 'nong': '우량예·루저우라오자오', 'feng': '시펑주', 'qing': '펀주·얼궈터우'}
+    val = {'jiang': ('60℃ 넘게(초안)', '돌벽 진흙 바닥', '피라진류·산'), 'jian': ('', '', ''), 'nong': ('자료마다 다름', '진흙 구덩이', '카프로산에틸'),
+           'feng': ('58~62℃', '해마다 새 흙 구덩이', '아세트산에틸 + 카프로산에틸'), 'qing': ('중심 55℃ 이상', '땅에 묻은 항아리', '아세트산에틸·젖산에틸')}
+    lab = ('곡 최고 온도', '발효 그릇', '중심 향 성분')
+    li = ''.join(f'<li style="--c:{ac(k)}"><b>{AR[k][0]} <small lang="zh">{AR[k][1]}</small></b><span>{subs[k]}</span>' + ''.join(f'<small>{a}: {v}</small>' for a, v in zip(lab, val[k]) if v) + '</li>' for k in ('jiang', 'jian', 'nong', 'feng', 'qing'))
     off = [('fuyu', '대곡·소곡·부곡을 함께'), ('te', '쌀을 통째로, 홀수 탄소 에스터'), ('zhima', '3-메틸티오프로판올'),
            ('dong', '약초 130여 가지의 대곡·소곡'), ('lbg', '밀 대곡, 젖산에틸'), ('mi', '쌀 + 소곡, 반고체 발효'), ('chi', '쌀 + 큰 술떡, 돼지비계 숙성')]
-    for i, (k, d) in enumerate(off):
-        col, row = i % 4, i // 4
-        xx, yy = 40 + col * 180, oy + 58 + row * 44
-        a, b, c = AR[k]
-        o.append(f'<circle cx="{xx}" cy="{yy - 4}" r="9" fill="{c}"/>')
-        o.append(tx(xx + 16, yy, f'{a} <tspan font-family="{SERIF}" font-weight="600" fill="{INK3}" font-size="10">{b}</tspan>', 12.5, 800, c))
-        o.append(tx(xx + 16, yy + 16, d, 10, 600, INK2))
-    o.append('</svg>')
-    return ''.join(o)
+    lo = ''.join(f'<li style="--c:{ac(k)}"><b>{AR[k][0]} <small lang="zh">{AR[k][1]}</small></b><span>{d}</span></li>' for k, d in off)
+    return ('<p class="ends"><span>높은 온도로 띄운 곡, 돌벽 구덩이, 한 해 주기</span><span>땅에 묻은 항아리, 따로 찌고 두 번</span></p>'
+            f'<ol class="axis">{li}</ol><h4>축 바깥: 원료나 곡, 숙성이 아예 다른 갈래(진한 쪽부터)</h4><ul class="axis off">{lo}</ul>')
 
 
 # ── 09 산지 지도 ─────────────────────────────────────────
@@ -464,30 +376,10 @@ def bands_svg():
     rows = [('농향', '2021 표준', 25, 40, 40, 68), ('미향', '2025 표준', 20, 40, 40, 68), ('봉향', '2025 표준', 25, 45, 45, 68),
             ('장향', '표준 초안', 35, 45, 45, 58), ('시향', '표준 초안', 18, 40, 40, 60), ('노백건향', '표준 초안', 20, 45, 45, 72),
             ('특향', '표준 초안', 25, 45, 45, 68), ('지마향', '1995 업계 기준', 35, 40, 40.1, 59), ('품질 통칙', '2025 초안 · 구분 없음', 18, 68, None, None)]
-    W, LW, RW, RH, TOP = 760, 170, 40, 30, 46
-    pw = W - LW - RW
-    x0, x1 = 15, 75
-    X = lambda v: LW + (v - x0) / (x1 - x0) * pw
-    H = TOP + RH * len(rows) + 10
-    LO, HI = '#8FB6C9', PC
-    o = [f'<svg class="bj-svg" viewBox="0 0 {W} {H}" role="img" aria-label="향형별 저도와 고도의 경계. '
-         + ', '.join(f'{a} 저도 {b1}~{b2}%, 고도 {c1}~{c2}%' if c1 else f'{a} {b1}~{b2}%' for a, s, b1, b2, c1, c2 in rows) + '.">']
-    o.append(f'<rect x="{LW}" y="8" width="12" height="12" rx="3" fill="{LO}"/>' + tx(LW + 18, 18, '저도(低度)', 11, 700, INK2))
-    o.append(f'<rect x="{LW + 100}" y="8" width="12" height="12" rx="3" fill="{HI}"/>' + tx(LW + 118, 18, '고도(高度)', 11, 700, INK2))
-    for t in (20, 30, 40, 50, 60, 70):
-        o.append(f'<line x1="{X(t):.1f}" y1="{TOP - 6}" x2="{X(t):.1f}" y2="{H - 8}" stroke="{RULE}"/>')
-        o.append(tx(X(t), TOP - 10, f'{t}%', 10.5, 500, INK3, 'middle', MONO))
-    for i, (a, s, b1, b2, c1, c2) in enumerate(rows):
-        y = TOP + i * RH
-        o.append(tx(LW - 12, y + 13, a, 12.5, 700, INK, 'end'))
-        o.append(tx(LW - 12, y + 26, s, 9.5, 500, INK2, 'end'))
-        if c1 is None:
-            o.append(f'<rect x="{X(b1):.1f}" y="{y + 7}" width="{X(b2) - X(b1):.1f}" height="{RH - 14}" rx="4" fill="{INK2}" fill-opacity=".55"/>')
-            continue
-        o.append(f'<rect x="{X(b1):.1f}" y="{y + 7}" width="{X(b2) - X(b1):.1f}" height="{RH - 14}" rx="4" fill="{LO}"/>')
-        o.append(f'<rect x="{X(c1) + 1:.1f}" y="{y + 7}" width="{X(c2) - X(c1) - 1:.1f}" height="{RH - 14}" rx="4" fill="{HI}"/>')
-    o.append('</svg>')
-    return ''.join(o)
+    o = []
+    for a, s, b1, b2, c1, c2 in rows:
+        o.append((a, s, b1, b2, '#8FB6C9' if c1 else '#A9A59C', f'{b1}~{b2}%, {c1}~{c2}%' if c1 and c1 == int(c1) else f'{b1}~{b2}%, 40 넘어 {c2}%' if c1 else f'{b1}~{b2}%', False, (c1, c2, PC) if c1 else None))
+    return parts.spanbars(o, 15, 75, (20, 30, 40, 50, 60, 70), '%', aria='향형별 저도와 고도의 경계')
 
 
 OUTPUT = [(2016, 1358.4), (2017, 1198.1), (2018, 871.2), (2019, 785.9), (2020, 740.7), (2021, 715.6), (2022, 671.2),

@@ -384,79 +384,33 @@ def steps_html():
 
 # ── 발효 식 ──────────────────────────────────────────────
 def eq_html():
-    return ('<div class="su-eq" role="img" aria-label="포도당 1분자가 효모를 거쳐 에탄올 2분자와 이산화탄소 2분자로 바뀌는 식">'
-            '<div class="m in"><b>C₆H₁₂O₆</b><span>포도당 1</span></div>'
-            '<div class="ar"><i>효모</i><svg viewBox="0 0 60 14" aria-hidden="true"><path d="M2,7 H54 M48,2 l7,5 l-7,5" fill="none" stroke="currentColor" '
-            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i>산소 없이</i></div>'
-            '<div class="m out a"><b>2 C₂H₅OH</b><span>에탄올(알코올) 2</span></div>'
-            '<div class="pl">+</div>'
-            '<div class="m out c"><b>2 CO₂</b><span>이산화탄소 2</span></div></div>')
+    return ('<div class="chem" role="img" aria-label="포도당 1분자가 효모를 거쳐 에탄올 2분자와 이산화탄소 2분자로 바뀌는 식">'
+            '<div style="--k:#FBF1DC"><b>C₆H₁₂O₆</b><span>포도당 1</span></div><p><small>효모</small><i>→</i><small>산소 없이</small></p>'
+            '<div style="--k:#F6E0D6"><b>2 C₂H₅OH</b><span>에탄올(알코올) 2</span></div><p><i>+</i></p>'
+            '<div style="--k:#E9F0F3"><b>2 CO₂</b><span>이산화탄소 2</span></div></div>')
 
 
 # ── 증류기 그림 ──────────────────────────────────────────
 def still_svg():
-    W, H = 640, 300
-    S = f'stroke="{INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"'
-    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="단식 증류기의 얼개. 솥에서 발효한 술을 가열하면 끓는점이 낮은 알코올이 먼저 증기가 되어 '
-         f'목을 타고 넘어가고, 찬물 속 관에서 식어 다시 액체가 되어 도수 높은 술로 모임.">']
-    # 솥
-    o.append(f'<path d="M70,238 c-34,-58 -8,-104 34,-122 c12,-5 18,-16 18,-34 h36 c0,18 6,29 18,34 c42,18 68,64 34,122 z" fill="#D9925B" {S}/>')
-    o.append(f'<path d="M82,206 c30,-10 86,-10 116,0 c8,10 10,20 8,32 h-132 c-2,-12 0,-22 8,-32 z" fill="#C9A04E" fill-opacity=".55"/>')
-    o.append(f'<path d="M58,238 h164" fill="none" {S}/>')
-    for x in (96, 122, 148, 174):
-        o.append(f'<path d="M{x},268 q8,-14 0,-24 q-8,10 0,24 z" fill="#E8643C" stroke="#B23A1E" stroke-width="1.4" stroke-linejoin="round"/>')
-    for x, y in ((120, 190), (146, 176), (166, 194)):
-        o.append(f'<circle cx="{x}" cy="{y}" r="5" fill="#fff" fill-opacity=".75" stroke="{INK}" stroke-width="1.2"/>')
-    # 목과 관
-    o.append(f'<path d="M140,82 c0,-44 26,-56 70,-56 h126 c32,0 44,14 44,42 v20" fill="none" stroke="{INK}" stroke-width="13" stroke-linecap="round"/>')
-    o.append(f'<path d="M140,82 c0,-44 26,-56 70,-56 h126 c32,0 44,14 44,42 v20" fill="none" stroke="#D9925B" stroke-width="9" stroke-linecap="round"/>')
-    for x in (228, 270, 312):
-        o.append(f'<path d="M{x},26 h14 m-5,-4 l5,4 l-5,4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
-    # 냉각통
-    o.append(f'<rect x="336" y="88" width="88" height="140" rx="8" fill="#DCEBF2" {S}/>')
-    o.append(f'<path d="M380,88 v14 c0,10 -26,6 -26,16 c0,10 52,6 52,16 c0,10 -52,6 -52,16 c0,10 52,6 52,16 c0,10 -26,6 -26,16 v46" fill="none" '
-             f'stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
-    # 받는 그릇
-    o.append(f'<path d="M356,256 h48 v22 q0,8 -8,8 h-32 q-8,0 -8,-8 z" fill="#fff" {S}/>')
-    o.append(f'<path d="M358,270 h44 v8 q0,6 -6,6 h-32 q-6,0 -6,-6 z" fill="#E9C46A"/>')
-    o.append(f'<path d="M380,238 q5,8 0,12 q-5,-4 0,-12 z" fill="#E9C46A" stroke="{INK}" stroke-width="1.2"/>')
-    # 설명
-    L = [(196, 262, '① 발효한 술을 가열', '솥(단식 증류기)'), (214, 62, '② 알코올이 먼저 증기로', '끓는점: 알코올 약 78℃, 물 100℃'),
-         (440, 130, '③ 찬물 속에서 식어 다시 액체로', '냉각'), (420, 266, '④ 도수가 높아진 술', '처음과 끝은 버리고 가운데만 모음')]
-    for x, y, a, b_ in L:
-        o.append(tx(x, y, a, 13, 800, INK))
-        o.append(tx(x, y + 16, b_, 11, 500, INK2))
-    o.append('</svg>')
-    return ''.join(o)
+    import art
+    g = (art.still(150, 236, .95, neck=.9) + ''.join(f'<path d="M{x},268q9,-16 0,-28q-9,12 0,28z" fill="#EE9A5C"/>' for x in (108, 136, 164, 192))
+         + ''.join(f'<text x="{x}" y="{y}" class="nb" text-anchor="middle">{n}</text>' for n, x, y in ()))
+    pts = [(1, 60, 236), (2, 92, 60), (3, 292, 150), (4, 330, 262)]
+    b = ''.join(f'<circle cx="{x}" cy="{y}" r="14" fill="#fff" stroke="#C2452D" stroke-width="2"/><text x="{x}" y="{y + 5}" text-anchor="middle" font-size="15" font-weight="600" fill="#C2452D">{n}</text>' for n, x, y in pts)
+    s_ = f'<svg viewBox="30 10 340 270" role="img" aria-label="단식 증류기의 얼개. 솥에서 끓인 알코올이 증기가 되어 목을 넘고 찬물 속 관에서 식어 다시 액체로">{g}{b}</svg>'
+    L = [('발효한 술을 가열', '솥(단식 증류기)'), ('알코올이 먼저 증기로', '끓는점: 알코올 약 78℃, 물 100℃'), ('찬물 속에서 식어 다시 액체로', '냉각'), ('도수가 높아진 술', '처음과 끝은 버리고 가운데만 모음')]
+    return f'<div class="stillbox">{s_}<ol class="nl solo">' + ''.join(f'<li><i>{i + 1}</i><span><b>{a}</b><small>{b_}</small></span></li>' for i, (a, b_) in enumerate(L)) + '</ol></div>'
 
 
 # ── 그릇과 잔 ─────────────────────────────────────────────
 def vessels_html():
-    S = f'stroke="{INK}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
-    gl = {g['id']: g for g in json.load(open(os.path.join(HERE, 'beer_glasses.json'), encoding='utf-8'))}
-
-    def v(body, vb='0 0 40 64'):
-        return f'<svg viewBox="{vb}" aria-hidden="true">{body}</svg>'
-    beer = v(gl['pils']['svg'], '0 2 40 60')
-    wine = glass('red', '#8C2340').replace('<svg class="glass"', '<svg', 1)
-    flute = glass('flute', '#F0E2A2').replace('<svg class="glass"', '<svg', 1)
-    soju = v(f'<path d="M11,34 h18 l-2.5,22 q-0.4,3 -3.5,3 h-6 q-3.1,0 -3.5,-3 z" fill="#fff" {S}/>'
-             f'<path d="M12.2,44 h15.6 l-1.3,12 q-0.4,3 -3.5,3 h-6 q-3.1,0 -3.5,-3 z" fill="#E4EEF2"/>'
-             f'<path d="M11,34 h18 l-2.5,22 q-0.4,3 -3.5,3 h-6 q-3.1,0 -3.5,-3 z" fill="none" {S}/>')
-    sake = v(f'<path d="M12,20 h10 c0,6 6,10 6,22 c0,10 -4,17 -11,17 c-7,0 -11,-7 -11,-17 c0,-12 6,-16 6,-22 z" fill="#E9E4D8" {S}/>'
-             f'<path d="M10,20 h14" fill="none" {S}/><path d="M28,50 h10 l-1.5,7 q-0.4,2 -2.5,2 h-2 q-2.1,0 -2.5,-2 z" fill="#fff" {S}/>')
-    bowl = v(f'<path d="M4,36 h32 c0,14 -7,21 -16,21 c-9,0 -16,-7 -16,-21 z" fill="#C9BBA4" {S}/>'
-             f'<ellipse cx="20" cy="36" rx="16" ry="4.2" fill="#F6F1E4" {S}/><path d="M14,57 h12 v3 h-12 z" fill="#C9BBA4" {S}/>')
-    rocks = v(f'<path d="M7,28 h26 l-2,29 q-0.2,2 -2,2 h-18 q-1.8,0 -2,-2 z" fill="#fff" {S}/>'
-              f'<path d="M8.2,42 h23.6 l-1,15 q-0.2,2 -2,2 h-18 q-1.8,0 -2,-2 z" fill="#C98A2B"/>'
-              f'<rect x="14" y="36" width="11" height="11" rx="2" transform="rotate(-12 19 41)" fill="#fff" fill-opacity=".85" {S}/>'
-              f'<path d="M7,28 h26 l-2,29 q-0.2,2 -2,2 h-18 q-1.8,0 -2,-2 z" fill="none" {S}/>')
-    can = v(f'<path d="M11,12 h18 l2,4 v38 l-2,5 h-18 l-2,-5 v-38 z" fill="#D8DEE2" {S}/><path d="M9,16 h22 M9,54 h22" fill="none" {S}/>'
-            f'<ellipse cx="20" cy="12" rx="9" ry="2.2" fill="#fff" {S}/><rect x="13" y="26" width="14" height="18" rx="2" fill="#fff" {S}/>')
-    items = [(wine, '와인잔', '볼이 넓은 다리 달린 잔'), (flute, '플루트', '좁고 긴 스파클링 잔'), (beer, '맥주잔', '거품을 얹는 긴 잔'),
-             (can, '캔', '맥주를 담는 금속 그릇'), (soju, '소주잔', '한 모금 크기'), (sake, '도쿠리와 잔', '데워서 따르는 병'),
-             (bowl, '사발', '막걸리의 넓은 그릇'), (rocks, '온더록 잔', '얼음을 담는 낮은 잔')]
-    return ('<ul class="su-vs">' + ''.join(f'<li>{s}<b>{n}</b><span>{d}</span></li>' for s, n, d in items) + '</ul>')
+    import art
+    import parts
+    v = lambda g: f'<svg viewBox="0 0 100 100" aria-hidden="true">{g}</svg>'
+    c = lambda k, q, h=84: v(art.cup_at(50, 94, h, k, q))
+    return parts.picrow([(c('wine', '#8C2340'), '와인잔', '볼이 넓은 다리 달린 잔'), (c('champ', '#EBCB72'), '플루트', '좁고 긴 스파클링 잔'), (c('mug', '#E9A93C'), '맥주잔', '거품을 얹는 잔'),
+                         (v(art.can(50, 94, 78)), '캔', '맥주를 담는 금속 그릇'), (c('shot', '#DDE9EE', 66), '소주잔', '한 모금 크기'), (v(art.tokkuri(50, 94, 84)), '도쿠리와 잔', '데워서 따르는 병'),
+                         (c('bowl', '#F4EFE2', 84), '사발', '막걸리의 넓은 그릇'), (c('rocks', '#C98A2B', 78), '온더록 잔', '얼음을 담는 낮은 잔')], 8)
 
 
 CSS = r'''
