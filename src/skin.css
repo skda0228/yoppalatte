@@ -95,6 +95,15 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 .mapwrap{display:grid;gap:18px}
 .mapwrap>*{min-width:0}
 
+/* 실사 */
+.hero .scene.ph{object-position:50% 50%}
+.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.phs.n2{grid-template-columns:1fr 1fr}
+.phs.n1{grid-template-columns:1fr}
+.phs img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.phs.n1 img{aspect-ratio:2.4}
+.phs span{display:block;margin-top:7px;font-size:var(--t1);line-height:1.5;color:var(--ink3)}
+
 /* 접힌 설명 */
 .folds{margin-top:26px;border-top:1px solid var(--line)}
 .fold{border-bottom:1px solid var(--line)}
@@ -479,6 +488,9 @@ table.ckt td,table.ckt thead th+th{text-align:center}
 }
 @media (max-width:899px){.shelf{grid-template-columns:repeat(5,1fr)}.lands{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){
+  .phs.n3{display:flex;overflow-x:auto;margin-inline:-20px;padding:0 20px 4px;scroll-snap-type:x proximity;scroll-padding-left:20px;scrollbar-width:none}
+  .phs.n3 li{flex:0 0 74%;scroll-snap-align:start}
+  .phs.n1 img{aspect-ratio:3/2}
   .picrow.n5{grid-template-columns:repeat(3,1fr)}
   .picrow.n8{grid-template-columns:repeat(4,1fr);gap:18px 8px}
   .stages{grid-template-columns:1fr;gap:18px}

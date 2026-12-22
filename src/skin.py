@@ -41,6 +41,7 @@ UP_CSS = '''
 '''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
+import photos
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP          # 페이지마다의 한 줄 소개와 예외
 
 
@@ -647,8 +648,8 @@ def beer_link(h, up):
     return h.replace('https://skda0228.github.io/beer/', up + 'beer/index.html') if h == 'https://skda0228.github.io/beer/' else h.replace('https://skda0228.github.io/beer/', up + 'beer/')
 
 
-def thumb(name, up='../'):
-    return f'<img class="scene" src="{up}img/{name}-s.svg" alt="" width="480" height="360" loading="lazy">'
+def thumb(name, up='../', draw=False):
+    return (not draw and photos.thumb(name, up)) or f'<img class="scene" src="{up}img/{name}-s.svg" alt="" width="480" height="360" loading="lazy">'
 
 
 def assets(root):
@@ -731,12 +732,15 @@ BRAND = f'<svg viewBox="4 2 52 146" aria-hidden="true">{art.bottle(shape="malt",
 
 
 def menu(cur, up):
-    li = ''.join(f'<a href="{up}{h}"{" aria-current=page" if k == cur else ""}>{thumb(sc, up)}<b>{n}</b></a>' for k, n, h, sc in CHAPS)
+    li = ''.join(f'<a href="{up}{h}"{" aria-current=page" if k == cur else ""}>{thumb(sc, up, True)}<b>{n}</b></a>' for k, n, h, sc in CHAPS)
     return (f'<dialog id="menu" aria-label="술 목록"><div class="dlg-bar"><b><a href="{up}index.html" style="text-decoration:none">{YO} 첫 화면</a></b><button type="button" class="x">닫기</button></div><nav class="menu">{li}</nav></dialog>')
 
 
 def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot, pops='', cur='', extra_css='', extra_js=''):
     """모든 페이지가 함께 쓰는 바깥 틀."""
+    ph = photos.credits(photos.used(scene + body, up))
+    if ph:
+        foot = foot.replace('그림은 모두 직접 그린', '사진이 아닌 그림은 모두 직접 그린')
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -754,7 +758,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 <header class="bar"><div class="wrap"><a class="brand" href="{up}index.html" title="욧빠라테 첫 화면">{BRAND}SK YOPPALATTE LAB</a><button type="button" class="menu-b" aria-haspopup="dialog">술 목록</button></div></header>
 <div class="hero"><div class="wrap"><p class="crumb">{crumb}</p><h1>{h1}</h1><p class="sub">{sub}</p></div>{scene}</div>
 {body}
-<footer class="wrap"><div class="foot"><b>SK YOPPALATTE LAB</b> 제작, {STAMP} 작성<br>{foot}</div></footer>
+<footer class="wrap"><div class="foot"><b>SK YOPPALATTE LAB</b> 제작, {STAMP} 작성<br>{foot}{ph}</div></footer>
 {menu(cur, up)}
 <dialog id="dlg" aria-label="설명"><div class="dlg-bar"><span class="cnt"></span><span><span class="pn-b" hidden><button type="button" data-step="-1" aria-label="이전">‹ 이전</button><button type="button" data-step="1" aria-label="다음">다음 ›</button></span></span><button type="button" class="x">닫기</button></div><div class="dlg"></div></dialog>
 {pops}
@@ -786,8 +790,9 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
     if s.path in INSIDE:                                                       # 딸린 쪽: 따라다니는 차례 맨 앞에 돌아가는 길
         t = '<div class="tocup"><a class="up" href="%s"><span aria-hidden="true">‹</span> %s</a>%s</div>' % (*INSIDE[s.path], t)
         extra_css = UP_CSS + extra_css
+    body = photos.rows(s.path, body, s.up)
     b = f'<div class="wrap">{nums}</div><nav class="toc" aria-label="이 페이지 차례">{t}</nav><main class="wrap">{body}{around}</main>'
-    return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or f'<img class="scene" src="{s.up}img/{name}.svg" alt="{scenes.NAMES.get(name, "")} 그림" width="1200" height="420">', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
+    return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<img class="scene" src="{s.up}img/{name}.svg" alt="{scenes.NAMES.get(name, "")} 그림" width="1200" height="420">', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
 
 
 def skin(path, html):
