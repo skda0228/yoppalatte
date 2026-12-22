@@ -80,6 +80,18 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 .fig svg{height:auto}
 .gscroll{overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .gmap{width:100%;border-radius:14px}
+/* 누르는 지도와 그 이름 목록 */
+.gmap .tap{cursor:pointer}
+.gmap .tap>path{transition:fill-opacity .15s}
+.gmap .tap:hover>path{fill-opacity:1}
+.gmap .tap:hover text{text-decoration:underline}
+.gmap .tap:focus-visible{outline:none}
+.gmap .tap:focus-visible rect{stroke:var(--pc);stroke-width:2.5}
+.lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.lk li{display:grid;grid-template-columns:12px 1fr;gap:8px;align-items:start;padding:5px 0;font-size:var(--t2);line-height:1.45}
+.lk .sw{justify-self:start;width:10px;height:10px;margin:6px 0 0}
+.lk a,.lk .pn{font-weight:600;text-decoration:underline;text-decoration-color:var(--tint2);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.lk small{display:block;line-height:1.4}
 .mapwrap{display:grid;gap:18px}
 .mapwrap>*{min-width:0}
 
@@ -347,6 +359,13 @@ th,td{padding:10px 14px 10px 0;text-align:left;vertical-align:top;border-top:1px
 thead th{border-top:0;font-size:var(--t1);font-weight:400;color:var(--ink3);white-space:nowrap}
 tbody th{white-space:nowrap}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.show th small,.show td small{display:block;line-height:1.5}
+.show tbody th{padding-right:18px;white-space:normal}
+.fame{margin-top:10px}
+.fame td span{white-space:nowrap}
+.fame th[colspan]{padding-top:26px;border-top:0;font-size:var(--t3)}
+.fame th[scope=row]{width:11.5em}
+.fame .sw{width:10px;height:10px;margin-right:7px}
 .heat td.h{padding:8px 4px;text-align:center;border-left:2px solid var(--paper)}
 .heat td{vertical-align:middle}
 table.ckt td,table.ckt thead th+th{text-align:center}

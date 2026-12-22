@@ -285,30 +285,29 @@ def others_inside():
 
 
 def region_map():
-    R = [  # 번호, id, 이름, 색, 덧말, 점 옮김
-        (1, 'champagne', '샹파뉴', SPARK, '스파클링 · 샤르도네, 피노 누아, 뫼니에'),
-        (2, 'alsace', '알자스', WHITE, '화이트 · 리슬링, 게뷔르츠트라미너'),
-        (3, 'loire', '루아르', WHITE, '화이트 중심 · 슈냉 블랑, 소비뇽 블랑, 카베르네 프랑'),
-        (4, 'chablis', '샤블리', WHITE, '화이트 · 샤르도네'),
-        (5, 'bourgogne', '부르고뉴', RED, '레드와 화이트 · 피노 누아, 샤르도네'),
-        (6, 'beaujolais', '보졸레', RED, '레드 · 가메'),
-        (7, 'jura', '쥐라', WHITE, '화이트 · 사바냉(뱅 존)'),
-        (8, 'savoie', '사부아', WHITE, '화이트 · 자케르'),
-        (9, 'bordeaux', '보르도', RED, '레드 · 카베르네 소비뇽, 메를로'),
-        (10, 'cognac', '코냑', FORT, '브랜디용 · 위니 블랑'),
-        (11, 'sudouest', '남서부', RED, '레드 · 말벡(카오르), 타나(마디랑)'),
-        (12, 'rhone_n', '론 북부', RED, '레드 · 시라'),
-        (13, 'rhone_s', '론 남부', RED, '레드 · 그르나슈 블렌드'),
-        (14, 'languedoc', '랑그도크', RED, '레드 중심 · 가장 넓은 산지'),
-        (15, 'roussillon', '루시용', RED, '레드, 주정강화 스위트'),
-        (16, 'provence', '프로방스', ROSE, '로제 89%'),
-        (17, 'corse', '코르스(코르시카)', ROSE, '로제와 레드 · 니엘루초'),
+    """산지 지도. 지도 위 산지와 옆 이름을 누르면 설명: 세 큰 산지는 아래 구역으로, 나머지는 산지 카드의 창으로."""
+    R = [  # id, 이름, 색, 주력, 가는 곳(#구역 · 다른 쪽 주소 · 카드 창 id), 지도 글자 자리(경도, 위도, 맞춤)
+        ('champagne', '샹파뉴', SPARK, '피노 누아 · 샤르도네', '#champagne', (4.05, 49.36, 'middle')),
+        ('alsace', '알자스', WHITE, '리슬링', 'alsace', (7.12, 48.28, 'end')),
+        ('loire', '루아르', WHITE, '슈냉 블랑 · 소비뇽 블랑', 'loire', (0.15, 47.52, 'middle')),
+        ('chablis', '샤블리', WHITE, '샤르도네', '#bourgogne', (3.42, 47.72, 'end')),
+        ('bourgogne', '부르고뉴', RED, '피노 누아 · 샤르도네', '#bourgogne', (4.55, 46.76, 'end')),
+        ('beaujolais', '보졸레', RED, '가메', 'beaujolais', (4.38, 46.05, 'end')),
+        ('jura', '쥐라', WHITE, '사바냉', 'jura', (5.92, 46.82, 'start')),
+        ('savoie', '사부아', WHITE, '자케르', 'jura', (6.20, 45.52, 'start')),
+        ('bordeaux', '보르도', RED, '메를로 · 카베르네 소비뇽', '#bordeaux', (-1.05, 44.72, 'end')),
+        ('cognac', '코냑', FORT, '위니 블랑(브랜디용)', '../brandy/index.html#cognac', (-1.25, 45.74, 'end')),
+        ('sudouest', '남서부', RED, '말벡 · 타나', 'sudouest', (0.62, 43.40, 'start')),
+        ('rhone_n', '론 북부', RED, '시라', 'rhone', (4.60, 45.02, 'end')),
+        ('rhone_s', '론 남부', RED, '그르나슈', 'rhone', (5.38, 44.16, 'start')),
+        ('languedoc', '랑그도크', RED, '그르나슈 · 시라', 'languedoc', (3.05, 43.72, 'middle')),
+        ('roussillon', '루시용', RED, '주정강화 스위트', 'languedoc', (2.35, 42.62, 'end')),
+        ('provence', '프로방스', ROSE, '로제', 'provence', (6.35, 42.72, 'middle')),
+        ('corse', '코르스', ROSE, '니엘루초', 'corse', (8.62, 42.12, 'end')),
     ]
-    off = {'chablis': (-17, 3), 'bourgogne': (-13, 0), 'beaujolais': (-14, 2), 'jura': (13, -2), 'savoie': (15, 0), 'rhone_n': (-13, 0),
-           'alsace': (13, 0)}
-    # 남서부(11)는 흩어진 여덟 조각. 번호는 가운데 조각에 한 번만 두고 나머지는 화살표로 연결.
     P = lambda lon, lat: pt('france', lon, lat)
     km = GEO['france']['proj']['pxkm']
+    # 남서부는 흩어진 여덟 조각. 이름은 가운데 조각 아래에 두고 나머지는 화살표로 연결.
     SW = {'gas': (0.25, 43.85, 34, 18), 'berg': (0.50, 44.82, 20, 14), 'cah': (1.20, 44.47, 18, 12), 'gai': (1.90, 43.92, 16, 13),
           'mad': (-0.05, 43.55, 14, 11), 'jur': (-0.42, 43.25, 12, 9), 'buz': (0.30, 44.38, 13, 9), 'iro': (-1.28, 43.18, 7, 6)}
 
@@ -318,70 +317,95 @@ def region_map():
         a, b = a * km, b * km
         return 1 / math.sqrt((ux / a) ** 2 + (uy / b) ** 2) + pad
 
-    def arrow(a, b, from_badge=False):
+    def arrow(a, b):
         (x1, y1), (x2, y2) = P(*SW[a][:2]), P(*SW[b][:2])
         d = math.hypot(x2 - x1, y2 - y1)
         ux, uy = (x2 - x1) / d, (y2 - y1) / d
-        s0 = 10.5 if from_badge else edge(a, ux, uy)
+        s0 = edge(a, ux, uy)
         s1 = d - edge(b, ux, uy, 2)
         sx, sy, ex, ey = x1 + ux * s0, y1 + uy * s0, x1 + ux * s1, y1 + uy * s1
         hx, hy = ex - ux * 5.2, ey - uy * 5.2
         head = f'M{ex:.1f},{ey:.1f} L{hx - uy * 2.7:.1f},{hy + ux * 2.7:.1f} L{hx + uy * 2.7:.1f},{hy - ux * 2.7:.1f} Z'
         return (f'<path d="M{sx:.1f},{sy:.1f} L{hx:.1f},{hy:.1f}" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>'
-                f'<path d="M{sx:.1f},{sy:.1f} L{hx:.1f},{hy:.1f}" stroke="{INK}" stroke-width="1.2" stroke-linecap="round"/>'
-                f'<path d="{head}" fill="{INK}" stroke="#fff" stroke-width=".5"/>')
+                f'<path d="M{sx:.1f},{sy:.1f} L{hx:.1f},{hy:.1f}" stroke="{INK2}" stroke-width="1.2" stroke-linecap="round"/>'
+                f'<path d="{head}" fill="{INK2}" stroke="#fff" stroke-width=".5"/>')
 
-    arrows = ''.join([arrow('gas', 'buz', True), arrow('buz', 'berg'), arrow('gas', 'cah', True), arrow('gas', 'gai', True),
-                      arrow('gas', 'mad', True), arrow('mad', 'jur'), arrow('jur', 'iro')])
-    svg = gmap('france', regions=[(i, c) for _, i, _, c, _ in R],
-               marks=[(n, INK, (0.25, 43.85) if i == 'sudouest' else (3.95, 49.10) if i == 'champagne' else i, *off.get(i, (0, 0)))
-                      for n, i, *_ in R] + [(3, INK, (2.75, 47.25)), (1, INK, (4.50, 48.15))],
-               labels=[(2.35, 48.86, '파리', dict(size=10.5, weight=500, fill=INK2, anchor='middle')),
-                       (-4.6, 46.2, '대서양', dict(size=11, weight=500, fill='#7FA3B5', halo=False)),
-                       (4.2, 42.55, '지중해', dict(size=11, weight=500, fill='#7FA3B5', halo=False))],
-               extra='<circle cx="%.1f" cy="%.1f" r="2.2" fill="%s"/>' % (*pt('france', 2.35, 48.6), INK2) + arrows,
-               aria='프랑스 와인 산지 지도. 북쪽은 스파클링과 화이트, 남쪽은 레드와 로제가 중심. 색칠한 곳마다 번호 표시.')
-    side = numlist([(n, c, name, sub) for n, _, name, c, sub in R])
+    arrows = ''.join([arrow('gas', 'buz'), arrow('buz', 'berg'), arrow('gas', 'cah'), arrow('gas', 'gai'),
+                      arrow('gas', 'mad'), arrow('mad', 'jur'), arrow('jur', 'iro')])
+
+    def tap(to, name, inner, key=True):
+        """누르면 설명이 열리는 묶음. key: 키보드로도 닿는 쪽(지도 글자)."""
+        if '#' in to:
+            return f'<a class="tap" href="{to}"{"" if key else " tabindex=-1"} aria-label="{name} 설명으로 이동">{inner}</a>'
+        return (f'<g class="tap" role="button" data-pop="{to}" data-g="fr"{" tabindex=0" if key else ""} aria-label="{name} 설명 열기">{inner}</g>')
+
+    reg = GEO['france']['regions']
+    under = ''.join(tap(to, name, f'<path d="{reg[i]["d"]}" fill="{c}" fill-opacity=".78" stroke="#fff" stroke-width=".9"/>', False) for i, name, c, _, to, _ in R)
+    names = ''
+    for i, name, c, _, to, (lon, lat, an) in R:
+        x, y = P(lon, lat)
+        w = 21 * len(name.replace(' ', '')) + 6 * name.count(' ')
+        x0 = x - (w / 2 if an == 'middle' else w if an == 'end' else 0)
+        names += tap(to, name, f'<rect x="{x0 - 6:.1f}" y="{y - 25:.1f}" width="{w + 12}" height="38" fill="#fff" fill-opacity="0"/>'
+                     + T(x, y, name, 21, 600, INK, an, True, SANS))
+    svg = gmap('france', under=under,
+               labels=[(2.35, 48.86, '파리', dict(size=15, weight=400, fill=INK2, anchor='middle')),
+                       (-4.5, 46.2, '대서양', dict(size=16, weight=400, fill='#7FA3B5', halo=False)),
+                       (4.0, 42.45, '지중해', dict(size=16, weight=400, fill='#7FA3B5', halo=False))],
+               extra='<circle cx="%.1f" cy="%.1f" r="2.6" fill="%s"/>' % (*P(2.35, 48.6), INK2) + arrows + names, cls='gmap fit',
+               aria='프랑스 와인 산지 지도. 북쪽은 스파클링과 화이트, 남쪽은 레드와 로제가 중심. 산지를 누르면 설명.').replace('role="img"', 'role="group"', 1)
+
+    def item(name, c, sub, to):
+        b = (f'<a href="{to}">{name}</a>' if '#' in to else f'<button type="button" class="pn" data-pop="{to}" data-g="fr">{name}</button>')
+        return f'<li><i class="sw" style="background:{c}"></i><span>{b}<small>{sub}</small></span></li>'
+    side = '<ul class="lk">' + ''.join(item(name, c, sub, to) for _, name, c, sub, to, _ in R) + '</ul>'
     leg = legend([('레드 중심', RED), ('화이트 중심', WHITE), ('로제 중심', ROSE), ('스파클링', SPARK), ('브랜디용', FORT)])
     return mapbox(svg, side, below=leg + '<p class="note">색은 그 산지에서 가장 많이 만드는 종류. 산지 모양과 위치는 대략의 표시. '
-                  '같은 번호가 여러 번 나오는 곳은 떨어져 있어도 한 산지. 1의 아래쪽은 샹파뉴 남부 코트 데 바르, 3의 오른쪽은 루아르 상류 상세르 일대, '
-                  '11 남서부는 흩어진 여덟 곳이라 번호에서 화살표로 연결.</p>')
+                  '샹파뉴의 아래쪽 조각은 남부 코트 데 바르, 루아르의 오른쪽 조각은 상류 상세르 일대, 남서부는 흩어진 여덟 곳이라 화살표로 연결. '
+                  '샤블리 설명은 부르고뉴 안, 사부아는 쥐라와 한 창, 루시용은 랑그도크와 한 창. 코냑은 브랜디와 코냑 쪽으로 이동.</p>')
 
 
-def famous_map():
-    """이름난 와인의 자리. 번호는 옆 목록과 짝."""
-    F = [  # 번호, 색, 산지, 와인, 구역 id, 자리(들), 점 옮김
-        (1, RED, '보르도 좌안', '1855년 1등급 다섯: 라피트 로칠드, 라투르, 마고, 오브리옹, 무통 로칠드', 'bordeaux', [(-0.75, 45.20)], (-7, -2)),
-        (2, MERLOT, '보르도 우안', '페트뤼스, 르 팽, 피자크, 파비, 슈발 블랑, 오존, 앙젤뤼스', 'bordeaux', [(-0.18, 44.92)], (9, -1)),
-        (3, SWEET, '소테른', '샤토 디켐', 'bordeaux', [(-0.34, 44.53)], (-1, 8)),
-        (4, RED, '부르고뉴 코트 드 뉘', '로마네 콩티, 라 타슈, 클로 드 부조', 'bourgogne', [(4.95, 47.17)], (0, 0)),
-        (5, WHITE, '샤블리', '그랑 크뤼 레 클로', 'bourgogne', [(3.80, 47.81)], (0, 0)),
-        (6, SPARK, '샹파뉴', '동 페리뇽, 크리스탈, 크뤼그, 살롱, 볼랭제', 'champagne', [(4.00, 49.12)], (0, 0)),
-        (7, RED, '론 북부', '에르미타주 라 샤펠, 기갈 코트 로티, 샤브, 샤푸티에', 'regions', [(4.84, 45.07)], (0, 0)),
-        (8, RED, '론 남부', '샤토 라야스, 샤토 드 보카스텔, 비유 텔레그라프, 타벨', 'regions', [(4.83, 44.06)], (0, 0)),
-        (9, WHITE, '루아르', '쿨레 드 세랑(사브니에르), 도멘 위에(부브레)', 'regions', [(-0.65, 47.38), (0.80, 47.41)], (0, 0)),
-        (10, WHITE, '알자스', '트림바크 클로 생트 윈', 'regions', [(7.31, 48.18)], (0, 0)),
-        (11, RED, '보졸레', '조르주 뒤뵈프 보졸레 누보', 'regions', [(4.74, 46.19)], (0, 0)),
-        (12, WHITE, '쥐라', '샤토 샬롱의 뱅 존', 'regions', [(5.63, 46.75)], (0, 0)),
-        (13, RED, '프로방스 방돌', '도멘 탕피에', 'regions', [(5.75, 43.14)], (0, 0)),
-        (14, RED, '랑그도크', '마스 드 도마스 가삭', 'regions', [(3.59, 43.68)], (0, 0)),
-        (15, RED, '남서부 마디랑', '샤토 몽튀스, 샤토 부스카세', 'regions', [(-0.05, 43.55)], (0, 0)),
-        (16, ROSE, '코르스', '도멘 콩트 아바투치', 'regions', [(8.90, 41.75)], (0, 0)),
+def first_growths():
+    """1855년 1등급 다섯: 접지 않고 바로 보이는 표."""
+    rows = [('샤토 라피트 로칠드', 'Château Lafite Rothschild', '포이약', '1855'), ('샤토 라투르', 'Château Latour', '포이약', '1855'),
+            ('샤토 마고', 'Château Margaux', '마고', '1855'), ('샤토 오브리옹', 'Château Haut-Brion', '페삭(그라브)', '1855'),
+            ('샤토 무통 로칠드', 'Château Mouton Rothschild', '포이약', '1973')]
+    return chart('1855년 1등급 다섯 와인', table(['와인', '마을', '1등급이 된 해'], [[f'{a}<small lang="fr">{b}</small>', v, (y, 'n')] for a, b, v, y in rows], 'show'),
+                 '보르도 좌안의 레드. 1855년에는 넷, 무통 로칠드는 1973년에 승격')
+
+
+def famous_table():
+    """이름난 와인을 링크도 누르기도 없이 한 표로."""
+    F = [  # 묶음, [(산지, 색, 종류 · 주 품종, 와인들, 덧말)]
+        ('보르도', [('좌안', RED, '레드 · 카베르네 소비뇽', ['샤토 라피트 로칠드', '샤토 라투르', '샤토 마고', '샤토 오브리옹', '샤토 무통 로칠드'], '1855년 1등급 다섯'),
+                 ('우안', MERLOT, '레드 · 메를로', ['페트뤼스', '르 팽', '샤토 피자크', '샤토 파비', '샤토 슈발 블랑', '샤토 오존', '샤토 앙젤뤼스'], ''),
+                 ('소테른', SWEET, '스위트 · 세미용', ['샤토 디켐'], '1855년 특1등급')]),
+        ('부르고뉴', [('코트 드 뉘', RED, '레드 · 피노 누아', ['로마네 콩티', '라 타슈', '클로 드 부조'], ''),
+                  ('코트 드 본', WHITE, '화이트 · 샤르도네', ['몽라셰'], ''),
+                  ('샤블리', WHITE, '화이트 · 샤르도네', ['그랑 크뤼 레 클로'], '')]),
+        ('샹파뉴', [('하우스', SPARK, '스파클링', ['모엣 & 샹동', '뵈브 클리코', '볼랭제', '크뤼그'], ''),
+                 ('최고급 퀴베', SPARK, '스파클링', ['동 페리뇽', '루이 로드레 크리스탈', '살롱', '테탱제 콩트 드 샹파뉴', '폴 로제 서 윈스턴 처칠'], '')]),
+        ('론', [('북부', RED, '레드 · 시라', ['에르미타주 라 샤펠', '기갈 코트 로티', '장 루이 샤브 에르미타주', '샤푸티에 레르미트'], ''),
+               ('남부', RED, '레드 · 그르나슈', ['샤토 라야스', '샤토 드 보카스텔', '비유 텔레그라프'], ''),
+               ('타벨', ROSE, '로제 · 그르나슈', ['타벨'], '로제만 만드는 산지')]),
+        ('그 밖의 산지', [('루아르', WHITE, '화이트 · 슈냉 블랑', ['쿨레 드 세랑', '도멘 위에 부브레'], ''),
+                    ('알자스', WHITE, '화이트 · 리슬링', ['트림바크 클로 생트 윈'], ''),
+                    ('보졸레', RED, '레드 · 가메', ['조르주 뒤뵈프 보졸레 누보'], ''),
+                    ('쥐라', WHITE, '뱅 존 · 사바냉', ['샤토 샬롱'], ''),
+                    ('프로방스', RED, '레드 · 무르베드르', ['도멘 탕피에 방돌'], ''),
+                    ('랑그도크', RED, '레드 · 카베르네 소비뇽', ['마스 드 도마스 가삭'], ''),
+                    ('남서부', RED, '레드 · 타나', ['샤토 몽튀스', '샤토 부스카세'], ''),
+                    ('코르스', ROSE, '토착 품종', ['도멘 콩트 아바투치'], '')]),
     ]
-    tint = [('champagne', SPARK), ('alsace', WHITE), ('loire', WHITE), ('chablis', WHITE), ('bourgogne', RED), ('beaujolais', RED), ('jura', WHITE),
-            ('savoie', WHITE), ('bordeaux', RED), ('cognac', FORT), ('sudouest', RED), ('rhone_n', RED), ('rhone_s', RED), ('languedoc', RED),
-            ('roussillon', RED), ('provence', ROSE), ('corse', ROSE)]
-    svg = gmap('france', regions=[(i, c, .26) for i, c in tint],
-               marks=[(n, c, at, *off) for n, c, _, _, _, ats, off in F for at in ats],
-               labels=[(2.35, 48.86, '파리', dict(size=10.5, weight=500, fill=INK2, anchor='middle')),
-                       (-4.6, 46.2, '대서양', dict(size=11, weight=500, fill='#7FA3B5', halo=False)),
-                       (4.2, 42.55, '지중해', dict(size=11, weight=500, fill='#7FA3B5', halo=False))],
-               extra='<circle cx="%.1f" cy="%.1f" r="2.2" fill="%s"/>' % (*pt('france', 2.35, 48.6), INK2),
-               aria='프랑스의 이름난 와인이 나는 곳을 번호로 표시한 지도. 보르도에 셋, 부르고뉴에 둘, 론에 둘.')
-    side = numlist([(n, c, f'<a href="#{sid}">{name}</a>', w) for n, c, name, w, sid, _, _ in F])
-    leg = legend([('레드', RED), ('화이트', WHITE), ('스파클링', SPARK), ('스위트', SWEET), ('로제', ROSE)])
-    return mapbox(svg, side, below=leg + '<p class="note">번호의 색은 그 와인의 종류. 옅은 바탕색은 01 지도의 산지. 자리는 대략의 표시. '
-                  '9 루아르는 서로 떨어진 두 곳.</p>')
+    o = '<div class="tbl-wrap"><table class="cmp show fame">'
+    for g, rows in F:
+        o += f'<tbody><tr><th colspan="2" scope="colgroup">{g}</th></tr>'
+        for name, c, kind, wines, sub in rows:
+            ws = ', '.join('<span>' + w.replace('&', '&amp;') + '</span>' for w in wines)
+            o += (f'<tr><th scope="row"><i class="sw" style="background:{c}"></i>{name}<small>{kind}</small></th>'
+                  f'<td>{ws}{f"<small>{sub}</small>" if sub else ""}</td></tr>')
+        o += '</tbody>'
+    return o + '</table></div>'
 
 
 def bordeaux_map():
@@ -463,7 +487,7 @@ def build():
     # 01 지도
     b.append(sec('01', 'map', '산지 지도',
                  '프랑스 라벨은 품종보다 산지 이름을 크게 표기. 산지마다 심을 수 있는 품종과 만드는 방식이 법으로 정해져 있어, '
-                 '이름만으로 스타일을 알 수 있기 때문. 먼저 어디에 무엇이 있는지부터 확인.'))
+                 '이름만으로 스타일을 알 수 있기 때문. 지도의 산지나 이름을 누르면 설명.'))
     b.append(region_map())
     bassin = [('랑그도크·루시용', 20.7), ('론·프로방스', 11.3), ('보르도', 11.2), ('샤랑트·코냑', 9.7), ('루아르', 5.5), ('부르고뉴·보졸레·사부아·쥐라', 5.2),
               ('남서부', 4.3), ('샹파뉴', 3.2), ('알자스', 1.6), ('코르스', 0.6)]
@@ -508,6 +532,7 @@ def build():
              + chart('보르도 개략도', bordeaux_map(), '방위와 위치를 단순하게 그린 그림',
                      '좌안의 네 마을(생테스테프·포이약·생쥘리앵·마고)에 1855년 등급 샤토가 집중. 소테른은 귀부 포도로 만드는 스위트 와인 산지.')
              + '<div>'
+             + first_growths()
              + chart('무엇을 심었나', '<div class="sh-row" style="--lw:5em"><b>적포도</b><div>'
                      + share([('메를로', 66, MERLOT), ('카베르네 소비뇽', 22.5, RED), ('카베르네 프랑', 9.5, '#C58796'), ('그 밖', 2, '#B9BEC4')], d=1)
                      + '</div></div><div class="sh-row" style="--lw:5em"><b>청포도</b><div>'
@@ -635,7 +660,7 @@ def build():
                  ('타벨', 'Tavel', '로제만 만드는 AOC(1936년 지정). 그르나슈 중심'),
              ], '론 남부의 대표 와인') + '</div>')
     b.append(cards([
-        dict(no='RHÔNE', name='론', color=RED, soft=SOFT[RED], line='북부는 시라, 남부는 그르나슈',
+        dict(id='rhone', no='RHÔNE', name='론', color=RED, soft=SOFT[RED], line='북부는 시라, 남부는 그르나슈',
              spec=[('북부', '코트 로티, 에르미타주'), ('남부', '샤토뇌프 뒤 파프'), ('AOC 포도밭', '6만 ha')],
              desc='북부 레드는 가파른 비탈의 시라가 중심. 코트 로티는 비오니에를 조금 섞기도 함. 화이트는 비오니에(콩드리외). 남부는 그르나슈에 시라, 무르베드르를 블렌딩. '
                   '샤토뇌프 뒤 파프는 13개 품종 허용. 론에서 이름난 와인은 산지 이름에 생산자와 밭 이름을 더한 것.',
@@ -643,38 +668,38 @@ def build():
     ], cols=1))
     b.append(rhone_inside())
     b.append(cards([
-        dict(no='LOIRE', name='루아르', color=WHITE, soft=SOFT[WHITE], line='강을 따라 바뀌는 네 품종',
+        dict(id='loire', no='LOIRE', name='루아르', color=WHITE, soft=SOFT[WHITE], line='강을 따라 바뀌는 네 품종',
              spec=[('하류', '뮈스카데'), ('상류', '상세르, 푸이 퓌메')],
              desc='대서양 쪽 낭트는 믈롱 드 부르고뉴(뮈스카데), 앙주와 부브레는 슈냉 블랑, 시농과 부르괴유는 카베르네 프랑 레드, '
                   '가장 안쪽 상세르는 소비뇽 블랑.',
              wines=[('쿨레 드 세랑', 'Coulée de Serrant', '사브니에르의 7 ha 밭. 슈냉 블랑, 1130년 시토회 수도사들이 식재'),
                     ('도멘 위에', 'Domaine Huet', '부브레. 1928년 설립, 슈냉 블랑만 재배. 밭은 르 오 리외 · 르 몽 · 클로 뒤 부르')]),
-        dict(no='ALSACE', name='알자스', color=WHITE, soft=SOFT[WHITE], line='프랑스에서 드물게 품종 표기',
+        dict(id='alsace', no='ALSACE', name='알자스', color=WHITE, soft=SOFT[WHITE], line='프랑스에서 드물게 품종 표기',
              spec=[('그랑 크뤼', '51개 밭'), ('크레망', '생산의 약 4분의 1')],
              desc='독일과 맞닿은 산지로 병도 가늘고 긴 플루트형 사용. 리슬링, 게뷔르츠트라미너, 피노 그리, 뮈스카 네 품종을 고급으로 분류.',
              wines=[('트림바크 클로 생트 윈', 'Trimbach Clos Sainte Hune', '위나비르의 그랑 크뤼 로사케르 안 1.67 ha 밭. 리슬링 100%')]),
-        dict(no='BEAUJOLAIS', name='보졸레', color=RED, soft=SOFT[RED], line='가메 한 품종',
+        dict(id='beaujolais', no='BEAUJOLAIS', name='보졸레', color=RED, soft=SOFT[RED], line='가메 한 품종',
              spec=[('가메', '약 95%'), ('크뤼', '10개 마을')],
              desc='가볍고 과일 향이 많은 레드. 햇와인 보졸레 누보는 매년 11월 셋째 목요일 출시. 모르공, 물랭 아 방 같은 10개 크뤼는 마을 이름만 표기.',
              wines=[('조르주 뒤뵈프 보졸레 누보', 'Georges Dubœuf Beaujolais Nouveau', '햇와인 출시를 해마다의 행사로 키운 생산자. 근거지는 로마네슈 토랭')]),
-        dict(no='PROVENCE', name='프로방스', color=ROSE, soft=SOFT[ROSE], line='로제의 본고장',
+        dict(id='provence', no='PROVENCE', name='프로방스', color=ROSE, soft=SOFT[ROSE], line='로제의 본고장',
              spec=[('로제', '89%'), ('포도밭', '2만 7,900 ha')],
              desc='옅은 연어색의 드라이 로제. 그르나슈, 생소, 시라 사용. 레드로는 무르베드르 중심의 방돌이 유명.',
              wines=[('도멘 탕피에', 'Domaine Tempier', '방돌. 1834년부터 탕피에 가문 소유. 무르베드르의 선구자로 꼽히는 뤼시앵 페로가 1941~1982년 운영')]),
-        dict(no='LANGUEDOC · ROUSSILLON', name='랑그도크·루시용', color=RED, soft=SOFT[RED], line='프랑스 포도밭의 27%',
+        dict(id='languedoc', no='LANGUEDOC · ROUSSILLON', name='랑그도크·루시용', color=RED, soft=SOFT[RED], line='프랑스 포도밭의 27%',
              spec=[('포도밭', '20만 7천 ha'), ('IGP 페이 도크', '12만 ha')],
              desc='가장 넓은 산지. 품종 이름을 적는 IGP 페이 도크 와인이 많아 가격 부담이 적음. 루시용은 바뉠스, 모리 같은 주정강화 스위트 와인으로도 유명.',
              wines=[('마스 드 도마스 가삭', 'Mas de Daumas Gassac', '에로주 아니안. 카베르네 소비뇽 중심 레드, 첫 빈티지 1978년. 1982년 고 에 미요가 「랑그도크의 샤토 라피트」로 소개')]),
-        dict(no='SUD-OUEST', name='남서부', color=RED, soft=SOFT[RED], line='말벡과 타나의 고향',
+        dict(id='sudouest', no='SUD-OUEST', name='남서부', color=RED, soft=SOFT[RED], line='말벡과 타나의 고향',
              spec=[('카오르', '말벡'), ('마디랑', '타나')],
              desc='보르도 상류의 여러 작은 산지를 묶은 이름. 아르헨티나를 대표하는 말벡이 건너간 곳. 쥐랑송은 프티 망상으로 만드는 화이트.',
              wines=[('샤토 몽튀스 · 샤토 부스카세', 'Château Montus · Château Bouscassé', '알랭 브뤼몽의 두 샤토. 부스카세는 마디랑, 타나 중심. 몽튀스는 1980년 인수')],
              chips=[('아르헨티나의 말벡', 'argentina.html')]),
-        dict(no='JURA · SAVOIE', name='쥐라·사부아', color=WHITE, soft=SOFT[WHITE], line='알프스 기슭의 작은 산지',
+        dict(id='jura', no='JURA · SAVOIE', name='쥐라·사부아', color=WHITE, soft=SOFT[WHITE], line='알프스 기슭의 작은 산지',
              spec=[('쥐라', '2,100 ha'), ('뱅 존', '6년 3개월')],
              desc='쥐라의 뱅 존(노란 와인)은 사바냉을 통에서 6년 3개월 숙성하고 620 mL 전용 병에 병입. 사부아는 자케르로 가벼운 화이트 생산.',
              wines=[('샤토 샬롱', 'Château-Chalon', '샤토가 아니라 AOC 이름. 사바냉 한 품종으로 뱅 존만 생산')]),
-        dict(no='CORSE', name='코르스', color=ROSE, soft=SOFT[ROSE], line='이탈리아 품종의 섬',
+        dict(id='corse', no='CORSE', name='코르스', color=ROSE, soft=SOFT[ROSE], line='이탈리아 품종의 섬',
              spec=[('포도밭', '6,100 ha'), ('품종', '니엘루초')],
              desc='코르시카섬. 니엘루초는 이탈리아의 산지오베제와 같은 품종. 시아카렐루(레드·로제), 베르멘티누(화이트)도 사용.',
              wines=[('도멘 콩트 아바투치', 'Domaine Comte Abbatucci', '아작시오의 타라보 계곡. 2000년부터 바이오다이내믹 농법, 토착 품종 보존. 퀴베 포스틴(Faustine)')],
@@ -685,8 +710,8 @@ def build():
 
     # 07 이름난 와인
     b.append(sec('07', 'famous', '이름난 와인 한눈에',
-                 '앞에서 산지마다 짚은 와인을 지도 한 장에 정리. 산지 이름을 누르면 그 산지 설명으로 이동.'))
-    b.append(famous_map())
+                 '산지마다 이름난 와인을 표 하나에 정리.'))
+    b.append(famous_table())
     b.append(table(['산지', '이름이 가리키는 것', '예'], [
         ['보르도', '샤토, 곧 생산자. 등급도 샤토에 부여.', '샤토 마고, 샤토 디켐'],
         ['부르고뉴', '밭(클리마). 한 밭을 여러 생산자가 나눠 갖기도 해서 생산자 이름을 함께 확인.', '로마네 콩티, 클로 드 부조'],

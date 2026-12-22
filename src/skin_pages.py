@@ -28,7 +28,7 @@ SUBS = {
     'brandy/index.html': '과실을 발효해 증류한 술, 브랜디. 그 가운데 프랑스 샤랑트의 이름, 코냑',
     'gin/index.html': '노간주 열매로 향을 낸 진, 단맛을 넣은 리큐르',
 }
-OPEN = {}
+OPEN = {'wine/france.html': ('1855년 1등급 다섯',)}
 FOLD = {}
 CROP = {'speyside': (398, 60, 480, 360)}
 

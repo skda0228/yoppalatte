@@ -126,7 +126,7 @@ class Page:
             if 'tbl-wrap' in c:
                 e.a['class'] = 'tbl'
             if 'cmp' in c:
-                keep = [x for x in c if x in ('heat', 'ckt')]
+                keep = [x for x in c if x in ('heat', 'ckt', 'show', 'fame')]
                 e.a.pop('class', None)
                 if keep:
                     e.a['class'] = ' '.join(keep)
@@ -159,13 +159,14 @@ class Page:
             return raw
         w = float(m.group(1))
         ismap = 'gmap' in raw[:300]
+        fit = 'gmap fit' in raw[:300]                         # 누르는 지도: 폰에서도 한눈에 다 보이게
         if ismap:
             raw = re.sub(r'(<path[^>]*? fill=")(#[0-9A-Fa-f]{6})"', lambda m: m.group(1) + maptone(m.group(2)) + '"', raw)
         if not ismap and 'max-width' not in raw[:raw.index('>')]:
             raw = raw.replace('<svg ', f'<svg style="width:100%;max-width:{round(w)}px" ', 1)
         elif not ismap:
             raw = re.sub(r'style="max-width', 'style="width:100%;max-width', raw, count=1)
-        if w > 430 and scroll:
+        if w > 430 and scroll and not fit:
             mw = round(min(w, 900) * .8) if not ismap else round(w * .62) if w > 640 else 0
             return Raw(f'<div class="gscroll{" wide" if mw > 380 else ""}" style="--mw:{mw}px">{raw}</div>')
         return Raw(raw)
@@ -518,6 +519,8 @@ class Page:
             elif k.has('mapbox'):
                 opens.append(f'<div class="fig">{s.mapbox(k)}</div>')
                 state['vis'] = True
+            elif k.has('tbl-wrap') and k.find('.show'):       # 접지 않고 바로 보이는 표
+                opens.append(ser(s.clean(k)))
             elif k.has('tbl-wrap'):
                 heads = [t.text() for t in k.find('thead').all('th') if t.text()] if k.find('thead') else []
                 folds.append(s.fold('표로 보기', ', '.join(heads), ser(s.clean(k))))
