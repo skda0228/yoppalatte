@@ -287,13 +287,18 @@ def meter(label, v, color, mx=5):
 
 
 def flow(rows):
-    """rows: (이름, 색, [단계 또는 (단계, True=강조)])"""
+    """한 줄로 끝나는 순서 그림. 칸 크기는 모두 같음.
+    rows: (이름, 색, [칸]). 칸은 (이름, 작은 글[, 강조]) 또는 누르면 창이 열리는 dict(n=짧은 이름, i=그림 낱말, t=창 제목, d=창의 글, on=강조)"""
     o = ['<div class="flow">']
     for name, col, steps in rows:
-        li = ''.join(f'<li class="{"key" if isinstance(s, tuple) else ""}">{s[0] if isinstance(s, tuple) else s}</li>' for s in steps)
+        li = ''
+        for x in steps:
+            if isinstance(x, dict):
+                li += f'<li class="{"on" if x.get("on") else ""}"><b>{x["n"]}</b><i>{x["i"]}</i><h4>{x["t"]}</h4><p>{x.get("d", "")}</p></li>'
+            else:
+                li += f'<li class="{"on" if len(x) > 2 else ""}"><b>{x[0]}</b><small>{x[1]}</small></li>'
         o.append(f'<div class="fl" style="--c:{col}"><b>{name}</b><ol>{li}</ol></div>')
-    o.append('</div>')
-    return ''.join(o)
+    return ''.join(o) + '</div>'
 
 
 def timeline(events, color=RED):

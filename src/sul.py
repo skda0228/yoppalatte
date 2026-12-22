@@ -408,9 +408,9 @@ def vessels_html():
     import parts
     v = lambda g: f'<svg viewBox="0 0 100 100" aria-hidden="true">{g}</svg>'
     c = lambda k, q, h=84: v(art.cup_at(50, 94, h, k, q))
-    return parts.picrow([(c('wine', '#8C2340'), '와인잔', '볼이 넓은 다리 달린 잔'), (c('champ', '#EBCB72'), '플루트', '좁고 긴 스파클링 잔'), (c('mug', '#E9A93C'), '맥주잔', '거품을 얹는 잔'),
-                         (v(art.can(50, 94, 78)), '캔', '맥주를 담는 금속 그릇'), (c('shot', '#DDE9EE', 66), '소주잔', '한 모금 크기'), (v(art.tokkuri(50, 94, 84)), '도쿠리와 잔', '데워서 따르는 병'),
-                         (c('bowl', '#F4EFE2', 84), '사발', '막걸리의 넓은 그릇'), (c('rocks', '#C98A2B', 78), '온더록 잔', '얼음을 담는 낮은 잔')], 8)
+    return parts.picrow([(c('wine', '#8C2340'), '와인잔', '넓은 볼'), (c('champ', '#EBCB72'), '플루트', '스파클링'), (c('mug', '#E9A93C'), '맥주잔', '거품 넉넉히'),
+                         (v(art.can(50, 94, 78)), '캔', '금속 그릇'), (c('shot', '#DDE9EE', 66), '소주잔', '한 모금'), (v(art.tokkuri(50, 94, 84)), '도쿠리와 잔', '데운 술'),
+                         (c('bowl', '#F4EFE2', 84), '사발', '막걸리'), (c('rocks', '#C98A2B', 78), '온더록 잔', '얼음 담기')], 8)
 
 
 CSS = r'''

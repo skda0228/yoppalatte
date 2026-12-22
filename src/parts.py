@@ -61,7 +61,7 @@ def cask_sizes(rows):
         k = (hi if hi else lo) ** (1 / 3) / 700 ** (1 / 3)
         w, h = 100 * k, 74 * k
         o.append((f'<svg viewBox="0 0 110 84" aria-hidden="true">{art.cask_side(55 - w / 2, 80, w, h)}</svg>', a, lab))
-    return picrow(o, 3, 'six') + '<p class="memo">그림의 크기는 부피의 세제곱근에 비례. 스카치, 아일랜드, 일본, 캐나다 규칙의 상한은 <b>700 L</b></p>'
+    return picrow(o, 3, 'six') + '<p class="memo">용량은 대략의 값, 펀천은 출처마다 500~700 L. 그림의 크기는 부피의 세제곱근에 비례. 스카치, 아일랜드, 일본, 캐나다 규칙의 상한은 <b>700 L</b></p>'
 
 
 def cut3():

@@ -226,9 +226,9 @@ def p_charmat():
         + btl(106, 44, 0, .27, f'<rect x="0" y="40" width="60" height="160" fill="{WINE}"/>', CORK))
 
 
-def steps(items, cls='', color=SPARK):
-    """items: (번호, 이름, 설명, 그림, 강조?)"""
-    o = [f'<ol class="mk {cls}" style="--c:{color}">']
+def steps(items, cls='', color=SPARK, run=''):
+    """items: (번호, 이름, 설명, 그림, 강조?). run: 한 줄로 이을 짧은 이름들(쉼표로). 남는 칸은 아래 덧말로"""
+    o = [f'<ol class="mk {cls}" style="--c:{color}"{f" data-run={run}" if run else ""}>']
     for no, name, desc, art, *key in items:
         k = key[0] if key else ''
         o.append(f'<li class="{k}">{art}<b><i>{no}</i>{name}</b><span>{desc}</span></li>')
@@ -248,7 +248,7 @@ def sparkling_steps():
         ('8', '찌꺼기 빼기', '병목을 얼린 뒤 마개를 열면 병 속 압력이 언 찌꺼기를 밀어냄(데고르주망).', p_disgorge()),
         ('9', '당도 맞추기', '빠진 만큼을 당을 녹인 와인으로 채워 Brut 같은 당도를 정하고(도자주) 코르크로 밀봉.', p_dosage()),
         ('↳', '다른 길: 탱크 방식', '프로세코는 4~8 대신 닫힌 큰 탱크에서 2차 발효하고, 걸러서 병입. 포도의 과일 향이 앞섬.', p_charmat(), 'alt'),
-    ], 'c5')
+    ], 'c5', run='압착,발효,섞기,병입,기포,숙성,돌림,빼기,당도')
 
 
 # ── ③ 도수: 증류주를 언제 넣는가 ─────────────────────────

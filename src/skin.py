@@ -30,6 +30,8 @@ WINE = [('france', '프랑스'), ('italy', '이탈리아'), ('spain', '스페인
 WHISKY = [('scotland', '스코틀랜드'), ('ireland', '아일랜드'), ('usa', '미국'), ('japan', '일본'), ('taiwan', '대만'), ('india', '인도'), ('korea', '한국'), ('others', '그 외')]
 BEER = [('index', '맥주의 세계'), ('genealogy', '한일 맥주 계보도'), ('origin', '수입맥주 원산지')]
 INSIDE = {'whisky/speyside.html': ('scotland.html', '스코틀랜드')}        # 나라 쪽 안에 딸린 쪽: 길잡이에 한 칸 더
+SHORT = {'고체 발효': '발효', '시루 증류': '증류', '도기 저장': '저장', '기후와 시간': '시간', '술의 재료': '재료', '알코올의 탄생': '발효', '도수 올리기': '증류', '풍미와 부드러움': '숙성',
+         '1차 증류': '1차', '2차 증류': '2차', '참나무통': '통', '짜기·발효': '발효', '두 번 증류': '증류', '연속식 증류': '증류'}   # 폰의 한 줄 순서 그림에 쓰는 짧은 이름
 UP_CSS = '''
 .tocup{display:flex;align-items:center;gap:10px;max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left))}
 .toc .tocup .wrap{flex:1;min-width:0;margin:0;padding:0 20px 0 0}
@@ -252,6 +254,13 @@ class Page:
                 out.append(k)
             elif k.has('mapbox'):
                 out.append(s.mapbox(k))
+            elif k.has('flow') and k.find('.fl') and k.find('ol'):
+                out.append(s.flow(k))
+            elif k.has('mk') and k.a.get('data-run'):
+                out.append(s.mkrun(k))
+            elif k.has('stages'):
+                ks = [x for x in node.els() if x.has('stages')]
+                out.append(s.stages(k, max(len(x.els()) for x in ks)) + ('<p class="memo onph">칸을 누르면 설명</p>' if k is ks[-1] else ''))
             elif k.has('nl'):
                 out.append(s.numlist(k))
             elif k.has('treebox'):                            # 나무 그림: 넓은 화면용과 폰용
@@ -385,6 +394,60 @@ class Page:
             o.append(f'<li><small>{lab}</small><b>{t.find("strong").inner()}</b><p>{t.find("p").inner()}</p></li>')
         return f'<ul class="facts">{"".join(o)}</ul>'
 
+    # ── 한 줄 순서 그림: 칸 수만큼 똑같이 나누고, 이름은 줄을 바꾸지 않음 ──
+    def run(s, its, g, n=0):
+        """its: (이름, 작은 글, 그림, 창의 글, 강조)"""
+        o = ''
+        for a, sm, pic, body, on in its:
+            c = ' class="on"' if on else ''
+            t = f'{pic}<b>{a}</b>{f"<small>{sm}</small>" if sm else ""}'
+            o += f'<li><button type="button"{c} data-pop="{s.pop(body)}" data-g="{g}">{t}</button></li>' if body else f'<li><div{c}>{t}</div></li>'
+        return f'<ol class="run" style="--n:{n or len(its)}">{o}</ol>'
+
+    def group(s):
+        s.g = getattr(s, 'g', 0) + 1
+        return f'run{s.g}'
+
+    def flow(s, k):
+        h, tap = '', False
+        for f in k.els():
+            name, lis, c = f.els()[0], f.els()[1].els(), f.var('c') or s.pc
+            its = []
+            for i, li in enumerate(lis):
+                ic = li.find('i')
+                if ic:
+                    tap = True
+                    d = li.find('p').inner()
+                    its.append((li.find('b').inner(), '', art.picto(ic.text(), c, 'drop'), f'<div class="dlg-h">{COPY}<div><p class="pl">{name.inner()}, {i + 1}번째</p><h3>{li.find("h4").inner()}</h3></div></div>' + (f'<p>{d}</p>' if d else ''), li.has('on')))
+                else:
+                    its.append((li.find('b').inner(), li.find('small').inner(), '', '', li.has('on')))
+            h += f'<div class="fl" style="--c:{c}"><b>{name.inner()}</b>{s.run(its, s.group())}</div>'
+        return f'<div class="flow">{h}{"<p class=memo>칸을 누르면 설명</p>" if tap else ""}</div>'
+
+    def mkrun(s, k):
+        """그림이 있는 만드는 순서: 한 줄에는 그림과 짧은 이름, 창 안에 큰 그림과 글."""
+        names, lis = k.a['data-run'].split(','), k.els()
+        its = []
+        for n, li in zip(names, lis):
+            raw = next(x for x in li.kids if isinstance(x, Raw))
+            pic, b, i = svg_skin(raw), li.find('b'), li.find('i')
+            its.append((n, '', pic, f'<h3>{b.inner().replace(ser(i), "")}</h3><div class="pics">{pic}</div><p>{li.els()[-1].inner()}</p>', li.has('key')))
+        rest = ''.join(f'<p class="memo"><b>{li.find("b").inner().replace(ser(li.find("i")), "")}</b>. {li.els()[-1].inner()}</p>' for li in lis[len(names):])
+        return f'<div class="flow" style="--c:{k.var("c") or s.pc}">{s.run(its, s.group())}<p class="memo">칸을 누르면 설명</p>{rest}</div>'
+
+    def stages(s, k, n):
+        """넓은 화면은 그림과 글을 그대로, 폰은 한 줄에 그림과 짧은 이름. 누르면 설명."""
+        g, o = s.group(), ''
+        for li in k.els():
+            pic = next(x for x in li.kids if isinstance(x, Raw))
+            d = li.find('div')
+            a, t, sm = d.find('b').inner(), d.find('span').inner(), d.find('small')
+            sm = sm.inner() if sm else ''
+            pid = s.pop(f'<div class="dlg-h">{COPY}<div><h3>{a}</h3>{f"<p class=ln>{t}</p>" if t else ""}</div></div>' + (f'<p>{sm}</p>' if sm else ''))
+            o += (f'<li><button type="button" data-pop="{pid}" data-g="{g}">{pic}<span class="tx"><b><i class="lg">{a}</i><i class="sh">{SHORT.get(a, a)}</i></b>'
+                  f'<span>{t}</span>{f"<small>{sm}</small>" if sm else ""}</span></button></li>')
+        return f'<ol class="stages tap" style="--n:{len(k.els())};--m:{n}">{o}</ol>'
+
     def steps(s, ol):
         """차례대로 가는 단계: 그림과 이름, 누르면 설명."""
         o, used = [], set()
@@ -406,9 +469,9 @@ class Page:
             pic = art.picto(ov, c, 'drop') if ov else svg_skin(icon) if icon else art.picto([h3.text(), q.text() if q else ''], c, 'drop', used)
             go = f'<a class="go" href="{a.a["href"]}">{h3.inner()} 구역으로</a>' if a and a is box else ''
             pid = s.pop(f'<div class="dlg-h">{COPY}<div>{f"<p class=pl>{n.inner()}</p>" if n else ""}<h3>{h3.inner()}</h3>{f"<p class=ln>{q.inner()}</p>" if q else ""}</div></div>' + ''.join(f'<p>{p.inner()}</p>' for p in ps) + go)
-            o.append(f'<li><button type="button" class="card" data-pop="{pid}" style="--pc:{c}">{pic}<div><h3>{h3.inner()}</h3>{f"<p>{q.inner()}</p>" if q else ""}</div></button></li>')
+            o.append(f'<li><button type="button" class="card" data-pop="{pid}" style="--pc:{c}">{pic}<div><h3><i class="lg">{h3.inner()}</i><i class="sh">{SHORT.get(h3.text().strip(), h3.inner())}</i></h3>{f"<p>{q.inner()}</p>" if q else ""}</div></button></li>')
         n = len(o)
-        return f'<ol class="cards steps" style="--n:{n if n < 8 else (n + 1) // 2}">{"".join(o)}</ol>'
+        return f'<ol class="cards steps" style="--n:{n if n < 8 else (n + 1) // 2}">{"".join(o)}</ol><p class="memo onph">칸을 누르면 설명</p>'
 
     def recipes(s, ul):
         o = []
