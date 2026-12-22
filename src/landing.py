@@ -8,7 +8,7 @@ LINES = {       # 카드 한 줄
     'sul': '당을 효모가 알코올로. 곡식·과일·풀 세 줄기에 26가지 술을 단, 거꾸로 선 나무',
     'beer': '세 갈래 14개 스타일과 한일 계보도',
     'wine': '품종과 산지, 나라별 여덟 쪽',
-    'whisky': '곡물에서 병까지 일곱 단계, 나라별 여덟 쪽',
+    'whisky': '곡물에서 병까지, 나라별 여덟 쪽',
     'nihonshu': '같은 코지에서 갈라진 일본의 두 술',
     'baijiu': '열두 향형으로 나뉘는 중국의 증류주',
     'rum': '사탕수수의 럼, 용설란의 테킬라',
@@ -22,11 +22,10 @@ LINES = {       # 카드 한 줄
 def build():
     o = []
     for i, (k, n, href, sc) in enumerate(skin.CHAPS):
-        aside = ' <small>(정말 떨리고 즐겁지아니한가)</small>' if k == 'sul' else ''
         img = (f'<img class="scene" src="img/{sc}.svg" alt="" width="1200" height="420">' if k == 'sul' else skin.thumb(sc, ''))
-        o.append(f'<a class="land{" first" if k == "sul" else ""}" href="{href}">{img}<em>{i + 1:02d}</em><strong>{n}{aside}</strong><span>{LINES[k]}</span></a>')
+        o.append(f'<a class="land{" first" if k == "sul" else ""}" href="{href}">{img}<em>{i + 1:02d}</em><strong>{n}</strong><span>{LINES[k]}</span></a>')
     body = f'<main class="wrap home"><div class="lands">{"".join(o)}</div></main>'
     ja = '<span class="ja"><b lang="ja">酔っ払って</b> <span lang="ja">よっぱらって</span>, 일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</span>'
     return skin.shell(title=TITLE, search=SEARCH, path='index.html', pc='#A4492E', sky=skin.scenes.S['home'][0], up='', crumb='주류학개론', h1=skin.YO,
-                      sub=f'SK님과 함께하는 알콜여행~!{ja}', scene='<img class="scene" src="img/home.svg" alt="병과 잔을 올린 선반 그림" width="1200" height="420">',
+                      sub=f'SK님과 함께하는 알콜여행~!{ja}', scene='<div class="strip" role="img" aria-label="병과 잔을 한 줄로 세운 그림"></div>',
                       body=body, foot='그림은 모두 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.', cur='')

@@ -465,7 +465,6 @@ CSS = r'''
 .su-vs svg{display:block;height:84px;width:auto;margin:0 auto 8px}
 .su-vs b{display:block;font-size:.9rem}
 .su-vs span{display:block;font-size:.76rem;line-height:1.4;color:var(--ink-3)}
-.phero h1 .ph-aside{display:block;margin-top:8px;font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:0;color:var(--ink-3)}
 .su-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .su-next a{display:block;background:#fff;border:1px solid var(--rule);border-left:8px solid var(--c);border-radius:16px;padding:18px 22px 20px;text-decoration:none;min-width:0}
 .su-next a:hover,.su-next a:focus-visible{border-color:var(--c);outline:none;box-shadow:0 10px 26px rgba(23,25,27,.08)}
@@ -729,7 +728,7 @@ def build(home='../index.html', beer_href='https://skda0228.github.io/beer/', wi
 </div></div>
 <div class="wrap">
 <header class="phero">
-<div><p class="ph-kicker"><a href="{home}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · 주제 01</p><h1><em>술</em>이란 무엇인가<small class="ph-aside">(정말 떨리고 즐겁지아니한가)</small></h1>
+<div><p class="ph-kicker"><a href="{home}"><span class="yo" style="color:#C2452D">욧</span>빠라테</a> · 주제 01</p><h1><em>술</em>이란 무엇인가</h1>
 <p class="sub">재료도 나라도 달라 보이지만 뼈대는 하나. <b>당을 효모가 알코올로 바꾸고</b>, 재료가 향을, 숙성이 부드러움을, 병과 잔이 문화를 보탬. 맥주와 와인으로 들어가기 전에 보는 지도.</p></div>
 <dl class="ph-facts">{facts_h}</dl>
 </header>

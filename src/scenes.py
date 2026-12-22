@@ -295,22 +295,27 @@ def _():
             + field(120, 330, 412, 190, '#D9AE48', 20) + field(900, 1090, 412, 190, '#D9AE48', 18) + cup_at(390, 408, 150, 'mug', '#E8AE3A') + cup_at(780, 408, 150, 'mug', '#B8662C') + cask_side(820, 406, 80, 56))
 
 
+# 첫 화면의 얇은 띠: 병과 잔 한 줄
+STRIP = [('malt', '#C9822F', '#3B2F28'), 'tulip:#C9822F', ('bordeaux', '#5C2233', '#4A1826'), 'wine:#93304A', ('champ', '#4F6B4A', '#D8B45A'), 'champ:#EBCB72', ('square', '#E3EDF3', '#7C9FC4'), 'martini:#EEF1DC',
+         ('sake', '#7FA68C', '#C9A54A'), 'ochoko:#FFFDF4', ('round', '#B5651D', '#3B2F28'), 'mug:#E8A93A', ('burgundy', '#8C9A54', '#C9A54A'), 'wine:#E9D88E', ('decanter', '#C27A2C', '#6A4A34'), 'snifter:#B5651D',
+         ('taper', '#EFE6C4', '#6E9A8C'), 'shot:#F3F7F9', ('wax', '#B25A1C', '#A9283C'), 'rocks:#C9822F', ('flute', '#A9B05A', '#7E8A44'), 'bowl:#F7F2E2', ('bourbon', '#A8602A', '#2F3E52'), 'tall:#DDE8B4']
+
+
 @scene('home', '#F7EADC', '#FFFAF2')
 def _():
-    top = [('malt', '#C9822F', '#3B2F28'), ('bordeaux', '#7A2A3C', '#5E1F2E'), ('round', '#B5651D', '#3B2F28'), ('burgundy', '#D8C67A', '#C9A54A'), ('sake', '#8FB29A', '#C9A54A'), ('square', '#E3EDF3', '#7C9FC4'), ('decanter', '#C98A3C', '#6A4A34'), ('champ', '#7E9468', '#D8B45A'), ('wax', '#B5651D', '#A9283C'), ('flute', '#C9C06A', '#8E9A4A'), ('port', '#6E2E2A', '#3B2F28'), ('taper', '#EDE3B8', '#8DB5A8'), ('bourbon', '#A8602A', '#2F3E52'), ('half', '#DDA437', '#B9942A')]
-    o = [rect(0, 0, '#F3E2CD')]
-    o = []
-    x = 74
-    for i in range(18):
-        s, c, k = top[i % len(top)]
-        o.append(stand(x, 196, 162, shape=s, liquid=c, cap=k, glass='#F4F8F6' if s == 'square' else '#EAF0EC'))
-        x += 62
-    o.append(shelf_line(196, 0, W))
-    cups = [('mug', '#E8AE3A', 118), ('wine', '#93304A', 140), ('rocks', '#C9822F', 128), ('champ', '#EBCB72', 142), ('ochoko', '#FFFDF4', 112), ('tulip', '#C9822F', 136), ('martini', '#E9EDD8', 134), ('bowl', '#F7F2E2', 100), ('snifter', '#B5651D', 132), ('shot', '#F3F7F9', 118), ('tall', '#DDE8B4', 138), ('wine', '#E3CF7E', 140)]
-    for i, (k, c, h) in enumerate(cups):
-        o.append(cup_at(70 + i * 96, 376, h, k, c))
-    o.append(shelf_line(376, 0, W))
-    return ''.join(o)
+    o, base = [], 142
+    n = len(STRIP)
+    for i, it in enumerate(STRIP):
+        x = 1200 * (i + .5) / n
+        if isinstance(it, str):
+            k, c = it.split(':')
+            h = {'champ': 82, 'wine': 80, 'mug': 76, 'martini': 78}.get(k, 72)
+            r, body = 13 * h / 78, cup_at(x, base, h, k, c)
+        else:
+            sh, c, k = it
+            r, body = SHAPES[sh][5] * 122 / 146, stand(x, base, 122, shape=sh, liquid=c, cap=k, glass='#F2F7F6')
+        o.append(f'<ellipse cx="{f(x + 3)}" cy="{base}" rx="{f(r * 1.25)}" ry="2.600" fill="#7A5A3C" opacity=".16"/><ellipse cx="{f(x + 1)}" cy="{base}" rx="{f(r)}" ry="1.500" fill="#5A3E28" opacity=".22"/>{body}')
+    return ''.join(o) + f'<rect x="0" y="{base + .5}" width="1200" height="3" fill="#D8BF9E"/><rect x="0" y="{base + 3.5}" width="1200" height="1.500" fill="#B99B76" opacity=".5"/>'
 
 
 NAMES = {'whisky': '구리 증류기와 쌓아 둔 오크통', 'scotland': '바닷가 언덕의 증류소', 'speyside': '굽이치는 강가의 증류소와 보리', 'ireland': '푸른 들판과 돌담의 증류소', 'w-usa': '옥수수밭과 버번 숙성 창고', 'w-japan': '눈 덮인 산 아래 증류소', 'taiwan': '아열대 산 아래 증류소',

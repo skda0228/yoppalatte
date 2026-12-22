@@ -655,7 +655,10 @@ def assets(root):
     """모든 쪽이 함께 쓰는 파일: 스타일, 스크립트, 풍경 그림."""
     os.makedirs(os.path.join(root, 'img'), exist_ok=True)
     out = {'skin.css': CSS, 'skin.js': JS}
+    out['img/strip.svg'] = xml(scenes.svg('home', crop=(0, 0, 1200, 148)), 1200, 148)      # 첫 화면의 얇은 띠
     for n in scenes.S:
+        if n == 'home':
+            continue
         out[f'img/{n}.svg'] = xml(scenes.svg(n), 1200, 420)
         out[f'img/{n}-s.svg'] = xml(scenes.svg(n, crop=CROP.get(n, (330, 60, 480, 360))), 480, 360)
     for k, v in out.items():

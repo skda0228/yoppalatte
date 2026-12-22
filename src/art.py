@@ -85,50 +85,84 @@ def below(P, y0):
     return out
 
 
+def strip(P, cx, a, b, c, op):
+    """옆모습을 따라 휘는 세로 띠. a, b는 반폭에 대한 비율(-1 왼쪽 끝, 1 오른쪽 끝). 그늘과 반사광에 사용."""
+    L = [(cx + w * a, y) for w, y in P]
+    R = [(cx + w * b, y) for w, y in reversed(P)]
+    return '<path d="M' + 'L'.join(f'{f(x)},{f(y)}' for x, y in L + R) + f'Z" fill="{c}" opacity="{op}"/>'
+
+
+def thin(P, n=2):
+    """띠에 쓰는 점은 절반만(파일 크기)."""
+    return P[:1] + P[1:-1][::n] + P[-1:]
+
+
+def round_(P, cx, dark='#1C120C', hi=.5):
+    """둥근 유리의 명암: 양끝은 어둡고 왼쪽에 긴 반사광, 오른쪽 끝에 되비친 빛."""
+    Q = thin(P)
+    return (strip(Q, cx, .3, 1, dark, .1) + strip(Q, cx, .56, 1, dark, .12) + strip(Q, cx, .78, 1, dark, .14)
+            + strip(Q, cx, -1, -.8, dark, .16) + strip(Q, cx, -1, -.9, dark, .12)
+            + strip(Q, cx, -.74, -.34, '#FFFFFF', f(hi * .4) if hi * .4 >= .1 else .1) + strip(Q, cx, -.66, -.5, '#FFFFFF', hi) + strip(Q, cx, .84, .9, '#FFFFFF', .28))
+
+
 def bottle(shape='malt', liquid='#C9822F', cap='#3B2F28', label='#FBF6EA', mark='', accent=None, glass='#EAF0EC', cx=30):
     """60 x 150 안에 선 병 하나(그룹 안쪽 내용만). mark: 라벨에 적는 짧은 글(숙성 연수 등)."""
     nw, yt, ys, ye, bw, bb, a, b, fill, ck = SHAPES[shape]
     P = prof(shape)
     accent = accent or dk(liquid, .15)
-    o = [f'<path d="{poly(P, cx)}" fill="{glass}"/>',
-         f'<path d="{poly(below(P, fill), cx)}" fill="{liquid}"/>']
-    # 오른쪽 그늘, 왼쪽 빛
-    B = below(P, fill)
-    sh = [(cx + w * .52, y) for w, y in B] + [(cx + w, y) for w, y in reversed(B)]
-    o.append('<path d="M' + 'L'.join(f'{f(x)},{f(y)}' for x, y in sh) + f'Z" fill="{dk(liquid, .45)}" opacity=".18"/>')
-    o.append(f'<path d="M{f(cx - bw * .74)},{f(ye + 5)}V{f(138)}" stroke="#fff" stroke-width="{f(bw * .13)}" stroke-linecap="round" opacity=".45"/>')
-    # 라벨
+    clear = fill > ys                                   # 투명한 병: 유리 두께가 보임. 나머지는 병 자체가 색유리
+    if clear:
+        B = [(w * .9, min(y, 141.5)) for w, y in below(P, fill)]
+        r = B[0][0]
+        o = [f'<path d="{poly(P, cx)}" fill="{mix(glass, liquid, .1)}"/>', f'<path d="{poly(P, cx)}" fill="none" stroke="{mix(dk(glass, .3), liquid, .25)}" stroke-width=".8"/>',
+             f'<path d="{poly(B, cx)}" fill="{liquid}"/>', f'<ellipse cx="{cx}" cy="{f(B[0][1])}" rx="{f(r)}" ry="{f(r * .13)}" fill="{lt(liquid, .32)}"/>',
+             strip(thin(B), cx, -.45, .5, lt(liquid, .5), .22)]
+    else:
+        o = [f'<path d="{poly(P, cx)}" fill="{liquid}"/>', strip(thin(P), cx, -.5, .35, lt(liquid, .45), .2)]
+    o.append(round_(P, cx, hi=.5 if clear else .42))
+    o.append(f'<path d="M{f(cx - bb + 3)},144.4H{f(cx + bb - 3)}" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".45"/>')
+    # 라벨: 병을 따라 살짝 휜 종이
     if label:
-        lw = min(bw, bb) * .86 if shape not in ('square', 'flask') else min(bw, bb) * .8
+        lw = min(bw, bb) * (.9 if shape not in ('square', 'flask') else .82)
         top = max(ye + 12, 84)
         lh = 141 - top - 9
-        o.append(f'<rect x="{f(cx - lw)}" y="{f(top)}" width="{f(lw * 2)}" height="{f(lh)}" rx="1.4" fill="{label}"/>')
-        o.append(f'<rect x="{f(cx - lw)}" y="{f(top + 3.4)}" width="{f(lw * 2)}" height="1.6" fill="{accent}" opacity=".75"/>')
+        x, y, w = cx - lw, top, lw * 2
+        paper = lambda x0, x1, c, op='': f'<path d="M{f(x0)},{f(y)}Q{f((x0 + x1) / 2)},{f(y + 1.6 * (x1 - x0) / w)} {f(x1)},{f(y)}V{f(y + lh)}Q{f((x0 + x1) / 2)},{f(y + lh + 1.6 * (x1 - x0) / w)} {f(x0)},{f(y + lh)}Z" fill="{c}"{op}/>'
+        arc = lambda dy, sw, op, k=.0: f'<path d="M{f(x + w * k)},{f(y + dy)}Q{cx},{f(y + dy + 1.6)} {f(x + w * (1 - k))},{f(y + dy)}" stroke="{accent}" stroke-width="{sw}" fill="none" opacity="{op}"/>'
+        o += [paper(x, x + w, label), arc(2.8, 1.5, .85), arc(5, .5, .6), arc(lh - 2.8, .7, .6)]
         if mark:
             fs = 13 if len(mark) < 3 else 9.5
             o.append(f'<text x="{cx}" y="{f(top + lh / 2 + fs * .36 + 2.2)}" font-size="{fs}" font-weight="600" fill="{dk(accent, .3)}" text-anchor="middle" class="sf">{mark}</text>')
         else:
-            m = top + lh / 2 + 2.4
-            o.append(f'<path d="M{f(cx - lw * .5)},{f(m)}h{f(lw)}M{f(cx - lw * .3)},{f(m + 5)}h{f(lw * .6)}" stroke="{accent}" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>')
+            m = y + lh * .42
+            q = min(4.6, lh * .13)
+            o.append(f'<circle cx="{cx}" cy="{f(m)}" r="{f(q)}" fill="{accent}" opacity=".8"/><circle cx="{cx}" cy="{f(m)}" r="{f(q * .62)}" fill="none" stroke="{label}" stroke-width=".7"/>')
+            m += q + lh * .13
+            o.append(f'<path d="M{f(cx - lw * .56)},{f(m)}H{f(cx + lw * .56)}" stroke="{dk(accent, .35)}" stroke-width="1.5" stroke-linecap="round" opacity=".75"/><path d="M{f(cx - lw * .34)},{f(m + 4)}H{f(cx + lw * .34)}" stroke="{accent}" stroke-width=".9" stroke-linecap="round" opacity=".6"/>')
+        o += [paper(x + w * .68, x + w, '#4A3626', ' opacity=".08"'), paper(x + w * .86, x + w, '#4A3626', ' opacity=".1"'), paper(x, x + w * .1, '#4A3626', ' opacity=".09"')]
     # 마개
+    tube = lambda x0, w, y0, h, c, r=1.4: (f'<rect x="{f(x0)}" y="{f(y0)}" width="{f(w)}" height="{f(h)}" rx="{r}" fill="{c}"/><rect x="{f(x0 + w * .66)}" y="{f(y0)}" width="{f(w * .34)}" height="{f(h)}" rx="{r}" fill="#1C120C" opacity=".24"/>'
+                                           f'<rect x="{f(x0 + w * .18)}" y="{f(y0 + .8)}" width="{f(w * .16)}" height="{f(h - 1.6)}" rx=".6" fill="#fff" opacity=".38"/>')
     if ck == 'cork':
-        o.append(f'<rect x="{f(cx - nw - .8)}" y="{yt - 8}" width="{f(nw * 2 + 1.6)}" height="8" rx="1.6" fill="{cap}"/><rect x="{f(cx - nw - .6)}" y="{yt}" width="{f(nw * 2 + 1.2)}" height="7" fill="{lt(cap, .18)}"/>')
+        o.append(tube(cx - nw * .8, nw * 1.6, yt - 1, 9, '#D3AE7C', .6) + f'<rect x="{f(cx - nw - .7)}" y="{yt + .4}" width="{f(nw * 2 + 1.4)}" height="3.4" rx="1.5" fill="{lt(glass, .3)}" stroke="{dk(glass, .3)}" stroke-width=".5" opacity=".85"/>'
+                 + tube(cx - nw - 1.4, nw * 2 + 2.8, yt - 9, 8.6, cap, 1.8))
     elif ck == 'screw':
-        o.append(f'<rect x="{f(cx - nw - .7)}" y="{yt - 5}" width="{f(nw * 2 + 1.4)}" height="13" rx="1.4" fill="{cap}"/>')
+        o.append(tube(cx - nw - .7, nw * 2 + 1.4, yt - 5, 13, cap) + f'<path d="M{f(cx - nw - .5)},{yt + 5.4}h{f(nw * 2 + 1)}" stroke="#fff" stroke-width=".6" opacity=".45"/>')
     elif ck == 'wax':
         w = nw + .8
-        o.append(f'<path d="M{f(cx - w)},{yt - 6}h{f(2 * w)}v14q-1,5 -2.4,1 q-1.2,-3 -2.4,3 q-1.4,5 -2.8,-1 q-1.2,-4 -2.6,2 q-1.4,3 -{f(2 * w - 10.2)},-5 z" fill="{cap}"/>')
+        o.append(f'<path d="M{f(cx - w)},{yt - 6}h{f(2 * w)}v14q-1,5 -2.4,1 q-1.2,-3 -2.4,3 q-1.4,5 -2.8,-1 q-1.2,-4 -2.6,2 q-1.4,3 -{f(2 * w - 10.2)},-5 z" fill="{cap}"/><path d="M{f(cx - w * .55)},{yt - 4}v11" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".45"/><path d="M{f(cx + w * .4)},{yt - 6}h{f(w * .6)}v13h-{f(w * .6)}z" fill="#1C120C" opacity=".2"/>')
     elif ck == 'ball':
-        o.append(f'<circle cx="{cx}" cy="{yt - 9}" r="7" fill="{lt(liquid, .55)}"/><path d="M{cx - 4},{yt - 12}l4,-3l4,3" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/><rect x="{f(cx - nw - .8)}" y="{yt - 3}" width="{f(2 * nw + 1.6)}" height="6" rx="1" fill="{cap}"/>')
+        c = lt(liquid, .55)
+        o.append(f'<circle cx="{cx}" cy="{yt - 9}" r="7" fill="{c}" stroke="{dk(c, .3)}" stroke-width=".6"/><path d="M{cx + 1},{yt - 15.6}a7,7 0 0 1 0,13.2q6,-6 0,-13.2z" fill="#1C120C" opacity=".2"/><path d="M{cx - 4.2},{yt - 10}q.4,-3.600 3.600,-4.200" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>' + tube(cx - nw - .8, 2 * nw + 1.6, yt - 3, 6, cap, 1))
     elif ck in ('foil', 'muselet'):
         e = yt + (24 if ck == 'foil' else 30)
         Q = [(w + .5, y) for w, y in P if y < e]
         Q.append((Q[-1][0] + (0 if e <= ys else (e - ys) * .06), e))
-        o.append(f'<path d="{poly(Q, cx)}" fill="{cap}"/>')
+        o.append(f'<path d="{poly(Q, cx)}" fill="{cap}"/>' + strip(Q, cx, .35, 1, '#1C120C', .2) + strip(Q, cx, .72, 1, '#1C120C', .16) + strip(Q, cx, -1, -.8, '#1C120C', .16) + strip(Q, cx, -.62, -.28, '#FFFFFF', .42))
         if ck == 'muselet':
-            o.append(f'<path d="M{f(cx - nw - 1.6)},{yt + 2}q0,-8 {f(nw + 1.6)},-8 q{f(nw + 1.6)},0 {f(nw + 1.6)},8 z" fill="{lt(cap, .2)}"/>')
+            o.append(f'<path d="M{f(cx - nw - 1.6)},{yt + 2}q0,-8 {f(nw + 1.6)},-8 q{f(nw + 1.6)},0 {f(nw + 1.6)},8 z" fill="{lt(cap, .2)}"/><path d="M{f(cx - nw - .8)},{yt + 3}l{f(nw * 2 + 1.6)},7M{f(cx + nw + .8)},{yt + 3}l-{f(nw * 2 + 1.6)},7" stroke="{dk(cap, .35)}" stroke-width=".5" opacity=".7"/>')
         else:
-            o.append(f'<rect x="{f(cx - nw - 1)}" y="{yt}" width="{f(2 * nw + 2)}" height="3" rx="1" fill="{dk(cap, .15)}"/>')
+            o.append(tube(cx - nw - 1, 2 * nw + 2, yt, 3.2, dk(cap, .12), 1))
     return ''.join(o)
 
 
@@ -148,30 +182,81 @@ def stand(x, base, h, **k):
 
 
 # ── 잔. 모두 60 x 80, 바닥 y=78 ─────────────────────────
+def curve(pts, n=4):
+    """점들을 지나는 부드러운 옆모습."""
+    P = [pts[0]] + list(pts) + [pts[-1]]
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1:i + 3]
+        for j in range(n):
+            t = j / n
+            out.append(tuple(.5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t ** 3) for k in (0, 1)))
+    return out + [pts[-1]]
+
+
+# 이름: (옆모습 (반폭, y), 술이 차는 y, 받침 반폭(없으면 0))
+CUPS = {
+    'tulip':   (curve([(8.4, 16), (9.4, 24), (12.4, 34), (14.4, 43), (13.8, 51), (9.6, 58), (2, 62)]), 42, 11),
+    'wine':    (curve([(12.4, 5), (14.6, 14), (15.6, 23), (14.4, 32), (9.8, 39), (1.6, 43)]), 23, 12.5),
+    'champ':   (curve([(6, 2), (7.3, 12), (7.8, 24), (6.6, 36), (1.4, 48)]), 12, 10),
+    'snifter': (curve([(9.4, 20), (13.6, 29), (17, 39), (17.2, 47), (13.6, 54.5), (2.4, 60)]), 43, 11.5),
+    'martini': ([(24, 16), (1.3, 44)], 21, 12),
+    'rocks':   ([(18.6, 36), (18, 56), (17, 77.6)], 54, 0),
+    'tall':    ([(14, 8), (13.2, 44), (12.2, 77.6)], 18, 0),
+    'shot':    ([(11.4, 46), (10.4, 62), (9.2, 77.6)], 52, 0),
+}
+
+
 def cup(kind='rocks', liquid='#C9822F'):
-    g, e = '#FFFFFF', '#B9C4C6'
-    L = liquid
-    d = {
-        'rocks': (f'<path d="M11,34h38l-3,42q-.3,2-2.4,2H16.400q-2.100,0-2.400-2z" fill="{g}" opacity=".75"/><path d="M12.800,54h34.400l-1.600,21q-.2,1.400-1.600,1.400H16q-1.400,0-1.600-1.400z" fill="{L}"/>'
-                  f'<path d="M18,48l11-3l3,10l-11,3z M33,52l9-1l1,9l-9,1z" fill="#fff" opacity=".7"/><path d="M11,34h38l-3,42q-.3,2-2.4,2H16.400q-2.100,0-2.400-2z" fill="none" stroke="{e}" stroke-width="1.600"/>'),
-        'tulip': (f'<path d="M22,18q-9,20-6,32q3,11 14,11t14-11q3-12-6-32z" fill="{g}" opacity=".75"/><path d="M16.200,43q-.8,18 13.800,18t13.800-18z" fill="{L}"/>'
-                  f'<path d="M22,18q-9,20-6,32q3,11 14,11t14-11q3-12-6-32zM30,61v13M19,77q11-6 22,0z" fill="none" stroke="{e}" stroke-width="1.600" stroke-linejoin="round"/>'),
-        'wine': (f'<path d="M17,8q-6,30 13,34q19-4 13-34z" fill="{g}" opacity=".75"/><path d="M15.200,22q-1,17 14.800,20q15.800-3 14.800-20z" fill="{L}"/>'
-                 f'<path d="M17,8q-6,30 13,34q19-4 13-34zM30,42v32M18,77q12-5 24,0z" fill="none" stroke="{e}" stroke-width="1.600" stroke-linejoin="round"/>'),
-        'champ': (f'<path d="M23,4q-3,34 7,42q10-8 7-42z" fill="{g}" opacity=".75"/><path d="M22.300,14q-.6,26 7.700,32q8.300-6 7.700-32z" fill="{L}"/><path d="M28,38v-4M31,30v-4M29,22v-4" stroke="#fff" stroke-width="1.400" stroke-linecap="round"/>'
-                  f'<path d="M23,4q-3,34 7,42q10-8 7-42zM30,46v28M20,77q10-5 20,0z" fill="none" stroke="{e}" stroke-width="1.600" stroke-linejoin="round"/>'),
-        'snifter': (f'<path d="M20,20q-13,22 0,36q10,7 20,0q13-14 0-36z" fill="{g}" opacity=".75"/><path d="M13.700,42q1,9 6.300,14q10,7 20,0q5.300-5 6.300-14z" fill="{L}"/>'
-                    f'<path d="M20,20q-13,22 0,36q10,7 20,0q13-14 0-36zM30,60v14M19,77q11-6 22,0z" fill="none" stroke="{e}" stroke-width="1.600" stroke-linejoin="round"/>'),
-        'martini': (f'<path d="M6,16h48l-24,28z" fill="{g}" opacity=".75"/><path d="M12.900,24h34.200l-17.100,20z" fill="{L}"/><path d="M6,16h48l-24,28zM30,44v30M18,77q12-5 24,0z" fill="none" stroke="{e}" stroke-width="1.600" stroke-linejoin="round"/>'
-                    f'<circle cx="33" cy="26" r="4" fill="#8FA35B"/>'),
-        'tall': (f'<path d="M15,8h30l-2.600,68q-.1,2-2,2H19.600q-1.900,0-2-2z" fill="{g}" opacity=".75"/><path d="M15.600,22h28.800l-2,53q-.1,1.600-1.700,1.600H19.300q-1.600,0-1.700-1.600z" fill="{L}"/>'
-                 f'<path d="M21,28l9-2l2,9l-9,2zM30,42l9,1l-1,9l-9-1z" fill="#fff" opacity=".65"/><path d="M15,8h30l-2.600,68q-.1,2-2,2H19.600q-1.900,0-2-2z" fill="none" stroke="{e}" stroke-width="1.600"/>'),
-        'shot': (f'<path d="M18,46h24l-3,30q-.2,2-2,2H23q-1.800,0-2-2z" fill="{g}" opacity=".8"/><path d="M18.700,53h22.600l-2,20q-.2,2-2,2H22.700q-1.800,0-2-2z" fill="{L}"/><path d="M18,46h24l-3,30q-.2,2-2,2H23q-1.800,0-2-2z" fill="none" stroke="{e}" stroke-width="1.600"/>'),
-        'ochoko': (f'<path d="M14,50h32q-1,20-8,26H22q-7-6-8-26z" fill="#F6F3EC" stroke="{e}" stroke-width="1.400"/><ellipse cx="30" cy="50" rx="16" ry="4.500" fill="{L}" stroke="{e}" stroke-width="1.400"/><path d="M22,75h16v3H22z" fill="#DCD6C8"/>'),
-        'bowl': (f'<path d="M8,48h44q-1,24-14,29H22q-13-5-14-29z" fill="#D9C7A8"/><path d="M36,77q14-8 16-29h-7q-1,18-9,29z" fill="#B79F79" opacity=".6"/><ellipse cx="30" cy="48" rx="22" ry="6" fill="{L}" stroke="#C4AE88" stroke-width="1.600"/>'),
-        'mug': (f'<path d="M12,20h30v54q0,4-4,4H16q-4,0-4-4z" fill="{L}"/><path d="M42,34h6q6,0 6,7v14q0,7-6,7h-6" fill="none" stroke="{e}" stroke-width="4"/><path d="M18,34v34M27,34v34M36,34v34" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/><path d="M9,22q-2-10 9-10q4-8 13-4q9-3 11,5q6,3 2,10q-6,5-10,1q-6,6-12,1q-7,4-13-3z" fill="#FFFDF6" stroke="#E6DFCB" stroke-width="1.200"/>'),
-    }
-    return d[kind]
+    e, L, cx = '#A7B5B8', liquid, 30
+    if kind in CUPS:
+        P, y0, foot = CUPS[kind]
+        w0, yt = P[0]
+        ry = lambda w: w * .15
+        B = [(w * .93, y) for w, y in below(P, y0)]
+        if not foot:                                                # 두꺼운 유리 바닥
+            B = [(w, y) for w, y in B if y < 70] + [(P[-1][0] * .9, 72)]
+        r = B[0][0]
+        o = [f'<path d="{poly(P, cx)}" fill="#fff" opacity=".5"/>', f'<ellipse cx="{cx}" cy="{f(yt)}" rx="{f(w0)}" ry="{f(ry(w0))}" fill="#fff" opacity=".55" stroke="{e}" stroke-width=".8"/>',
+             f'<path d="{poly(B, cx)}" fill="{L}"/>', f'<ellipse cx="{cx}" cy="{f(B[-1][1])}" rx="{f(B[-1][0])}" ry="{f(ry(B[-1][0]))}" fill="{L}"/>' if not foot else '',
+             strip(B, cx, -.4, .4, lt(L, .55), .25), strip(B, cx, .5, 1, dk(L, .5), .2), strip(B, cx, .78, 1, dk(L, .5), .18), strip(B, cx, -1, -.84, dk(L, .5), .22),
+             f'<ellipse cx="{cx}" cy="{f(y0)}" rx="{f(r)}" ry="{f(ry(r))}" fill="{lt(L, .3)}" stroke="{mix(L, dk(L, .4), .35)}" stroke-width=".4"/>']
+        if kind in ('rocks', 'tall'):
+            ys = (56, 60) if kind == 'rocks' else (24, 42)
+            ice = lambda x, y, s, t: f'<g transform="translate({x},{y}) rotate({t}) scale({s})"><path d="M-5,-5h10v10h-10z" fill="#fff" opacity=".5"/><path d="M-5,-5l2.400,-2.400h10l-2.400,2.400z" fill="#fff" opacity=".8"/><path d="M5,-5l2.400,-2.400v10l-2.400,2.400z" fill="#fff" opacity=".32"/></g>'
+            o.append(ice(23, ys[0], .95, -12) + ice(35, ys[1], .9, 14))
+        if kind == 'champ':
+            o.append(''.join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="#fff" opacity=".85"/>' for x, y, q in ((30, 41, .6), (29.4, 36, .7), (30.6, 31, .7), (29.6, 26, .8), (30.4, 21, .9), (32.4, 28, .6), (27.4, 23, .6), (33, 18, .7))))
+        if kind == 'martini':
+            o.append('<path d="M20,13.500L40,27" stroke="#B08A4E" stroke-width="1"/><ellipse cx="31" cy="21" rx="4" ry="3.200" fill="#8FA35B" transform="rotate(34 31 21)"/><circle cx="33.200" cy="22.600" r="1" fill="#C2452D"/><path d="M28.600,19.400q1,-1.200 2.400,-1" stroke="#fff" stroke-width=".7" fill="none" opacity=".8"/>')
+        o.append(f'<path d="{poly(P, cx)}" fill="none" stroke="{e}" stroke-width=".9" stroke-linejoin="round"/>')
+        T = thin(P) if len(P) > 6 else P
+        o.append(strip(T, cx, -.78, -.52, '#FFFFFF', .5) + strip(T, cx, -.72, -.62, '#FFFFFF', .5) + strip(T, cx, .8, .88, '#FFFFFF', .5))
+        yb = P[-1][1]
+        if foot:
+            o.append(f'<path d="M{cx - 1.5},{f(yb - 1)}Q{cx - 1.1},{f(yb + 12)} {cx - 1.3},{72}Q{cx - 2},75 {f(cx - foot)},76.400H{f(cx + foot)}Q{cx + 2},75 {cx + 1.3},72Q{cx + 1.1},{f(yb + 12)} {cx + 1.5},{f(yb - 1)}Z" fill="#E6EDEE" stroke="{e}" stroke-width=".6"/>'
+                     f'<ellipse cx="{cx}" cy="76.400" rx="{foot}" ry="1.700" fill="#EEF3F3" stroke="{e}" stroke-width=".7"/><path d="M{f(cx - foot * .6)},76.200q{f(foot * .3)},-.7 {f(foot * .7)},-.7" stroke="#fff" stroke-width=".9" fill="none"/><path d="M{cx - .4},{f(yb + 2)}V72" stroke="#fff" stroke-width=".8"/>')
+        else:
+            w = P[-1][0]
+            o.append(f'<path d="M{f(cx - w * .8)},75.600Q{cx},77.800 {f(cx + w * .8)},75.600" stroke="{e}" stroke-width=".8" fill="none"/><path d="M{f(cx - w * .7)},73.800Q{cx},75.600 {f(cx + w * .3)},74.600" stroke="#fff" stroke-width="1.1" fill="none" opacity=".9"/>')
+        return ''.join(o)
+    ware = lambda P, c, d: (f'<path d="{poly(P, cx)}" fill="{c}"/>' + strip(P, cx, .3, 1, d, .13) + strip(P, cx, .62, 1, d, .16) + strip(P, cx, -1, -.84, d, .13) + strip(P, cx, -.66, -.4, '#FFFFFF', .55))
+    if kind == 'ochoko':
+        P = curve([(15.6, 50), (15, 58), (12.4, 67), (8, 74)])
+        return ('<path d="M22,73h16l1,4.600h-18z" fill="#DAD3C4"/><path d="M33,73h5l1,4.600h-7z" fill="#5A4A38" opacity=".15"/>' + ware(P, '#F7F4ED', '#5A4A38')
+                + f'<ellipse cx="30" cy="50" rx="15.600" ry="3.600" fill="#FDFBF7" stroke="#CFC7B6" stroke-width=".7"/><ellipse cx="30" cy="50.600" rx="13.600" ry="2.700" fill="{L}"/><ellipse cx="30" cy="50.600" rx="5" ry="1" fill="none" stroke="#4F7396" stroke-width="1"/><path d="M15,57Q30,62 45,57" stroke="#4F7396" stroke-width="1.100" fill="none" opacity=".75"/>')
+    if kind == 'bowl':
+        P = curve([(22, 48), (21, 57), (16.6, 68), (9, 75)])
+        return ('<path d="M21,74h18l1,3.800h-20z" fill="#B29468"/>' + ware(P, '#D6BE96', '#4A3420') + f'<ellipse cx="30" cy="48" rx="22" ry="5" fill="#E6D3B0" stroke="#BDA377" stroke-width=".8"/><ellipse cx="30" cy="48.800" rx="19.600" ry="3.900" fill="{L}"/><path d="M16,48q6,-2.600 14,-2.600" stroke="#fff" stroke-width="1" fill="none" opacity=".8"/>')
+    # 맥주잔
+    P = [(15.6, 22), (15.2, 50), (14.8, 77.6)]
+    B = [(14, 25), (13.6, 50), (13.2, 73.6)]
+    foam = '<path d="M12.600,27q-4.600,-1 -3.600,-6.400q.6,-5 6,-4.800q1.600,-5.400 7.400,-4.200q3.800,-4.400 9,-1.600q5,-2.200 7.800,2q6,-.4 6.400,5.200q3,3.800 -.4,7.200q-1.600,3 -5.600,2.400q-2.400,3.200 -6,1.200q-2.800,3 -6.600,.6q-3.400,2.600 -6.600,-.2q-3.600,1.600 -7.800,-1.400z"'
+    return (f'<path d="M44,34h5q6.500,0 6.500,7v15q0,7 -6.500,7h-5" fill="none" stroke="{e}" stroke-width="5"/><path d="M44,34h5q6.500,0 6.500,7v15q0,7 -6.500,7h-5" fill="none" stroke="#F1F5F5" stroke-width="3.200"/><path d="M45,33h4q7.600,0 7.600,8" fill="none" stroke="#fff" stroke-width="1"/>'
+            f'<path d="{poly(P, cx)}" fill="#EDF2F2" stroke="{e}" stroke-width=".9"/><path d="{poly(B, cx)}" fill="{L}"/>' + strip(B, cx, -.3, .3, lt(L, .55), .3) + strip(B, cx, .45, 1, dk(L, .5), .16) + strip(B, cx, .76, 1, dk(L, .5), .16) + strip(B, cx, -1, -.84, dk(L, .5), .2)
+            + ''.join(f'<path d="M{x},33V70" stroke="{dk(L, .3)}" stroke-width=".9" opacity=".3"/><path d="M{x + 1.3},33V70" stroke="#fff" stroke-width="1.3" opacity=".35"/>' for x in (21.5, 27, 32.5, 38))
+            + ''.join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="#fff" opacity=".7"/>' for x, y, q in ((25, 62, .8), (30, 54, .7), (35, 64, .8), (24, 46, .7), (36, 45, .8), (30, 40, .8))) + strip(P, cx, -.78, -.6, '#FFFFFF', .6)
+            + foam + ' fill="#FFFCF3" stroke="#E2D8BF" stroke-width=".8"/><path d="M14,24q4,2.600 8,.6q4,2.600 8,.2q4,2.200 8,.2q4,1.400 6.600,-1.400" fill="none" stroke="#D9CBA6" stroke-width="1" opacity=".55"/><circle cx="19" cy="17.500" r="1.300" fill="#fff" stroke="#E6DDC6" stroke-width=".5"/><circle cx="32" cy="14.500" r="1.500" fill="#fff" stroke="#E6DDC6" stroke-width=".5"/><circle cx="40" cy="19" r="1.100" fill="#fff" stroke="#E6DDC6" stroke-width=".5"/>')
 
 
 def can(x, base, h):
