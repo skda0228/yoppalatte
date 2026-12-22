@@ -317,11 +317,12 @@ def tree_phone(n, ev, ids):
     s = re.sub(r'<path[^>]*d="M[\d.]+ [\d.]+ H1060"[^>]*/>\n?', '', s)
     s = re.sub(r'<(path|line)[^>]*stroke-dasharray="3 6"[^>]*/>\n?', '', s)
     s = re.sub(r'id="(g\d+)"', r'id="\1t"', s).replace('url(#g99)', 'url(#g99t)').replace('url(#g05)', 'url(#g05t)')
-    vb = '0 132 1060 2150' if n == 'jp' else '0 112 1190 2030'
+    vb = '0 132 1060 2184' if n == 'jp' else '0 112 1190 2062'
     s = re.sub(r'viewBox="[^"]*"', f'viewBox="{vb}"', s, count=1)
     s = s.replace('y="2269"', 'y="2288"').replace('y="2126"', 'y="2146"')          # 점유율 숫자를 막대 아래로
     tap = ''.join(f'<g role="button" tabindex="0" data-pop="{i}" data-g="ev-{n}t" aria-label="{e["yr"]} {html.escape(e["nm"])}"><circle cx="{e["x"]:.0f}" cy="{e["y"]:.0f}" r="58" fill="#fff" fill-opacity="0"/></g>' for e, i in zip(ev, ids))
-    return s.replace('</svg>', tap + '</svg>')
+    lab = f'<text x="134" y="{2288 if n == "jp" else 2146}" font-size="34px" text-anchor="end" fill="#6E675E">점유율</text>'
+    return s.replace('</svg>', lab + tap + '</svg>')
 
 
 def genealogy():
