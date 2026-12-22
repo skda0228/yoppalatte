@@ -6,6 +6,7 @@
   - 글자 크기 여섯 단계, 굵기 두 단계(skin.css)
 
 접고 펴는 기본 규칙을 바꾸려면 아래 OPEN(펴 둘 것), FOLD(접을 것)에 도표 제목의 앞부분을 적음."""
+import hashlib
 import os, re, zlib
 from dom import El, Raw, parse, ser
 import art, scenes
@@ -14,6 +15,7 @@ from art import dk, lt, mix
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, 'skin.css'), encoding='utf-8').read()
 JS = open(os.path.join(HERE, 'skin.js'), encoding='utf-8').read()
+V = '?v=' + hashlib.md5((CSS + JS).encode()).hexdigest()[:8]             # 스타일이 바뀌면 주소도 바뀌어, 브라우저에 남은 옛 스타일이 쓰이지 않음
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">')
 STAMP = '2026.12.22'
@@ -733,7 +735,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 <meta name="description" content="{search}">
 <meta name="theme-color" content="{sky}">
 {FONTS}
-<link rel="stylesheet" href="{up}skin.css">{f'<style>{extra_css}</style>' if extra_css else ''}
+<link rel="stylesheet" href="{up}skin.css{V}">{f'<style>{extra_css}</style>' if extra_css else ''}
 </head>
 <body style="--pc:{pc};--sky:{sky}">
 <!-- 이 파일은 src/build.py가 생성. 글은 src/의 내용 모듈, 생김새는 src/skin.py와 skin.css에서 수정. -->
@@ -744,7 +746,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 {menu(cur, up)}
 <dialog id="dlg" aria-label="설명"><div class="dlg-bar"><span class="cnt"></span><span><span class="pn-b" hidden><button type="button" data-step="-1" aria-label="이전">‹ 이전</button><button type="button" data-step="1" aria-label="다음">다음 ›</button></span></span><button type="button" class="x">닫기</button></div><div class="dlg"></div></dialog>
 {pops}
-<script src="{up}skin.js"></script>{f'<script>{extra_js}</script>' if extra_js else ''}
+<script src="{up}skin.js{V}"></script>{f'<script>{extra_js}</script>' if extra_js else ''}
 </body>
 </html>
 '''
