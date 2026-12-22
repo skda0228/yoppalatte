@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, 'skin.css'), encoding='utf-8').read()
 JS = open(os.path.join(HERE, 'skin.js'), encoding='utf-8').read()
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">')
 STAMP = '2026.12.22'
 COPY = '<span class="copy"></span>'               # 창을 열 때 누른 카드의 그림을 옮겨 그림(skin.js)
 YO = '<span class="yo">욧</span>빠라테'

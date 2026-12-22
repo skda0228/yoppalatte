@@ -1,8 +1,8 @@
 /* 욧빠라테 공용 디자인. 모든 페이지가 이 한 장만 사용.
-   글자 크기 여섯 단계(--t1~--t6), 굵기 두 가지(400, 600), 제목만 명조. */
+   글자 크기 여섯 단계(--t1~--t6), 굵기 두 가지(400, 600). 제목과 큰 숫자의 글꼴은 --title, 굵기는 --tw 한 곳에서 결정. */
 :root{color-scheme:light;--paper:#FFFEFC;--ink:#2B2623;--ink2:#5C5550;--ink3:#7B736C;--line:#EBE6DF;--pc:#8A5A24;--yo:#C2452D;
   --t1:.8125rem;--t2:.9375rem;--t3:1.0625rem;--t4:1.25rem;--t5:clamp(1.5rem,1.32rem + .8vw,1.875rem);--t6:clamp(2rem,1.5rem + 2.3vw,3.25rem);
-  --serif:"Gowun Batang","Noto Serif KR",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --title:var(--sans);--tw:600;--sans:"IBM Plex Sans KR","IBM Plex Sans","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
   --tint:#F8F4EE;--tint2:#EFE8DD}
 @supports (color:color-mix(in srgb,red,blue)){body{--tint:color-mix(in srgb,var(--pc) 6%,#fff);--tint2:color-mix(in srgb,var(--pc) 13%,#fff)}}
 *{box-sizing:border-box;min-width:0}
@@ -19,7 +19,7 @@ button{background:none;border:0;padding:0;text-align:inherit}
 :focus-visible{outline:2.5px solid var(--pc);outline-offset:3px;border-radius:6px}
 svg,img{display:block;max-width:100%}
 svg text{font-family:var(--sans)}
-svg .sf{font-family:var(--serif)}
+svg .sf{font-family:var(--title)}
 small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 .wrap{max-width:960px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 .yo{color:var(--yo)}
@@ -38,14 +38,14 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 .crumb{font-size:var(--t2);color:var(--ink2)}
 .crumb a{display:inline-block;padding:6px 4px;text-decoration:none}
 .crumb a:hover{text-decoration:underline}
-.hero h1{margin-top:4px;font:700 var(--t6)/1.25 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.hero h1{margin-top:4px;font:var(--tw) var(--t6)/1.25 var(--title);letter-spacing:-.02em;text-wrap:balance}
 .hero h1 small{display:block;margin-bottom:4px;font-size:var(--t4);line-height:1.4;letter-spacing:0;color:var(--ink2)}
 .hero .sub{max-width:34em;margin:12px auto 0;color:var(--ink2);text-wrap:balance}
 .hero .scene{display:block;width:100%;height:clamp(210px,31vw,400px);object-fit:cover;object-position:50% 100%;margin-top:10px}
 
 /* 숫자 네 개 */
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;text-align:center}
-.nums dt{font:700 var(--t5)/1.2 var(--serif);white-space:nowrap}
+.nums dt{font:var(--tw) var(--t5)/1.2 var(--title);white-space:nowrap}
 .nums dt small{margin-left:3px;font-size:var(--t2);color:var(--ink2)}
 .nums dd{margin-top:4px;font-size:var(--t1);line-height:1.5;color:var(--ink3)}
 
@@ -61,14 +61,14 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 /* 구역 */
 [id]{scroll-margin-top:72px}
 .sec{padding-top:clamp(52px,7vw,80px)}
-.sec h2{font:700 var(--t5)/1.35 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.sec h2{font:var(--tw) var(--t5)/1.35 var(--title);letter-spacing:-.015em;text-wrap:balance}
 .lead{max-width:40em;margin-top:10px;color:var(--ink2)}
 .lead b{font-weight:400;color:var(--ink)}
-.sec h3.sub{margin-top:44px;font:700 var(--t4)/1.4 var(--serif)}
+.sec h3.sub{margin-top:44px;font:var(--tw) var(--t4)/1.4 var(--title)}
 .sec h3.sub small{display:block;margin-top:2px;font-family:var(--sans)}
 .sec h3.sub+.lead{margin-top:4px}
-.one{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--tint);font:400 var(--t4)/1.7 var(--serif);text-wrap:pretty}
-.one em{font-style:normal;font-weight:700;color:var(--pc)}
+.one{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--tint);font:400 var(--t3)/1.75 var(--sans);text-wrap:pretty}
+.one em{font-style:normal;font-weight:600;color:var(--pc)}
 .one small{display:block;margin-top:6px;font-family:var(--sans);line-height:1.6}
 .memo{margin-top:12px;font-size:var(--t1);line-height:1.65;color:var(--ink3)}
 
@@ -114,7 +114,7 @@ button.card:hover,a.card:hover{background:var(--tint2)}
 .card .pic{width:64px;height:64px;border-radius:12px}
 .card .glass{width:44px;height:64px;margin:0 auto}
 .card .sil{width:56px;height:56px;margin:0 auto}
-.card h3,.card strong{display:block;font:700 var(--t3)/1.4 var(--serif)}
+.card h3,.card strong{display:block;font:var(--tw) var(--t3)/1.4 var(--title)}
 .card p{margin-top:2px;font-size:var(--t1);line-height:1.5;color:var(--ink2)}
 .card .no{margin:0 0 1px;color:var(--ink3)}
 .cards.steps{grid-template-columns:repeat(var(--n,7),1fr);gap:10px}
@@ -126,7 +126,7 @@ button.card:hover,a.card:hover{background:var(--tint2)}
 .mini .card svg{margin:0 auto 8px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 24px;margin-top:26px}
 .facts small{display:block}
-.facts b{display:block;margin:2px 0 4px;font:700 var(--t3)/1.4 var(--serif)}
+.facts b{display:block;margin:2px 0 4px;font:var(--tw) var(--t3)/1.4 var(--title)}
 .facts p{font-size:var(--t2);line-height:1.6;color:var(--ink2)}
 
 /* 진열장: 병을 누르면 창 */
@@ -156,7 +156,7 @@ button.card:hover,a.card:hover{background:var(--tint2)}
 .land{display:block;text-decoration:none}
 .land .scene{display:block;width:100%;object-fit:cover;height:auto;aspect-ratio:4/3;border-radius:16px;transition:filter .15s}
 .land:hover .scene{filter:saturate(1.25)}
-.land strong{display:block;margin-top:10px;font:700 var(--t4)/1.35 var(--serif)}
+.land strong{display:block;margin-top:10px;font:var(--tw) var(--t4)/1.35 var(--title)}
 .land span{display:block;margin-top:2px;font-size:var(--t1);line-height:1.55;color:var(--ink2)}
 
 /* 창 */
@@ -172,7 +172,7 @@ dialog::backdrop{background:rgba(43,38,35,.38)}
 .dlg-h>svg{width:auto;height:132px}
 .dlg-h>svg.pic{height:76px;width:76px;border-radius:14px}
 .dlg-h>svg.glass,.dlg-h>svg.sil{height:84px}
-.dlg h3{font:700 var(--t4)/1.4 var(--serif)}
+.dlg h3{font:var(--tw) var(--t4)/1.4 var(--title)}
 .dlg h3 .pn{font:inherit}
 .dlg .en,.dlg .pl{font-size:var(--t1);line-height:1.5;color:var(--ink3)}
 .dlg .pl{color:var(--ink2)}
@@ -200,7 +200,7 @@ dialog::backdrop{background:rgba(43,38,35,.38)}
 .menu a{display:flex;align-items:center;gap:14px;padding:8px 10px;border-radius:12px;text-decoration:none}
 .menu a:hover,.menu a[aria-current]{background:var(--tint)}
 .menu img{width:72px;object-fit:cover;height:auto;aspect-ratio:3/2;border-radius:8px;flex:none}
-.menu b{font:700 var(--t3)/1.4 var(--serif)}
+.menu b{font:var(--tw) var(--t3)/1.4 var(--title)}
 
 /* 도표 부품 */
 .sp ol{display:grid;gap:13px}
@@ -229,7 +229,7 @@ dialog::backdrop{background:rgba(43,38,35,.38)}
 .stages+.stages{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .stages li{position:relative;text-align:center}
 .stages .pic{width:72px;height:72px;margin:0 auto 8px;border-radius:14px}
-.stages b,.fork b{display:block;font:700 var(--t3)/1.4 var(--serif)}
+.stages b,.fork b{display:block;font:var(--tw) var(--t3)/1.4 var(--title)}
 .stages span,.fork span{display:block;font-size:var(--t2);line-height:1.5}
 .stages small,.fork small{display:block;margin-top:2px;line-height:1.5}
 .stages li+li::before{content:"";position:absolute;left:-13px;top:32px;width:8px;height:8px;border-right:2px solid var(--ink3);border-top:2px solid var(--ink3);transform:rotate(45deg)}
@@ -252,11 +252,11 @@ dialog::backdrop{background:rgba(43,38,35,.38)}
 .fig h4,.in h4{margin:20px 0 12px;font-size:var(--t2);font-weight:600}
 .sp li em{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%}
 .nest-t{margin-bottom:14px;font-size:var(--t2);line-height:1.6}
-.nest-t b{margin-right:6px;font:700 var(--t4)/1.4 var(--serif)}
+.nest-t b{margin-right:6px;font:var(--tw) var(--t4)/1.4 var(--title)}
 .nest{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .nest>li{padding:16px;border-radius:14px;background:var(--tint)}
 .nest .pic{float:right;width:46px;height:46px}
-.nest>li>b{display:block;font:700 var(--t3)/1.4 var(--serif)}
+.nest>li>b{display:block;font:var(--tw) var(--t3)/1.4 var(--title)}
 .nest>li>span{font-size:var(--t1);color:var(--ink2)}
 .nest ul{margin-top:12px}
 .nest ul li{padding:7px 0;border-top:1px solid var(--tint2);font-size:var(--t2);line-height:1.5}
@@ -357,7 +357,7 @@ table.ckt td,table.ckt thead th+th{text-align:center}
 .rl li b{display:block}
 .fig .terms,.fig .rl,.rl{margin-top:20px}
 .flow{display:grid;gap:14px}
-.fl>b{display:block;margin-bottom:6px;font:700 var(--t3)/1.4 var(--serif);color:var(--c)}
+.fl>b{display:block;margin-bottom:6px;font:var(--tw) var(--t3)/1.4 var(--title);color:var(--c)}
 .fl ol{display:flex;flex-wrap:wrap;gap:8px 24px}
 .fl li{position:relative;padding:5px 12px;border-radius:8px;background:var(--tint);font-size:var(--t2);line-height:1.5}
 .fl li.key{background:var(--tint2);font-weight:600}
@@ -391,7 +391,7 @@ table.ckt td,table.ckt thead th+th{text-align:center}
 .grp-b .nl{grid-template-columns:1fr}
 .nl+.grp,.nl+.grp-b,.grp-b+.grp-b{margin-top:20px}
 .legend+.nl,.key+.nl{margin-top:16px}
-.quote{margin-top:22px;padding:4px 0 4px 20px;border-left:3px solid var(--tint2);font:400 var(--t4)/1.7 var(--serif)}
+.quote{margin-top:22px;padding:4px 0 4px 20px;border-left:3px solid var(--tint2);font:400 var(--t3)/1.75 var(--sans)}
 .quote small{display:block;margin-top:6px;font-family:var(--sans)}
 .ot,[lang=ja],[lang=zh]{font-weight:400}
 .ot{margin-left:4px;font-size:var(--t1);color:var(--ink3)}
@@ -438,7 +438,7 @@ table.ckt td,table.ckt thead th+th{text-align:center}
 
 /* 맨 아래 */
 .around{padding-top:clamp(52px,7vw,80px)}
-.around h2{font:700 var(--t4)/1.4 var(--serif)}
+.around h2{font:var(--tw) var(--t4)/1.4 var(--title)}
 .around .chips{margin-top:14px}
 .around .chips a{min-height:44px;padding:4px 18px;font-size:var(--t2);text-decoration:none}
 .around .chips a:hover{background:var(--tint2)}
