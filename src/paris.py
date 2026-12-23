@@ -21,11 +21,14 @@ CSS = '''<style>
 .pj-o>div{display:grid;grid-template-columns:4.2em minmax(0,1fr) minmax(0,1fr);column-gap:6px}.pj-o>div>*{padding:6px 9px;line-height:1.4;border-top:1px solid var(--tint2)}.pj-o>div>i{padding-left:0;font-size:var(--t1);line-height:1.7;letter-spacing:-.04em;color:var(--ink2)}
 .pj-o>div>:nth-child(2){background:#FBF5E6}.pj-o>div>:nth-child(3){background:#F3F0F9}.pj-o>div:first-child>*{border-top:0;border-radius:10px 10px 0 0}.pj-o>div:last-child>*{border-radius:0 0 10px 10px}
 .pj-o b{display:block;font-size:var(--t2);font-weight:600;letter-spacing:-.04em}.pj-o small{display:block;font-size:var(--t1);line-height:1.45;letter-spacing:-.04em;color:var(--ink2)}
+.sec .pj-o.st>div{grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);column-gap:6px}.sec .pj-o.st>div>*{padding:6px 9px}.sec .pj-o.st>div>i{padding-left:0}.sec .pj-o.st>div>div b,.sec .pj-o.st>div>div small{display:block;margin:0}
+.ok{display:grid;gap:8px;margin:0;padding:0;list-style:none}.ok li{display:grid;grid-template-columns:8.4em minmax(0,1fr) 7.6em;column-gap:9px;align-items:center;font-size:var(--t2);line-height:1.3;letter-spacing:-.05em;white-space:nowrap}.ok b{font-weight:600}.ok .tr{display:flex;height:15px;border-radius:5px;overflow:hidden;background:#EAE5D9}.ok .tr i{height:100%}.ok .v{display:grid;grid-template-columns:4em 1fr;column-gap:6px;align-items:baseline}.ok em{font-style:normal;font-weight:600;text-align:right}.ok small{font-size:var(--t1);color:var(--ink2)}
+.pj-k.ok-k{flex-wrap:nowrap;gap:12px;white-space:nowrap;letter-spacing:-.04em}
 .pj-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pj-n button{padding:8px 10px;border-radius:10px;background:var(--tint);text-align:left}.pj-n button:hover{background:var(--tint2)}.pj-n b,.pj-n small{display:block;letter-spacing:-.04em}.pj-n b{font-size:var(--t2);line-height:1.4}.pj-n small{font-size:var(--t1);line-height:1.4;color:var(--ink2)}
 .pj-s{display:grid;gap:7px}.pj-s>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;font-size:var(--t2);line-height:1.35}
 .pj-s .tr{display:flex;height:30px;border-radius:8px;overflow:hidden}.pj-s .tr i{line-height:30px;text-align:center;font-size:var(--t1);letter-spacing:-.04em;white-space:nowrap;border-left:2px solid #fff}.pj-s .tr i:first-child{border-left:0}
 .pj-p{max-width:640px;margin:0 auto}.pj-p svg{display:block;width:100%;height:auto}
-@media (min-width:700px){.pj-r{gap:7px 12px}.pj-p{max-width:440px}.pj-r button{padding:6px 14px 6px 44px}.pj-r i{top:6px;width:44px}.pj-r b,.pj-r .pjy{display:inline}.pj-r .pjy{margin-left:8px}.pj-r .pjl{display:block}.pj-r .pjs{display:none}.pj-n{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pj-o>div{grid-template-columns:6em minmax(0,1fr) minmax(0,1fr);column-gap:10px}.pj-o>div>*{padding:6px 14px}.pj-o>div>div b,.pj-o>div>div small{display:inline}.pj-o>div>div small{margin-left:8px}.pj-s>div{grid-template-columns:11em minmax(0,1fr)}.pj-s .tr{max-width:560px}}
+@media (min-width:700px){.ok{max-width:760px}.ok li{grid-template-columns:10em minmax(0,1fr) 8.6em;column-gap:16px;letter-spacing:-.03em}.pj-r{gap:7px 12px}.pj-p{max-width:440px}.pj-r button{padding:6px 14px 6px 44px}.pj-r i{top:6px;width:44px}.pj-r b,.pj-r .pjy{display:inline}.pj-r .pjy{margin-left:8px}.pj-r .pjl{display:block}.pj-r .pjs{display:none}.pj-n{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pj-o>div{grid-template-columns:6em minmax(0,1fr) minmax(0,1fr);column-gap:10px}.pj-o>div>*{padding:6px 14px}.pj-o>div>div b,.pj-o>div>div small{display:inline}.pj-o>div>div small{margin-left:8px}.pj-s>div{grid-template-columns:11em minmax(0,1fr)}.pj-s .tr{max-width:560px}}
 /* 화두 몇 줄 뒤로 희미해지는 글. 누르면 그 자리에서 펴짐 */
 .fz{position:relative;--fh:var(--f1)}.sec .jt.flow>h4+.fz{margin-top:-16px}.fz-b{position:relative;max-height:var(--fh);overflow:hidden;transition:max-height .35s ease}
 .fz:not(.on){cursor:pointer}.fz:not(.on) .fz-b::after{content:"";position:absolute;left:0;right:0;top:calc(var(--fh) - var(--fg));height:var(--fg);background:linear-gradient(rgba(255,254,252,0),rgba(255,254,252,.82) 55%,#FFFEFC)}
@@ -189,10 +192,10 @@ def board2():
     return board([('레드', '1위부터 5위'), ('레드', '6위부터 10위')], o)
 
 
-def outline(rows):
-    """1차와 2차의 개요를 같은 줄에 나란히. rows: (항목, (굵은 말, 덧말), (굵은 말, 덧말))"""
+def outline(rows, heads=('1차', '2차'), label='1차와 2차의 개요', cls=''):
+    """두 때를 같은 줄에 나란히. rows: (항목, (굵은 말, 덧말), (굵은 말, 덧말))"""
     c = lambda x: f'<div role="cell"><b>{x[0]}</b><small>{x[1]}</small></div>'
-    return ('<div class="pj-o" role="table" aria-label="1차와 2차의 개요"><div role="row"><i role="columnheader" aria-label="항목"></i><b role="columnheader">1차</b><b role="columnheader">2차</b></div>'
+    return ('<div class="pj-o' + cls + '" role="table" aria-label="' + label + '"><div role="row"><i role="columnheader" aria-label="항목"></i>' + ''.join(f'<b role="columnheader">{x}</b>' for x in heads) + '</div>'
             + ''.join(f'<div role="row"><i role="rowheader">{k}</i>{c(x)}{c(y)}</div>' for k, x, y in rows) + '</div>')
 
 
@@ -311,6 +314,56 @@ def section(no):
     return ''.join(b)
 
 
+# 새 오크통의 비율. 색은 통의 나라 하나만 뜻함
+OF, OA, OU = '#A3B8D6', '#E6B584', '#EAE5D9'
+# 이름, 미국 새 통, 프랑스 새 통, 값, 기준
+OAK = [('오퍼스 원', 0, 100, '100%', '2021년산'), ('S.L.V.', 0, 100, '100%', '2023년산'), ('토 칼론 리저브', 0, 100, '100%', '2021년산'), ('몬테 벨로', 95, 5, '100%', '2022년산'),
+       ('케이머스 스페셜', 0, 90, '최대 90%', '기사'), ('실버 오크 나파', 80, 0, '80%', '누리집'), ('실버 오크 알렉산더', 50, 0, '50%', '2019년산'), ('도미누스', 0, 40, '40%', '2021년산'),
+       ('케이머스 나파', 0, 35, '35%', '2005년'), ('몬텔레나 샤르도네', 0, 25, '25%', '2023년산'), ('리턴 스프링스', 19, 0, '19%', '2023년산')]
+
+
+def barrels():
+    """새 통에서 네 번 쓴 통까지 한 줄. 쓸수록 옅어지는 나무 향."""
+    o = ['<svg viewBox="0 0 640 116" role="img" aria-label="새 통부터 네 번 쓴 통까지 다섯 통. 쓸수록 와인에 보태는 나무 향이 옅어지고, 네 번쯤 쓰면 거의 없음.">']
+    for i, (n, k) in enumerate((('새 통', 0), ('한 번 쓴 통', .3), ('두 번', .52), ('세 번', .7), ('네 번', .88))):
+        x = 64 + i * 128
+        c = lt('#C98A4B', k)
+        o.append(f'<g transform="translate({x},40)"><path d="M-40,-22Q0,-34 40,-22Q48,0 40,22Q0,34 -40,22Q-48,0 -40,-22Z" fill="{c}" stroke="#B79468" stroke-width="1.4"/>'
+                 + ''.join(f'<path d="M{a},-{b}Q{a * 1.18:.1f},0 {a},{b}" fill="none" stroke="#9C8262" stroke-width="3"/>' for a, b in ((-24, 26.5), (24, 26.5))) + '</g>'
+                 + f'<text x="{x}" y="103" font-size="21" text-anchor="middle" fill="#5E5348">{n}</text>')
+        if i < 4:
+            o.append(f'<path d="M{x + 56},40h14m-5,-5l5,5l-5,5" fill="none" stroke="#B9AE9C" stroke-width="2"/>')
+    return '<div class="pj-p">' + ''.join(o) + '</svg></div>'
+
+
+def oak():
+    """대표 와인의 병 속: 새 오크통의 비율."""
+    key = ''.join(f'<span style="--b:{c};--k:{k}">{t}</span>' for t, c, k in (('프랑스 오크 새 통', OF, '#7C95B8'), ('미국 오크 새 통', OA, '#C48F58'), ('한 번 이상 쓴 통', OU, '#C9C0AC')))
+    seg = lambda w, c: f'<i style="width:{w}%;background:{c}"></i>' if w else ''
+    rows = ''.join(f'<li><b>{n}</b><span class="tr">{seg(us, OA)}{seg(fr, OF)}</span><span class="v"><em>{v}</em><small>{y}</small></span></li>' for n, us, fr, v, y in OAK)
+    return wrap(
+        h('새 오크통의 비율', '숙성에 쓴 통 가운데 새 통'),
+        say('오크통은 쓸수록 와인에 보태는 나무 향이 옅어져, 네 번쯤 쓰면 향이 거의 없는 그릇. 새 통은 바닐라와 향신료 향을 진하게 입히고, 향을 덜 입히려는 곳은 쓰던 통을 섞음.',
+            '쓰던 통이 많다고 낮은 와인은 아님. 도미누스도 60%는 쓰던 통.'),
+        barrels(),
+        f'<div class="pj-k ok-k">{key}</div><ul class="ok">{rows}</ul>',
+        memo('색은 통을 만든 나무의 나라. 몬테 벨로만 두 나라의 새 통을 95 대 5로 섞음. 막대의 나머지는 모두 한 번 이상 쓴 통이고, 리턴 스프링스는 다섯 해 넘은 통만 58%. '
+             '통값도 갈림: 미국 통은 하나에 500~600달러, 프랑스 통은 900달러부터(텍사스 A&amp;M 대학).'),
+        memo('오퍼스 원 자료는 비율 없이 「새 프랑스 오크통」이라고만 표기. 케이머스는 생산자가 공개한 비율을 찾지 못해 기사 속 수치로 표시. 스페셜은 많을 때의 값, 나파는 2005년 기사의 값.'))
+
+
+def silver():
+    """실버 오크: 같은 통, 다른 두 산지."""
+    return wrap(h('실버 오크, 산지가 둘', '같은 미국 오크통, 다른 땅과 다른 섞기'), outline([
+        ('산지', ('소노마 카운티', '힐즈버그의 와이너리, 2018년 개장'), ('나파 카운티', '오크빌의 와이너리')),
+        ('품종', ('카베르네 95%', '2022년산. 거의 한 품종'), ('카베르네 77%', '2021년산. 메를로 14% 등을 섞음')),
+        ('새 통', ('절반', '나머지는 한 번 쓴 통'), ('80%', '나머지는 한 번 쓴 통')),
+        ('맛', ('밝고 산뜻한 쪽', '신맛이 살아 있고 허브 향'), ('진하고 묵직한 쪽', '잘 익은 과일 맛과 힘')),
+        ('출시', ('네 해 뒤', '2021년산 기준'), ('다섯 해 뒤', '병에서 더 오래 숙성')),
+    ], ('알렉산더 밸리', '나파 밸리'), '실버 오크 두 와인의 차이', ' st'),
+        memo('두 와인 모두 미국 오크통에서만 24개월. 통은 미주리에 있는 자기 통 공장에서 제작.'))
+
+
 def opus():
     """나파 밸리 구역의 끝: 같은 회사인가."""
     CO, RO = '#3F6E9A', '#8C2F4A'
@@ -321,7 +374,13 @@ def opus():
              say('나파의 로버트 몬다비와 보르도 샤토 무통 로칠드의 남작이 함께 세운 와이너리가 오퍼스 원. 첫 빈티지는 1979년.',
                  '2004년 콘스텔레이션 브랜즈가 로버트 몬다비를 사들이면서, 몬다비 몫이던 오퍼스 원의 절반도 함께 넘어감. 나머지 절반은 그대로 로칠드 집안의 몫. 1990년산까지는 로버트 몬다비 와이너리에서 양조.'),
              shares([('로버트 몬다비', [(100, '콘스텔레이션 브랜즈', CO)]), ('오퍼스 원', [(50, '콘스텔레이션 50%', CO), (50, '로칠드 집안 50%', RO)])]),
-             memo('지분은 콘스텔레이션의 2026년 2월 결산 보고서 기준. 마트에서 흔한 우드브리지와 로버트 몬다비 프라이빗 셀렉션은 2025년 6월 더 와인 그룹에 팔려 이제 다른 회사의 와인.')))
+             memo('지분은 콘스텔레이션의 2026년 2월 결산 보고서 기준. 마트에서 흔한 우드브리지와 로버트 몬다비 프라이빗 셀렉션은 2025년 6월 더 와인 그룹에 팔려 이제 다른 회사의 와인.'),
+             '<div>' + h('누가 어디서 빚나', '1991년산부터는 자기 와이너리'),
+             outline([
+                 ('어디서', ('몬다비 와이너리', '자기 건물이 없던 때'), ('오퍼스 원 와이너리', '길 건너, 1991년 완공')),
+                 ('누가', ('시오노와 팀 몬다비', '1980년대 중반 시오노 자리에 파트리크 레옹'), ('레옹과 팀 몬다비, 이어 실라치', '마이클 실라치는 2001년 합류, 2003년부터 혼자 책임')),
+             ], ('1979~1990년산', '1991년산부터'), '오퍼스 원을 빚은 곳과 사람', ' st'),
+             memo('시오노와 레옹은 보르도 무통 로칠드 쪽, 팀은 로버트 몬다비의 아들. 실라치는 2026년 수확을 끝으로 은퇴한다고 발표했고, 후임은 2027년 초부터 찾을 예정. 2025년에 새로 생긴 양조 총괄 자리는 메건 조벡이 담당.') + '</div>'))
 
 
 SOURCES = [
@@ -350,5 +409,21 @@ SOURCES = [
     ('씨네21: 영화 「와인 미라클」', 'https://cine21.com/news/view/?mag_id=53924'),
     ('Constellation Brands 연차 보고서(2026년 2월 결산): 오퍼스 원 지분 50%', 'https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm'),
     ('The Napa Wine Project: 오퍼스 원의 소유와 1990년산까지의 양조', 'https://www.napawineproject.com/opus-one/'),
+    ('Decanter: 오퍼스 원 1979~2016년산, 빚은 곳과 사람', 'https://www.decanter.com/premium/tasting-opus-one-vertical-1979-to-2016-424677'),
+    ('jancisrobinson.com: 1991년산에 맞춰 지은 오퍼스 원 와이너리(2026)', 'https://www.jancisrobinson.com/articles/when-napa-met-bordeaux'),
+    ('Wine Industry Advisor: 마이클 실라치의 은퇴 발표(2026)', 'https://wineindustryadvisor.com/2026/07/09/opus-one-announces-planned-retirement-of-winemaker-michael-silacci-after-2026-harvest/'),
+    ('Wine Industry Advisor: 양조 총괄 메건 조벡(2025)', 'https://wineindustryadvisor.com/?p=101707'),
+    ('Silver Oak: 알렉산더 밸리 2022년산(95·2·2·1, 24개월)', 'https://www.silveroak.com/products/2022-alexander-valley-cabernet-sauvignon-750ml'),
+    ('Silver Oak: 나파 밸리 2021년산(77·14·4·3·2, 미국 오크 24개월)', 'https://silveroak.com/products/2021-napa-valley-cabernet-sauvignon-3l'),
+    ('Silver Oak: 나파 밸리의 새 통 80%, 밭', 'https://www.silveroak.com/wines/napa-valley'),
+    ('Silver Oak: 나파와 알렉산더 밸리의 차이', 'https://silveroak.com/blogs/the-oak-journal/silver-oak-napa-and-alexander-valley-cabernets'),
+    ('Silver Oak: 나파 밸리 2014년산 자료(새 통 85%)', 'https://winequest.fogodechao.com:443/wineinsight/winesheets/351230-2014-napa-product-sheet.pdf'),
+    ('Decanter: 실버 오크의 미국 오크, 알렉산더 밸리 2019년산의 새 통 50%', 'https://www.decanter.com/premium/napa-valleys-silver-oak-revolutionising-the-use-of-american-oak-in-winemaking-561364'),
+    ('Decanter: 실버 오크 생산자 소개', 'https://www.decanter.com/premium/producer-profile-silver-oak-433001/'),
+    ('Decanter: 케이머스 척 와그너(2005). 새 통 35%, 스페셜 셀렉션의 숙성', 'https://www.decanter.com/features/decanter-interview-with-chuck-wagner-248010/'),
+    ('The Wine Cellar Insider: 케이머스 스페셜 셀렉션의 새 통 최대 90%', 'https://www.thewinecellarinsider.com/california-wine/caymus-vineyards-california-wine-cabernet-sauvignon/'),
+    ('Wine Folly: 케이머스 나파 밸리 2022년산(프랑스 오크 12개월)', 'https://napa.guides.winefolly.com/wineries/caymus-vineyards/wines/caymus-napa-valley-cabernet-sauvignon/'),
+    ('위키백과(영어) Caymus Vineyards: 설립과 수상', 'https://en.wikipedia.org/wiki/Caymus_Vineyards'),
+    ('Texas A&amp;M: 와인용 오크통(쓰는 횟수, 나라별 향과 값)', 'https://aggie-horticulture.tamu.edu/wp-content/uploads/sites/13/2020/08/Enology_OakBarrels_EHT-144.pdf'),
     ('The Drinks Business: 더 와인 그룹에 판 상표(2025)', 'https://www.thedrinksbusiness.com/2025/06/constellation-brands-seals-the-deal-with-the-wine-group/'),
 ]
