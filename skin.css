@@ -26,17 +26,18 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 
 /* 위쪽 띠 */
 .bar{position:relative;z-index:3;background:var(--sky,var(--paper))}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.brand{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:var(--t2);text-decoration:none;white-space:nowrap}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;height:60px}      /* 가운데 칸이 제목과 같은 중심선 */
+.brand{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:var(--t2);text-decoration:none;white-space:nowrap}
 .brand svg{width:22px;height:28px;flex:none;margin-right:9px}
-.menu-b{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.72);font-size:var(--t2);font-weight:600;white-space:nowrap}
+.menu-b{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.72);font-size:var(--t2);font-weight:600;white-space:nowrap}
 .menu-b:hover{background:#fff}
 .note-b{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:99px;font-size:var(--t1);color:var(--ink2);white-space:nowrap}
 .note-b:hover{color:var(--ink);background:rgba(255,255,255,.5)}
 .dlg .kw{word-break:keep-all}
 .dlg .mail{font-weight:600;color:var(--ink);text-underline-offset:.25em;overflow-wrap:anywhere}
-@media(max-width:374px){.bar:has(.note-b) .wrap{gap:4px}.note-b{padding:0 6px}.bar:has(.note-b) .menu-b{padding:0 12px}}
-@media(max-width:359px){.bar .brand svg{display:none}.bar .wrap{gap:6px}.bar .menu-b{padding:0 12px}}
+@media(max-width:479px){.brand{font-size:var(--t1);line-height:1.25}.brand i{display:block}.brand svg{width:18px;height:26px;margin-right:7px}}      /* 휴대폰에서는 이름표를 두 줄로 줄여 가운데를 비움 */
+@media(max-width:374px){.bar .wrap{gap:4px}.note-b{padding:0 6px}}
+@media(max-width:349px){.brand svg{display:none}.bar .menu-b{padding:0 12px}}
 
 /* 머리: 하늘 위의 제목과 풍경 */
 .hero{background:var(--sky);text-align:center;overflow:hidden}

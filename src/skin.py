@@ -45,7 +45,7 @@ UP_CSS = '''
 '''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
-import photos, run_icons
+import note, photos, run_icons
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP          # 페이지마다의 한 줄 소개와 예외
 
 
@@ -829,7 +829,7 @@ def menu(cur, up):
     return (f'<dialog id="menu" aria-label="술 목록"><div class="dlg-bar"><b><a href="{up}index.html" style="text-decoration:none">{YO} 첫 화면</a></b><button type="button" class="x">닫기</button></div><nav class="menu">{li}</nav></dialog>')
 
 
-def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot, pops='', cur='', extra_css='', extra_js='', note=''):
+def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot, pops='', cur='', extra_css='', extra_js=''):
     """모든 페이지가 함께 쓰는 바깥 틀."""
     ph = photos.credits(photos.used(scene + body, up))
     if ph:
@@ -848,13 +848,13 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 </head>
 <body style="--pc:{pc};--sky:{sky}">
 <!-- 이 파일은 src/build.py가 생성. 글은 src/의 내용 모듈, 생김새는 src/skin.py와 skin.css에서 수정. -->
-<header class="bar"><div class="wrap"><a class="brand" href="{up}index.html" title="욧빠라테 첫 화면">{BRAND}SK YOPPALATTE LAB</a>{note}<button type="button" class="menu-b" aria-haspopup="dialog">술 목록</button></div></header>
-<div class="hero"><div class="wrap"><p class="crumb">{crumb}</p><h1>{h1}</h1><p class="sub">{sub}</p></div>{scene}</div>
+<header class="bar"><div class="wrap"><a class="brand" href="{up}index.html" title="욧빠라테 첫 화면">{BRAND}<span>SK YOPPALATTE <i>LAB</i></span></a>{note.BUTTON}<button type="button" class="menu-b" aria-haspopup="dialog">술 목록</button></div></header>
+<div class="hero"><div class="wrap">{f'<p class="crumb">{crumb}</p>' if crumb else ''}<h1>{h1}</h1><p class="sub">{sub}</p></div>{scene}</div>
 {body}
 <footer class="wrap"><div class="foot"><b>SK YOPPALATTE LAB</b> 제작, {STAMP} 작성<br>{foot}{ph}</div></footer>
 {menu(cur, up)}
 <dialog id="dlg" aria-label="설명"><div class="dlg-bar"><span><button type="button" class="bk" hidden>‹ 돌아가기</button><span class="cnt"></span></span><span><span class="pn-b" hidden><button type="button" data-step="-1" aria-label="이전">‹ 이전</button><button type="button" data-step="1" aria-label="다음">다음 ›</button></span></span><button type="button" class="x">닫기</button></div><div class="dlg"></div></dialog>
-{pops}
+{note.POP}{pops}
 <script src="{up}skin.js{V}"></script>{f'<script>{extra_js}</script>' if extra_js else ''}
 </body>
 </html>
