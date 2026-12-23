@@ -85,8 +85,8 @@ def silo(svg):
     return re.sub(r'fill="(#[0-9A-Fa-f]{6})"', lambda m: f'fill="{lt(m.group(1), .45)}"', svg)
 
 
-def split_lead(html, limit=96):
-    """긴 머리글은 앞 문장까지만 보이고 나머지는 접음. (보이는 글, 나머지)"""
+def split_lead(html, limit=240):
+    """아주 긴 머리글만 앞 문장까지 보이고 나머지는 접음. (보이는 글, 나머지)"""
     plain = lambda h: re.sub(r'<[^>]+>', '', h)
     if len(plain(html)) <= limit + 20:
         return html, ''
@@ -176,7 +176,7 @@ class Page:
         m = re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) ([\d.]+)"', raw)
         if not m:
             return raw
-        w = float(m.group(1))
+        w, h = float(m.group(1)), float(m.group(2))
         ismap = 'gmap' in raw[:300]
         fit = 'gmap fit' in raw[:300]                         # 누르는 지도: 폰에서도 한눈에 다 보이게
         if ismap:
@@ -187,7 +187,9 @@ class Page:
             raw = re.sub(r'style="max-width', 'style="width:100%;max-width', raw, count=1)
         if w > 430 and scroll and not fit:
             mw = round(min(w, 900) * .8) if not ismap else round(w * .62) if w > 640 else 0
-            return Raw(f'<div class="gscroll{" wide" if mw > 380 else ""}" style="--mw:{mw}px">{raw}</div>')
+            top = round(470 * w / h) if h else 9999                          # 폰에서 그림 하나의 키는 470px까지
+            mw = min(mw, top)
+            return Raw(f'<div class="gscroll{" wide" if mw > 380 else ""}" style="--mw:{mw if mw > 350 else 0}px{f";--xw:{top}px" if top < 350 else ""}">{raw}</div>')
         return Raw(raw)
 
     def numlist(s, ol):
@@ -554,7 +556,7 @@ class Page:
             state['vis'] = False
         kids = list(s.flat(sec.kids))
         has_one = any(isinstance(k, El) and k.has('wk-one', 'bj-one', 'nh-one', 'ch-one', 'su-one') for k in kids)
-        run = []
+        run, one, under = [], False, ''
         for j, k in enumerate(kids):
             if isinstance(k, El) and k.has('tile'):
                 run.append(k)
@@ -570,8 +572,11 @@ class Page:
             elif k.has('sec-h'):
                 out.append(f'<h2>{k.find("h2").inner().replace(" — ", ": ")}</h2>')
             elif k.has('sec-lead'):
-                if has_one:                                   # 한 줄 정의가 있는 구역은 그것이 머리글
-                    folds.append(s.fold('조금 더 읽기', '', f'<p>{k.inner()}</p>'))
+                if has_one:                                   # 한 줄 정의가 있는 구역은 그 상자 바로 아래에
+                    under = f'<p class="lead">{k.inner()}</p>'
+                    if one:
+                        opens.append(under)
+                        under = ''
                     continue
                 a, b = split_lead(k.inner())
                 opens.append(f'<p class="lead">{a}</p>')
@@ -610,7 +615,8 @@ class Page:
             elif k.has('ch-rcp'):
                 opens.append(s.recipes(k))
             elif k.has('wk-one', 'bj-one', 'nh-one', 'ch-one', 'su-one'):
-                opens.append(f'<p class="one">{k.inner()}</p>')
+                opens.append(f'<p class="one">{k.inner()}</p>' + under)
+                one, under = True, ''
             elif k.has('vd-q'):
                 opens.append(f'<blockquote class="quote">{k.inner()}</blockquote>')
             elif k.has('mapbox'):
@@ -682,7 +688,7 @@ class Page:
             else:
                 raw = next((x for e in [a] + list(a.walk()) for x in e.kids if isinstance(x, Raw)), None)
                 o.append(f'<a class="card" href="{href}"{i} style="--pc:{a.var("pc") or a.var("c") or s.pc}">{(silo(raw) if raw and 'sil' in raw[:200] else raw) or art.picto(h.text(), s.pc)}<div><h3>{h.inner()}</h3><p>{desc}</p></div></a>')
-        return f'<div class="{"lands" if "class=land" in o[0].replace(chr(34), "") else "cards k3" if len(o) % 3 == 0 else "cards"}">{"".join(o)}</div>'
+        return f'<div class="{("lands few" if len(o) < 5 else "lands many" if len(o) > 8 else "lands") if "class=land" in o[0].replace(chr(34), "") else "cards k3" if len(o) % 3 == 0 else "cards"}">{"".join(o)}</div>'
 
     # ── 페이지 ──────────────────────────────────────
     def build(s):

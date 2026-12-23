@@ -8,6 +8,7 @@
 import math, re
 from dom import El, Raw, parse, ser
 from compact_tables import GROUP, NAME, SUB, TAB
+from story import KEY, LEAD
 
 YES, NO = '○', '✕'
 
@@ -54,7 +55,7 @@ def nob(h):
 
 class Compact:
     def __init__(s, p):
-        s.p, s.n, s.log = p, 0, []
+        s.p, s.n, s.log, s.said = p, 0, [], set()
 
     def g(s):
         s.n += 1
@@ -65,7 +66,41 @@ class Compact:
         root = root.find('root') or root
         s.walk(root, '')
         s.outer(root)
+        s.story(root)
+        s.low(root)
         return root.inner()
+
+    # ── 폰에서 낮은 카드: 네 장이 넘으면 그림을 왼쪽에 작게 둔 두 칸으로 (skin.css의 .sd) ──
+    def low(s, root):
+        for k in root.walk():
+            if k.has('cards') and not k.has('steps') and len(k.els()) > 3:
+                k.a['class'] += ' sd'
+
+    # ── 줄거리: 구역의 머리글에 이어 붙이는 말 (story.py) ──
+    def story(s, root):
+        todo = dict(LEAD.get(s.p.path, {}))
+        for sec in [e for e in root.walk() if e.tag == 'section']:
+            at = None                                          # 지금 어느 제목 아래인가
+            for i, k in enumerate(list(sec.kids)):
+                if not isinstance(k, El):
+                    continue
+                if k.tag == 'h2':
+                    at = sec.a.get('id', '')
+                elif k.tag == 'h3' and k.has('sub'):
+                    at = next((q for q in todo if k.text().startswith(q)), None)
+                else:
+                    continue
+                if at not in todo:
+                    continue
+                t, i = todo.pop(at), sec.kids.index(k)
+                els = [e for e in sec.kids[i + 1:i + 5] if isinstance(e, El)][:2]
+                ld = next((e for e in els if e.has('lead')), None)
+                if ld is None:
+                    one = next((e for e in els if e.has('one')), None)
+                    sec.kids.insert(sec.kids.index(one or k) + 1, Raw(f'<p class="lead">{t.lstrip("=")}</p>'))
+                else:
+                    ld.kids = [Raw(t[1:])] if t[0] == '=' else [Raw(ld.inner().rstrip() + ' ' + t)]
+        s.log += [f'story: {s.p.path} 제자리를 못 찾은 말 {q}' for q in [*todo, *(set(KEY.get(s.p.path, {})) - s.said)]]
 
     def inpop(s, tpl):
         """이미 있는 창 하나: 긴 와인 목록과 낱말 풀이를 칸으로."""
@@ -263,6 +298,9 @@ class Compact:
             if k.has('folds'):
                 k.a['class'] = 'fds'
                 k.kids = [Raw(s.button(d)) if isinstance(d, El) and d.tag == 'details' else d for d in k.kids]
+                key, rest = [x for x in k.kids if 'class="kl' in str(x)], [x for x in k.kids if 'class="kl' not in str(x)]
+                if key:                                        # 이야기의 뼈대는 문장으로, 나머지는 작은 단추로
+                    e.kids[i] = Raw(f'<ul class="kls">{"".join(f"<li>{x}</li>" for x in key)}</ul>' + (f'<div class="fds">{"".join(map(str, rest))}</div>' if rest else ''))
             elif k.tag == 'details' and k.has('fold'):                 # 줄에 들지 않고 홀로 놓인 것
                 j = next((q for q in range(i - 1, -1, -1) if isinstance(e.kids[q], El)), None)
                 if j is not None and e.kids[j].has('fds'):
@@ -303,4 +341,8 @@ class Compact:
         at = f' data-at="{d.a["id"]}"' if d.a.get('id') else ''
         st = f' style="{d.a["style"]}"' if d.a.get('style') else ''
         side = cnt.inner() if cnt else sub.inner() if sub else ''
+        say = next((q for q in KEY.get(s.p.path, {}) if re.sub('<[^>]+>', '', t).startswith(q)), None)
+        if say:
+            s.said.add(say)
+            return f'<button type="button" class="kl" data-pop="{pid}"{at}><b>{nob(t)}</b><span>{KEY[s.p.path][say]}</span></button>'
         return f'<button type="button" class="fd" data-pop="{pid}"{at}{st}><b>{nob(t)}</b>{f"<small>{nob(side)}</small>" if side else ""}</button>'
