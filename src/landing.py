@@ -24,7 +24,7 @@ def build():
         img = ((skin.photos.hero(sc, '') or f'<img class="scene" src="img/{sc}.svg" alt="" width="1200" height="420">') if k == 'sul' else skin.thumb(sc, ''))
         o.append(f'<a class="land{" first" if k == "sul" else ""}" href="{href}">{img}<em>{i + 1:02d}</em><strong>{n}</strong><span>{LINES[k]}</span></a>')
     body = f'<main class="wrap home"><div class="lands">{"".join(o)}</div></main>'
-    ja = '<span class="ja"><b lang="ja">酔っ払って</b> <span lang="ja">よっぱらって</span>, 일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</span>'
+    ja = '<span class="ja"><b lang="ja">酔っ払って</b> <span lang="ja">よっぱらって</span>, 일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</span>'
     return skin.shell(title=TITLE, search=SEARCH, path='index.html', pc='#A4492E', sky=skin.scenes.S['home'][0], up='', crumb='', h1=skin.YO,
                       sub=f'SK님과 함께하는 알콜여행~!{ja}', scene='<div class="strip" role="img" aria-label="병과 잔을 한 줄로 세운 그림"></div>',
                       body=body, foot='그림은 모두 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.', cur='')

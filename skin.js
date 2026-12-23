@@ -5,8 +5,9 @@ function draw(id){var t=tpl(id);if(!t)return false;cur=id;d.classList.toggle('w'
  var q=b.querySelector('.copy'),o=document.querySelector('[data-pop="'+id+'"] svg');if(q)o?q.replaceWith(o.cloneNode(true)):q.remove();
  d.setAttribute('aria-label',(b.querySelector('h3')||{}).textContent||'설명');
  at=list.indexOf(id);n.hidden=list.length<2||at<0;c.textContent=n.hidden||back.length?'':(at+1)+' / '+list.length;d.scrollTop=0;return true}
-function open(x){if(x.open)return;x.showModal?x.showModal():x.setAttribute('open','');
+function open(x,over){if(x.open)return;x.showModal?x.showModal():x.setAttribute('open','');
  x.tabIndex=-1;x.focus({preventScroll:true});                                 // 첫 단추 대신 창에 초점. 테두리는 Tab으로 옮길 때만
+ if(over)return;                                                             // 창에서 창으로 바꿔 열 때는 뒤로 가기 한 번으로 닫히게
  try{history.scrollRestoration='manual';history.pushState({yo:1},'');history.scrollRestoration='auto';pushed=true}catch(e){pushed=false}}   // 창을 닫을 때 목차로 고른 자리로 되돌아가지 않게
 function shut(x){if(!x.open)return;x.close?x.close():x.removeAttribute('open')}
 function leave(x){shut(x);if(pushed){pushed=false;try{history.back()}catch(e){}}}
@@ -26,7 +27,8 @@ function reveal(id){if(!id)return;try{id=decodeURIComponent(id)}catch(e){}
   if(!o)return false;var w=q.id.slice(4),r=document.querySelector('[data-pop="'+w+'"]');show(w,r);var y=d.querySelector('[id="'+id+'"]');if(y)y.scrollIntoView();return true})}
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-pop]');if(t){show(t.getAttribute('data-pop'),t);return}
- if(e.target.closest('.menu-b')){if(m)open(m);return}
+ if(e.target.closest('.menu-b,.rd-m')){var y=e.target.closest('dialog');if(y)shut(y);if(m)open(m,y&&pushed);return}
+ var gb=e.target.closest('.rd-b');if(gb){gb.setAttribute('aria-expanded',gb.parentNode.classList.toggle('o'));return}
  if(e.target.closest('.bk')&&back.length){var p=back.pop();list=p[1];draw(p[0]);d.scrollTop=p[2];return}
  var x=e.target.closest('dialog');
  if(x&&(e.target===x||e.target.closest('.x'))){leave(x);return}
@@ -42,7 +44,7 @@ addEventListener('popstate',function(){pushed=false;setTimeout(function(){if(!pu
 addEventListener('hashchange',function(){reveal(location.hash.slice(1))});
 if(location.hash)addEventListener('load',function(){reveal(location.hash.slice(1))});
 // 목차: 얇은 줄, 오른쪽 목차, 「목차」 창이 같은 자리를 가리킴
-var strip=document.querySelector('.toc .wrap'),ix=document.querySelector('.idx');
+var strip=document.querySelector('.toc .wrap'),ix=document.querySelector('.ib');
 if(strip&&ix){
  var S=[].map.call(ix.querySelector('ol').children,function(l,i){var a=l.firstChild;return{el:document.getElementById(a.getAttribute('href').slice(1)),li:l,st:strip.children[i],sub:[].map.call(l.querySelectorAll('ol a'),function(b){return{el:document.getElementById(b.getAttribute('href').slice(1)),li:b.parentNode}})}});
  var now=null,sb=null,pin=null,pinY=0,wait=0,busy=false;
@@ -60,6 +62,7 @@ if(strip&&ix){
  var aim=function(id){S.some(function(x){var b=x.sub.filter(function(q){return q.el&&q.el.id===id})[0];if(!b&&!(x.el&&x.el.id===id))return false;pin={s:x,b:b||null};clearTimeout(wait);wait=setTimeout(free,1400);mark();return true})};
  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(mark)}},{passive:true});
  addEventListener('scrollend',function(){if(wait)free()});addEventListener('resize',mark);mark();
+ if(location.hash)addEventListener('load',function(){try{aim(decodeURIComponent(location.hash.slice(1)))}catch(e){}});                    // 주소로 바로 온 자리도 그 이름을 표시
  document.addEventListener('click',function(e){var a=e.target.closest('.idx a[href^="#"],.idx-d a[href^="#"],.toc a[href^="#"]');if(a)aim(a.getAttribute('href').slice(1));
-  if(k1&&e.target.closest('.toc-b')){var w=k1.querySelector('.idx-d');w.textContent='';w.appendChild(ix.querySelector('ol').cloneNode(true));open(k1);var c=w.querySelector('.on');if(c)k1.scrollTop=Math.max(0,c.offsetTop-70)}},true)}
+  if(k1&&e.target.closest('.toc-b')){var w=k1.querySelector('.idx-d');w.textContent='';w.appendChild(ix.querySelector('ol').cloneNode(true));var gd=k1.querySelector('.rd-d');gd.textContent='';gd.appendChild(document.querySelector('.idx .rd').cloneNode(true));open(k1);var c=w.querySelector('.on');if(c)k1.scrollTop=Math.max(0,c.offsetTop-70)}},true)}
 })();

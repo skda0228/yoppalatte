@@ -18,15 +18,15 @@ def name_of(e):
 
 
 def title(e):
-    """목차에 오를 것이면 (이름, 카드인가)."""
+    """목차에 오를 것이면 그 이름."""
     if e.tag in ('h3', 'h4'):
-        return name_of(e), False
+        return name_of(e)
     if e.tag == 'figcaption':
         b = e.find('b')
-        return (name_of(b) if b else ''), False
+        return name_of(b) if b else ''
     if e.tag in ('button', 'a') and e.has('card', 'land', 'fd', 'door'):
         b = e.find('h3') or e.find('strong') or e.find('b')
-        return (name_of(b) if b else ''), True
+        return name_of(b) if b else ''
     return None
 
 
@@ -34,9 +34,11 @@ def entries(sec):
     """[이름, 한 단 안쪽인가, 자리]"""
     out = []
     seen = lambda t: any(t == n for n, _c, _e in out)
+    under = lambda: bool(out) and out[-1][2].tag in ('h3', 'h4')
 
     def go(p, inner=False):
         cards = [k for k in p.els() if k.tag in ('button', 'a') and k.has('card', 'land')]
+        deep = inner or len(cards) > 1 and under()                             # 안쪽에 두는 것은 작은 제목 바로 아래에 나란히 놓인 카드 묶음뿐
         for k in p.els():
             if k.tag == 'h2' or k.a.get('role') == 'tablist' or (k in cards and len(cards) > MANY):
                 continue
@@ -47,19 +49,19 @@ def entries(sec):
                 continue
             t = title(k)
             if t is not None:
-                if t[0] and not SKIP.match(t[0]) and not seen(t[0]):
-                    out.append((t[0], t[1] or inner, k))
+                if t and not SKIP.match(t) and not seen(t):
+                    out.append((t, deep if k in cards else inner, k))
                 continue
             go(k, inner)
     go(sec)
     if len(out) < 2:                                                           # 병만 놓인 구역은 병 이름
         b = [x for x in sec.walk() if x.tag == 'button' and x.has('bt') and x.find('b')]
-        out += [(name_of(x.find('b')), True, x) for x in b if 2 <= len(b) <= MANY]
+        out += [(name_of(x.find('b')), False, x) for x in b if 2 <= len(b) <= MANY]
     return out
 
 
-def build(body, toc, up=''):
-    """(id를 붙인 본문, 목차)."""
+def build(body, toc, go=''):
+    """(id를 붙인 본문, 목차). go: 목차 위의 바로 가기(skin.roads)."""
     root = parse(body)
     ids = {e.a['id'] for e in root.walk() if e.a.get('id')}
     at = {e.a['id']: e for e in root.walk() if e.a.get('id')}
@@ -68,8 +70,7 @@ def build(body, toc, up=''):
         sec, sub = at.get(h[1:]), ''
         E = entries(sec) if sec and h != '#sources' else []
         if len(E) > 1:
-            head = False
-            for t, card, e in E:
+            for t, deep, e in E:
                 if not e.a.get('id'):                                          # 주소는 이름 그대로. 차례가 바뀌어도 같은 자리를 가리킴
                     k = w = re.sub(r'[^0-9A-Za-z가-힣一-龥ぁ-ヶ]+', '-', re.sub(r'&\w+;', '-', t)).strip('-') or 'at'
                     n = 1
@@ -78,8 +79,7 @@ def build(body, toc, up=''):
                         k = f'{w}-{n}'
                     ids.add(k)
                     e.a['id'] = k
-                head = head or not card
-                sub += f'<li{" class=c" if card and head else ""}><a href="#{e.a["id"]}">{t}</a></li>'
+                sub += f'<li{" class=c" if deep else ""}><a href="#{e.a["id"]}">{t}</a></li>'
             sub = f'<ol>{sub}</ol>'
         li.append(f'<li><a href="{h}">{name}</a>{sub}</li>')
-    return root.inner(), f'<div class="idx-w"><nav class="idx" aria-label="목차">{up or "<p>목차</p>"}<ol>{"".join(li)}</ol></nav></div>'
+    return root.inner(), f'<div class="idx-w"><nav class="idx" aria-label="목차">{go}<p>목차</p><div class="ib"><ol>{"".join(li)}</ol></div></nav></div>'

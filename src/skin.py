@@ -35,11 +35,10 @@ INSIDE = {'whisky/speyside.html': ('scotland.html', '스코틀랜드'),        #
 SHORT = {'고체 발효': '발효', '시루 증류': '증류', '도기 저장': '저장', '기후와 시간': '시간', '술의 재료': '재료', '알코올의 탄생': '발효', '도수 올리기': '증류', '풍미와 부드러움': '숙성',
          '1차 증류': '첫 증류', '2차 증류': '재증류', '참나무통': '통', '짜기·발효': '발효', '두 번 증류': '증류', '연속식 증류': '증류'}   # 폰의 한 줄 순서 그림에 쓰는 짧은 이름
 UP_CSS = '''
-.toc .up,.idx .up{padding:8px 14px 8px 11px;border:0;border-radius:99px;background:var(--tint2);color:var(--ink);font-weight:600;font-size:var(--t2);text-decoration:none;white-space:nowrap}
+.toc .up{padding:8px 14px 8px 11px;border:0;border-radius:99px;background:var(--tint2);color:var(--ink);font-weight:600;font-size:var(--t2);text-decoration:none;white-space:nowrap}
 .toc-r.u{padding-left:max(20px,env(safe-area-inset-left))}
 .toc .up{flex:none;margin:0 6px 0 0}
-.idx .up{display:inline-block;margin-bottom:14px;padding:5px 13px 5px 10px;font-size:var(--t1)}
-.toc .up:hover,.idx .up:hover{background:var(--tint)}
+.toc .up:hover{background:var(--tint)}
 .hero .crumb{margin-bottom:8px}
 .crumb .up{margin-left:3px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.8);color:var(--ink);font-weight:600}
 .toc .up+.wrap{padding-left:4px}
@@ -47,7 +46,7 @@ UP_CSS = '''
 '''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
-import note, photos, run_icons, toc as index
+import note, photos, run_icons, toc as index, wrap
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP          # 페이지마다의 한 줄 소개와 예외
 
 
@@ -637,7 +636,7 @@ class Page:
                 opens.append(s.strip(k))
             elif k.has('door'):                               # 딸린 쪽으로 가는 큰 문 하나
                 h = k.a['href']
-                opens.append(f'<a class="door" href="{h}">{thumb(scene_of(s.dir + "/" + h), s.up)}<span><strong>{k.find("h3").inner()}</strong><span>{k.find("p").inner()}</span><b class="go">{k.find("b").inner()}</b></span></a>')
+                opens.append(f'<a class="door" href="{h}">{thumb(scene_of(s.dir + "/" + h), s.up)}<span><strong>{k.find("h3").inner()}</strong><span>{k.find("p").inner()}</span><b class="rd">{k.find("b").inner()}</b></span></a>')
             elif k.has('kj', 'cgrid', 'wk-next', 'bj-next', 'nh-next', 'ch-next', 'su-next'):
                 opens.append(s.links(k))
             elif k.has('flow', 'mk'):
@@ -836,7 +835,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
     ph = photos.credits(photos.used(scene + body, up))
     if ph:
         foot = foot.replace('그림은 모두 직접 그린', '사진이 아닌 그림은 모두 직접 그린')
-    return f'''<!DOCTYPE html>
+    return wrap.fix(f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -860,7 +859,24 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 <script src="{up}skin.js{V}"></script>{f'<script>{extra_js}</script>' if extra_js else ''}
 </body>
 </html>
-'''
+''')
+
+
+def roads(s, chap, sibs):
+    """따라다니는 목차와 휴대폰의 「목차」 창에 넣는 바로 가기: 첫 화면, 윗쪽, 나란한 쪽들. 딸린 쪽은 제 윗쪽 바로 뒤에."""
+    top = f'<a href="{s.up}index.html">욧빠라테 홈</a>'
+    kin = list(sibs or (BEER if s.dir == 'beer' else []))
+    if s.dir == 'whisky' and s.key in ('scotland', 'speyside'):
+        kin.insert(1, ('speyside', '스페이사이드'))
+    if s.key != 'index' and s.dir != 'beer':
+        top += f'<a href="index.html">{chap[1]}</a>'
+    else:                                                                      # 한 갈래의 첫 쪽: 다른 술로
+        top += '<button type="button" class="rd-m" aria-haspopup="dialog">다른 술</button>'
+    li = ''.join(f'<a href="{k}.html"{" aria-current=page" if k == s.key else ""}>{n}</a>' for k, n in kin)
+    name = {'wine': '나라별 와인', 'whisky': '나라별 위스키'}.get(s.dir, '')
+    if li:
+        li = (f'<button type="button" class="rd-b" aria-expanded="{str(s.key == "speyside").lower()}">{name}</button>' if name else '') + f'<div class="rd-k">{li}</div>'
+    return f'<div class="rd{" o" if s.key == "speyside" or not name else ""}"><div class="rd-t">{top}</div>{li}</div>'
 
 
 def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='', hero='', sky=''):
@@ -895,10 +911,10 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
             pops, s.pops[i] = pops.replace(s.pops[i], new, 1), new
     s.log = getattr(s, 'log', []) + ['compact: ' + x for x in c.log]
     pops += ''.join(s.pops[was:])                                              # 새로 생긴 창
-    body, idx = index.build(body, toc, up)                                     # 넓은 화면의 오른쪽 목차. 좁으면 얇은 줄과 「목차」 창
+    body, idx = index.build(body, toc, roads(s, chap, sibs))                                   # 넓은 화면의 오른쪽 목차. 좁으면 얇은 줄과 「목차」 창
     k = ' ww' if 'wideout' in body else ' n'                                   # 본문 밖으로 넓게 펴는 그림이 있는 쪽은 창이 아주 넓을 때만 오른쪽에
     b = (f'<div class="wrap">{nums}</div><nav class="toc{k}" aria-label="이 페이지 차례">{t}</nav><div class="col{k}"><main class="wrap">{body}{around}</main>{idx}</div>'
-         '<dialog id="tocd" aria-label="목차"><div class="dlg-bar"><b>목차</b><button type="button" class="x">닫기</button></div><div class="idx-d"></div></dialog>')
+         '<dialog id="tocd" aria-label="목차"><div class="dlg-bar"><b>목차</b><button type="button" class="x">닫기</button></div><div class="idx-d"></div><div class="rd-d"></div></dialog>')
     return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<div class="band" role="img" aria-label="{scenes.NAMES.get(name, "")} 그림" style="background-image:url({s.up}img/{name}-b.svg)"></div>', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
 
 
