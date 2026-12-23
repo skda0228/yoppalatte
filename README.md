@@ -71,6 +71,7 @@ python3 src/build.py
 - `skin.css`: 글자 크기 여섯 단계, 굵기 두 단계, 색과 간격. `skin.js`: 창 열고 닫기, 이전·다음, 뒤로 가기, 주소로 바로 열기
 - `art.py`, `scenes.py`, `parts.py`: 직접 그린 병·잔·재료 그림, 쪽마다의 풍경, 휴대폰에서도 읽히는 도표 부품
 - `landing.py`: 첫 화면의 글과 카드
+- `toc.py`: 목차. 다 만들어진 쪽의 작은 제목, 그림 제목, 카드를 읽어 세부 목차를 자동으로 뽑음. 폭 1190px부터 본문 오른쪽을 따라다니고, 그보다 좁으면 얇은 줄과 「목차」 창. 자리의 주소는 이름 그대로(`#카베르네-소비뇽`)
 - `note.py`: 모든 쪽 맨 윗줄 한가운데의 「일러두기」. 글과 메일 주소는 여기 한 곳에서만 수정(방문한 분께 드리는 인사라 이 글만 존댓말)
 - `beer.py`: 맥주저장창고 세 쪽. 사실은 `beer_data.py`와 `beer_origin_data.py`, 회사마다 파는 맥주는 `beer_groups.py`, 계보 그림 원본은 `beer_tree_jp.svg`와 `beer_tree_kr.svg`. 계보 그림을 고치면 `make_beer_png.py`로 PNG도 다시 생성
 - `jeontongju.py`: 한국 전통주의 글. 고장마다의 막걸리와 전국지도는 `jeontongju_makgeolli.py`, 같은 크기의 칸·한 줄 흐름과 연표·가로 눈금·창은 `jeontongju_ui.py`

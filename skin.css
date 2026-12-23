@@ -60,12 +60,44 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 
 /* 차례 */
 .toc{position:sticky;top:0;z-index:2;margin-top:28px;background:var(--paper);border-bottom:1px solid var(--line)}
-.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.toc-r{display:flex;align-items:center;max-width:960px;margin:0 auto}
+.toc .wrap{display:flex;flex:1;gap:4px;margin:0;overflow-x:auto;scrollbar-width:none}
 .toc .wrap::-webkit-scrollbar{display:none}
-.toc a{flex:none;padding:13px 11px 11px;border-bottom:2.5px solid transparent;font-size:var(--t2);color:var(--ink2);text-decoration:none}
+.toc a{flex:none;white-space:nowrap;padding:13px 11px 11px;border-bottom:2.5px solid transparent;font-size:var(--t2);color:var(--ink2);text-decoration:none}
 .toc a:first-child{margin-left:-11px}
 .toc a:hover{color:var(--ink)}
 .toc a.on{color:var(--ink);font-weight:600;border-color:var(--pc)}
+.toc-b{position:relative;flex:none;display:inline-flex;align-items:center;min-height:36px;margin:0 max(12px,env(safe-area-inset-right)) 0 2px;padding:0 13px;border-radius:99px;background:var(--tint2);font-size:var(--t1);font-weight:600;white-space:nowrap;box-shadow:-8px 0 10px 4px var(--paper)}
+.toc-b::after{content:"";position:absolute;inset:-6px}
+
+/* 목차: 넓은 화면에서는 본문 오른쪽을 따라다니고, 읽는 구역만 펴짐. 본문 폭은 그대로 두고 자리가 모자란 만큼만 왼쪽으로 */
+.idx-w{display:none}
+.idx,.idx-d{font-size:var(--t1);line-height:1.45}
+.idx>p{margin:0 0 8px 13px;color:var(--ink3)}
+.idx a,.idx-d a{display:block;color:var(--ink2);text-decoration:none}
+.idx a{padding:5px 6px 5px 11px;border-left:2px solid var(--line)}
+.idx a:hover{color:var(--ink);background:var(--tint)}
+.idx .on>a{border-color:var(--pc);color:var(--ink);font-weight:600}
+.idx ol ol{display:none}
+.idx .on>ol{display:block}
+.idx ol ol a{padding:3.5px 6px 3.5px 21px;font-weight:400}
+.idx ol ol .c a{padding-left:31px}
+.idx ol ol .at a{border-color:var(--pc);color:var(--pc);font-weight:600}
+@media(min-width:1190px){.toc.n{display:none}.col.n{--ml:min(50% - 480px,100% - 1174px)}.col.n [id]{scroll-margin-top:24px}.col.n .idx-w{display:block}}
+@media(min-width:1660px){.toc.ww{display:none}.col.ww{--ml:calc(50% - 480px)}.col.ww [id]{scroll-margin-top:24px}.col.ww .idx-w{display:block}}
+.col{position:relative}
+.col>main{margin-left:var(--ml,auto)}
+.idx-w{position:absolute;top:0;bottom:0;left:calc(var(--ml,0px) + 968px);width:190px;padding:clamp(52px,7vw,80px) 0 40px}
+.col.ww .idx-w{left:calc(50% + 618px)}
+.idx{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+/* 휴대폰의 「목차」 창 */
+.idx-d{padding:0 20px 28px}
+.idx-d>ol>li{padding:6px 0;border-top:1px solid var(--line)}
+.idx-d>ol>li>a{padding:8px 0;font-size:var(--t2);font-weight:600;color:var(--ink)}
+.idx-d .on>a{color:var(--pc)}
+.idx-d ol ol{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding-bottom:6px}
+.idx-d ol ol a{padding:7px 0}
+.idx-d ol ol .at a{color:var(--pc);font-weight:600}
 
 /* 구역 */
 [id]{scroll-margin-top:72px}
@@ -805,4 +837,4 @@ mark{background:none;font-weight:600;color:var(--pc)}
   .tl li{grid-template-columns:5.7em 1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{.toc,.menu-b,.note-b,dialog{display:none}}
+@media print{.toc,.idx-w,.menu-b,.note-b,dialog{display:none}}

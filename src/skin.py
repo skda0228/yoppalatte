@@ -35,17 +35,19 @@ INSIDE = {'whisky/speyside.html': ('scotland.html', '스코틀랜드'),        #
 SHORT = {'고체 발효': '발효', '시루 증류': '증류', '도기 저장': '저장', '기후와 시간': '시간', '술의 재료': '재료', '알코올의 탄생': '발효', '도수 올리기': '증류', '풍미와 부드러움': '숙성',
          '1차 증류': '첫 증류', '2차 증류': '재증류', '참나무통': '통', '짜기·발효': '발효', '두 번 증류': '증류', '연속식 증류': '증류'}   # 폰의 한 줄 순서 그림에 쓰는 짧은 이름
 UP_CSS = '''
-.tocup{display:flex;align-items:center;gap:10px;max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left))}
-.toc .tocup .wrap{flex:1;min-width:0;margin:0;padding:0 20px 0 0}
-.toc .tocup .up{padding:8px 14px 8px 11px;border:0;border-radius:99px;background:var(--tint2);color:var(--ink);font-weight:600;white-space:nowrap;margin:0}
-.toc .up:hover{background:var(--tint)}
+.toc .up,.idx .up{padding:8px 14px 8px 11px;border:0;border-radius:99px;background:var(--tint2);color:var(--ink);font-weight:600;font-size:var(--t2);text-decoration:none;white-space:nowrap}
+.toc-r.u{padding-left:max(20px,env(safe-area-inset-left))}
+.toc .up{flex:none;margin:0 6px 0 0}
+.idx .up{display:inline-block;margin-bottom:14px;padding:5px 13px 5px 10px;font-size:var(--t1)}
+.toc .up:hover,.idx .up:hover{background:var(--tint)}
 .hero .crumb{margin-bottom:8px}
 .crumb .up{margin-left:3px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.8);color:var(--ink);font-weight:600}
-.toc .tocup .wrap a:first-child{margin-left:0}
+.toc .up+.wrap{padding-left:4px}
+.toc .up+.wrap a:first-child{margin-left:0}
 '''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
-import note, photos, run_icons
+import note, photos, run_icons, toc as index
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP          # 페이지마다의 한 줄 소개와 예외
 
 
@@ -879,10 +881,11 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
     if s.dir == 'beer':
         around = '<nav class="around" aria-label="맥주의 다른 쪽"><h2>맥주저장창고의 세 쪽</h2><div class="chips">' + ''.join(f'<a href="{k}.html"{" aria-current=page" if k == s.key else ""}>{n}</a>' for k, n in BEER) + '</div></nav>'
     t = ''.join(f'<a href="{h}">{n}</a>' for h, n in toc)
-    t = f'<div class="wrap">{t}</div>'
+    up = ''
     if s.path in INSIDE:                                                       # 딸린 쪽: 따라다니는 차례 맨 앞에 돌아가는 길
-        t = '<div class="tocup"><a class="up" href="%s"><span aria-hidden="true">‹</span> %s</a>%s</div>' % (*INSIDE[s.path], t)
+        up = '<a class="up" href="%s"><span aria-hidden="true">‹</span> %s</a>' % INSIDE[s.path]
         extra_css = UP_CSS + extra_css
+    t = f'<div class="toc-r{" u" if up else ""}">{up}<div class="wrap">{t}</div><button type="button" class="toc-b" aria-haspopup="dialog">목차</button></div>'
     body = photos.rows(s.path, body, s.up)
     was, c = len(s.pops), Compact(s)
     body = c.go(body)
@@ -892,7 +895,10 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
             pops, s.pops[i] = pops.replace(s.pops[i], new, 1), new
     s.log = getattr(s, 'log', []) + ['compact: ' + x for x in c.log]
     pops += ''.join(s.pops[was:])                                              # 새로 생긴 창
-    b = f'<div class="wrap">{nums}</div><nav class="toc" aria-label="이 페이지 차례">{t}</nav><main class="wrap">{body}{around}</main>'
+    body, idx = index.build(body, toc, up)                                     # 넓은 화면의 오른쪽 목차. 좁으면 얇은 줄과 「목차」 창
+    k = ' ww' if 'wideout' in body else ' n'                                   # 본문 밖으로 넓게 펴는 그림이 있는 쪽은 창이 아주 넓을 때만 오른쪽에
+    b = (f'<div class="wrap">{nums}</div><nav class="toc{k}" aria-label="이 페이지 차례">{t}</nav><div class="col{k}"><main class="wrap">{body}{around}</main>{idx}</div>'
+         '<dialog id="tocd" aria-label="목차"><div class="dlg-bar"><b>목차</b><button type="button" class="x">닫기</button></div><div class="idx-d"></div></dialog>')
     return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<div class="band" role="img" aria-label="{scenes.NAMES.get(name, "")} 그림" style="background-image:url({s.up}img/{name}-b.svg)"></div>', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
 
 
