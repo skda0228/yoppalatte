@@ -577,15 +577,13 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu
              (GRAIN, GRAIN_S, '쌀 술덧', '누룩으로 빚은 술', '증류식 소주', ''), (FRUIT, FRUIT_S, '사이더', '사과', '칼바도스', ''),
              (GRAIN, GRAIN_S, '수수 술덧', '고체 발효', '바이주', ''), (PLANT, PLANT_S, '용설란 즙', '구운 속살', '테킬라', '메스칼도 용설란 증류주'),
              (GRAIN, GRAIN_S, '곡식 · 감자', '발효액', '보드카 · 진', ''), (PLANT, PLANT_S, '사탕수수', '즙 또는 당밀', '럼 · 카샤사', '')]
-    ph = '<ul class="su-pairs">' + ''.join(
-        f'<li style="--c:{c};--s:{s}"><b>{a}{f"<small>{a2}</small>" if a2 else ""}</b><i>증류<br>→</i>'
-        f'<strong>{d}{f"<small>{d2}</small>" if d2 else ""}</strong></li>' for c, s, a, a2, d, d2 in pairs) + '</ul>'
+    ph = '<ul class="gd">' + ''.join(f'<li><div><small>{a}{f" · {a2}" if a2 else ""}</small><b>→ {d}</b>{f"<small>{d2}</small>" if d2 else ""}</div></li>' for c, s, a, a2, d, d2 in pairs) + '</ul>'
     o.append('<div class="g2">' + chart('단식 증류기의 얼개', still_svg(), '솥 하나로 한 번씩 끓이는 방식',
                                         '코냑, 몰트 위스키, 증류식 소주, 일본의 본격 쇼추가 이 방식. 위스키와 코냑은 거듭 증류하는 것이 보통. '
                                         '스카치 몰트 위스키는 큰 솥(워시 스틸)과 작은 솥(스피릿 스틸)에서 두 번, 아일랜드 팟 스틸 위스키는 세 번이 전통. '
                                         '코냑도 두 번, 테킬라는 두 번 이상. '
                                         '반대로 일본의 본격 쇼추와 아와모리는 원료의 향과 풍미를 살리려 <b>1회 증류</b>(일본 정부 홍보, 국토교통성 해설).')
-             + chart('발효한 것을 증류하면', ph, '왼쪽을 끓여 모으면 오른쪽', '증류는 새 재료를 더하는 일이 아니라 이미 만든 술을 농축하는 일.') + '</div>')
+             + chart('발효한 것을 증류하면', ph, '위의 술을 끓여 모으면 아래의 술', '증류는 새 재료를 더하는 일이 아니라 이미 만든 술을 농축하는 일.') + '</div>')
     o.append(chart('증류기의 두 가지', table(
         ['', '단식 증류기', '연속식 증류기'],
         [['방식', '솥에 넣고 한 번씩 끓임', '탑 안에서 쉬지 않고 연속 증류'],

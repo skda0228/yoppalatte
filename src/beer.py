@@ -355,7 +355,7 @@ def genealogy():
              '<p>선이 모이면 합병, 갈라지면 분할. 각 선 위에는 그 회사를 끌어올린 기념비적 제품 출시, 맨 아래에는 오늘의 대표 제품과 맛의 결, 시장 점유율 표시.</p>'
              '<p>기린의 초록 선은 1870년부터 하단까지 다른 선과 한 번도 닿지 않음. 삿포로·에비스·아사히 세 선은 1906년 회색 줄기로 통합. 색이 사라지는 것은 독점 43년간 세 브랜드가 개별 회사로 존재하지 않았다는 사실의 표현. 1949년 갈라질 때 색은 둘만 돌아오고, 에비스는 1943년에 이미 이름을 잃어 1971년에야 삿포로에서 가지로 분기.</p>'
              '<p>산토리의 점선 구간은 회사는 있었으나 맥주가 아니었다는 뜻(맥주는 1963년부터 실선). 여섯 계보는 합쳐지지 않고, 각자 오늘의 대표 제품으로 연결. 각 선 위의 제품 출시 표시는 그 회사를 지금의 자리로 올려놓은 한 방: 삿포로의 흑라벨(1977), 아사히의 수퍼드라이(1987), 기린의 이치방시보리(1990), 산토리의 더 프리미엄 몰츠(2003).</p>'
-             '<h4>오늘의 여섯 이름</h4>' + today_jp(), 'genealogy-japan')
+             '<h4>오늘의 여섯 이름</h4>' + today_jp(p), 'genealogy-japan')
     chip = lambda t, k, sm='': f'<span class="cp" style="--k:{lt(C[k], .82)}">{t}{f"<small>{sm}</small>" if sm else ""}</span>'
     ar = lambda t: f'<span class="ar">{t}</span>'
     b += sec('link1933', '1933년, 일본의 두 자본이 한반도에 세운 두 회사',
@@ -379,15 +379,17 @@ def genealogy():
                      foot='Google Drive 「주류학개론 / 맥주」 자료 기준. 아이콘과 제품 그림은 브랜드 로고가 아닌 자체 제작.', pops=''.join(p.pops))
 
 
-def today_jp():
+def today_jp(p):
     raw = open(os.path.join(HERE, 'beer_tree_jp.svg'), encoding='utf-8').read()
     get = lambda c, x: [t for a, t in re.findall(rf'<text class="{c}[^"]*" x="{x}" y="(\d+)"[^>]*>(.*?)</text>', raw)]
     o = ''
     for x in (230, 430, 560, 690, 840, 980):
         prod = re.search(rf'<text class="bd" x="{x}" y="2129"[^>]*>(.*?)</text>', raw).group(1)
         sh = (get('shp', x) or ['삿포로에 포함'])[0]
-        o += f'<div><dt>{get("nm", x)[0]}</dt><dd>{prod}. {" ".join(get("tst", x))}. {"점유율 " + sh if "%" in sh else "점유율은 " + sh}</dd></div>'
-    return f'<dl class="kv">{o}</dl><p class="memo">세로축은 사건 순서이며 연도 간격은 등간격이 아님. 점유율은 맥주계 음료(ビール類) 기준 2025년 중반 근사치, 에비스는 삿포로 실적에 포함. 2025년 말 아사히 사이버 공격에 따른 일시적 변동 제외. 오리온은 독립 법인(아사히와 자본·유통 제휴, 2025년 상장).</p>'
+        nm, share = get("nm", x)[0], "점유율 " + sh if "%" in sh else "점유율은 " + sh
+        pid = p.pop(f'<div class="dlg-t"><p class="pl">{nm}</p><h3>{prod}</h3></div><p>{" ".join(get("tst", x))}. {share}</p>')
+        o += f'<li><button type="button" data-pop="{pid}" data-g="today-jp"><b>{nm}</b><small>{prod}<br>{share}</small></button></li>'
+    return f'<ul class="gd">{o}</ul><p class="memo">세로축은 사건 순서이며 연도 간격은 등간격이 아님. 점유율은 맥주계 음료(ビール類) 기준 2025년 중반 근사치, 에비스는 삿포로 실적에 포함. 2025년 말 아사히 사이버 공격에 따른 일시적 변동 제외. 오리온은 독립 법인(아사히와 자본·유통 제휴, 2025년 상장).</p>'
 
 
 def tree_files():

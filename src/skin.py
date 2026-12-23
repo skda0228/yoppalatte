@@ -10,6 +10,7 @@ import hashlib
 import os, re, zlib
 from dom import El, Raw, parse, ser
 import art, scenes
+from compact import Compact
 from art import dk, lt, mix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +19,7 @@ JS = open(os.path.join(HERE, 'skin.js'), encoding='utf-8').read()
 V = '?v=' + hashlib.md5((CSS + JS).encode()).hexdigest()[:8]             # 스타일이 바뀌면 주소도 바뀌어, 브라우저에 남은 옛 스타일이 쓰이지 않음
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">')
-STAMP = '2026.12.22'
+STAMP = '2026.12.23'
 COPY = '<span class="copy"></span>'               # 창을 열 때 누른 카드의 그림을 옮겨 그림(skin.js)
 YO = '<span class="yo">욧</span>빠라테'
 
@@ -127,7 +128,8 @@ class Page:
             s.n += 1
             slug = f'{slug or "p"}-{s.n}'
         s.ids.add(slug)
-        s.pops.append(f'<template id="pop-{slug}">{body}</template>')
+        wide = ' data-w' if re.search('<table|<svg class="gmap|class="(fig|gscroll|gd|mapwrap|yr|src)', body) else ''
+        s.pops.append(f'<template id="pop-{slug}"{wide}>{body}</template>')
         return slug
 
     # ── 낱개 조각 ───────────────────────────────────
@@ -158,6 +160,8 @@ class Page:
                         li.kids.append(Raw('<small class="all">' + ', '.join(i.text() for i in seg) + '</small>'))
             if e.has('nl2', 'nl4'):
                 e.a['class'] = 'nl'
+            if e.tag == 'table' and e.find('tr') and len(e.find('tr').els()) >= 5:
+                e.a['class'] = ((e.a.get('class') or '') + ' c5').strip()
             if e.tag == 'table' and 'style' in e.a:
                 m = re.search(r'min-width:(\d+)px', e.a['style'])
                 e.a['style'] = f'min-width:{min(int(m.group(1)), 620)}px' if m else e.a['style']
@@ -188,16 +192,21 @@ class Page:
 
     def numlist(s, ol):
         """지도 옆 번호 목록: 이름만 보이고 덧말은 접음."""
-        subs, out = [], []
+        subs, out, g, tap = [], [], s.group(), False
         for li in ol.els():
             i, sp = li.find('i'), li.find('span')
             b = sp.find('b')
             sm = sp.find('small')
             nm = re.sub(r'(</button>)\s*·\s*([^<]+)$', r'\1<small>\2</small>', b.inner() if b else sp.inner())
+            if sm and sm.inner().strip() and '<button' not in nm and '<a ' not in nm:      # 이름을 누르면 덧말
+                pid = s.pop(f'<div class="dlg-t"><h3>{nm}</h3></div><p>{sm.inner()}</p>')
+                out.append(f'<li>{ser(i)}<span><button type="button" class="nb" data-pop="{pid}" data-g="{g}">{nm}</button></span></li>')
+                tap = True
+                continue
             out.append(f'<li>{ser(i)}<span>{nm}</span></li>')
             if sm and sm.inner().strip():
                 subs.append(f'<li><b>{nobtn(b)}</b> {sm.inner()}</li>')
-        h = f'<ol class="nl">{"".join(out)}</ol>'
+        h = f'<ol class="nl">{"".join(out)}</ol>' + ('<p class="memo">이름을 누르면 설명</p>' if tap else '')
         if subs:
             h += f'<details class="note"><summary>지도 속 이름 설명 {len(subs)}개</summary><ul>{"".join(subs)}</ul></details>'
         return h
@@ -209,9 +218,7 @@ class Page:
         li = ol.els()
         st = f' style="{ol.a["style"]}"' if ol.a.get('style') else ''
         ks = [ser(s.clean(x)) for x in li]
-        if inner or len(ks) <= 5:
-            return f'<ol class="tl"{st}>{"".join(ks)}</ol>'
-        return (f'<ol class="tl"{st}>{"".join(ks[:4])}</ol><details class="note"><summary>이어지는 연표 {len(ks) - 4}개</summary><ol class="tl"{st}>{"".join(ks[4:])}</ol></details>')
+        return f'<ol class="tl"{st}>{"".join(ks)}</ol>'
 
     def merge_rows(s, node):
         """같은 갈래를 견주는 비율 막대 여러 줄: 줄마다 있던 범례를 하나로 모으고 값은 막대 안에."""
@@ -840,7 +847,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 {body}
 <footer class="wrap"><div class="foot"><b>SK YOPPALATTE LAB</b> 제작, {STAMP} 작성<br>{foot}{ph}</div></footer>
 {menu(cur, up)}
-<dialog id="dlg" aria-label="설명"><div class="dlg-bar"><span class="cnt"></span><span><span class="pn-b" hidden><button type="button" data-step="-1" aria-label="이전">‹ 이전</button><button type="button" data-step="1" aria-label="다음">다음 ›</button></span></span><button type="button" class="x">닫기</button></div><div class="dlg"></div></dialog>
+<dialog id="dlg" aria-label="설명"><div class="dlg-bar"><span><button type="button" class="bk" hidden>‹ 돌아가기</button><span class="cnt"></span></span><span><span class="pn-b" hidden><button type="button" data-step="-1" aria-label="이전">‹ 이전</button><button type="button" data-step="1" aria-label="다음">다음 ›</button></span></span><button type="button" class="x">닫기</button></div><div class="dlg"></div></dialog>
 {pops}
 <script src="{up}skin.js{V}"></script>{f'<script>{extra_js}</script>' if extra_js else ''}
 </body>
@@ -871,6 +878,14 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
         t = '<div class="tocup"><a class="up" href="%s"><span aria-hidden="true">‹</span> %s</a>%s</div>' % (*INSIDE[s.path], t)
         extra_css = UP_CSS + extra_css
     body = photos.rows(s.path, body, s.up)
+    was, c = len(s.pops), Compact(s)
+    body = c.go(body)
+    for i in range(was):                                                       # 카드 창 안의 긴 목록도 같은 꼴로
+        new = c.inpop(s.pops[i])
+        if new != s.pops[i]:
+            pops, s.pops[i] = pops.replace(s.pops[i], new, 1), new
+    s.log = getattr(s, 'log', []) + ['compact: ' + x for x in c.log]
+    pops += ''.join(s.pops[was:])                                              # 새로 생긴 창
     b = f'<div class="wrap">{nums}</div><nav class="toc" aria-label="이 페이지 차례">{t}</nav><main class="wrap">{body}{around}</main>'
     return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<div class="band" role="img" aria-label="{scenes.NAMES.get(name, "")} 그림" style="background-image:url({s.up}img/{name}-b.svg)"></div>', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
 

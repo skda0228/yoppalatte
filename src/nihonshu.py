@@ -561,7 +561,7 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
                  '지금 니혼슈를 빚는 양조장은 일본 전국에 <b>1,104곳</b>. 가장 많이 빚는 곳은 <b>효고</b>, 전체의 약 27%.'))
     o.append(mapbox(sake_map(), side=meishu.side(), below='<p class="note">색칠한 곳은 효고. 번호나 이름을 누르면 술마다 설명</p>'
                     '<p class="note">효고의 큰 몫은 고베와 니시노미야에 걸친 나다의 큰 양조장들. 양조장 수와 효고의 몫은 국세청 「청주의 제조 상황」 2024 주조연도(2024년 7월부터 한 해) 통계.</p>'))
-    o.append(maker('지역별 이름난 술', '스물두 가지. 지역을 누르면 펼침.'))
+    o.append(maker('지역별 이름난 술', '스물두 가지. 지역을 누르면 목록.'))
     o.append(meishu.table())
     o.append(box('값 칸의 말 풀이', meishu.words()))
     o.append('<p class="note">720 mL, 세금 포함, 2026년 12월 22일 확인. 「전문점」은 양조장이 밝힌 값을 찾지 못한 술. 한국에서 파는 값과는 다름.</p>')
@@ -633,7 +633,7 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
     o.append(mapbox(kyushu_map(), side=soju.side(), below=legend([(t, c) for _, c, t in SHIP_BINS] + [('류큐(아와모리)', AWA_S), ('아마미 흑당소주', '#E7D7C8')])
                     + '<p class="note">번호나 이름을 누르면 술마다 설명</p>'
                       '<p class="note">색은 2018년도 현별 과세 출하량. 굵은 테두리는 지역 이름이 지리적 표시인 다섯 곳: 사쓰마(가고시마, 아마미 제외), 이키(나가사키현 이키시), 구마(구마모토현 구마군과 히토요시시), 류큐(오키나와현), 도쿄시마자케(이즈 제도 8개 정촌). 아와모리 양조장은 자리를 확인하지 못해 번호 없음.</p>'))
-    o.append(maker('이름난 본격소주', '열두 가지. 원료를 누르면 펼침.'))
+    o.append(maker('이름난 본격소주', '열두 가지. 원료를 누르면 목록.'))
     o.append(soju.table())
     o.append('<p class="note">세금 포함, 2026년 12월 22일 확인. 병 크기가 서로 다름. 「판매점」은 양조장 값을 찾지 못한 술</p>')
     o.append(maker('본격소주의 숫자와 지리적 표시', '출하량은 국세청 2018년도 조사, 지리적 표시는 2026년 12월 일람.'))
