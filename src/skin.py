@@ -829,7 +829,7 @@ def menu(cur, up):
     return (f'<dialog id="menu" aria-label="술 목록"><div class="dlg-bar"><b><a href="{up}index.html" style="text-decoration:none">{YO} 첫 화면</a></b><button type="button" class="x">닫기</button></div><nav class="menu">{li}</nav></dialog>')
 
 
-def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot, pops='', cur='', extra_css='', extra_js=''):
+def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot, pops='', cur='', extra_css='', extra_js='', note=''):
     """모든 페이지가 함께 쓰는 바깥 틀."""
     ph = photos.credits(photos.used(scene + body, up))
     if ph:
@@ -848,7 +848,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 </head>
 <body style="--pc:{pc};--sky:{sky}">
 <!-- 이 파일은 src/build.py가 생성. 글은 src/의 내용 모듈, 생김새는 src/skin.py와 skin.css에서 수정. -->
-<header class="bar"><div class="wrap"><a class="brand" href="{up}index.html" title="욧빠라테 첫 화면">{BRAND}SK YOPPALATTE LAB</a><button type="button" class="menu-b" aria-haspopup="dialog">술 목록</button></div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="{up}index.html" title="욧빠라테 첫 화면">{BRAND}SK YOPPALATTE LAB</a>{f'<div class="bar-r">{note}' if note else ''}<button type="button" class="menu-b" aria-haspopup="dialog">술 목록</button>{'</div>' if note else ''}</div></header>
 <div class="hero"><div class="wrap"><p class="crumb">{crumb}</p><h1>{h1}</h1><p class="sub">{sub}</p></div>{scene}</div>
 {body}
 <footer class="wrap"><div class="foot"><b>SK YOPPALATTE LAB</b> 제작, {STAMP} 작성<br>{foot}{ph}</div></footer>

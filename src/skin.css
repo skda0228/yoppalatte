@@ -31,6 +31,12 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 .brand svg{width:22px;height:28px;flex:none}
 .menu-b{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.72);font-size:var(--t2);font-weight:600;white-space:nowrap}
 .menu-b:hover{background:#fff}
+.bar-r{display:flex;align-items:center;gap:4px}
+.note-b{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:99px;font-size:var(--t1);color:var(--ink2);white-space:nowrap}
+.note-b:hover{color:var(--ink);background:rgba(255,255,255,.5)}
+.dlg .kw{word-break:keep-all}
+.dlg .mail{font-weight:600;color:var(--ink);text-underline-offset:.25em;overflow-wrap:anywhere}
+@media(max-width:359px){.bar-r{gap:0}.note-b{padding:0 6px}.bar .brand svg{display:none}.bar .wrap{gap:6px}.bar .menu-b{padding:0 12px}}
 
 /* 머리: 하늘 위의 제목과 풍경 */
 .hero{background:var(--sky);text-align:center;overflow:hidden}
@@ -798,4 +804,4 @@ mark{background:none;font-weight:600;color:var(--pc)}
   .tl li{grid-template-columns:5.7em 1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{.toc,.menu-b,dialog{display:none}}
+@media print{.toc,.menu-b,.note-b,dialog{display:none}}
