@@ -4,6 +4,7 @@ import math, re
 from dom import El, Raw, parse
 
 NB = '\u00a0'
+DEP = re.compile(r'(?<=[가-힣]) (?=(?:것|수|쪽|때|곳|데|뿐|채|중)(?:[ .,)]|$))|(?<=둘) (?=다[ .,])')      # 앞말 없이는 못 서는 낱말
 LONE = re.compile(r'(?<![^\s(「『“‘·])(이|그|저|제|한|두|세|네|첫|각|더|못|안|열|단|온|옛|새|몇|꼭|맨|약|총|곧|또) (?=[가-힣0-9])')
 DOT = re.compile(r' ([·+=→] )')                                                # 가운뎃점이 줄 머리에 오지 않게
 UNIT = re.compile(r'(?<=\d) (?=(?:m|km|cm|L|mL|ml|g|kg|ha|hl|kl|ppm|EUR|USD)(?![A-Za-z]))|(?<=\d억) (?=\d)|(?<=\d만) (?=\d)')      # 숫자와 단위
@@ -39,7 +40,7 @@ def grids(root):
 
 
 def glue(html):
-    """마지막 낱말이 세 글자 이하면 앞말에 붙이고, 한 글자 관형사는 뒷말에 붙임. 짧은 이름표(열네 자 미만)는 그대로."""
+    """마지막 낱말이 세 글자 이하면 앞말에 붙이고, 한 글자 관형사는 뒷말에, '것' 같은 의존 명사는 앞말에 붙임. 짧은 이름표(열네 자 미만)는 그대로."""
     toks = re.split(r'(<style\b.*?</style>|<script\b.*?</script>|<!--.*?-->|<[^>]+>)', html, flags=re.S)
     st, svg = [], 0                                                            # [태그, 글 조각 번호들], 그림 속인가
 
@@ -48,7 +49,7 @@ def glue(html):
         if len(t.strip()) < 14:
             return
         for i in ix:
-            toks[i] = LONE.sub(lambda m: m[1] + NB, toks[i])
+            toks[i] = DEP.sub(NB, LONE.sub(lambda m: m[1] + NB, toks[i]))
         i = next((i for i in reversed(ix) if toks[i].strip()), None)
         s = toks[i].rstrip()
         m = re.search(r'(\S*)(?: )(\S+)$', s)

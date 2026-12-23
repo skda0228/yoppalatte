@@ -681,6 +681,8 @@ mark{background:none;font-weight:600;color:var(--pc)}
   .mapwrap.side .fds,.mapwrap.side .lg1{grid-template-columns:1fr}      /* 지도 곁의 좁은 칸 */
   .mapwrap.side .fds>.kl{grid-column:auto}
   .mapwrap.side.tall .fds{grid-template-columns:1fr 1fr}
+  .mapwrap.side.tall .grp-cols{display:block;columns:2;column-gap:32px}      /* 긴 지도 곁의 이름 목록은 두 줄기로 */
+  .mapwrap.side.tall .grp-cols>*{break-inside:avoid;margin:0 0 20px}
   .mapwrap.side.tall .fds>.kl{grid-column:span 2}
     .cards.k3{grid-template-columns:repeat(3,1fr)}
 }
