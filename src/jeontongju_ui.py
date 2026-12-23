@@ -43,8 +43,12 @@ button.jt-c:hover{box-shadow:inset 0 0 0 1.5px var(--ink3)}
 .jt-cal button.dt{padding:0;background:none}.jt-cal button.dt i{display:inline-block;width:10px;height:10px;margin-right:3px;border-radius:50%;background:var(--b);vertical-align:-1px}.jt-cal button:hover{text-decoration:underline;text-underline-offset:.2em}
 .jt-mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:5px;font-size:var(--t1);line-height:1.4;text-align:center;color:var(--ink2);letter-spacing:-.05em}
 .jt-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.jt-3>p{padding:0 0 1px;font-size:var(--t2);font-weight:600;line-height:1.35;text-align:center;color:var(--k)}.jt-3>p small{display:block;font-weight:400;letter-spacing:-.03em}
+.jt .say{max-width:43em}.jt .say p+p{margin-top:9px}.jt .say+*{margin-top:16px}.jt .say+h4,.sec .jt .say+h4{margin-top:30px}.jt *+.say{margin-top:14px}.jt h4+.say{margin-top:-5px}.jt h4 .pn,.jt .say .pn,.jt .memo .pn,.jt-l .pn{display:inline;text-align:left}
+.jt-c span{display:block}.jt-c span>*{display:block}
+.jt-w .jt-c{padding:7px 2px 6px}.jt-w .jt-c svg{width:25px;height:25px;margin-bottom:2px}.jt-w .jt-c b{font-size:var(--t1);line-height:1.4}.jt-w .jt-c small{margin-top:0}
+.jt-l{border-top:1px solid var(--tint2)}.jt-l>div{display:grid;grid-template-columns:var(--kw,5.6em) minmax(0,1fr);gap:0 12px;padding:8px 0;border-bottom:1px solid var(--tint2);font-size:var(--t2);line-height:1.55}.jt-l dt{font-weight:600}.jt-l dd{margin:0;color:var(--ink2)}
 .pics:empty{display:none}#sources .src{max-height:380px;overflow:auto;padding-right:8px}
-@media (min-width:700px){.jt-g{grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:10px}.jt-c{padding:14px 8px}.jt-b{grid-template-columns:repeat(var(--w,4),minmax(0,1fr))}
+@media (min-width:700px){.jt-w .jt-c{flex-direction:row;justify-content:center;gap:8px;padding:8px 6px}.jt-w .jt-c svg{width:30px;height:30px;margin:0}.jt-w .jt-c b{font-size:var(--t2)}.jt-g{grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:10px}.jt-b{grid-template-columns:repeat(var(--w,4),minmax(0,1fr))}
 .jt-v button,.jt-v>div{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr)}.jt-s span{font-size:var(--t2)}.jt-cal button{font-size:var(--t2);padding:0 10px}
 .jt-m{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:center}.jt-m .gmap{margin-left:0}.jt-m .jt-g{grid-template-columns:repeat(var(--ms,3),minmax(0,1fr))}.jt-m .jt-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>'''
@@ -91,22 +95,37 @@ def memo(t):
     return f'<p class="memo">{t}</p>'
 
 
+def a(i, t):
+    """글 속에서 창을 여는 낱말."""
+    return f'<button type="button" class="pn" data-pop="jt-{i}">{t}</button>'
+
+
+def say(*ps):
+    """바깥에 그대로 보이는 이야기. 문단마다 짧은 문장 두셋."""
+    return '<div class="say">' + ''.join(f'<p>{p}</p>' for p in ps) + '</div>'
+
+
+def lines(rows, kw='5.6em'):
+    """낮은 줄 목록. rows: (이름, 글)"""
+    return f'<dl class="jt-l" style="--kw:{kw}">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows) + '</dl>'
+
+
 def cell(x, g):
     s = f'--b:{x["b"]}' if x.get('b') else ''
     s += f';--k:{x["k"]}' if x.get('k') else ''
     return _btn(x.get('id'), g, 'jt-c', (f'<u>{x["u"]}</u>' if x.get('u') else '') + (pic(x['p'], x.get('c', '#8C5A24')) if x.get('p') else '')
-                + f'<b>{x["n"]}</b>' + (f'<small>{x["s"]}</small>' if x.get('s') else ''), s.strip(';'))
+                + f'<span><b>{x["n"]}</b>' + (f'<small>{x["s"]}</small>' if x.get('s') else '') + '</span>', s.strip(';'))
 
 
-def grid(items, g, m, w=None, small=False, ms=None):
+def grid(items, g, m, w=None, small=False, ms=None, low=False):
     """같은 크기의 칸. m: 폰에서 한 줄에, w: 넓은 화면에서 한 줄에."""
-    return f'<div class="jt-g{" jt-n" if small else ""}" style="--m:{m};--w:{w or m}{f";--ms:{ms}" if ms else ""}">' + ''.join(cell(x, g) for x in items) + '</div>'
+    return f'<div class="jt-g{" jt-n" if small else ""}{" jt-w" if low else ""}" style="--m:{m};--w:{w or m}{f";--ms:{ms}" if ms else ""}">' + ''.join(cell(x, g) for x in items) + '</div>'
 
 
 def flow(items, g, title='', sub=''):
     """한 줄 흐름."""
     return (f'<div class="jt-fl">{f"<p><b>{title}</b>{f'<small>{sub}</small>' if sub else ''}</p>" if title else ""}'
-            f'<div class="jt-f" style="--m:{len(items)}">' + ''.join(f'<div>{cell(x, g)}</div>' for x in items) + '</div></div>')
+            f'<div class="jt-f jt-w" style="--m:{len(items)}">' + ''.join(f'<div>{cell(x, g)}</div>' for x in items) + '</div></div>')
 
 
 def strip(items, g):
