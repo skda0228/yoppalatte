@@ -39,12 +39,14 @@ SUB = {
     ('jeontongju/index.html', '시·도가 지정한'): 2,
     ('baijiu/index.html', '열두 향형'): 3,
     ('nihonshu/index.html', '스물세 건'): 'name1',
-    ('whisky/speyside.html', '55곳을'): lambda x: f'<small>{x[2]}</small><small>{x[5] + "백만 L" if x[5][:1].isdigit() else "생산량 " + x[5]}</small>',
+    ('whisky/speyside.html', '55곳을'): lambda x: f'<small>{x[2]}년{", " + x[5] + "백만 L" if x[5][:1].isdigit() else ", 생산량 " + x[5] if x[5] not in ("—", "–", "") else ""}</small>',
     ('wine/france.html', '표로 보기', '메도크'): {'보르도 메도크': '샤토에 부여, 61곳 중 5곳', '보르도 생테밀리옹': '샤토에 부여, 85곳 중 2곳', '부르고뉴': '밭에 부여, 33곳', '샹파뉴': '마을에 부여, 319곳 중 17곳', '알자스': '밭에 부여, 51곳'},
     ('wine/spain.html', '표로 보기', '가르나차'): {'템프라니요': '지역마다 이름이 다름', '가르나차': '프랑스의 그르나슈', '모나스트렐': '프랑스의 무르베드르', '카리녜나': '리오하에서는 마수엘로', '마카베오': '리오하에서는 비우라', '알바리뇨': '포르투갈의 알바리뉴'},
 }
 
 # 「표로 보기」 단추의 이름: (쪽, 표의 첫 칸들) → 무엇이 든 표인지
+# 묶음이 있는 표: 이 세로 칸의 값이 바뀔 때마다 작은 이름표
+GROUP = {('baijiu/index.html', '열두 향형'): 1, ('whisky/speyside.html', '55곳을'): 1}
 NAME = {
     ('baijiu/index.html', '이름, 글자'): '네 이름의 뜻', ('nihonshu/index.html', '마시는 법'): '마시는 법 여섯 가지', ('wine/chile.html', '구역'): '세 구역 견주기',
     ('wine/france.html', '산지, 등급'): '산지마다의 등급', ('wine/france.html', '샤토 디켐'): '디켐의 숫자와 사실', ('wine/france.html', '라벨의 말'): '샴페인 라벨의 말', ('wine/france.html', '샴페인'): '일곱 샴페인 견주기', ('wine/france.html', '산지, 이름'): '이름이 가리키는 것',

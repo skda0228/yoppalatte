@@ -7,7 +7,7 @@
 """
 import math, re
 from dom import El, Raw, parse, ser
-from compact_tables import NAME, SUB, TAB
+from compact_tables import GROUP, NAME, SUB, TAB
 
 YES, NO = '○', '✕'
 
@@ -166,10 +166,14 @@ class Compact:
 
     def cells(s, title, cols, rows, txt, t):
         """같은 크기의 칸: 이름과 한 줄. 누르면 그 줄 전체."""
-        g, o = s.g(), []
+        g, o, at = s.g(), [], None
+        grp = next((v for k, v in GROUP.items() if k[0] == s.p.path and title.startswith(k[1])), None)
         pick = next((v for k, v in SUB.items() if k[0] == s.p.path and title.startswith(k[1]) and (len(k) < 3 or any(x[0].endswith(k[2]) for x in txt))), None)
         own = all(r[0].find('button') for r in rows)
         for r, x in zip(rows, txt):
+            if grp and x[grp] != at:                          # 묶음이 있는 표: 묶음마다 작은 이름표를 앞에
+                at = x[grp]
+                o.append(f'</ul><p class="gh">{r[grp].inner()}</p><ul class="gd">')
             if own:                                           # 이름마다 이미 창이 있는 표: 나머지 칸을 짧게 곁들임
                 b = r[0].find('button')
                 sub = pick(x) if callable(pick) else ''.join(f'<small>{nob(c.inner())}</small>' for c in r[1:] if c.text())
@@ -192,12 +196,12 @@ class Compact:
             else:
                 o.append(f'<li><div>{face}</div></li>')
         plain = lambda h: re.sub('<[^>]+>', '', h)
-        x3 = ' x3' if len(o) >= 6 and max(len(plain(x)) for x in o) <= 22 else ''
+        x3 = ' x3' if len(o) >= 6 and not grp and max(len(plain(x)) for x in o) <= 22 else ''
         more = ''
         if own and callable(pick):                            # 줄인 칸을 뺀 원래 표
             t.a['class'] = 'c5'
             more = f'<button type="button" class="nt" data-pop="{s.p.pop(head(title) + '<div class="tbl">' + ser(t) + '</div>')}">모든 칸이 있는 표</button>'
-        return f'<ul class="gd{x3}">{"".join(o)}</ul>{more}'
+        return f'<ul class="gd{x3}">{"".join(o)}</ul>{more}'.replace('<ul class="gd"></ul>', '', 1)
 
     def matrix(s, m, cols, rows):
         """짧은 말로 견주는 표. 줄을 누르면 원래 글 전체."""
