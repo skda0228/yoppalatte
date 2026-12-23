@@ -848,7 +848,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 </head>
 <body style="--pc:{pc};--sky:{sky}">
 <!-- 이 파일은 src/build.py가 생성. 글은 src/의 내용 모듈, 생김새는 src/skin.py와 skin.css에서 수정. -->
-<header class="bar"><div class="wrap"><a class="brand" href="{up}index.html" title="욧빠라테 첫 화면">{BRAND}SK YOPPALATTE LAB</a>{f'<div class="bar-r">{note}' if note else ''}<button type="button" class="menu-b" aria-haspopup="dialog">술 목록</button>{'</div>' if note else ''}</div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="{up}index.html" title="욧빠라테 첫 화면">{BRAND}SK YOPPALATTE LAB</a>{note}<button type="button" class="menu-b" aria-haspopup="dialog">술 목록</button></div></header>
 <div class="hero"><div class="wrap"><p class="crumb">{crumb}</p><h1>{h1}</h1><p class="sub">{sub}</p></div>{scene}</div>
 {body}
 <footer class="wrap"><div class="foot"><b>SK YOPPALATTE LAB</b> 제작, {STAMP} 작성<br>{foot}{ph}</div></footer>
