@@ -157,7 +157,7 @@ class Compact:
             if not st:
                 return None
             rest = ''.join(ser(x) for x in p.kids if x is not st).strip()
-            t = f'<b>{y}</b><span>{st.inner()}</span>'
+            t = f'<b>{re.sub("<br ?/?>", ", ", y)}</b><span>{st.inner()}</span>'
             if rest:
                 pid = s.p.pop(head(st.inner(), small=re.sub('<br ?/?>', ' · ', y)) + f'<p>{rest}</p>')
                 o.append(f'<li{lc}><button type="button" data-pop="{pid}" data-g="{g}">{t}</button></li>')
