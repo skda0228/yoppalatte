@@ -8,6 +8,7 @@
 import html, math, os, re
 import art, skin
 from art import dk, lt
+from beer_groups import INFO as BG
 from beer_data import FAMILIES, STYLES, BRANDS, GROUPS, SOURCES, SRM_HEX
 import beer_origin_data as OD
 
@@ -184,6 +185,22 @@ def style(p, s):
             f'<ul class="caps{" rail" if n > 4 else ""}" aria-label="{s["name"]} 브랜드">{caps}</ul></div>')
 
 
+def company(p, g):
+    """회사 이름을 누르면 뜨는 창. 파는 맥주를 세계, 나라마다, 이름이 헷갈리는 맥주, 한국으로 나눔."""
+    x = BG[g['name']]
+    kv = lambda rows: '<dl class="kv">' + ''.join(f'<div><dt>{a}</dt><dd>{t}</dd></div>' for a, t in rows) + '</dl>'
+    ch = ''.join(f'<button type="button" data-pop="{k}">{n}</button>' if k else f'<span>{n}</span>' for n, k in x['world'])
+    assert all(k in BRANDS for _, k in x['world'] if k)
+    o = (f'<div class="dlg-h">{skin.COPY}<div><h3>{g["ko"]}</h3><p class="en">{g["name"]}</p><p class="ln">{x["home"]}. 2024년 생산량 {g["rank"]}위</p></div></div>'
+         f'<p class="grp-h">{"여러 나라에서 파는 맥주" if g["name"] not in ("CR Snow", "HiteJinro") else "대표 맥주"}</p><div class="chips">{ch}</div>'
+         f'<p class="grp-h">{x.get("lt", "나라마다 파는 맥주")}</p>' + kv(x['local']))
+    if x['other']:
+        o += f'<p class="grp-h">{x.get("ot", "이름만 보고 헷갈리기 쉬운 것")}</p><ul class="wl">' + ''.join(f'<li>{t}</li>' for t in x['other']) + '</ul>'
+    if x['korea']:
+        o += f'<p class="grp-h">한국에서</p><p>{x["korea"]}</p>'
+    return p.pop(o + '<p class="src-n">2026년 12월 23일 확인. 대표 이름만 추림. 근거는 맨 아래 출처</p>', 'co-' + g['name'])
+
+
 def index():
     p = new('beer/index.html')
     nb = sum(len(s['brands']) for s in STYLES)
@@ -213,11 +230,9 @@ def index():
         body += sec('fam-' + f['id'], f'{f["name"]}: {f["line"].rstrip(".")}', '<div class="bsts">' + ''.join(style(p, s) for s in ss) + '</div>', f'{len(ss)}개 스타일, {n}개 브랜드. 잔을 누르면 스타일 설명, 병뚜껑을 누르면 브랜드 이야기.')
     # 회사
     mx = GROUPS[0]['hl']
-    li = ''.join(f'<li><span class="hb-l">{g["ko"]}<small>{g["rank"]}위</small></span><span class="hb-t"><i style="width:{100 * g["hl"] / mx:.1f}%;background:{art.soften(g["c"])}"></i></span><span class="hb-v">{fmt(g["hl"])}</span></li>' for g in GROUPS)
-    kv = '<dl class="kv">' + ''.join(f'<div><dt>{g["ko"]}</dt><dd>{", ".join(g["brands"])}</dd></div>' for g in GROUPS) + '</dl>'
-    body += sec('groups', '누가 세계의 맥주를 만드나', fig('세계 맥주 그룹의 생산량', '2024년, 단위 백만 헥토리터. 8~12위와 15~33위는 생략', f'<ul class="hb" style="--lw:6.6em">{li}</ul>', '<p class="memo">자료: BarthHaas 보고서(2024년 생산량). 1억 헥토리터는 500ml 캔 약 200억 개.</p>')
-                + folds(p.fold('그룹마다 가진 브랜드', '브랜드 상당수가 몇몇 거대 그룹 안에', kv + '<p class="memo">*코로나의 미국 판권은 컨스텔레이션 브랜즈가 보유.</p>')),
-                '한국의 오비맥주(카스)는 2014년부터 AB 인베브 소속. 한국 회사로는 하이트진로가 34위.')
+    li = ''.join(f'<li><button type="button" class="hb-b" data-pop="{company(p, g)}" data-g="grp">{cap(BG[g["name"]]["mono"], g["c"])}<span class="hb-l"><u>{g["ko"]}</u><small>{g["rank"]}위</small></span><span class="hb-t"><i style="width:{100 * g["hl"] / mx:.1f}%;background:{art.soften(g["c"])}"></i></span><span class="hb-v">{fmt(g["hl"])}</span></button></li>' for g in GROUPS)
+    body += sec('groups', '누가 세계의 맥주를 만드나', fig('세계 맥주 그룹의 생산량', '2024년, 단위 백만 헥토리터. 8~12위와 15~33위는 생략', f'<ul class="hb hbs">{li}</ul>', '<p class="memo">자료: BarthHaas 보고서(2024년 생산량). 1억 헥토리터는 500ml 캔 약 200억 개.</p>'),
+                '회사 이름을 누르면 그 회사가 파는 맥주. 한국의 오비맥주(카스)는 2014년부터 AB 인베브 소속, 한국 회사로는 하이트진로가 34위.')
     # 한국과 일본
     jp = [('아사히', 36, '#D6323C'), ('기린', 34, '#1E8449'), ('산토리', 16, '#7B4FA8'), ('삿포로', 11, '#2274C4'), ('오리온', 1, '#E8862B'), ('기타', 2, '#8A9098')]
     kr = [('OB', 60, '#C0332F'), ('하이트진로', 30, '#0F7A6E'), ('롯데', 5, '#5B4B9E'), ('크래프트', 5, '#8A9098')]
@@ -231,7 +246,7 @@ def index():
     body += sec('guide', '숫자 읽는 법', '<ul class="terms" style="margin-top:20px"><li><b>SRM, 색</b>맥주 색을 재는 미국식 단위. 2~4는 밝은 금빛, 10 안팎은 호박색, 30을 넘으면 검은색.</li><li><b>IBU, 쓴맛</b>홉에서 나온 쓴맛 성분의 양. 대중 라거는 10~20, IPA는 40~70. 단맛이 많으면 같은 숫자도 덜 쓰게 느껴짐.</li>'
                 '<li><b>ABV, 도수</b>알코올 부피 비율. 대부분 4~6%, 벨기에 수도원 에일과 도펠복은 7~12%까지 올라감.</li></ul>'
                 + p.notes('스타일 수치는 BJCP 2021 가이드라인의 범위를 옮겼고, 여러 하위 스타일을 묶은 경우 범위를 합침. 브랜드 정보는 2026년 12월 기준이며, 창업 연도는 회사가 내세우는 연도를 따르되 논란이 있는 것은 본문에 표기.', '수치와 연도의 기준'))
-    body += srcs(p, SOURCES)
+    body += srcs(p, SOURCES + [r for g in GROUPS for r in BG[g['name']]['src']])
     fc = [('1516<small>년</small>', '바이에른 순수령. 보리·홉·물만 허용, 효모는 정체를 몰라 제외'), ('1842<small>년</small>', '첫 황금빛 라거. 체코 플젠의 필스너가 세계 맥주의 표준'), ('1883<small>년</small>', '순수 효모 배양. 칼스버그 연구소가 길러내 무상으로 공유'), ('8<small>곳</small>', '트라피스트 인증 양조 수도원. 벨기에 5곳과 네덜란드·이탈리아·영국')]
     toc = [('#families', '큰 갈래'), ('#map', '스타일 지도'), ('#fam-lager', '라거'), ('#fam-ale', '에일'), ('#fam-wild', '자연발효'), ('#groups', '맥주 회사'), ('#kj', '한국·일본'), ('#guide', '숫자 읽는 법'), ('#sources', '출처')]
     return skin.page(p, title='맥주의 세계 — 스타일로 읽는 세계의 맥주와 브랜드 | 욧빠라테', search=f'라거·에일·자연발효의 큰 갈래, 14개 대표 스타일의 색·쓴맛·도수, 세계 주요 맥주 브랜드 {nb}곳의 이력과 이야기, 세계 맥주 그룹 순위. 욧빠라테 맥주저장창고.',

@@ -276,10 +276,25 @@ def cup_at(x, base, h, kind, liquid):
 
 # ── 풍경의 재료 ─────────────────────────────────────────
 W, H = 1200, 420
+BAND = [False]                                       # 페이지 머리의 얇은 띠를 그리는 동안만 True
+
+
+def flat(y, k=.34, y0=252):
+    """얇은 띠에서는 먼 산과 해를 낮춤. 앞쪽 물건이 놓인 땅(y0 아래)은 그대로."""
+    return y0 - (y0 - y) * k if BAND[0] and y < y0 else y
+
+
+def far(ys, x0, x1):
+    """띠는 가로로 되풀이하는 그림. 땅과 산은 좌우로 거울처럼 이어 이음매를 없앰."""
+    if not BAND[0]:
+        return ys, x0, x1
+    ys = [flat(y) for y in ys]
+    return (ys[::-1][:-1] + ys + ys[::-1][1:], -W, 2 * W) if (x0, x1) == (0, W) else (ys, x0, x1)
 
 
 def ridge(ys, c, x0=0, x1=W, to=H, op=None):
     """높이 목록을 부드럽게 이은 능선."""
+    ys, x0, x1 = far(ys, x0, x1)
     n = len(ys)
     X = [x0 + (x1 - x0) * i / (n - 1) for i in range(n)]
     d = [f'M{f(x0)},{f(to)}L{f(X[0])},{f(ys[0])}']
@@ -291,6 +306,7 @@ def ridge(ys, c, x0=0, x1=W, to=H, op=None):
 
 def rowline(ys, c, w=5, dash='7 9', x0=0, x1=W, op=1):
     """능선을 따라가는 점선: 포도나무 줄, 밭고랑."""
+    ys, x0, x1 = far(ys, x0, x1)
     n = len(ys)
     X = [x0 + (x1 - x0) * i / (n - 1) for i in range(n)]
     d = [f'M{f(X[0])},{f(ys[0])}']
@@ -314,6 +330,8 @@ def rows(ys, c, n=5, dy=18, grow=1.12, w=5, dash='7 9', x0=0, x1=W, op=1):
 def peaks(pts, c, light=None, snow=None, base=H):
     """뾰족한 산들. pts: (x, y, 반폭). 왼쪽 면이 밝음."""
     o = []
+    if BAND[0]:
+        pts = [(q, flat(y), w) for x, y, w in pts for q in ((x, -x, 2 * W - x) if x < W else (x,))]
     for x, y, w in pts:
         o.append(f'<path d="M{f(x - w)},{base}L{f(x)},{f(y)}L{f(x + w)},{base}Z" fill="{c}"/>')
         o.append(f'<path d="M{f(x - w)},{base}L{f(x)},{f(y)}L{f(x + w * .1)},{f(y + (base - y) * .42)}L{f(x - w * .16)},{base}Z" fill="{light or lt(c, .22)}"/>')
@@ -325,14 +343,20 @@ def peaks(pts, c, light=None, snow=None, base=H):
 
 
 def sun(x, y, r, c, halo=True):
+    if BAND[0]:
+        y, r = flat(y) + 6, r * .62
     return (f'<circle cx="{x}" cy="{y}" r="{r * 1.55:.0f}" fill="{c}" opacity=".18"/>' if halo else '') + f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
 
 
 def cloud(x, y, s=1, c='#fff', op=.8):
+    if BAND[0]:
+        y, s = flat(y), s * .62
     return f'<path d="M{f(x)},{f(y)}h{f(120 * s)}q{f(14 * s)},{f(-1 * s)} {f(10 * s)},{f(-13 * s)}q{f(-6 * s)},{f(-10 * s)} {f(-22 * s)},{f(-7 * s)}q{f(-10 * s)},{f(-22 * s)} {f(-36 * s)},{f(-14 * s)}q{f(-20 * s)},{f(-14 * s)} {f(-36 * s)},{f(8 * s)}q{f(-26 * s)},{f(-4 * s)} {f(-30 * s)},{f(12 * s)}q{f(-14 * s)},{f(2 * s)} {f(-6 * s)},{f(14 * s)}z" fill="{c}" opacity="{op}"/>'
 
 
 def sea(y, c, x0=0, x1=W, n=5, to=H, wave='#fff'):
+    if BAND[0] and (x0, x1) == (0, W):
+        x0, x1 = -W, 2 * W
     o = [f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="{to - y}" fill="{c}"/>']
     for i in range(n):
         yy = y + 9 + i * i * 4 + i * 7
@@ -434,6 +458,7 @@ def pine(x, base, h, c='#6E8F7A', snow=None):
 
 
 def palm(x, base, h, c='#6FA37B', lean=.12):
+    h *= .8 if BAND[0] else 1
     tx_, ty = x + h * lean, base - h
     o = [f'<path d="M{f(x - h * .03)},{f(base)}Q{f(x)},{f(base - h * .5)} {f(tx_ - h * .015)},{f(ty)}h{f(h * .03)}Q{f(x + h * .05)},{f(base - h * .5)} {f(x + h * .03)},{f(base)}Z" fill="#A9835A"/>']
     for a, r in ((-168, .42), (-140, .44), (-100, .36), (-62, .38), (-30, .44), (-4, .42)):

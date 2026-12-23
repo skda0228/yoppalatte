@@ -69,7 +69,7 @@ python3 src/build.py
 - `skin.css`: 글자 크기 여섯 단계, 굵기 두 단계, 색과 간격. `skin.js`: 창 열고 닫기, 이전·다음, 뒤로 가기, 주소로 바로 열기
 - `art.py`, `scenes.py`, `parts.py`: 직접 그린 병·잔·재료 그림, 쪽마다의 풍경, 휴대폰에서도 읽히는 도표 부품
 - `landing.py`: 첫 화면의 글과 카드
-- `beer.py`: 맥주저장창고 세 쪽. 사실은 `beer_data.py`와 `beer_origin_data.py`, 계보 그림 원본은 `beer_tree_jp.svg`와 `beer_tree_kr.svg`. 계보 그림을 고치면 `make_beer_png.py`로 PNG도 다시 생성
+- `beer.py`: 맥주저장창고 세 쪽. 사실은 `beer_data.py`와 `beer_origin_data.py`, 회사마다 파는 맥주는 `beer_groups.py`, 계보 그림 원본은 `beer_tree_jp.svg`와 `beer_tree_kr.svg`. 계보 그림을 고치면 `make_beer_png.py`로 PNG도 다시 생성
 - `sul.py`: 「술이란 무엇인가」의 글과 그림(다섯 단계, 거꾸로 선 나무).
 - `lib.py`: 와인 쪽 공통 스타일과 도표·지도 함수
 - `hub.py`와 나라별 모듈: 와인 쪽 각 페이지의 내용
@@ -78,7 +78,7 @@ python3 src/build.py
 - `whisky.py`, `whisky_geo.json`(`make_whisky_geo.py`가 생성): 위스키의 풍미
 - `whisky_cuts.py`: 증류소별 미들컷 비교. `whisky_more.py`, `whisky_pops.py`: 증류소와 메이커 설명 창
 - `whisky_lands.py`: 나라별 위스키 쪽의 공용 틀. `whisky_scot.py`, `whisky_ireland.py`, `whisky_usa.py`, `whisky_japan.py`, `whisky_taiwan.py`, `whisky_india.py`, `whisky_korea.py`, `whisky_others.py`가 각 쪽의 내용. 지도는 `make_whisky_lands_geo.py`가 만드는 `whisky_lands_geo.json`(Natural Earth, 퍼블릭 도메인)
-- `nihonshu.py`, `nihonshu_geo.json`(`make_nihonshu_geo.py`가 Natural Earth 10m 행정구역에서 생성): 니혼슈와 본격소주. 이름난 술의 글과 값, 정종 설명은 `nihonshu_meishu.py`, 이름난 본격소주는 `nihonshu_shochu.py`, 한 줄 공정 그림과 설명 창은 `nihonshu_steps.py`
+- `nihonshu.py`, `nihonshu_geo.json`(`make_nihonshu_geo.py`가 Natural Earth 10m 행정구역에서 생성): 니혼슈와 본격소주. 이름난 술의 글과 값, 정종과 이자카야 설명은 `nihonshu_meishu.py`, 이름난 본격소주는 `nihonshu_shochu.py`, 한 줄 공정 그림과 설명 창은 `nihonshu_steps.py`
 - `baijiu.py`, `baijiu_geo.json`(`make_baijiu_geo.py`가 생성): 바이주?백주?빼갈?
 - `chap.py`: 07번부터의 주제가 함께 쓰는 틀(바이주 페이지의 틀을 따름). `rum.py`, `jeontongju.py`, `vodka.py`, `brandy.py`, `gin.py`가 각 주제의 내용. 지도 좌표는 `make_more_geo.py`가 만드는 `more_geo.json`(Natural Earth, 퍼블릭 도메인)
 
@@ -90,8 +90,9 @@ python3 src/build.py
 - 지도, 나무, 잔, 나무통, 병 그림은 모두 직접 그린 SVG. 어느 회사의 로고도 사용하지 않음.
 - 산지의 모양과 위치는 대략의 표시.
 
-### 디자인의 기준: 흐름은 한 줄, 나란한 칸은 같은 크기, 정도는 가로 띠 하나
+### 디자인의 기준: 맨 위 그림은 얇게, 흐름은 한 줄, 나란한 칸은 같은 크기, 정도는 가로 띠 하나
 
+- **맨 위 그림은 얇은 띠.** 폰에서 84px, 넓은 화면에서도 108px까지. `scenes.py`의 `band()`가 띠에 맞춰 그림(`img/이름-b.svg`).
 - **흐름은 한 줄.** 만드는 순서처럼 이어지는 그림은 폰에서도 줄을 바꾸지 않음.
 - **나란한 칸은 같은 크기.** 너비와 높이, 글자 줄 수까지.
 - **정도는 가로 띠 하나.** 달다~드라이, 옅다~진하다, 차다~뜨겁다처럼 한 방향으로 이어지는 값은 세로로 쌓지 않음. `parts.band`를 사용. 칸 경계의 숫자는 띠 아래(`ticks`), 견줄 술은 띠 위의 점(`pins`), 원어와 범위는 누르면 열리는 창에. 폰에서 이름이 넘치면 짧은 이름(`s`).

@@ -263,18 +263,16 @@ BRANDS = {
 
 # 세계 맥주 그룹, 2024년 생산량(백만 hl). BarthHaas Report 2024/2025
 GROUPS = [
-  dict(rank=1, name='AB InBev', ko='AB 인베브', hl=495.5, c='#B8102D',
-       brands=['버드와이저','코로나*','스텔라','호가든','레페','슈파텐','프란치스카너','카스(오비맥주)']),
-  dict(rank=2, name='Heineken', ko='하이네켄', hl=240.7, c='#1E7A3C',
-       brands=['하이네켄','암스텔','타이거','파울라너 지분 30%','CR 스노우 모회사 지분 40%']),
-  dict(rank=3, name='CR Snow', ko='CR 스노우', hl=108.8, c='#3576C8', brands=['쉐화(스노우)']),
-  dict(rank=4, name='Carlsberg', ko='칼스버그', hl=101.2, c='#2E6E4E', brands=['칼스버그','투보그','크로넨버그 1664']),
-  dict(rank=5, name='Molson Coors', ko='몰슨 쿠어스', hl=79.6, c='#5B4B9E', brands=['쿠어스','밀러','블루문']),
-  dict(rank=6, name='Tsingtao', ko='칭다오', hl=75.4, c='#0E6E50', brands=['칭다오','라오산']),
-  dict(rank=7, name='Asahi', ko='아사히', hl=65.0, c='#7D8B97', brands=['아사히 수퍼드라이','필스너 우르켈','페로니','코젤','그롤쉬']),
-  dict(rank=13, name='Diageo', ko='디아지오', hl=22.95, c='#1A1A1A', brands=['기네스']),
-  dict(rank=14, name='Kirin', ko='기린', hl=22.9, c='#1E8449', brands=['기린 이치방','산미겔 지분 48.3%']),
-  dict(rank=34, name='HiteJinro', ko='하이트진로', hl=5.4, c='#0F7A6E', brands=['테라','켈리','하이트']),
+  dict(rank=1, name='AB InBev', ko='AB 인베브', hl=495.5, c='#B8102D'),
+  dict(rank=2, name='Heineken', ko='하이네켄', hl=240.7, c='#1E7A3C'),
+  dict(rank=3, name='CR Snow', ko='CR 스노우', hl=108.8, c='#3576C8'),
+  dict(rank=4, name='Carlsberg', ko='칼스버그', hl=101.2, c='#2E6E4E'),
+  dict(rank=5, name='Molson Coors', ko='몰슨 쿠어스', hl=79.6, c='#5B4B9E'),
+  dict(rank=6, name='Tsingtao', ko='칭다오', hl=75.4, c='#0E6E50'),
+  dict(rank=7, name='Asahi', ko='아사히', hl=65.0, c='#7D8B97'),
+  dict(rank=13, name='Diageo', ko='디아지오', hl=22.95, c='#1A1A1A'),
+  dict(rank=14, name='Kirin', ko='기린', hl=22.9, c='#1E8449'),
+  dict(rank=34, name='HiteJinro', ko='하이트진로', hl=5.4, c='#0F7A6E'),
 ]
 
 SOURCES = [

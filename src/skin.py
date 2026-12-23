@@ -29,7 +29,8 @@ CHAPS = [('sul', '술이란 무엇인가', 'sul/index.html', 'sul'), ('beer', '�
 WINE = [('france', '프랑스'), ('italy', '이탈리아'), ('spain', '스페인'), ('usa', '미국'), ('chile', '칠레'), ('argentina', '아르헨티나'), ('oceania', '호주·뉴질랜드'), ('others', '그 외')]
 WHISKY = [('scotland', '스코틀랜드'), ('ireland', '아일랜드'), ('usa', '미국'), ('japan', '일본'), ('taiwan', '대만'), ('india', '인도'), ('korea', '한국'), ('others', '그 외')]
 BEER = [('index', '맥주의 세계'), ('genealogy', '한일 맥주 계보도'), ('origin', '수입맥주 원산지')]
-INSIDE = {'whisky/speyside.html': ('scotland.html', '스코틀랜드')}        # 나라 쪽 안에 딸린 쪽: 길잡이에 한 칸 더
+INSIDE = {'whisky/speyside.html': ('scotland.html', '스코틀랜드'),        # 딸린 쪽: 길잡이와 따라다니는 차례에 돌아가는 단추
+          'beer/genealogy.html': ('index.html', '맥주의 세계'), 'beer/origin.html': ('index.html', '맥주의 세계')}
 SHORT = {'고체 발효': '발효', '시루 증류': '증류', '도기 저장': '저장', '기후와 시간': '시간', '술의 재료': '재료', '알코올의 탄생': '발효', '도수 올리기': '증류', '풍미와 부드러움': '숙성',
          '1차 증류': '첫 증류', '2차 증류': '재증류', '참나무통': '통', '짜기·발효': '발효', '두 번 증류': '증류', '연속식 증류': '증류'}   # 폰의 한 줄 순서 그림에 쓰는 짧은 이름
 UP_CSS = '''
@@ -737,7 +738,9 @@ def assets(root):
     for n in scenes.S:
         if n == 'home':
             continue
-        out[f'img/{n}.svg'] = xml(scenes.svg(n), 1200, 420)
+        if n == 'sul':                                                                    # 첫 화면의 첫 카드에서만 쓰는 큰 그림
+            out[f'img/{n}.svg'] = xml(scenes.svg(n), 1200, 420)
+        out[f'img/{n}-b.svg'] = xml(*scenes.band(n))                                       # 쪽 머리의 얇은 띠
         out[f'img/{n}-s.svg'] = xml(scenes.svg(n, crop=CROP.get(n, (330, 60, 480, 360))), 480, 360)
     for k, v in out.items():
         open(os.path.join(root, k), 'w', encoding='utf-8').write(v)
@@ -852,7 +855,7 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
     chap = next((c for c in CHAPS if c[0] == s.dir), None)
     sibs = {'wine': WINE, 'whisky': WHISKY}.get(s.dir) if s.key != 'index' or s.dir in ('wine', 'whisky') else None
     crumb = f'<a href="{s.up}index.html">{YO}</a>'
-    if s.key != 'index' and chap:
+    if s.key != 'index' and chap and s.dir != 'beer':                          # 맥주는 딸린 쪽의 단추가 곧 첫 쪽
         crumb += f' <span aria-hidden="true">›</span> <a href="index.html">{chap[1]}</a>'
     if s.path in INSIDE:
         crumb += ' <span aria-hidden="true">›</span> <a class="up" href="%s">%s</a>' % INSIDE[s.path]
@@ -869,7 +872,7 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
         extra_css = UP_CSS + extra_css
     body = photos.rows(s.path, body, s.up)
     b = f'<div class="wrap">{nums}</div><nav class="toc" aria-label="이 페이지 차례">{t}</nav><main class="wrap">{body}{around}</main>'
-    return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<img class="scene" src="{s.up}img/{name}.svg" alt="{scenes.NAMES.get(name, "")} 그림" width="1200" height="420">', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
+    return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<div class="band" role="img" aria-label="{scenes.NAMES.get(name, "")} 그림" style="background-image:url({s.up}img/{name}-b.svg)"></div>', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
 
 
 def skin(path, html):

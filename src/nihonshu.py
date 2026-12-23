@@ -566,7 +566,7 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
     o.append(box('값 칸의 말 풀이', meishu.words()))
     o.append('<p class="note">720 mL, 세금 포함, 2026년 12월 22일 확인. 「전문점」은 양조장이 밝힌 값을 찾지 못한 술. 한국에서 파는 값과는 다름.</p>')
     o.append(box('고른 기준', '효모나 양조법의 출발점, 큰 상, 오랜 역사 가운데 하나를 자료로 확인한 술만. 순위가 아닌 지역 순서.'))
-    o.append(meishu.jeongjong())
+    o.append(meishu.words_origin())
     o.append(maker('이름을 지키는 산지', '지리적 표시(GI)는 산지 이름을 지키는 제도. 라벨에 「돗토리」라고 적으려면 <b>돗토리에서 빚는 것만으로는 부족</b>. 쌀과 물과 빚는 법까지 정해진 대로 지키고, 내보내기 전에 확인을 받은 청주만 가능.'))
     pad = 'style="padding-left:14px;width:23%"'
     o.append('<div class="tbl-wrap"><table class="cmp show" style="table-layout:fixed;width:100%"><thead><tr>' + f'<th {pad}>조건</th><th style="width:41%">돗토리</th><th style="width:36%">교토</th></tr></thead><tbody>'

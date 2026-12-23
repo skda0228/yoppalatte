@@ -23,14 +23,36 @@ def svg(name, cls='scene', crop=None, label=''):
     return f'<svg class="{cls}" viewBox="{x} {y} {w} {h}" preserveAspectRatio="xMidYMax slice" {a}>{bands}{fn()}</svg>'
 
 
+def band(name):
+    """페이지 머리의 얇은 띠. 2400 폭의 그림을 가로로 되풀이하고, 주인공은 가운데 한 번."""
+    sky, low, fn = S[name]
+    top, h = 420 - BH, BH - 4
+    BAND[0] = True
+    try:
+        body = fn()
+    finally:
+        BAND[0] = False
+    return f'<svg class="band" viewBox="-600 {top} 2400 {h}">{body}</svg>', 2400, h
+
+
+BH = 246
+
+
 # ── 위스키 ─────────────────────────────────────────────
 @scene('whisky', '#F8EBD6', '#FFF8EC')
 def _():
-    return (rect(0, 352, '#EAD5B4') + casks(120, 352, 34, (4, 3, 2)) + still(520, 352, 1.32) + still(770, 352, 1.05, neck=.8)
+    return (rect(0, 352, '#EAD5B4') + casks(b(120, 170), 352, b(34, 29), (4, 3, 2)) + still(520, 352, b(1.32, .84)) + still(b(770, 740), 352, b(1.05, .78), neck=.8)
             + casks(905, 352, 30, (4, 3)) + cup_at(398, 392, 96, 'tulip', '#C9822F') + field(-10, 110, 352, 150, '#D9B25A', 7) + field(1090, 1210, 352, 150, '#D9B25A', 7))
 
 
+def b(full, thin):
+    """큰 그림과 얇은 띠에서 크기나 자리가 다른 것."""
+    return thin if BAND[0] else full
+
+
 def rect(x, y, c, w=W, h=None):
+    if BAND[0] and (x, w) == (0, W):
+        x, w = -W, 3 * W
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h or H - y}" fill="{c}"/>'
 
 
@@ -89,7 +111,7 @@ def _():
 
 
 def fuji(x, y, w, c, snow='#fff'):
-    b = 330
+    b, y = 330, flat(y)
     return (f'<path d="M{x - w},{b}Q{x - w * .36:.0f},{y + (b - y) * .62:.0f} {x - w * .1:.0f},{y}H{x + w * .1:.0f}Q{x + w * .36:.0f},{y + (b - y) * .62:.0f} {x + w},{b}Z" fill="{c}"/>'
             f'<path d="M{x - w * .235:.0f},{y + (b - y) * .4:.0f}Q{x - w * .14:.0f},{y + (b - y) * .16:.0f} {x - w * .1:.0f},{y}H{x + w * .1:.0f}Q{x + w * .14:.0f},{y + (b - y) * .16:.0f} {x + w * .235:.0f},{y + (b - y) * .4:.0f}l{-w * .08:.0f},-14l{-w * .07:.0f},16l{-w * .085:.0f},-18l{-w * .085:.0f},18l{-w * .07:.0f},-16z" fill="{snow}"/>')
 
@@ -181,7 +203,7 @@ def _():
         return at(x, b, s, '<path d="M-20,0L-16,-74H16L20,0Z" fill="#FDFAF2"/><path d="M6,-74H16L20,0H8Z" fill="#E4DCCB"/><path d="M-20,-74L0,-98L20,-74Z" fill="#8A6B58"/><g stroke="#A98A6C" stroke-width="3">'
                   '<path d="M0,-74L46,-112M0,-74L-46,-36M0,-74L-38,-120M0,-74L38,-28"/></g><path d="M6,-79L46,-112L52,-104L12,-72Z M-6,-69L-46,-36L-52,-44L-12,-76Z M-5,-80L-38,-120L-30,-126L3,-86Z M5,-68L38,-28L30,-22L-3,-62Z" fill="#F0DEBE" opacity=".9"/>')
     arch = ''.join(f'<path d="M{560 + i * 58},352v-44q23,-38 46,0v44z" fill="#D9A877"/>' for i in range(5))
-    return (sun(420, 136, 46, '#F6B982') + ridge([276, 250, 268, 242, 262, 248, 272], '#F0D2B0') + ridge([306, 282, 292, 262, 284, 290, 300], '#E3C08A') + mill(330, 296, 1.05) + mill(440, 288, .85) + mill(530, 290, .7)
+    return (sun(b(420, 860), 136, 46, '#F6B982') + ridge([276, 250, 268, 242, 262, 248, 272], '#F0D2B0') + ridge([306, 282, 292, 262, 284, 290, 300], '#E3C08A') + mill(330, b(296, 304), b(1.05, .92)) + mill(440, 288, .85) + mill(530, 290, .7)
             + rect(545, 276, '#FDFAF2', 300, 78) + arch + f'<path d="M538,276h314v-9q-157,-16 -314,0z" fill="#C97A52"/>' + ridge([356, 350, 350, 352, 356], '#DDB574') + rows([370, 364, 364, 366, 370], '#A5A85E', 3, 16, 1.2, 10, '1 30')
             + casks(850, 394, 23, (3, 2, 1)) + cup_at(300, 408, 90, 'wine', '#B0523C'))
 
@@ -209,7 +231,7 @@ def _():
 def _():
     gum = lambda x, b, h: (f'<path d="M{x},{b}q-6,{-h * .4:.0f} 6,{-h * .66:.0f}M{x + 2},{b - h * .4:.0f}q16,{-h * .1:.0f} 26,{-h * .28:.0f}" fill="none" stroke="#D9C7AE" stroke-width="{h * .06:.0f}" stroke-linecap="round"/>'
                            f'<ellipse cx="{x + 4}" cy="{b - h * .78:.0f}" rx="{h * .32:.0f}" ry="{h * .16:.0f}" fill="#A3B78B"/><ellipse cx="{x + 34}" cy="{b - h * .68:.0f}" rx="{h * .24:.0f}" ry="{h * .12:.0f}" fill="#8FA678"/><ellipse cx="{x - 24}" cy="{b - h * .66:.0f}" rx="{h * .2:.0f}" ry="{h * .1:.0f}" fill="#B4C59C"/>')
-    return (sun(380, 130, 46, '#F7BE7E') + ridge([290, 280, 284, 236, 232, 236, 284, 290], '#E0A277', 0, 760) + ridge([300, 294, 298, 290, 296, 292], '#E8C48C') + peaks([(860, 150, 200), (1010, 118, 230)], '#B7CBD0', '#D0DEE0', '#fff', 330) + sea(326, '#BFE0E0', 640, W, 3, 372)
+    return (sun(380, 130, 46, '#F7BE7E') + ridge([312, 280, 284, 236, 232, 236, 284, 290], '#E0A277', 0, 760) + ridge([300, 294, 298, 290, 296, 292], '#E8C48C') + peaks([(860, 150, 200), (1010, 118, 230)], '#B7CBD0', '#D0DEE0', '#fff', 330) + sea(326, '#BFE0E0', b(640, 0), W, 3, 372)
             + ridge([334, 330, 332, 340, 356, 372, 384], '#CDBE7C') + vineyard([352, 348, 350, 358, 370, 384], '#BDC582', '#8EA35C', 3, 17, 1.2, 8) + gum(310, 372, 170) + gum(530, 362, 110) + stand(800, 412, 130, shape='burgundy', liquid='#C9C06A', cap='#7E9468') + stand(846, 412, 126, shape='bordeaux', liquid='#6B2338', cap='#4E1A2A'))
 
 
@@ -224,7 +246,7 @@ def _():
 @scene('sul', '#F6E7DB', '#FFF9F0')
 def _():
     g = [('mug', '#E3A93C', 330, 130), ('wine', '#93304A', 420, 150), ('tulip', '#C9822F', 510, 124), ('ochoko', '#F2EFE2', 592, 96), ('shot', '#EAF0EC', 664, 100), ('snifter', '#B5651D', 748, 126), ('martini', '#E9EDD8', 846, 132)]
-    return (rect(0, 366, '#E6CDB1') + rect(0, 366, '#D9BA98', W, 7) + ''.join(cup_at(x, 366, h * 1.35, k, c) for k, c, x, h in g) + field(120, 270, 366, 170, '#D9B25A', 10) + grapes(985, 300, 1.5)
+    return (rect(0, 366, '#E6CDB1') + rect(0, 366, '#D9BA98', W, 7) + ''.join(cup_at(x, 366, h * b(1.35, 1.14), k, c) for k, c, x, h in g) + field(b(120, 170), b(270, 290), 366, b(170, 130), '#D9B25A', b(10, 9)) + grapes(985, 300, 1.5)
             + f'<path d="M0,0H1200V10H0z" fill="none"/>')
 
 
@@ -241,7 +263,7 @@ def _():
 def _():
     steam = ''.join(f'<path d="M{x},{196 - i * 4}q-14,-22 0,-42t0,-40" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>' for i, x in enumerate((566, 600, 636)))
     return (sun(840, 116, 40, '#F5B08C') + peaks([(300, 150, 150), (420, 110, 170), (560, 150, 170), (760, 120, 180), (900, 158, 150)], '#EACBBD', '#F2DACD', None, 330) + sea(306, '#F0DDC6', n=3, to=350) + rect(0, 346, '#E3C6A0')
-            + steam + f'<path d="M520,352V262Q600,238 680,262V352Z" fill="#B98455"/><path d="M640,252Q662,256 680,262V352H648Z" fill="#96653C"/>' + ''.join(f'<path d="M520,{y}Q600,{y - 22} 680,{y}" fill="none" stroke="#8A5A34" stroke-width="5"/>' for y in (282, 324)) + f'<path d="M510,264Q600,196 690,264Q600,240 510,264Z" fill="#D9B98E"/><rect x="500" y="350" width="200" height="16" rx="5" fill="#8E7468"/>'
+            + b(steam, '') + f'<path d="M520,352V262Q600,238 680,262V352Z" fill="#B98455"/><path d="M640,252Q662,256 680,262V352H648Z" fill="#96653C"/>' + ''.join(f'<path d="M520,{y}Q600,{y - 22} 680,{y}" fill="none" stroke="#8A5A34" stroke-width="5"/>' for y in (282, 324)) + f'<path d="M510,264Q600,196 690,264Q600,240 510,264Z" fill="#D9B98E"/><rect x="500" y="350" width="200" height="16" rx="5" fill="#8E7468"/>'
             + jar(410, 400, 150, '#A86446') + jar(300, 404, 116, '#B9775A') + jar(790, 402, 140, '#9C5A40') + jar(890, 404, 104, '#B9775A', False) + field(150, 260, 408, 150, '#C46A4A', 9, False) + field(950, 1060, 408, 150, '#C46A4A', 9, False) + cup_at(704, 408, 56, 'shot', '#F6F6F0'))
 
 
@@ -291,8 +313,8 @@ def _():
 @scene('beer', '#FBEBCB', '#FFF9EA')
 def _():
     tank = lambda x, b, s: at(x, b, s, '<rect x="-34" y="-150" width="68" height="112" fill="#D9B07A"/><rect x="14" y="-150" width="20" height="112" fill="#B98C55"/><path d="M-34,-150Q0,-186 34,-150Z" fill="#E3C08E"/><path d="M-34,-38L-8,-10H8L34,-38Z" fill="#C99C64"/><path d="M-28,-38V0M28,-38V0" stroke="#A9835A" stroke-width="6"/><rect x="-24" y="-138" width="7" height="88" rx="3" fill="#fff" opacity=".45"/><circle cx="6" cy="-84" r="10" fill="#B98C55"/><circle cx="6" cy="-84" r="6" fill="#F3DDB6"/>')
-    return (sun(800, 118, 40, '#F9CB7C') + ridge([282, 264, 274, 250, 268, 258, 276], '#F0DDB0') + ridge([314, 304, 308, 296, 304, 300, 310], '#DCCB86') + rect(0, 360, '#E3C493') + tank(480, 366, 1.18) + tank(580, 366, 1.18) + tank(680, 366, 1.18)
-            + field(120, 330, 412, 190, '#D9AE48', 20) + field(900, 1090, 412, 190, '#D9AE48', 18) + cup_at(390, 408, 150, 'mug', '#E8AE3A') + cup_at(780, 408, 150, 'mug', '#B8662C') + cask_side(820, 406, 80, 56))
+    return (sun(800, 118, 40, '#F9CB7C') + ridge([282, 264, 274, 250, 268, 258, 276], '#F0DDB0') + ridge([314, 304, 308, 296, 304, 300, 310], '#DCCB86') + rect(0, 360, '#E3C493') + tank(b(480, 505), 366, b(1.18, .94)) + tank(b(580, 590), 366, b(1.18, .94)) + tank(b(680, 675), 366, b(1.18, .94))
+            + field(b(120, 190), b(330, 350), 412, b(190, 140), '#D9AE48', b(20, 15)) + field(b(900, 890), b(1090, 1050), 412, b(190, 140), '#D9AE48', b(18, 15)) + cup_at(b(390, 420), 408, b(150, 128), 'mug', '#E8AE3A') + cup_at(b(780, 755), 408, b(150, 128), 'mug', '#B8662C') + cask_side(820, 406, 80, 56))
 
 
 # 첫 화면의 얇은 띠: 병과 잔 한 줄

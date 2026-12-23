@@ -247,9 +247,8 @@ CSS = '''
 .chip{cursor:pointer}.chip:hover{background:var(--tint2)}
 .shelf-h .sub{font-size:var(--t3)!important;color:var(--ink)}
 @media (max-width:899px){.ar-l{display:none}.ar-l+.key{margin-top:0!important}}
-.ukw{min-width:0}.ukm{display:block;width:100%;max-width:460px;margin:8px auto 0}
+.ukw{min-width:0}.ukw .ukm{display:block;width:100%;max-width:460px;margin:8px auto 0}
 .ukm a:hover path,.ukm a:focus-visible path{filter:brightness(.97)}
-@media (min-width:900px){.hero{display:grid;grid-template-columns:1fr 460px;align-items:center;max-width:none;padding:0 max(20px,calc(50vw - 460px));text-align:left}.hero .wrap{padding:0 24px 0 0;margin:0}.hero .sub{margin-left:0;text-wrap:pretty}.ukm{margin:0}}
 .wide55 table{min-width:720px}
 .fork .pic,.stages .pic{background:none}
 @media (max-width:640px){.f1 .facts{grid-template-columns:1fr 1fr}.f1 .facts p{font-size:var(--t1)}}
@@ -264,6 +263,7 @@ def build():
     assert (len(PL), on) == (55, 50) and sum(1889 < int(f[1]) < 1900 for f in F.values() if f[1].isdigit()) == 18, 'speyside 수'
     nb = len(ALLB)
     body = mp.base()
+    body += f'<section class="sec ukw" id="uk"><h2>영국 지도에서 찾기</h2><p class="lead">스코틀랜드 북동쪽. 이름을 누르면 그 자리로.</p>{mp.uk()}</section>'
     body += sec('map', '한눈에 보는 지도', overview(), '산에서 북쪽 바다로 흐르는 스페이 강. 강과 지류를 따라 증류소가 모인 자리가 아홉 군데. 이름을 누르면 그 지역의 확대 지도로.')
     body += sec('areas', '지역별 확대 지도', areas(), '지역을 누르면 지도가 펴지고, 증류소 이름을 누르면 세운 해와 증류기, 통과 술 이야기.')
     body += sec('law', '어디까지가 스페이사이드인가', law(), '강의 이름을 딴 산지. 법으로 정한 경계는 강보다 넓어, 스페이 강가가 아닌 포레스와 엘긴, 바닷가의 버키까지.')
@@ -278,9 +278,9 @@ def build():
             src.append((t, u))
     body += srcs(p, src, '<p>협회와 법령, 메이커의 자료를 우선. 전문지와 데이터베이스에서 가져온 내용은 본문에 이름을 함께 표시. 맛 표현은 괄호 안의 회사나 매체의 말. 열어 읽은 날은 2026년 12월 22일.</p>'
                  '<p>지도 자료: Contains OS data © Crown copyright and database right 2026. Contains National Statistics data © Crown copyright and database right. Open Government Licence v3.0으로 이용. 강, 호수, 마을, 해안은 단순화해 새로 그림. 첫머리의 영국 지도는 Natural Earth(퍼블릭 도메인). 두 도시까지의 거리는 좌표로 셈한 직선거리.</p>')
-    toc = [('#map', '전체 지도'), ('#areas', '지역별 지도'), ('#law', '법의 경계'), ('#why', '모인 까닭'), ('#gear', '장치'), ('#bottles', '대표 병'), ('#all', '전체 표'), ('#sources', '출처')]
+    toc = [('#uk', '영국 지도'), ('#map', '전체 지도'), ('#areas', '지역별 지도'), ('#law', '법의 경계'), ('#why', '모인 까닭'), ('#gear', '장치'), ('#bottles', '대표 병'), ('#all', '전체 표'), ('#sources', '출처')]
     fc = [('50<small>곳</small>', '스카치 위스키 협회 지도의 스페이사이드 증류소(2026.4)'), ('32<small>%</small>', '같은 지도의 스코틀랜드 증류소 154곳 가운데 몫'), ('1824<small>년</small>', '글렌리벳 골짜기의 첫 면허'), (f'{len(WORM)}<small>곳</small>', '옛 방식 웜 텁으로 식히는 증류소')]
     return skin.page(p, title='스페이사이드, 지도로 보는 증류소 55곳 | 위스키의 풍미', h1='<small>강 하나에 증류소 쉰 곳</small> 스페이사이드',
                      search='스페이사이드 위스키 지도. 스페이 강을 따라 더프타운, 크레이겔라키, 로시스, 엘긴, 포레스, 키스, 글렌리벳, 스페이 상류의 아홉 지역 확대 지도와 증류소 55곳의 세운 해, 주인, 증류기, 웜 텁, 정류기, 직화, 대표 병 ' + f'{nb}가지. 맥캘란, 글렌피딕, 발베니, 글렌리벳, 몰트락, 글렌파클라스, 아벨라워, 크레이겔라키, 벤로막.',
                      sub='스코틀랜드 북동쪽. 더프타운까지 직선으로 에든버러에서 약 165&nbsp;km, 런던에서 약 690&nbsp;km', facts=fc, toc=toc, body=body,
-                     foot='지도와 증류기, 병 그림은 직접 그린 그래픽. 어느 회사의 로고도, 실제 병의 모양도 옮기지 않음. 지도 자료: Contains OS data © Crown copyright and database right 2026(OGL v3.0).', pops=''.join(p.pops), extra_css=CSS, hero=f'<div class="ukw">{mp.uk()}</div>', sky=mp.SEA)
+                     foot='지도와 증류기, 병 그림은 직접 그린 그래픽. 어느 회사의 로고도, 실제 병의 모양도 옮기지 않음. 지도 자료: Contains OS data © Crown copyright and database right 2026(OGL v3.0).', pops=''.join(p.pops), extra_css=CSS)
