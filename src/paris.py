@@ -16,7 +16,7 @@ CSS = '''<style>
 .pj-r button{position:relative;display:block;width:100%;height:100%;padding:7px 6px 7px 29px;border-radius:10px;background:var(--b);text-align:left}
 .pj-r button:hover{box-shadow:inset 0 0 0 1.5px var(--k)}
 .pj-r i{position:absolute;left:0;top:7px;width:29px;font-size:var(--t2);font-weight:600;line-height:1.35;text-align:center;color:var(--k)}
-.pj-r b{display:block;font-size:var(--t2);line-height:1.35;letter-spacing:-.05em}.pj-r small{display:block;font-size:var(--t1);line-height:1.4;letter-spacing:-.04em;color:var(--ink2)}.pj-r .pjl{display:none}
+.pj-r b{display:block;font-size:var(--t2);line-height:1.35;letter-spacing:-.05em}.pj-r small{display:block;font-size:var(--t1);line-height:1.4;letter-spacing:-.04em;color:var(--ink2)}.pj-r .pjl,.pj-r .pjs{display:none}
 .pj-k{display:flex;justify-content:center;gap:18px;margin-bottom:9px;font-size:var(--t1);color:var(--ink2)}.pj-k span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:3px;background:var(--b);box-shadow:inset 0 0 0 1px var(--k);vertical-align:-1px}
 .pj-b{display:grid;gap:4px}.pj-b>div{display:grid;grid-template-columns:7.9em minmax(0,1fr) 5.4em;gap:8px;align-items:center;font-size:var(--t2);line-height:24px;letter-spacing:-.04em}
 .pj-b .tr{height:14px;border-radius:7px;background:var(--tint)}.pj-b .tr i{display:block;height:100%;border-radius:7px;background:var(--b)}
@@ -24,8 +24,58 @@ CSS = '''<style>
 .pj-s{display:grid;gap:7px}.pj-s>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;font-size:var(--t2);line-height:1.35}
 .pj-s .tr{display:flex;height:30px;border-radius:8px;overflow:hidden}.pj-s .tr i{line-height:30px;text-align:center;font-size:var(--t1);letter-spacing:-.04em;white-space:nowrap;border-left:2px solid #fff}.pj-s .tr i:first-child{border-left:0}
 .pj-p{max-width:640px;margin:0 auto}.pj-p svg{display:block;width:100%;height:auto}
-@media (min-width:700px){.pj-r{gap:7px 12px}.pj-r button{padding:9px 14px 9px 44px}.pj-r i{top:9px;width:44px}.pj-r b,.pj-r .pjy{display:inline}.pj-r .pjy{margin-left:8px}.pj-r .pjl{display:block}.pj-r .pjs{display:none}.pj-b>div{grid-template-columns:12em minmax(0,1fr) 6em}.pj-s>div{grid-template-columns:11em minmax(0,1fr)}.pj-s .tr{max-width:560px}}
-</style>'''
+@media (min-width:700px){.pj-r{gap:7px 12px}.pj-p{max-width:440px}.pj-r button{padding:6px 14px 6px 44px}.pj-r i{top:6px;width:44px}.pj-r b,.pj-r .pjy{display:inline}.pj-r .pjy{margin-left:8px}.pj-r .pjl{display:block}.pj-b>div{grid-template-columns:12em minmax(0,1fr) 6em}.pj-s>div{grid-template-columns:11em minmax(0,1fr)}.pj-s .tr{max-width:560px}}
+/* 화두 몇 줄 뒤로 희미해지는 글. 누르면 그 자리에서 펴짐 */
+.fz{position:relative;--fh:var(--f1)}.sec .jt.flow>h4+.fz{margin-top:-16px}.fz-b{position:relative;max-height:var(--fh);overflow:hidden;transition:max-height .35s ease}
+.fz:not(.on){cursor:pointer}.fz:not(.on) .fz-b::after{content:"";position:absolute;left:0;right:0;top:calc(var(--fh) - var(--fg));height:var(--fg);background:linear-gradient(rgba(255,254,252,0),rgba(255,254,252,.82) 55%,#FFFEFC)}
+.fz.on .fz-b{max-height:none}
+.jt .fz-o{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t2);font-weight:600;color:var(--pc)}
+.fz-o::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.fz.on>.fz-o{margin-top:8px}.fz.on>.fz-o::after{margin-top:4px;transform:rotate(225deg)}.fz-o:hover{text-decoration:underline;text-underline-offset:.25em}
+.fz-b>*+*{margin-top:16px}.fz-b .say p+p{margin-top:9px}
+/* 편 뒤에도 길게 쌓이지 않게, 네 칸 가운데 하나만 보임 */
+.pj-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--tint)}
+.pj-t button{min-height:40px;padding:4px 2px;border-radius:9px;font-size:var(--t2);line-height:1.3;letter-spacing:-.04em;text-align:center;color:var(--ink2)}.pj-t button[aria-selected=true]{background:#fff;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(43,38,35,.12)}
+.pj-w h4{margin-bottom:8px!important}.pj-w .memo{margin-top:9px}.pj-w>*+.memo{margin-top:9px}.pj-w>*+*{margin-top:14px}
+.pj-2{display:grid;gap:22px}
+@media (min-width:700px){.fz{--fh:var(--f2)}.pj-2{grid-template-columns:1fr 1fr;gap:36px}.pj-2 .pj-s>div{grid-template-columns:6em minmax(0,1fr)}}
+/* 나파 밸리: 작은 그림 옆에 단추 둘과 오퍼스 원 */
+#napa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;align-items:start}#napa>h2{grid-column:1/3;grid-row:1}#napa>.lead{grid-column:1/3;grid-row:2}#napa>.fig{grid-column:1/3;grid-row:3;margin-top:20px}#napa>.cards{grid-column:1/2;grid-row:4}#napa>.fds{grid-column:2/3;grid-row:4}#napa>.jt{grid-column:1/3;grid-row:5}#napa>.jt>h4{margin-top:0}
+#napa>.fig svg{display:block;width:100%;max-width:400px}#napa>.fig figcaption{margin-bottom:8px}#napa>.fig figcaption b,#napa>.fig figcaption span{display:inline}#napa>.fig figcaption span{margin-left:8px}#napa>.fig .nt{margin-top:2px}
+#napa>.cards,#napa>.fds{display:block;margin:10px 0 0;border:0}
+#napa .card,#napa .fd{position:relative;display:block;width:100%;min-height:58px;margin:0;padding:9px 24px 9px 12px;border:0;border-radius:12px;background:var(--tint);text-align:left}#napa .card svg{display:none}
+#napa .card h3,#napa .fd b{display:block;font:600 var(--t2)/1.4 var(--sans);letter-spacing:-.03em;color:var(--ink)}#napa .card p,#napa .fd small{display:block;margin:0;font-size:var(--t1);line-height:1.4;color:var(--ink2)}
+#napa .card::after,#napa .fd::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin:-4px 0 0;border:solid var(--ink3);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}#napa .card:hover,#napa .fd:hover{background:var(--tint2)}
+@media (min-width:860px){#napa{grid-template-columns:400px minmax(0,1fr) minmax(0,1fr);gap:0 10px}#napa>h2,#napa>.lead{grid-column:1/4}#napa>.fig{grid-column:1/2;grid-row:3/5;margin:22px 26px 0 0}#napa>.cards,#napa>.fds{grid-row:3;margin-top:22px}#napa>.cards{grid-column:2/3}#napa>.fds{grid-column:3/4}#napa>.jt{grid-column:2/4;grid-row:4;margin-top:24px}}
+</style><noscript><style>.fz-b{max-height:none!important}.fz-b::after,.jt .fz-o,.pj-t{display:none!important}.pj-w[hidden]{display:block!important}</style></noscript>'''
+
+# 접고 펴기와 네 칸. 나란한 부등호와 따옴표 없이 적어 본문에 그대로 실림
+JS = '''<script>(function(){
+function set(f,on,go){var b=f.querySelector('.fz-b'),o=f.querySelector('.fz-o');if(f.classList.contains('on')===on)return;
+ if(on){b.style.maxHeight=b.offsetHeight+'px';var t=b.scrollHeight;f.classList.add('on');b.scrollTop=0;b.offsetHeight;b.style.maxHeight=t+'px';setTimeout(function(){b.style.maxHeight=''},go?0:380)}
+ else{f.classList.remove('on');b.style.maxHeight='';b.scrollTop=0;var h=f.closest('.sec#paris')||f.closest('.jt');if(0>h.getBoundingClientRect().top)h.scrollIntoView({block:'start'})}
+ o.textContent=on?'접기':o.getAttribute('data-t');o.setAttribute('aria-expanded',on)}
+document.addEventListener('click',function(e){var t=e.target,o=t.closest('.fz-o'),f=t.closest('.fz');
+ if(o){set(f,!f.classList.contains('on'));return}
+ var k=t.closest('.pj-t button');if(k){tab(k);return}
+ if(f){if(!f.classList.contains('on')){e.preventDefault();e.stopPropagation();set(f,true)}return}
+ var a=t.closest('dialog a[href="#opus"],dialog a[href="#paris"]');if(a){var x=document.getElementById(a.getAttribute('href').slice(1));f=(x.closest('.jt')||x).querySelector('.fz');if(f)set(f,true,true)}
+},true);
+function tab(k){[].forEach.call(k.parentNode.children,function(x){var on=x===k;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+document.addEventListener('keydown',function(e){var k=e.target.closest?e.target.closest('.pj-t button'):null;if(!k)return;var n=e.key==='ArrowRight'?k.nextElementSibling||k.parentNode.firstElementChild:e.key==='ArrowLeft'?k.previousElementSibling||k.parentNode.lastElementChild:null;if(n){e.preventDefault();tab(n);n.focus()}});
+document.addEventListener('focusin',function(e){var b=e.target.closest('.fz-b');if(b)if(e.target.matches(':focus-visible'))set(b.parentNode,true)});
+[].forEach.call(document.querySelectorAll('.fz-b'),function(b){b.addEventListener('scroll',function(){if(b.scrollTop)set(b.parentNode,true)})})})()</script>'''
+
+
+def fade(label, f1, f2, fg, *x):
+    """몇 줄 뒤로 희미해지는 글. f1, f2: 폰과 넓은 화면에서 접은 높이, fg: 희미해지는 높이"""
+    return (f'<div class="fz" style="--f1:{f1};--f2:{f2};--fg:{fg}"><div class="fz-b">' + ''.join(x) + f'</div><button type="button" class="fz-o" aria-expanded="false" data-t="{label}">{label}</button></div>')
+
+
+def tabs(rows):
+    """한 줄의 같은 칸 넷. 누른 칸의 내용만 보임. rows: (이름, 내용...)"""
+    return ('<div class="pj-t" role="tablist">' + ''.join(f'<button type="button" role="tab" id="pj-t{i}" aria-controls="pj-w{i}" aria-selected="{"false" if i else "true"}"{" tabindex=" + chr(34) + "-1" + chr(34) if i else ""}>{r[0]}</button>' for i, r in enumerate(rows)) + '</div>'
+            + ''.join(f'<div class="pj-w" role="tabpanel" id="pj-w{i}" aria-labelledby="pj-t{i}"{" hidden" if i else ""}>' + ''.join(r[1:]) + '</div>' for i, r in enumerate(rows)))
+
 
 SRC76 = 'Decanter(2016년 6월호), 위키백과'
 EXTRA = dict(roulot=', Noble Grape', chalone=', The Buzz, Wine Country This Week', spring=', Spring Mountain Vineyard', freew=', Wine Country This Week, Vinography', batard=', Wine Business International',
@@ -133,11 +183,11 @@ def _wines():
             dl = [('순위', f'{kind} {i + 1}위, {pt}점')] + ([('어떤 와인', desc)] if desc else []) + (rows or [])
             src = SRC76 + EXTRA.get(k, '')
             if k == 'mont':
-                dl += [('빚은 사람', '마이크 그르기치. 1973년산은 젖산 발효를 막고, 한 번 쓴 프랑스 리무쟁 오크통에서 8개월'),
+                dl += [('빚은 사람', '마이크 그르기치. 1973년산은 젖산 발효를 막고, 한 번 쓴 프랑스 리무쟁 오크통에서 8개월. 젖산 발효를 막은 것은 신맛을 살리려는 선택. 1977년 자기 와이너리 그르기치 힐스를 세움'),
                        ('포도', '알렉산더 밸리의 벨 테르 밭, 러시안 리버의 바시갈루피 밭, 나파 오크 놀의 해나 밭, 칼리스토가. 비율은 자료마다 다름: 와이너리의 2014년 설명은 39·35·23·3%, 나파 와인 프로젝트는 20·14·4·1톤'),
                        ('양과 값', '26,400병, 도수 13.2%. 나올 때 값은 6.50달러, 2010년 경매에서는 한 병에 11,325달러'),
                        ('다시 맛보기', '1978년 샌프란시스코에서는 샬론에 0.1점 뒤진 2위'),
-                       ('와이너리', '1882년 밧줄 사업가 앨프리드 터브스가 땅을 사며 시작. 1958년에 산 프랭크 부부가 중국식 정원과 제이드 호수를 만듦. 1972년부터 짐 배럿과 그 집안이 운영'),
+                       ('와이너리', '1882년 밧줄 사업가 앨프리드 터브스가 땅을 사며 시작했지만 금주법 때 양조가 끊김. 1958년에 산 프랭크 부부가 중국식 정원과 제이드 호수를 만듦. 1972년 변호사 짐 배럿이 밭을 다시 심고, 그 뒤로 그 집안이 운영'),
                        ('팔릴 뻔한 해', '2008년 보르도 코스 데스투르넬의 주인에게 팔기로 했다가, 사는 쪽이 약속을 지키지 못해 무산'),
                        ('지금의 샤르도네', '나파 남쪽 오크 놀 지구의 포도로 양조. 자세한 것은 <a href="#inside">대표 와인의 병 속</a>에')]
                 src = 'Decanter, 나파 와인 프로젝트, 위키백과'
@@ -176,41 +226,44 @@ def section(no):
         ('점수 매기기', '심사위원마다 1위부터 10위까지 줄을 세워 1위에 10점, 10위에 1점. 열여덟 명이라 만점 180점'),
         ('두 도시의 차이', '런던은 릿지 70점, 무통 로칠드 59점, 스택스 립 56점 순. 나파는 릿지 67점, 스택스 립 63점, 하이츠 62점 순')], '위키백과, Vinography, jancisrobinson.com')
 
-    b = [sec(no, 'paris', '파리의 심판', '1976년 5월 24일 파리. 라벨을 가린 시음회에서 프랑스 심사위원 아홉 명이 화이트도 레드도 나파 밸리 와인을 1위로 뽑은 사건.')]
-    b.append(wrap(
-        say('파리에서 와인 가게를 하던 영국인 스티븐 스퍼리어와 미국인 동료 퍼트리샤 갤러거가 미국 독립 200주년에 맞춰 연 자리. 캘리포니아 와인을 알리려는 작은 행사였고, 찾아온 기자는 『타임』의 조지 테이버 한 사람뿐.',
-            f'{a("pj-judge", "심사위원")}은 로마네콩티의 공동 경영자, 이름난 식당의 주인과 소믈리에, 와인 잡지 편집장까지 모두 프랑스인. 그런데 나파의 샤르도네를 마시고 “아, 프랑스로 돌아왔군”, 부르고뉴의 바타르 몽라셰를 마시고는 “틀림없이 캘리포니아”.',
-            '점수를 더하자 화이트 1위는 샤토 몬텔레나, 레드 1위는 스택스 립 와인 셀라. 테이버의 기사가 나가면서, 좋은 와인은 프랑스에서만 난다는 믿음이 흔들리기 시작.'),
-        h('1차, 1976년 파리', '화이트 열 종과 레드 열 종. 아홉 명이 20점 만점으로 매긴 점수의 합'),
-        table_pic(), cells(),
-        memo(f'와인을 누르면 설명. 한 종에 180점 만점. {a("pj-calc", "자료마다 순위가 조금 다른 까닭")}')))
-    b.append(wrap(
-        h('화이트 1위, 샤토 몬텔레나', '나파 밸리 북쪽 끝, 칼리스토가'),
-        say('1882년에 시작했지만 금주법 때 양조가 끊긴 와이너리. 변호사 짐 배럿이 1972년에 밭을 다시 심고 술을 빚기 시작.',
-            '새로 심은 밭이 자라는 동안에는 남의 밭에서 포도를 사 와야 했고, 그렇게 빚은 두 번째 해의 샤르도네가 1973년산. 나파 와이너리의 이름으로 이긴 와인이지만 포도는 대부분 이웃 소노마산.',
-            '빚은 사람은 크로아티아에서 온 마이크 그르기치. 젖산 발효를 막아 신맛을 살리고 한 번 쓴 오크통에서 8개월만 익힌 와인으로, 심사위원 아홉 명 가운데 여섯 명에게서 최고점. 그르기치는 1977년 자기 와이너리 그르기치 힐스를 세움.'),
-        '<div style="margin-top:14px">' + shares([('포도의 고향', [(74, '소노마 74%', '#B9942A'), (26, '나파 26%', US)])]) + '</div>',
-        memo(f'와이너리의 2014년 설명 기준(Decanter). 소노마의 비율을 더 높게 적은 자료도 있음. {a("pj-mont", "와이너리와 1973년산 자세히")}'),
-        h('레드 1위, 스택스 립 와인 셀라', '나파 밸리 남쪽, 스택스 립 디스트릭트'),
-        say(f'워런 위니아르스키가 1970년에 자두밭을 사서 심은 카베르네 소비뇽. 겨우 세 번째로 거둔 포도로 보르도 1등급 무통 로칠드를 1.5점, 오브리옹을 2점 차이로 앞섬. {a("pj-slv", "자세히")}')))
-    b.append(wrap(
-        h('2차, 2006년 런던과 나파', '30년을 더 묵힌 같은 레드 열 종의 재대결'),
-        say('1차가 끝난 뒤 자주 나온 반론은 “보르도가 아직 어렸다”. 오래 묵히면 보르도가 이긴다는 말.',
-            f'스퍼리어는 꼭 30년 뒤인 2006년 5월 24일, 같은 레드를 런던과 나파에서 동시에 다시 겨루게 함. {a("pj-y06", "심사위원")}은 양쪽에 아홉 명씩. 화이트는 빠짐.',
-            '결과는 1위부터 5위까지 모두 캘리포니아. 1차에서 5위였던 릿지 몬테 벨로가 두 도시에서 모두 1위에 오르며, 캘리포니아 와인은 오래 못 간다는 말도 힘을 잃음.'),
-        bars(),
-        memo('막대는 180점 만점의 합계. 푸른색은 캘리포니아, 붉은색은 프랑스.'),
-        h('다시 맛본 자리들'),
-        strip([('pj-y78', '1978', '샌프란시스코. 화이트 샬론, 레드 스택스 립'), ('pj-y86', '1986', '뉴욕. 레드만, 1위는 클로 뒤 발'), ('pj-y06', '2006', '런던과 나파. 1위는 릿지')], 'pjy'),
-        memo('같은 와인을 다시 맛본 자리는 여럿이지만, 우리말 자료에서 「2차」라 부르는 것은 30주년인 2006년. 공식으로 매긴 차수는 없음.'),
-        h('지금도 남은 말들'),
-        lines([
-            ('채점표 소동', '와인 잡지 편집장 오데트 칸이 채점표를 돌려 달라고 했으나 거절당함. 프랑스 언론은 석 달쯤 조용하다가 『르 피가로』가 “웃음거리”라고 깎아내림.'),
-            ('6 대 4', '부문마다 캘리포니아 여섯, 프랑스 넷. 수가 많은 쪽이 유리했다는 지적.'),
-            ('작은 점수 차', '레드 1위와 2위는 1.5점 차이. 점수를 다시 분석한 경제학자들도 1위는 그대로 두었지만, 가운데 일곱 종은 우열을 가릴 수 없다는 결론.'),
-            ('영화', '2008년 「와인 미라클」의 주인공이 샤토 몬텔레나. 정작 와인을 빚은 그르기치는 나오지 않고, 스퍼리어는 사실과 다르다고 반발.'),
-        ])))
-    b.append('</section>')
+    b = [sec(no, 'paris', '파리의 심판', '1976년 5월 24일 파리, 프랑스 심사위원 아홉 명이 라벨을 가리고 맛본 프랑스와 캘리포니아 와인.')]
+    b.append(wrap(fade(
+        '파리의 심판 펼치기', '13.4em', '9.6em', '5.4em',
+        say('나파의 샤르도네를 마신 심사위원의 말, “아, 프랑스로 돌아왔군.”',
+            '점수를 더하자 화이트 1위는 샤토 몬텔레나, 레드 1위는 스택스 립 와인 셀라. 둘 다 나파 밸리.',
+            f'파리에서 와인 가게를 하던 스티븐 스퍼리어와 동료 퍼트리샤 갤러거가 미국 독립 200주년에 맞춰 연 작은 시음회. {a("pj-judge", "심사위원")}은 모두 프랑스인. '
+            '찾아온 기자는 『타임』의 조지 테이버 한 사람뿐이었지만, 그 기사가 나가면서 좋은 와인은 프랑스에서만 난다는 믿음이 흔들리기 시작.'),
+        tabs([
+            ('1차 1976',
+             table_pic(), cells(),
+             memo(f'아홉 명이 20점 만점으로 매긴 점수의 합. 한 종에 180점 만점이고, 와인을 누르면 설명. {a("pj-calc", "자료마다 순위가 조금 다른 까닭")}')),
+            ('1위 와인',
+             '<div class="pj-2"><div>',
+             h('화이트, 샤토 몬텔레나', '나파 밸리 북쪽 끝, 칼리스토가'),
+             say('새로 심은 밭이 자라는 동안 사 온 포도로 빚은 두 번째 해의 샤르도네. 이긴 이름은 나파지만 포도는 대부분 이웃 소노마산.',
+                 '빚은 사람은 크로아티아에서 온 마이크 그르기치. 심사위원 아홉 명 가운데 여섯 명에게서 최고점.'),
+             '<div style="margin-top:12px">' + shares([('포도의 고향', [(74, '소노마 74%', '#B9942A'), (26, '나파 26%', US)])]) + '</div>',
+             memo(f'와이너리의 2014년 설명 기준(Decanter). 소노마를 더 높게 적은 자료도 있음. {a("pj-mont", "와이너리와 1973년산 자세히")}'),
+             '</div><div>',
+             h('레드, 스택스 립 와인 셀라', '나파 밸리 남쪽, 스택스 립 디스트릭트'),
+             say(f'워런 위니아르스키가 1970년에 자두밭을 사서 심은 카베르네 소비뇽. 겨우 세 번째로 거둔 포도로 보르도 1등급 무통 로칠드를 1.5점, 오브리옹을 2점 차이로 앞섬. {a("pj-slv", "자세히")}'),
+             '</div></div>'),
+            ('2차 2006',
+             say(f'“보르도가 아직 어렸다”는 반론에, 꼭 30년 뒤 같은 레드 열 종을 런던과 나파에서 다시 겨룸. {a("pj-y06", "심사위원")}은 양쪽에 아홉 명씩, 화이트는 빠짐.',
+                 '결과는 1위부터 5위까지 모두 캘리포니아. 1차에서 5위였던 릿지 몬테 벨로가 두 도시에서 모두 1위.'),
+             bars(),
+             memo('막대는 180점 만점의 합계. 푸른색은 캘리포니아, 붉은색은 프랑스.')),
+            ('뒷이야기',
+             strip([('pj-y78', '1978', '샌프란시스코. 화이트 샬론, 레드 스택스 립'), ('pj-y86', '1986', '뉴욕. 레드만, 1위는 클로 뒤 발'), ('pj-y06', '2006', '런던과 나파. 1위는 릿지')], 'pjy'),
+             memo('같은 와인을 다시 맛본 자리들. 우리말 자료에서 「2차」라 부르는 것은 30주년인 2006년이고, 공식으로 매긴 차수는 없음.'),
+             lines([
+                 ('채점표 소동', '와인 잡지 편집장 오데트 칸이 채점표를 돌려 달라고 했으나 거절당함. 프랑스 언론은 석 달쯤 조용하다가 『르 피가로』가 “웃음거리”라고 깎아내림.'),
+                 ('6 대 4', '부문마다 캘리포니아 여섯, 프랑스 넷. 수가 많은 쪽이 유리했다는 지적.'),
+                 ('작은 점수 차', '레드 1위와 2위는 1.5점 차이. 점수를 다시 분석한 경제학자들도 1위는 그대로 두었지만, 가운데 일곱 종은 우열을 가릴 수 없다는 결론.'),
+                 ('영화', '2008년 「와인 미라클」의 주인공이 샤토 몬텔레나. 정작 와인을 빚은 그르기치는 나오지 않고, 스퍼리어는 사실과 다르다고 반발.'),
+             ])),
+        ]))))
+    b.append(JS + '</section>')
     return ''.join(b)
 
 
@@ -220,10 +273,11 @@ def opus():
     return wrap(
         '<span id="opus"></span>', U.STYLE, CSS,
         h('오퍼스 원과 로버트 몬다비는 같은 회사?', '다른 와이너리, 절반은 같은 주인'),
-        say('오퍼스 원은 로버트 몬다비와 샤토 무통 로칠드의 필리프 드 로칠드 남작이 함께 세운 합작 와이너리. 첫 빈티지는 1979년이고, 1990년산까지는 로버트 몬다비 와이너리에서 양조.',
-            '2004년 콘스텔레이션 브랜즈가 로버트 몬다비를 사들일 때 몬다비가 갖고 있던 오퍼스 원의 절반도 함께 넘어감. 그래서 지금은 로버트 몬다비 와이너리의 주인이 오퍼스 원의 절반도 갖고 있고, 나머지 절반은 로칠드 집안의 몫.'),
-        shares([('로버트 몬다비', [(100, '콘스텔레이션 브랜즈', CO)]), ('오퍼스 원', [(50, '콘스텔레이션 50%', CO), (50, '로칠드 집안 50%', RO)])]),
-        memo('오퍼스 원의 지분은 콘스텔레이션의 2026년 2월 결산 보고서 기준. 마트에서 흔한 우드브리지와 로버트 몬다비 프라이빗 셀렉션은 2025년 6월 더 와인 그룹에 팔려 이제 다른 회사의 와인.'))
+        fade('오퍼스 원 이야기 펼치기', '10.8em', '9em', '5.4em',
+             say('나파의 로버트 몬다비와 보르도 샤토 무통 로칠드의 남작이 함께 세운 와이너리가 오퍼스 원. 첫 빈티지는 1979년.',
+                 '2004년 콘스텔레이션 브랜즈가 로버트 몬다비를 사들이면서, 몬다비 몫이던 오퍼스 원의 절반도 함께 넘어감. 나머지 절반은 그대로 로칠드 집안의 몫. 1990년산까지는 로버트 몬다비 와이너리에서 양조.'),
+             shares([('로버트 몬다비', [(100, '콘스텔레이션 브랜즈', CO)]), ('오퍼스 원', [(50, '콘스텔레이션 50%', CO), (50, '로칠드 집안 50%', RO)])]),
+             memo('지분은 콘스텔레이션의 2026년 2월 결산 보고서 기준. 마트에서 흔한 우드브리지와 로버트 몬다비 프라이빗 셀렉션은 2025년 6월 더 와인 그룹에 팔려 이제 다른 회사의 와인.')))
 
 
 SOURCES = [

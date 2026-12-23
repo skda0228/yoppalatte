@@ -51,39 +51,30 @@ def ca_map():
 
 
 def napa():
-    w, h = 560, 452
+    """낮은 개략도. 폰에서도 옆으로 밀지 않고 한눈에."""
+    w, h, rh, y0 = 360, 236, 27, 8
     cool, warm = (91, 141, 184), (158, 42, 43)
     segs = ['칼리스토가', '세인트 헬레나', '러더퍼드', '오크빌', '욘트빌', '오크 놀 디스트릭트', '로스 카르네로스']
-    o = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="나파 밸리 개략도. 남쪽은 바다 안개로 서늘하고 북쪽으로 갈수록 더움. 양쪽 산에도 산지 분포.">',
-         f'<rect width="{w}" height="{h}" fill="#FBFAF6"/>']
-    vx0, vx1, y0, sh = 200, 360, 34, 48
-    for xa, xb, nm in ((92, 192, '마야카마스산맥'), (368, 468, '바카산맥')):
-        o.append(f'<rect x="{xa}" y="{y0}" width="{xb - xa}" height="{sh * 6}" rx="10" fill="#E9E3D4"/>')
-        o.append(T((xa + xb) / 2, y0 + 15, nm, 12, 500, INK3, 'middle', False))
+    x = (24, 126, 236, 356)
+    o = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="나파 밸리 개략도. 남쪽은 바다 안개로 서늘하고 북쪽으로 갈수록 더움. 양쪽 산에도 산지 분포.">']
+    for xa, xb, nm in ((x[0], x[1] - 4, '마야카마스산맥'), (x[2] + 4, x[3], '바카산맥')):
+        o.append(f'<rect x="{xa}" y="{y0}" width="{xb - xa}" height="{rh * 6 - 2}" rx="8" fill="#F1ECDF"/>')
+        o.append(T((xa + xb) / 2, y0 + 15, nm, 10.5, 400, INK3, 'middle', False))
     for i, nm in enumerate(segs):
         t = i / (len(segs) - 1)
         col = '#%02X%02X%02X' % tuple(round(warm[k] + (cool[k] - warm[k]) * t) for k in range(3))
-        y = y0 + i * sh
-        if i < 6:
-            o.append(f'<rect x="{vx0}" y="{y + 1}" width="{vx1 - vx0}" height="{sh - 2}" rx="4" fill="{tint(col, .4)}" stroke="{col}" stroke-width="1.2"/>')
-            o.append(T((vx0 + vx1) / 2, y + sh / 2 + 5, nm, 14.5, 700, INK, 'middle', False))
-        else:
-            o.append(f'<rect x="{92}" y="{y + 1}" width="{468 - 92}" height="{sh - 2}" rx="4" fill="{tint(col, .4)}" stroke="{col}" stroke-width="1.2"/>')
-            o.append(T(280, y + sh / 2 + 5, nm + ' · 소노마와 걸침', 14.5, 700, INK, 'middle', False))
-    for nm, x, yi in (('다이아몬드 마운틴', 142, 0.5), ('스프링 마운틴', 142, 1.5), ('마운트 비더', 142, 4.4),
-                      ('하월 마운틴', 418, 1), ('스택스 립 디스트릭트', 418, 3.9), ('애틀러스 피크', 418, 5)):
-        y = y0 + yi * sh + sh / 2
-        o.append(f'<circle cx="{x}" cy="{y - 9}" r="3.4" fill="{INK2}"/>')
-        o.append(T(x, y + 9, nm, 12, 700, INK, 'middle', False))
-    yb = y0 + 7 * sh + 4
-    o.append(f'<path d="M60,{yb + 6} q20,-9 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 V{h} H60 Z" fill="#D5E4EC"/>')
-    o.append(T(280, yb + 30, '샌파블로만 · 찬 안개 유입', 14, 700, '#4F7F96', 'middle', False))
-    # 기온 화살표
-    o.append(f'<defs><marker id="na-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="{INK2}"/></marker></defs>')
-    o.append(f'<line x1="44" y1="{y0 + sh * 7 - 8}" x2="44" y2="{y0 + 10}" stroke="{INK2}" stroke-width="1.6" marker-end="url(#na-a)"/>')
-    o.append(T(40, y0 + sh * 3.5, '북쪽으로 갈수록 더움', 13, 700, INK2, 'middle', False, SANS, f'transform="rotate(-90 40 {y0 + sh * 3.5})"'))
-    o.append(T(516, y0 + 16, '북', 12, 700, INK2, 'middle', False))
-    o.append(f'<path d="M516,{y0 + 60} V{y0 + 26} m-5,7 l5,-8 l5,8" stroke="{INK2}" stroke-width="1.6" fill="none"/>')
+        xa, xb = (x[1], x[2]) if i < 6 else (x[0], x[3])
+        o.append(f'<rect x="{xa}" y="{y0 + i * rh}" width="{xb - xa}" height="{rh - 2}" rx="5" fill="{tint(col, .3)}"/>')
+        o.append(T((xa + xb) / 2, y0 + i * rh + rh / 2 + 3.5, nm, 12.5, 600, INK, 'middle', False))
+    for nm, side, yi in (('다이아몬드 마운틴', 0, .8), ('스프링 마운틴', 0, 1.8), ('마운트 비더', 0, 4.4),
+                         ('하월 마운틴', 1, 1), ('스택스 립 디스트릭트', 1, 3.9), ('애틀러스 피크', 1, 5)):
+        o.append(T(73 if side == 0 else 298, y0 + yi * rh + rh / 2 + 4, nm, 11.5, 600, INK2, 'middle', False))
+    yb = y0 + 7 * rh + 3
+    o.append(f'<path d="M24,{yb + 4} ' + 'q10.4,-6 20.75,0 t20.75,0 ' + 't20.75,0 t20.75,0 ' * 7 + f'V{h} H24 Z" fill="#E1ECF2"/>')
+    o.append(T(190, yb + 24, '샌파블로만 · 찬 안개 유입', 12, 600, '#4F7F96', 'middle', False))
+    o.append(f'<path d="M14,{y0 + rh * 7 - 6} V{y0 + 5} m-4,6 l4,-7 l4,7" stroke="{INK3}" stroke-width="1.4" fill="none"/>')
+    ym = y0 + rh * 3.4
+    o.append(T(9, ym, '북쪽으로 갈수록 더움', 10.5, 400, INK2, 'middle', False, SANS, f'transform="rotate(-90 9 {ym})"'))
     o.append('</svg>')
     return ''.join(o)
 
@@ -222,7 +213,7 @@ def build():
 
     # 03 나파 밸리 — 따로 다루는 산지
     b.append(sec('03', 'napa', '나파 밸리',
-                 '길이 약 50 km의 좁은 골짜기. 수확량은 캘리포니아의 4%뿐인데 포도값은 주 평균의 약 6.8배라 다른 산지와 따로 정리.'))
+                 '길이 약 50 km의 좁은 골짜기. 수확량은 캘리포니아의 4%뿐인데 포도값은 주 평균의 약 6.8배.'))
     GREY = '#B9BEC4'
     why = ('<div><ul class="terms">'
            '<li><b>첫 AVA</b>1981년 지정. 캘리포니아에서 첫째, 미국 전체에서 둘째. 안쪽에 작은 AVA 17곳.</li>'
@@ -248,7 +239,7 @@ def build():
         ('샤토 몬텔레나 샤르도네', 'Chateau Montelena Chardonnay', '1973년산. 양조는 마이크 그르기치'),
     ], '1976년 파리 시음회 1위 와인')
     b.append(cards([
-        dict(no='NORTH COAST', name='나파 밸리', color=NC, soft=SOFT[RED], line='카베르네 소비뇽', feat='따로 다루는 산지',
+        dict(no='NORTH COAST', name='나파가 이름난 까닭', color=NC, soft=SOFT[RED], line='수확량, 포도값, 이력', feat='따로 다루는 산지',
              spec=[('수확량', '캘리포니아의 4%'), ('포도값', '주 평균의 약 6.8배'), ('AVA 지정', '1981년')],
              desc='<b>이 페이지가 나파를 따로 다루는 까닭.</b> 수확량은 캘리포니아의 4%뿐인데 2025년 포도값은 주 평균의 약 6.8배. '
                   '1981년 캘리포니아에서 가장 먼저 AVA로 지정된 곳이고, 1976년 파리 시음회에서 레드와 화이트 1위를 모두 이곳 와이너리가 차지. '
@@ -274,8 +265,8 @@ def build():
               + '</div>')
     b.append('<div class="g2">'
              + chart('나파 밸리 개략도', napa(), '위치를 단순하게 그린 그림',
-                     '남쪽 끝 카르네로스는 바다 안개로 서늘해 피노 누아와 샤르도네를, 가운데와 북쪽은 카베르네 소비뇽을 재배. 산비탈 산지는 안개 위에 있어 일조 시간이 긴 편.')
-             + chart('나파 밸리의 대표 와인', nwines, '마을별 정리 · 위치는 개략도 참고',
+                     '남쪽 끝 카르네로스는 소노마와 걸친 곳. 바다 안개로 서늘해 피노 누아와 샤르도네를, 가운데와 북쪽은 카베르네 소비뇽을 재배. 산비탈 산지는 안개 위에 있어 일조 시간이 긴 편.')
+             + chart('나파 밸리의 대표 와인', nwines, '마을별 정리',
                      '1976년 파리 시음회 1위 두 와인은 위 카드에 표시.')
              + '</div>')
     b.append(paris.opus())
