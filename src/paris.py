@@ -4,7 +4,7 @@
 import art
 import jeontongju_ui as U
 from art import lt
-from jeontongju_ui import P, a, h, lines, memo, more, say, strip, wrap
+from jeontongju_ui import P, a, h, memo, say, wrap
 from lib import sec
 
 US, FR = '#1F7A8C', '#8C2F4A'
@@ -16,15 +16,16 @@ CSS = '''<style>
 .pj-r button{position:relative;display:block;width:100%;height:100%;padding:7px 6px 7px 29px;border-radius:10px;background:var(--b);text-align:left}
 .pj-r button:hover{box-shadow:inset 0 0 0 1.5px var(--k)}
 .pj-r i{position:absolute;left:0;top:7px;width:29px;font-size:var(--t2);font-weight:600;line-height:1.35;text-align:center;color:var(--k)}
-.pj-r b{display:block;font-size:var(--t2);line-height:1.35;letter-spacing:-.05em}.pj-r small{display:block;font-size:var(--t1);line-height:1.4;letter-spacing:-.04em;color:var(--ink2)}.pj-r .pjl,.pj-r .pjs{display:none}
+.pj-r b{display:block;font-size:var(--t2);line-height:1.35;letter-spacing:-.05em}.pj-r small{display:block;font-size:var(--t1);line-height:1.4;letter-spacing:-.04em;color:var(--ink2)}.pj-r .pjl{display:none}
 .pj-k{display:flex;justify-content:center;gap:18px;margin-bottom:9px;font-size:var(--t1);color:var(--ink2)}.pj-k span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:3px;background:var(--b);box-shadow:inset 0 0 0 1px var(--k);vertical-align:-1px}
-.pj-b{display:grid;gap:4px}.pj-b>div{display:grid;grid-template-columns:7.9em minmax(0,1fr) 5.4em;gap:8px;align-items:center;font-size:var(--t2);line-height:24px;letter-spacing:-.04em}
-.pj-b .tr{height:14px;border-radius:7px;background:var(--tint)}.pj-b .tr i{display:block;height:100%;border-radius:7px;background:var(--b)}
-.pj-b small{white-space:nowrap;font-size:var(--t1);color:var(--ink2);text-align:right}.pj-b b{white-space:nowrap}.pj-b b u{display:inline-block;width:1.55em;text-decoration:none;color:var(--k)}
+.pj-o>div{display:grid;grid-template-columns:4.2em minmax(0,1fr) minmax(0,1fr);column-gap:6px}.pj-o>div>*{padding:6px 9px;line-height:1.4;border-top:1px solid var(--tint2)}.pj-o>div>i{padding-left:0;font-size:var(--t1);line-height:1.7;letter-spacing:-.04em;color:var(--ink2)}
+.pj-o>div>:nth-child(2){background:#FBF5E6}.pj-o>div>:nth-child(3){background:#F3F0F9}.pj-o>div:first-child>*{border-top:0;border-radius:10px 10px 0 0}.pj-o>div:last-child>*{border-radius:0 0 10px 10px}
+.pj-o b{display:block;font-size:var(--t2);font-weight:600;letter-spacing:-.04em}.pj-o small{display:block;font-size:var(--t1);line-height:1.45;letter-spacing:-.04em;color:var(--ink2)}
+.pj-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pj-n button{padding:8px 10px;border-radius:10px;background:var(--tint);text-align:left}.pj-n button:hover{background:var(--tint2)}.pj-n b,.pj-n small{display:block;letter-spacing:-.04em}.pj-n b{font-size:var(--t2);line-height:1.4}.pj-n small{font-size:var(--t1);line-height:1.4;color:var(--ink2)}
 .pj-s{display:grid;gap:7px}.pj-s>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;font-size:var(--t2);line-height:1.35}
 .pj-s .tr{display:flex;height:30px;border-radius:8px;overflow:hidden}.pj-s .tr i{line-height:30px;text-align:center;font-size:var(--t1);letter-spacing:-.04em;white-space:nowrap;border-left:2px solid #fff}.pj-s .tr i:first-child{border-left:0}
 .pj-p{max-width:640px;margin:0 auto}.pj-p svg{display:block;width:100%;height:auto}
-@media (min-width:700px){.pj-r{gap:7px 12px}.pj-p{max-width:440px}.pj-r button{padding:6px 14px 6px 44px}.pj-r i{top:6px;width:44px}.pj-r b,.pj-r .pjy{display:inline}.pj-r .pjy{margin-left:8px}.pj-r .pjl{display:block}.pj-b>div{grid-template-columns:12em minmax(0,1fr) 6em}.pj-s>div{grid-template-columns:11em minmax(0,1fr)}.pj-s .tr{max-width:560px}}
+@media (min-width:700px){.pj-r{gap:7px 12px}.pj-p{max-width:440px}.pj-r button{padding:6px 14px 6px 44px}.pj-r i{top:6px;width:44px}.pj-r b,.pj-r .pjy{display:inline}.pj-r .pjy{margin-left:8px}.pj-r .pjl{display:block}.pj-r .pjs{display:none}.pj-n{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pj-o>div{grid-template-columns:6em minmax(0,1fr) minmax(0,1fr);column-gap:10px}.pj-o>div>*{padding:6px 14px}.pj-o>div>div b,.pj-o>div>div small{display:inline}.pj-o>div>div small{margin-left:8px}.pj-s>div{grid-template-columns:11em minmax(0,1fr)}.pj-s .tr{max-width:560px}}
 /* 화두 몇 줄 뒤로 희미해지는 글. 누르면 그 자리에서 펴짐 */
 .fz{position:relative;--fh:var(--f1)}.sec .jt.flow>h4+.fz{margin-top:-16px}.fz-b{position:relative;max-height:var(--fh);overflow:hidden;transition:max-height .35s ease}
 .fz:not(.on){cursor:pointer}.fz:not(.on) .fz-b::after{content:"";position:absolute;left:0;right:0;top:calc(var(--fh) - var(--fg));height:var(--fg);background:linear-gradient(rgba(255,254,252,0),rgba(255,254,252,.82) 55%,#FFFEFC)}
@@ -32,8 +33,8 @@ CSS = '''<style>
 .jt .fz-o{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t2);font-weight:600;color:var(--pc)}
 .fz-o::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.fz.on>.fz-o{margin-top:8px}.fz.on>.fz-o::after{margin-top:4px;transform:rotate(225deg)}.fz-o:hover{text-decoration:underline;text-underline-offset:.25em}
 .fz-b>*+*{margin-top:16px}.fz-b .say p+p{margin-top:9px}
-/* 편 뒤에도 길게 쌓이지 않게, 네 칸 가운데 하나만 보임 */
-.pj-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--tint)}
+/* 편 뒤에도 길게 쌓이지 않게, 1차와 2차 가운데 하나만 보임 */
+.pj-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--tint)}
 .pj-t button{min-height:40px;padding:4px 2px;border-radius:9px;font-size:var(--t2);line-height:1.3;letter-spacing:-.04em;text-align:center;color:var(--ink2)}.pj-t button[aria-selected=true]{background:#fff;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(43,38,35,.12)}
 .pj-w h4{margin-bottom:8px!important}.pj-w .memo{margin-top:9px}.pj-w>*+.memo{margin-top:9px}.pj-w>*+*{margin-top:14px}
 .pj-2{display:grid;gap:22px}
@@ -48,7 +49,7 @@ CSS = '''<style>
 @media (min-width:860px){#napa{grid-template-columns:400px minmax(0,1fr) minmax(0,1fr);gap:0 10px}#napa>h2,#napa>.lead{grid-column:1/4}#napa>.fig{grid-column:1/2;grid-row:3/5;margin:22px 26px 0 0}#napa>.cards,#napa>.fds{grid-row:3;margin-top:22px}#napa>.cards{grid-column:2/3}#napa>.fds{grid-column:3/4}#napa>.jt{grid-column:2/4;grid-row:4;margin-top:24px}}
 </style><noscript><style>.fz-b{max-height:none!important}.fz-b::after,.jt .fz-o,.pj-t{display:none!important}.pj-w[hidden]{display:block!important}</style></noscript>'''
 
-# 접고 펴기와 네 칸. 나란한 부등호와 따옴표 없이 적어 본문에 그대로 실림
+# 접고 펴기와 1차, 2차 칸. 나란한 부등호와 따옴표 없이 적어 본문에 그대로 실림
 JS = '''<script>(function(){
 function set(f,on,go){var b=f.querySelector('.fz-b'),o=f.querySelector('.fz-o');if(f.classList.contains('on')===on)return;
  if(on){b.style.maxHeight=b.offsetHeight+'px';var t=b.scrollHeight;f.classList.add('on');b.scrollTop=0;b.offsetHeight;b.style.maxHeight=t+'px';setTimeout(function(){b.style.maxHeight=''},go?0:380)}
@@ -72,7 +73,7 @@ def fade(label, f1, f2, fg, *x):
 
 
 def tabs(rows):
-    """한 줄의 같은 칸 넷. 누른 칸의 내용만 보임. rows: (이름, 내용...)"""
+    """한 줄의 같은 칸. 누른 칸의 내용만 보임. rows: (이름, 내용...)"""
     return ('<div class="pj-t" role="tablist">' + ''.join(f'<button type="button" role="tab" id="pj-t{i}" aria-controls="pj-w{i}" aria-selected="{"false" if i else "true"}"{" tabindex=" + chr(34) + "-1" + chr(34) if i else ""}>{r[0]}</button>' for i, r in enumerate(rows)) + '</div>'
             + ''.join(f'<div class="pj-w" role="tabpanel" id="pj-w{i}" aria-labelledby="pj-t{i}"{" hidden" if i else ""}>' + ''.join(r[1:]) + '</div>' for i, r in enumerate(rows)))
 
@@ -107,65 +108,92 @@ WHITES = [
 REDS = [
     ('slv', '스택스 립 와인 셀라', 1973, '127.5', US, '심은 지 3년 된 나무의 카베르네', '', "Stag's Leap Wine Cellars", '나파 밸리 · 스택스 립', None, None),
     ('mouton', '샤토 무통 로칠드', 1970, '126', FR, '1973년에 1등급으로 오른 보르도', '', 'Château Mouton-Rothschild', '보르도 · 포이약',
-     '보르도 1등급 다섯 가운데 하나. 시음회 세 해 전인 1973년에 2등급에서 1등급으로 승급.', [('30년 뒤', '6위, 105점. 런던 심사단만 보면 2위.'), ('인연', '이 샤토의 필리프 드 로칠드 남작이 로버트 몬다비와 함께 만든 와인이 <a href="#opus">오퍼스 원</a>.')]),
+     '보르도 1등급 다섯 가운데 하나. 시음회 세 해 전인 1973년에 2등급에서 1등급으로 승급.', [('인연', '이 샤토의 필리프 드 로칠드 남작이 로버트 몬다비와 함께 만든 와인이 <a href="#opus">오퍼스 원</a>.')]),
     ('hautbrion', '샤토 오브리옹', 1970, '125.5', FR, '1855년부터 1등급인 보르도', '', 'Château Haut-Brion', '보르도 · 그라브',
-     '1855년에 1등급이 된 네 샤토 가운데 하나. 2위와는 0.5점 차이.', [('30년 뒤', '8위, 82점.')]),
+     '1855년에 1등급이 된 네 샤토 가운데 하나. 2위와는 0.5점 차이.', None),
     ('montrose', '샤토 몽로즈', 1970, '122', FR, '생테스테프의 2등급 보르도', '', 'Château Montrose', '보르도 · 생테스테프',
-     '1855년 분류의 2등급. 열한 명의 평균으로 적은 자료에서는 오브리옹을 앞선 3위.', [('30년 뒤', '7위, 92점.')]),
-    ('ridge', '릿지 몬테 벨로', 1971, '105.5', US, '나파 밖의 산 위 밭. 30년 뒤의 1위', '', 'Ridge Vineyards Monte Bello', '산타크루즈 산맥',
-     '레드 가운데 나파 밸리 밖에서 온 유일한 캘리포니아 와인. 해발 400 m가 넘는 석회암 땅의 카베르네.', [('30년 뒤', '1위, 137점. 2위를 18점 차이로 앞섬. 런던과 나파 두 심사단 모두 1위로 꼽음.'), ('지금의 몬테 벨로', '품종 비율과 오크통은 <a href="#inside">대표 와인의 병 속</a>에.')]),
+     '1855년 분류의 2등급. 열한 명의 평균으로 적은 자료에서는 오브리옹을 앞선 3위.', None),
+    ('ridge', '릿지 몬테 벨로', 1971, '105.5', US, '나파 밖의 산 위 밭. 2차에서는 1위', '', 'Ridge Vineyards Monte Bello', '산타크루즈 산맥',
+     '레드 가운데 나파 밸리 밖에서 온 유일한 캘리포니아 와인. 해발 400 m가 넘는 석회암 땅의 카베르네.', [('지금의 몬테 벨로', '품종 비율과 오크통은 <a href="#inside">대표 와인의 병 속</a>에.')]),
     ('lascases', '레오빌 라스 카즈', 1971, '97', FR, '생쥘리앵의 2등급 보르도', '', 'Château Léoville Las Cases', '보르도 · 생쥘리앵',
-     '1855년 분류의 2등급. 네 보르도 가운데 이 병만 1971년산.', [('30년 뒤', '9위, 66점.')]),
+     '1855년 분류의 2등급. 네 보르도 가운데 이 병만 1971년산.', None),
     ('maya', '마야카마스', 1971, '89.5', US, '마운트 비더 산비탈의 카베르네', '', 'Mayacamas Vineyards', '나파 밸리 · 마운트 비더',
-     '1889년에 첫 포도밭이 생긴 산 위의 와이너리. 1968년부터 밥 트래버스 부부가 운영.', [('30년 뒤', '공동 3위, 112점.')]),
+     '1889년에 첫 포도밭이 생긴 산 위의 와이너리. 1968년부터 밥 트래버스 부부가 운영.', None),
     ('clos', '클로 뒤 발', 1972, '87.5', US, '와이너리의 첫 와인. 1986년에 1위', '', 'Clos Du Val', '나파 밸리 · 스택스 립',
-     '프랑스인 베르나르 포르테가 빚은 첫 빈티지. 밭이 아직 어려 이웃과 하월 마운틴에서 포도를 사 와서 양조.', [('10년 뒤', '1986년 뉴욕 시음회에서 1위.'), ('30년 뒤', '5위, 106점.')]),
+     '프랑스인 베르나르 포르테가 빚은 첫 빈티지. 밭이 아직 어려 이웃과 하월 마운틴에서 포도를 사 와서 양조.', [('10년 뒤', '1986년 뉴욕 시음회에서 1위.')]),
     ('heitz', '하이츠 마르타스 빈야드', 1970, '84.5', US, '유칼립투스 향이 나는 오크빌의 밭', '', "Heitz Wine Cellars Martha's Vineyard", '나파 밸리 · 오크빌',
-     '메이 부부의 밭 하나에서 난 카베르네. 밭 이름을 라벨에 적은 첫 빈티지는 1966년. 밭 둘레에 유칼립투스 나무가 서 있어 그 향으로 유명.', [('30년 뒤', '공동 3위, 112점. 1986년 와인 스펙테이터 시음에서는 1위.')]),
+     '메이 부부의 밭 하나에서 난 카베르네. 밭 이름을 라벨에 적은 첫 빈티지는 1966년. 밭 둘레에 유칼립투스 나무가 서 있어 그 향으로 유명.', [('다시 맛보기', '1986년 와인 스펙테이터 시음에서는 1위.')]),
     ('freer', '프리마크 애비', 1969, '78', US, '가장 묵은 병. 화이트에도 출전', '', 'Freemark Abbey', '나파 밸리',
-     '레드 열 종 가운데 가장 오래된 1969년산.', [('30년 뒤', '10위, 59점. 릿지의 기록에는 이때 나온 병이 1967년산.')]),
+     '레드 열 종 가운데 가장 오래된 1969년산.', [('2차의 병', '릿지의 기록에는 2차에 나온 병이 1967년산.')]),
 ]
-# 폰 폭에서 칸에 적는 짧은 말
-SHORT = dict(mont='남의 포도로 빚은 1위', roulot='뫼르소의 1등급 밭', chalone='몬터레이, 2년 뒤 1위', spring='나파 서쪽 언덕', mouches='본의 1등급 밭', freew='“아, 프랑스” 그 와인',
-             batard='캘리포니아로 오해', pucelles='퓔리니의 1등급 밭', veeder='와이너리의 첫 샤르도네', bruce='흠이 있던 병', slv='심은 지 3년 된 나무', mouton='보르도 1등급', hautbrion='보르도 1등급',
-             montrose='생테스테프 2등급', ridge='30년 뒤에는 1위', lascases='생쥘리앵 2등급', maya='마운트 비더 산비탈', clos='와이너리의 첫 와인', heitz='유칼립투스 향의 밭', freer='가장 묵은 1969년산')
-# 2006년: 이름, 점수, 1976년 순위, 나라, 창
-Y06 = [('1', '릿지 몬테 벨로', 137, 5, US), ('2', '스택스 립', 119, 1, US), ('3', '하이츠', 112, 9, US), ('3', '마야카마스', 112, 7, US), ('5', '클로 뒤 발', 106, 8, US),
-       ('6', '무통 로칠드', 105, 2, FR), ('7', '몽로즈', 92, 4, FR), ('8', '오브리옹', 82, 3, FR), ('9', '라스 카즈', 66, 6, FR), ('10', '프리마크 애비', 59, 10, US)]
+# 2차(2006년): 순위, 와인, 합계. 순서는 합계 순
+Y06 = [('1', 'ridge', 137), ('2', 'slv', 119), ('3', 'heitz', 112), ('3', 'maya', 112), ('5', 'clos', 106),
+       ('6', 'mouton', 105), ('7', 'montrose', 92), ('8', 'hautbrion', 82), ('9', 'lascases', 66), ('10', 'freer', 59)]
+# 도시별: 런던 순위와 점수, 나파 순위와 점수(Vinography). 도시마다 합이 495점
+CITY = dict(ridge=(1, 70, 1, 67), slv=(3, 56, 2, 63), heitz=(7, 50, 3, 62), maya=(6, 52, 4, 60), clos=(4, 53, 5, 53),
+            mouton=(2, 59, 6, 46), montrose=(4, 53, 7, 39), hautbrion=(8, 46, 8, 36), lascases=(9, 32, 10, 34), freer=(10, 24, 9, 35))
+assert all(CITY[k][1] + CITY[k][3] == v for _, k, v in Y06) and sum(c[1] for c in CITY.values()) == sum(c[3] for c in CITY.values()) == 495
 
 
-def table_pic():
-    """라벨을 가린 스무 병이 한 줄로 놓인 시음대."""
-    W, H, base = 640, 92, 78
-    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="라벨을 종이로 가린 병 스무 개가 한 줄로 놓인 시음대. 왼쪽 열 병은 화이트, 오른쪽 열 병은 레드.">',
-         f'<rect x="8" y="{base}" width="{W - 16}" height="7" rx="3.5" fill="#D9C3A3"/>']
-    for i in range(20):
-        x = 27 + i * 30 + (16 if i > 9 else 0)
-        w = i < 10
-        c = '#D8CC94' if w else '#6B3346'
-        hh = 62
-        s = 'M-3.4,0V-20' if w else 'M-3.4,0V-22'
-        o.append(f'<g transform="translate({x},{base})"><rect x="-3.2" y="-{hh}" width="6.4" height="24" rx="1.6" fill="{lt(c, .25)}"/><rect x="-3.6" y="-{hh}" width="7.2" height="8" rx="1.6" fill="{c}"/>'
-                 f'<path d="M-11,0V-38q0,-4 5,-5h12q5,1 5,5V0Z" fill="#EFE3CC" stroke="#CDB68F" stroke-width=".9"/><path d="M-11,-36q11,5 22,0" fill="none" stroke="#CDB68F" stroke-width=".9"/>'
-                 f'<text y="-13" font-size="13" font-weight="700" text-anchor="middle" fill="#6B5B45">{i % 10 + 1}</text></g>')
+def second(k):
+    q, v = next((q, v) for q, x, v in Y06 if x == k)
+    a_, b_, c_, d_ = CITY[k]
+    return f'{"공동 " if q == "3" else ""}{q}위, {v}점. 런던 {a_}위 {b_}점, 나파 {c_}위 {d_}점'
+
+
+def table_pic(groups, label):
+    """라벨을 가린 병이 놓인 시음대. groups: (시음대 이름, [(와인 색, 병 수)]). 시음대 하나가 도시 하나."""
+    W, base = 640, 102
+    o = [f'<svg viewBox="0 0 {W} 112" role="img" aria-label="{label}">']
+    n = len(groups)
+    bw = (W - 16 - 20 * (n - 1)) / n
+    for j, (name, sets) in enumerate(groups):
+        x0 = 8 + j * (bw + 20)
+        o.append(f'<text x="{x0 + bw / 2:.0f}" y="21" font-size="21" font-weight="600" text-anchor="middle" fill="#5E5348">{name}</text><rect x="{x0:.0f}" y="{base}" width="{bw:.0f}" height="7" rx="3.5" fill="#D9C3A3"/>')
+        gap = 16 * (len(sets) - 1)
+        step = (bw - 12 - gap) / sum(c for _, c in sets)
+        x = x0 + 6 + step / 2
+        for c, cnt in sets:
+            for i in range(cnt):
+                o.append(f'<g transform="translate({x:.1f},{base})"><rect x="-3.2" y="-62" width="6.4" height="24" rx="1.6" fill="{lt(c, .25)}"/><rect x="-3.6" y="-62" width="7.2" height="8" rx="1.6" fill="{c}"/>'
+                         f'<path d="M-11,0V-38q0,-4 5,-5h12q5,1 5,5V0Z" fill="#EFE3CC" stroke="#CDB68F" stroke-width=".9"/><path d="M-11,-36q11,5 22,0" fill="none" stroke="#CDB68F" stroke-width=".9"/>'
+                         f'<text y="-13" font-size="13" font-weight="700" text-anchor="middle" fill="#6B5B45">{i + 1}</text></g>')
+                x += step
+            x += 16
     return '<div class="pj-p">' + ''.join(o) + '</svg></div>'
 
 
-def cells():
-    o = ['<p>화이트 <small>샤르도네</small></p><p>레드 <small>카베르네 중심</small></p>']
-    for i in range(10):
-        for L in (WHITES, REDS):
-            k, n, y, pt, c, line, *_ = L[i]
-            o.append(U._btn('pj-' + k, 'pj' + ('w' if L is WHITES else 'r'), '', f'<i>{i + 1}</i><b>{n}</b><small class="pjy">{y}년산 · {pt}점</small><small class="pjs">{SHORT[k]}</small><small class="pjl">{line}</small>', f'--b:{lt(c, .88)};--k:{c}'))
-    key = ''.join(f'<span style="--b:{lt(c, .8)};--k:{c}">{t}</span>' for t, c in (('캘리포니아', US), ('프랑스', FR)))
-    return f'<div class="pj-k">{key}</div><div class="pj-r">' + ''.join(o) + '</div>'
+def board(heads, cells, key=True):
+    """1차와 2차가 함께 쓰는 순위판. heads: 두 칸의 머리, cells: 왼쪽 열 다섯이나 열과 오른쪽 열을 번갈아."""
+    k = ''.join(f'<span style="--b:{lt(c, .8)};--k:{c}">{t}</span>' for t, c in (('캘리포니아', US), ('프랑스', FR)))
+    return f'<div class="pj-k">{k}</div><div class="pj-r">' + ''.join(f'<p>{t} <small>{x}</small></p>' for t, x in heads) + ''.join(cells) + '</div>'
 
 
-def bars():
-    o = ''
-    for r, n, v, was, c in Y06:
-        o += f'<div style="--b:{lt(c, .35)};--k:{c}"><b><u>{r}</u>{n}</b><div class="tr"><i style="width:{v / 180 * 100:.1f}%"></i></div><small>{v}점 · 1차 {was}위</small></div>'
-    return f'<div class="pj-b" role="group" aria-label="2006년 재대결 순위와 점수">{o}</div>'
+def cell(k, g, rank, n, y, s, l, c):
+    return U._btn('pj-' + k, g, '', f'<i>{rank}</i><b>{n}</b><small class="pjy">{y}</small>{f'<small class="pjs">{s}</small>' if s else ""}<small class="pjl">{l}</small>', f'--b:{lt(c, .88)};--k:{c}')
+
+
+def board1():
+    return board([('화이트', '샤르도네'), ('레드', '카베르네 중심')],
+                 [cell(k, 'pj' + g, i + 1, n, f'{pt}점 · {y}년산', '', line, c) for i in range(10) for L, g in ((WHITES, 'w'), (REDS, 'r')) for k, n, y, pt, c, line, *_ in [L[i]]])
+
+
+def board2():
+    red = {x[0]: (i + 1, x) for i, x in enumerate(REDS)}
+    o = []
+    for i in range(5):
+        for q, k, v in (Y06[i], Y06[i + 5]):
+            was, (_, n, y, _p, c, *_r) = red[k]
+            a_, b_, c_, d_ = CITY[k]
+            o.append(cell(k, 'pjz', q, n, f'{v}점 · 1차 {was}위', f'런던 {a_}위 · 나파 {c_}위', f'런던 {a_}위 {b_}점 · 나파 {c_}위 {d_}점', c))
+    return board([('레드', '1위부터 5위'), ('레드', '6위부터 10위')], o)
+
+
+def outline(rows):
+    """1차와 2차의 개요를 같은 줄에 나란히. rows: (항목, (굵은 말, 덧말), (굵은 말, 덧말))"""
+    c = lambda x: f'<div role="cell"><b>{x[0]}</b><small>{x[1]}</small></div>'
+    return ('<div class="pj-o" role="table" aria-label="1차와 2차의 개요"><div role="row"><i role="columnheader" aria-label="항목"></i><b role="columnheader">1차</b><b role="columnheader">2차</b></div>'
+            + ''.join(f'<div role="row"><i role="rowheader">{k}</i>{c(x)}{c(y)}</div>' for k, x, y in rows) + '</div>')
 
 
 def shares(rows):
@@ -180,7 +208,7 @@ def _wines():
     for L, kind, q in ((WHITES, '화이트', WH), (REDS, '레드', RE)):
         for i, (k, n, y, pt, c, line, _x, en, place, desc, rows) in enumerate(L):
             shape = 'bordeaux' if L is REDS else 'burgundy'
-            dl = [('순위', f'{kind} {i + 1}위, {pt}점')] + ([('어떤 와인', desc)] if desc else []) + (rows or [])
+            dl = [('1차 순위', f'{kind} {i + 1}위, {pt}점')] + ([('2차 순위', second(k))] if k in CITY else []) + ([('어떤 와인', desc)] if desc else []) + (rows or [])
             src = SRC76 + EXTRA.get(k, '')
             if k == 'mont':
                 dl += [('빚은 사람', '마이크 그르기치. 1973년산은 젖산 발효를 막고, 한 번 쓴 프랑스 리무쟁 오크통에서 8개월. 젖산 발효를 막은 것은 신맛을 살리려는 선택. 1977년 자기 와이너리 그르기치 힐스를 세움'),
@@ -194,7 +222,7 @@ def _wines():
             if k == 'slv':
                 dl += [('빚은 사람', '워런 위니아르스키. 1970년에 산 자두밭을 갈아엎고 카베르네 소비뇽을 심음'),
                        ('포도', '그 밭 S.L.V.에서 세 번째로 거둔 포도'),
-                       ('다시 맛보기', '1978년 샌프란시스코 1위, 1986년 뉴욕 6위, 2006년 2위'),
+                       ('다시 맛보기', '1978년 샌프란시스코 1위, 1986년 뉴욕 6위'),
                        ('값', '2026년 7월 크리스티 경매에서 한 병에 22,500달러'),
                        ('지금의 S.L.V.', '품종 비율과 오크통은 <a href="#inside">대표 와인의 병 속</a>에')]
                 src = 'Decanter, The Buzz'
@@ -226,43 +254,59 @@ def section(no):
         ('점수 매기기', '심사위원마다 1위부터 10위까지 줄을 세워 1위에 10점, 10위에 1점. 열여덟 명이라 만점 180점'),
         ('두 도시의 차이', '런던은 릿지 70점, 무통 로칠드 59점, 스택스 립 56점 순. 나파는 릿지 67점, 스택스 립 63점, 하이츠 62점 순')], '위키백과, Vinography, jancisrobinson.com')
 
-    b = [sec(no, 'paris', '파리의 심판', '1976년 5월 24일 파리, 프랑스 심사위원 아홉 명이 라벨을 가리고 맛본 프랑스와 캘리포니아 와인.')]
+    P('pj-sheet', '1976년 파리', '채점표 소동', [
+        ('무슨 일', '와인 잡지 편집장 오데트 칸이 자기 채점표를 돌려 달라고 했으나 거절당함'), ('프랑스 언론', '석 달쯤 조용하다가 『르 피가로』가 “웃음거리”라고 깎아내림')], '위키백과, The Attic')
+    P('pj-six', '1976년 파리', '6 대 4', [
+        ('출전한 수', '화이트와 레드 모두 캘리포니아 여섯 종, 프랑스 네 종'), ('지적', '수가 많은 쪽이 1위를 낼 가능성도 높았다는 비판')], '위키백과, The Buzz')
+    P('pj-gap', '1976년 파리', '작은 점수 차', [
+        ('레드', '1위 스택스 립과 2위 무통 로칠드의 차이는 180점 가운데 1.5점'), ('다시 계산', '점수를 다시 분석한 경제학자들도 1위는 그대로 두었지만, 가운데 일곱 종은 우열을 가릴 수 없다는 결론')], '위키백과, The Buzz')
+    P('pj-film', '2008년', '영화 「와인 미라클」', [
+        ('이야기', '1976년 파리에 와인을 내는 샤토 몬텔레나의 배럿 부자가 주인공'), ('빠진 사람', '그 와인을 빚은 마이크 그르기치는 나오지 않음'), ('스퍼리어', '사실과 다르다며 반발')], '씨네21, 위키백과')
+
+    b = [sec(no, 'paris', '파리의 심판', '라벨을 가리고 맛본 프랑스와 캘리포니아 와인. 1차는 1976년 파리, 2차는 2006년 런던과 나파.')]
+    first = lambda *x: '<div>' + ''.join(x) + '</div>'
     b.append(wrap(fade(
-        '파리의 심판 펼치기', '13.4em', '9.6em', '5.4em',
-        say('나파의 샤르도네를 마신 심사위원의 말, “아, 프랑스로 돌아왔군.”',
-            '점수를 더하자 화이트 1위는 샤토 몬텔레나, 레드 1위는 스택스 립 와인 셀라. 둘 다 나파 밸리.',
-            f'파리에서 와인 가게를 하던 스티븐 스퍼리어와 동료 퍼트리샤 갤러거가 미국 독립 200주년에 맞춰 연 작은 시음회. {a("pj-judge", "심사위원")}은 모두 프랑스인. '
-            '찾아온 기자는 『타임』의 조지 테이버 한 사람뿐이었지만, 그 기사가 나가면서 좋은 와인은 프랑스에서만 난다는 믿음이 흔들리기 시작.'),
+        '파리의 심판 펼치기', '13.6em', '8.4em', '4.6em',
+        say('나파의 샤르도네를 마신 프랑스 심사위원의 말, “아, 프랑스로 돌아왔군.”',
+            '1차의 1위는 화이트와 레드 모두 나파 밸리의 와인. “보르도가 아직 어렸다”는 반론이 나옴.',
+            '꼭 30년 뒤, 1차의 레드 열 종을 런던과 나파 두 도시에서 같은 날 다시 겨룬 자리가 2차. 이번에는 1위부터 5위까지 모두 캘리포니아.'),
+        outline([
+            ('날짜', ('1976년 5월 24일', '미국 독립 200주년'), ('2006년 5월 24일', '1차에서 꼭 30년 뒤')),
+            ('장소', ('파리 한 곳', '인터콘티넨털 호텔'), ('런던과 나파 두 도시', '베리 브로스 앤 러드, 코피아')),
+            ('심사위원', (a('pj-judge', '아홉 명'), '모두 프랑스인'), (a('pj-y06', '열여덟 명'), '도시마다 아홉 명')),
+            ('와인', ('스무 종', '화이트 열, 레드 열'), ('열 종', '1차의 레드만 다시')),
+            ('점수', ('맛 점수의 합', '한 명이 20점까지, 180점 만점'), ('등수 점수의 합', '1위 10점, 10위 1점, 180점 만점')),
+            ('1위', ('몬텔레나, 스택스 립', '화이트와 레드 하나씩'), ('릿지 몬테 벨로', '두 도시에서 모두 1위')),
+        ]),
         tabs([
-            ('1차 1976',
-             table_pic(), cells(),
-             memo(f'아홉 명이 20점 만점으로 매긴 점수의 합. 한 종에 180점 만점이고, 와인을 누르면 설명. {a("pj-calc", "자료마다 순위가 조금 다른 까닭")}')),
-            ('1위 와인',
-             '<div class="pj-2"><div>',
-             h('화이트, 샤토 몬텔레나', '나파 밸리 북쪽 끝, 칼리스토가'),
-             say('새로 심은 밭이 자라는 동안 사 온 포도로 빚은 두 번째 해의 샤르도네. 이긴 이름은 나파지만 포도는 대부분 이웃 소노마산.',
-                 '빚은 사람은 크로아티아에서 온 마이크 그르기치. 심사위원 아홉 명 가운데 여섯 명에게서 최고점.'),
-             '<div style="margin-top:12px">' + shares([('포도의 고향', [(74, '소노마 74%', '#B9942A'), (26, '나파 26%', US)])]) + '</div>',
-             memo(f'와이너리의 2014년 설명 기준(Decanter). 소노마를 더 높게 적은 자료도 있음. {a("pj-mont", "와이너리와 1973년산 자세히")}'),
-             '</div><div>',
-             h('레드, 스택스 립 와인 셀라', '나파 밸리 남쪽, 스택스 립 디스트릭트'),
-             say(f'워런 위니아르스키가 1970년에 자두밭을 사서 심은 카베르네 소비뇽. 겨우 세 번째로 거둔 포도로 보르도 1등급 무통 로칠드를 1.5점, 오브리옹을 2점 차이로 앞섬. {a("pj-slv", "자세히")}'),
-             '</div></div>'),
-            ('2차 2006',
-             say(f'“보르도가 아직 어렸다”는 반론에, 꼭 30년 뒤 같은 레드 열 종을 런던과 나파에서 다시 겨룸. {a("pj-y06", "심사위원")}은 양쪽에 아홉 명씩, 화이트는 빠짐.',
-                 '결과는 1위부터 5위까지 모두 캘리포니아. 1차에서 5위였던 릿지 몬테 벨로가 두 도시에서 모두 1위.'),
-             bars(),
-             memo('막대는 180점 만점의 합계. 푸른색은 캘리포니아, 붉은색은 프랑스.')),
-            ('뒷이야기',
-             strip([('pj-y78', '1978', '샌프란시스코. 화이트 샬론, 레드 스택스 립'), ('pj-y86', '1986', '뉴욕. 레드만, 1위는 클로 뒤 발'), ('pj-y06', '2006', '런던과 나파. 1위는 릿지')], 'pjy'),
-             memo('같은 와인을 다시 맛본 자리들. 우리말 자료에서 「2차」라 부르는 것은 30주년인 2006년이고, 공식으로 매긴 차수는 없음.'),
-             lines([
-                 ('채점표 소동', '와인 잡지 편집장 오데트 칸이 채점표를 돌려 달라고 했으나 거절당함. 프랑스 언론은 석 달쯤 조용하다가 『르 피가로』가 “웃음거리”라고 깎아내림.'),
-                 ('6 대 4', '부문마다 캘리포니아 여섯, 프랑스 넷. 수가 많은 쪽이 유리했다는 지적.'),
-                 ('작은 점수 차', '레드 1위와 2위는 1.5점 차이. 점수를 다시 분석한 경제학자들도 1위는 그대로 두었지만, 가운데 일곱 종은 우열을 가릴 수 없다는 결론.'),
-                 ('영화', '2008년 「와인 미라클」의 주인공이 샤토 몬텔레나. 정작 와인을 빚은 그르기치는 나오지 않고, 스퍼리어는 사실과 다르다고 반발.'),
-             ])),
-        ]))))
+            ('1차 · 1976 파리',
+             table_pic([('파리', [('#D8CC94', 10), ('#6B3346', 10)])], '파리의 시음대 하나. 라벨을 종이로 가린 화이트 열 병과 레드 열 병.'),
+             say('파리에서 와인 가게를 하던 스티븐 스퍼리어와 동료 퍼트리샤 갤러거가 연 작은 시음회. 찾아온 기자는 『타임』의 조지 테이버 한 사람뿐이었지만, 그 기사가 나가면서 좋은 와인은 프랑스에서만 난다는 믿음이 흔들리기 시작.'),
+             board1(),
+             memo(f'점수는 아홉 명이 매긴 맛 점수의 합. 와인을 누르면 설명. {a("pj-calc", "자료마다 순위가 조금 다른 까닭")}'),
+             '<div class="pj-2">',
+             first(h('화이트 1위, 샤토 몬텔레나', '나파 밸리 북쪽 끝'),
+                   say(f'새 밭이 자라는 동안 사 온 포도로 빚은 샤르도네. 이름은 나파지만 포도의 74%는 이웃 소노마산. 빚은 사람은 크로아티아에서 온 마이크 그르기치. {a("pj-mont", "자세히")}')),
+             first(h('레드 1위, 스택스 립 와인 셀라', '나파 밸리 남쪽'),
+                   say(f'워런 위니아르스키가 자두밭을 사서 심은 카베르네 소비뇽. 겨우 세 번째로 거둔 포도로 보르도 1등급 무통 로칠드를 1.5점 차이로 앞섬. {a("pj-slv", "자세히")}')),
+             '</div>'),
+            ('2차 · 2006 런던과 나파',
+             table_pic([('런던', [('#6B3346', 10)]), ('나파', [('#6B3346', 10)])], '런던과 나파의 시음대 둘. 저마다 라벨을 종이로 가린 같은 레드 열 병.'),
+             say('어릴 때 진 보르도도 묵으면 앞선다는 말을 확인한 자리. 같은 날 두 도시에서 저마다 아홉 명이 같은 레드 열 종의 등수를 매기고, 두 도시의 점수를 더해 순위 하나를 발표.'),
+             board2(),
+             memo('점수는 열여덟 명이 매긴 등수 점수의 합. 매기는 법이 달라 1차 점수와는 견줄 수 없음. 와인을 누르면 설명.'),
+             '<div class="pj-2">',
+             first(h('레드 1위, 릿지 몬테 벨로', '나파 밖, 산타크루즈 산맥'),
+                   say(f'해발 400 m가 넘는 산 위 밭의 카베르네. 1차 5위에서 1위로 올라섰고, 2위 스택스 립과는 18점 차이. {a("pj-ridge", "자세히")}')),
+             first(h('두 도시의 차이', '1위만 같음'),
+                   say('무통 로칠드는 런던에서 2위, 나파에서 6위. 하이츠는 거꾸로 런던에서 7위, 나파에서 3위.')),
+             '</div>'),
+        ]),
+        '<div>' + h('뒷이야기', '1차와 2차 바깥의 이야기'),
+        '<div class="pj-n">' + ''.join(U._btn('pj-' + i, 'pjn', '', f'<b>{t}</b><small>{x}</small>') for i, t, x in (
+            ('sheet', '채점표 소동', '돌려 달라던 심사위원'), ('six', '6 대 4', '더 많이 나간 캘리포니아'), ('gap', '작은 점수 차', '레드 1위와 2위는 1.5점'),
+            ('y78', '1978 샌프란시스코', '다시 맛본 화이트 1위는 샬론'), ('y86', '1986 뉴욕', '레드 1위는 클로 뒤 발'), ('film', '영화 「와인 미라클」', '주인공은 샤토 몬텔레나'))) + '</div>',
+        memo('「2차」는 30주년인 2006년을 부르는 우리말 자료의 이름. 공식으로 매긴 차수는 없음.') + '</div>')))
     b.append(JS + '</section>')
     return ''.join(b)
 
