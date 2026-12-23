@@ -7,7 +7,7 @@ function draw(id){var t=tpl(id);if(!t)return false;cur=id;d.classList.toggle('w'
  at=list.indexOf(id);n.hidden=list.length<2||at<0;c.textContent=n.hidden||back.length?'':(at+1)+' / '+list.length;d.scrollTop=0;return true}
 function open(x){if(x.open)return;x.showModal?x.showModal():x.setAttribute('open','');
  x.tabIndex=-1;x.focus({preventScroll:true});                                 // 첫 단추 대신 창에 초점. 테두리는 Tab으로 옮길 때만
- try{history.pushState({yo:1},'');pushed=true}catch(e){pushed=false}}
+ try{history.scrollRestoration='manual';history.pushState({yo:1},'');history.scrollRestoration='auto';pushed=true}catch(e){pushed=false}}   // 창을 닫을 때 목차로 고른 자리로 되돌아가지 않게
 function shut(x){if(!x.open)return;x.close?x.close():x.removeAttribute('open')}
 function leave(x){shut(x);if(pushed){pushed=false;try{history.back()}catch(e){}}}
 function show(id,from){if(!d||!tpl(id))return false;
@@ -35,7 +35,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){var r=e.target;if(r&&r.getAttribute&&r.getAttribute('role')==='button'&&r.hasAttribute('data-pop')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(r.getAttribute('data-pop'),r);return}
  if(!d||!d.open||n.hidden)return;var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k)draw(list[(at+k+list.length)%list.length])});
 [d,m].forEach(function(x){if(x)x.addEventListener('cancel',function(e){e.preventDefault();leave(x)})});
-addEventListener('popstate',function(){pushed=false;[d,m].forEach(function(x){if(x)shut(x)})});
+addEventListener('popstate',function(){pushed=false;setTimeout(function(){if(!pushed)try{history.scrollRestoration='auto'}catch(e){}},300);[d,m].forEach(function(x){if(x)shut(x)})});
 addEventListener('hashchange',function(){reveal(location.hash.slice(1))});
 if(location.hash)addEventListener('load',function(){reveal(location.hash.slice(1))});
 var toc=document.querySelector('.toc .wrap');
