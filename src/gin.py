@@ -2,8 +2,10 @@
 진은 노간주 열매로 향을 낸 증류주, 리큐르는 단맛을 넣은 증류주. 둘을 가르는 법의 단맛·도수 문턱, EU·미국·한국의 진 정의,
 런던 진·플리머스·예네버르·올드 톰·슬로 진, 만드는 법과 식물, 예네버르에서 진 광풍과 런던 드라이, 진의 부활까지의 역사,
 리큐르의 집안(약초·쓴맛·오렌지·아니스·견과와 과일), 예거마이스터, 판매 순위, 칵테일로 정리.
-그림은 모두 여기서 직접 그린 SVG. 유럽 지도는 more_geo.json(Natural Earth). gin/index.html 자리에 놓인다."""
+그림은 모두 여기서 직접 그린 SVG. 고장 지도와 도시마다의 술은 gin_places.py, 밑그림은 more_geo.json(Natural Earth). gin/index.html 자리에 놓인다."""
 import parts
+import art
+import gin_places
 from math import sqrt
 from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
@@ -50,54 +52,6 @@ def still_svg():
                          '<b>콜드 컴파운드 진.</b> 증류 없이 추출물이나 우림으로 향. 흔히 35~47%. EU로 치면 20번 「진」이고 증류 진은 아님(이 페이지의 해석).'])
 
 
-# ── 07 고장 지도 ───────────────────────────────────────
-SPOTS = [  # 번호, 이름, 원어, 경도, 위도, 덧말, 색, (라벨 dx, dy, anchor)
-    (1, '스히담', 'Schiedam', 4.40, 51.92, '예네버르 · 19세기 말 증류소 400곳 가까이', GEN, (14, 4, 'start')),
-    (2, '런던', 'London', -0.13, 51.51, '진 광풍 · 런던 드라이 · 시프스미스', GIN, (-14, -6, 'end')),
-    (3, '플리머스', 'Plymouth', -4.14, 50.37, '플리머스 진 · 표준 44%', GIN, (-14, 14, 'end')),
-    (4, '볼펜뷔텔', 'Wolfenbüttel', 10.53, 52.16, '예거마이스터', JAG, (14, 4, 'start')),
-    (5, '앙제', 'Angers', -0.55, 47.47, '쿠앵트로 · 1849', ORA, (-14, 4, 'end')),
-    (6, '디종', 'Dijon', 5.04, 47.32, '크렘 드 카시스 · 키르', LIQ, (-14, -8, 'end')),
-    (7, '부아롱', 'Voiron', 5.59, 45.36, '샤르트뢰즈 · 1935년부터', HERB, (-14, 4, 'end')),
-    (8, '밀라노', 'Milano', 9.19, 45.46, '캄파리 · 페르네트 브랑카', BIT, (12, -10, 'start')),
-    (9, '파도바', 'Padova', 11.88, 45.41, '아페롤 · 룩사르도', BIT, (14, 4, 'start')),
-    (10, '리보르노', 'Livorno', 10.31, 43.55, '갈리아노', HERB, (-14, 4, 'end')),
-    (11, '피렌체', 'Firenze', 11.25, 43.77, '네그로니 이야기 · 붓꽃 뿌리', BIT, (14, 4, 'start')),
-    (12, '자다르', 'Zadar', 15.23, 44.12, '마라스키노', LIQ, (14, 4, 'start')),
-    (13, '소렌토', 'Sorrento', 14.38, 40.63, '리몬첼로', ORA, (14, 4, 'start')),
-]
-
-
-def gin_map():
-    x0, y0 = P('europe', -7.5, 54.6)
-    x1, y1 = P('europe', 18.5, 39.2)
-    W = 800
-    s = W / (x1 - x0)
-    H = round((y1 - y0) * s)
-    fills = {'NLD': tint(GEN, .45), 'BEL': tint(GEN, .45), 'GBR': tint(GIN, .28), 'ITA': tint(BIT, .14), 'FRA': tint(ORA, .12), 'DEU': tint(JAG, .14), 'HRV': tint(LIQ, .14)}
-    _w, _h, base = basemap('europe', fills=fills, base='#F3F1EA', stroke='#C9C3B4')
-    o = [f'<svg class="ch-map" viewBox="0 0 {W} {H}" role="img" aria-label="진과 리큐르의 고장. 예네버르의 네덜란드와 벨기에, 런던과 플리머스, 예거마이스터의 볼펜뷔텔, '
-         f'쿠앵트로의 앙제, 카시스의 디종, 샤르트뢰즈의 부아롱, 캄파리의 밀라노, 아페롤의 파도바, 갈리아노의 리보르노, 네그로니의 피렌체, 마라스키노의 자다르, 리몬첼로의 소렌토.">']
-    o.append(f'<g transform="scale({s:.4f}) translate({-x0:.2f},{-y0:.2f})">{base}</g>')
-    def M(lon, lat):
-        x, y = P('europe', lon, lat)
-        return (x - x0) * s, (y - y0) * s
-    for lon, lat, t, c in [(5.3, 52.9, '예네버르 나라', GEN), (-2.2, 53.6, '영국', GIN), (2.0, 46.4, '프랑스', ORA),
-                           (12.6, 42.7, '이탈리아', BIT), (8.0, 50.6, '독일', JAG)]:
-        x, y = M(lon, lat)
-        o.append(halo(x, y, t, 15, 800, c, 'middle', SERIF))
-    for n, nm, _o, lon, lat, _d, c, (dx, dy, an) in SPOTS:
-        x, y = M(lon, lat)
-        o.append(dot(x, y, n, c, 11))
-        o.append(halo(x + dx, y + dy, nm, 12.5, 700, INK, an))
-    o.append('</svg>')
-    return ''.join(o)
-
-
-def spot_list():
-    return numlist([(n, c, f'{nm}{ot(o)}', d) for n, nm, o, _x, _y, d, c, _p in SPOTS])
-
-
 # ── 그림(첫 화면 카드) ─────────────────────────────────
 def gin_art():
     o = ['<svg viewBox="0 0 640 300" role="img" aria-label="노간주 가지와 열매, 맑은 진 병, 레몬 껍질을 얹은 칵테일 잔, 오렌지 조각과 허브 잎">']
@@ -139,6 +93,35 @@ def gin_art():
         o.append(f'<path d="M{x},{y} q12,-26 30,-24 q-6,22 -30,24 z" fill="{tint(HERB, .7)}" stroke="{HERB}" stroke-width="1.4" transform="rotate({r} {x} {y})"/>')
     o.append('</svg>')
     return ''.join(o)
+
+
+# ── 리큐르 카드의 작은 그림 ───────────────────────────────
+def _ic(inner):
+    return f'<svg class="pic" viewBox="0 0 80 80" aria-hidden="true">{inner}</svg>'
+
+
+def _cherry():
+    ball = lambda x, y: f'<circle cx="{x}" cy="{y}" r="13" fill="#A8283C"/><path d="M{x + 3},{y - 12.6}a13,13 0 0 1 0,25.200q9,-12 0,-25.200z" fill="#6E1526" opacity=".35"/><circle cx="{x - 5}" cy="{y - 5}" r="2.600" fill="#fff" opacity=".6"/>'
+    return '<path d="M26,46Q30,24 48,14M56,50Q56,30 48,14" fill="none" stroke="#7E8F52" stroke-width="2.600" stroke-linecap="round"/><path d="M48,14Q60,6 72,14Q62,24 48,14Z" fill="#8FAA6B"/>' + ball(25, 56) + ball(56, 60)
+
+
+def _lemon():
+    return ('<path d="M12,44Q14,24 36,22Q50,20 58,30Q66,32 68,38Q66,44 60,46Q54,64 34,64Q16,62 12,44Z" fill="#EFCF52"/><path d="M34,64Q54,64 60,46Q66,44 68,38Q56,56 34,56Q20,56 12,46Q16,62 34,64Z" fill="#D3AC2E" opacity=".45"/>'
+            '<path d="M22,36Q28,28 38,28" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/><path d="M54,26Q56,10 72,12Q70,26 54,26Z" fill="#8FAA6B"/>')
+
+
+def _kernel():
+    seed = lambda x, y, r, s, c, d: f'<g transform="translate({x},{y}) rotate({r}) scale({s})"><path d="M0,-20Q15,-8 13,6Q10,20 0,20Q-10,20 -13,6Q-15,-8 0,-20Z" fill="{c}"/><path d="M0,-14V15M-6,-6Q-8,4 -5,14M6,-6Q8,4 5,14" stroke="{d}" stroke-width="1.600" fill="none" stroke-linecap="round" opacity=".6"/></g>'
+    return ('<circle cx="30" cy="34" r="20" fill="#EDA65A"/><path d="M36,15a20,20 0 0 1 0,38q10,-18 0,-38z" fill="#C9702E" opacity=".3"/><path d="M30,14Q23,34 30,54" stroke="#C9702E" stroke-width="1.600" fill="none" opacity=".6"/><path d="M30,14Q38,4 50,8Q44,18 30,14Z" fill="#8FAA6B"/>'
+            + seed(53, 52, 24, .86, '#B5793F', '#7A4A20') + seed(31, 62, -58, .6, '#C98F55', '#7A4A20'))
+
+
+ICONS = {
+    'marnier': _ic(art._bottle('decanter', '#C9822F', '#8A2F2A')),
+    'kernel': _ic(_kernel()), 'cherry': _ic(_cherry()), 'lemon': _ic(_lemon()),
+    'cassis': _ic(art.grapes(38, 46, .78, '#4A2A52')),
+    'cream': _ic(art.cup_at(40, 70, 104, 'rocks', '#B98F66')),
+}
 
 
 CSS = r'''
@@ -312,34 +295,48 @@ def body_html(sul_href, vodka_href, brandy_href, wine_href):
     # 07 리큐르의 집안
     o.append(sec('07', 'liqueurs', '리큐르의 집안',
                  '약초를 담가 시럽을 더한 <b>약초·수도원 리큐르</b>, 쓴맛의 <b>아마로·아페리티보</b>, <b>오렌지</b>, <b>아니스</b>, 그리고 <b>견과·커피·크림·과일</b>. 고장은 대부분 프랑스와 이탈리아.'))
-    o.append(chart('진과 리큐르의 고장', mapbox(gin_map(), side=spot_list()),
-                   '점은 이 페이지에 나오는 이름의 고장. 칠한 나라는 그 무리의 대표 나라',
-                   '지도는 Natural Earth. 볼펜뷔텔은 마스트예거마이스터 누리집(“the Wolfenbüttel-based brand”). 그 밖의 고장은 옥스퍼드 사전, 캄파리 아카데미, 회사 누리집의 설명.'))
+    o.append(chart('진과 리큐르의 고장', mapbox(gin_places.gin_map(), side=gin_places.kinds() + gin_places.place_list()),
+                   '도시마다 대표 술의 이름. 점의 색은 술의 갈래',
+                   '술이 시작된 곳과 지금 만드는 곳이 다르면 이름난 고장에 점을 찍고, 두 곳을 창에 나누어 적음. 멕시코의 깔루아는 지도 밖. 지도는 Natural Earth. 도시는 회사 누리집, 디퍼즈 가이드, 옥스퍼드 사전에서 확인. 갈리아노는 회사가 키에리, 옥스퍼드 사전이 리보르노라 해 회사와 지금의 증류소를 따름.'))
     o.append(cards([
-        dict(no='130', name='샤르트뢰즈', color=HERB, soft=HERB_S, line='약초 · 수도원', chips=[],
+        dict(name='샤르트뢰즈', color=HERB, soft=HERB_S, line='약초 · 수도원', chips=[],
              spec=[('식물', '130가지(회사)'), ('녹색', '1840년, 55°'), ('노란색', '1838년 예고, 1840년 이름, 43°')],
              desc='1605년 필사본은 “브랜드의 전설”(옥스퍼드). 엘릭시르는 1764년부터. 1903. 4. 13. 추방되어 타라고나로(옥스퍼드: 1989년까지), 1929년 상표 회복, 1935년 산사태로 부아롱으로, 2018. 8. 30. 에귀누아르 증류소. 비법을 아는 사람은 둘(회사).'),
-        dict(no='27', name='베네딕틴', color=HERB, soft=HERB_S, line='약초 · 수도원 이야기',
+        dict(name='베네딕틴', color=HERB, soft=HERB_S, line='약초 · 수도원 이야기',
              spec=[('식물', '27가지'), ('도수', '40%'), ('출시', '1864년')],
              desc='1510년 수도사 빈첼리가 “만들었다고 함”, 1863년 르 그랑이 “되찾음”(회사). 옥스퍼드: 빈첼리의 독립된 흔적은 없음. 궁전 1898년, B&B는 1930년대.'),
-        dict(no='1860', name='캄파리', color=BIT, soft=BIT_S, line='쓴맛 · 아페리티보',
-             spec=[('시작', '1860년 가스파레 캄파리'), ('밀라노', '1867년 카페 캄파리, 1915년 카파리노'), ('공장', '1904년 세스토 산 조반니')],
+        dict(name='캄파리', color=BIT, soft=BIT_S, line='쓴맛 · 아페리티보',
+             spec=[('시작', '1860년 가스파레 캄파리'), ('밀라노', '1867년 카페 캄파리, 1915년 카파리노'), ('공장', '1904년 세스토 산 조반니, 지금은 노비 리구레')],
              desc='같은 그룹: 아페롤(1919 파도바, 바르비에리 형제, 11%, 2003년부터), 키나르(아티초크와 허브 13가지, 16.5%, 1952), 브라울리오(1875), 캄파리 소다(10%, 1932).'),
-        dict(no='1845', name='페르네트 브랑카', color=BIT, soft=BIT_S, line='쓴맛 · 아마로',
+        dict(name='페르네트 브랑카', color=BIT, soft=BIT_S, line='쓴맛 · 아마로',
              spec=[('시작', '1845년 밀라노'), ('마시는 곳', '아르헨티나에서 콜라와')],
              desc='“페르네트 박사” 이야기는 “거의 있을 법하지 않음”(옥스퍼드). 독일어 “크로이터리쾨르”는 예거마이스터 같은 약초 리큐르, 주로 식후주.'),
-        dict(no='1849', name='쿠앵트로 · 그랑 마르니에', color=ORA, soft=ORA_S, line='오렌지',
-             spec=[('쿠앵트로', '1849 앙제, 1875 레시피, 40%, 사탕무 주정'), ('그랑 마르니에', '젊은 코냑에 비터 오렌지 껍질'), ('퀴라소', '라라하 오렌지, 파랑은 1912 볼스')],
-             desc='쿠앵트로는 달고 쓴 오렌지 껍질을 증류, 1960년대 라벨에서 “트리플 섹”을 뺌. 트리플 섹은 “1850년대 프랑스의 발명”. 그랑 마르니에: 1827 라포스톨, 1876 마르니에 집안, 1891 고급 퀴라소(캄파리 아카데미는 1880).'),
-        dict(no='350', name='삼부카 · 파스티스', color=ANI, soft=ANI_S, line='아니스',
+        dict(name='쿠앵트로', color=ORA, soft=ORA_S, line='오렌지 · 껍질',
+             spec=[('시작', '1849 앙제, 1875 레시피'), ('도수', '40%, 사탕무 주정')],
+             desc='달고 쓴 오렌지 껍질을 증류. 1960년대 라벨에서 “트리플 섹”을 뺌. 트리플 섹은 “1850년대 프랑스의 발명”. 오렌지 리큐르의 옛 이름 퀴라소는 라라하 오렌지에서, 파란 퀴라소는 1912년 볼스에서.'),
+        dict(name='그랑 마르니에', color=ORA, soft=ORA_S, line='오렌지 · 코냑', icon=ICONS['marnier'],
+             spec=[('재료', '젊은 코냑에 비터 오렌지 껍질'), ('시작', '1827 라포스톨의 증류소, 1876 마르니에 집안')],
+             desc='리큐르가 나온 해는 1880년(캄파리 아카데미)과 1891년 고급 퀴라소(옥스퍼드)로 자료마다 다름. 코냑 지방 부르샤랑트에서 섞어 익힘.'),
+        dict(name='삼부카 · 파스티스', color=ANI, soft=ANI_S, line='아니스',
              spec=[('삼부카', '리큐르, 당분 350 g/L 이상, 38% 이상, 무색'), ('파스티스', '리큐르 아님, 40% 이상, 당분 100 g/L 미만'), ('우조', 'EU 부속서에 이름 없음')],
-             desc='미국 규정은 우조, 아니스, 아니세트, 삼부카를 모두 리큐르 종류로 둠. 압생트도 EU 범주가 아님. 갈리아노(1896 리보르노, 바닐라와 아니스)는 하비 월뱅어로 이름남.'),
-        dict(no='FRUIT', name='견과 · 과일', color=NUT, soft=NUT_S, line='카시스, 마라스키노, 리몬첼로 …',
-             spec=[('크렘 드 카시스', '1840년대 라구트, 400 g/L 넘게'), ('마라스키노', '자다르, 룩사르도 1821 → 파도바'), ('리몬첼로', '소렌토 반도, 1990년대까지 지역 술')],
-             desc='프란젤리코(피에몬테 헤이즐넛), 노치노(푸른 호두, 30%), 달걀 리큐르(노른자 140 g/L, 14%로 유일하게 15% 아래). 일본의 초야 우메슈는 세계 리큐르 순위 6위.'),
-        dict(no='CREAM', name='크림 · 커피', color=NUT, soft=NUT_S, line='가장 많이 팔리는 리큐르',
-             spec=[('베일리스', '크림, 세계 1위'), ('깔루아', '커피'), ('말리부', '럼 바탕 코코넛')],
-             desc='EU는 우유 리큐르에 “크림”이라는 말을 허용. 베일리스와 깔루아가 처음 나온 해는 확인하지 못함.'),
+             desc='미국 규정은 우조, 아니스, 아니세트, 삼부카를 모두 리큐르 종류로 둠. 압생트도 EU 범주가 아님. 갈리아노(1896, 바닐라와 아니스)는 하비 월뱅어로 이름남.'),
+        dict(name='디사론노', color=NUT, soft=NUT_S, line='견과 · 살구씨', icon=ICONS['kernel'],
+             spec=[('고장', '밀라노 북서쪽 사론노. 지금도 이곳에서'), ('향', '아몬드가 아니라 살구씨 기름. 회사는 견과 알레르기 걱정이 없다고 표시'), ('도수', '28%, 당분 340 g/L'),
+                   ('이름', '옛 이름은 “사론노의 아마레토”. 2001년부터 「디사론노 오리지날레」'),
+                   ('아마레토?', '그렇게 불러도 되는 술. 미국 규정의 아마레토는 “아몬드 향 리큐르”, EU에는 아마레토라는 갈래가 따로 없음'),
+                   ('전설', '1525년 사론노의 성당에 벽화를 그리던 루이니에게 모델이던 여관 주인이 선물했다는 회사의 이야기. 판매는 1900년 무렵 레이나 집안부터')],
+             desc='같은 견과 집안: 프란젤리코(피에몬테 헤이즐넛), 노치노(푸른 호두, 30%).'),
+        dict(name='크렘 드 카시스', color=LIQ, soft=LIQ_S, line='과일 · 까치밥나무', icon=ICONS['cassis'],
+             spec=[('재료', '검은 까치밥나무 열매, 당분 400 g/L 넘게'), ('시작', '1841년 디종의 라구트'), ('이름', '「카시스 드 디종」은 디종 시 안에서 만든 것만')],
+             desc='부르고뉴의 알리고테 와인에 섞으면 키르.'),
+        dict(name='마라스키노', color=LIQ, soft=LIQ_S, line='과일 · 체리', icon=ICONS['cherry'],
+             spec=[('재료', '마라스카 체리. 당분 250 g/L 이상, 24% 이상, 무색'), ('고장', '자다르. 룩사르도 1821 → 파도바')],
+             desc='일본의 매실 리큐르 초야 우메슈도 과일 집안. 세계 리큐르 순위 6위.'),
+        dict(name='리몬첼로', color=LIQ, soft=LIQ_S, line='과일 · 레몬', icon=ICONS['lemon'],
+             spec=[('고장', '소렌토 반도'), ('이야기', '1990년대까지 지역 술')], desc='레몬 껍질을 주정에 우려 설탕 시럽을 더한 술.'),
+        dict(name='베일리스 · 깔루아', color=NUT, soft=NUT_S, line='크림 · 커피', icon=ICONS['cream'],
+             spec=[('베일리스', '1974년 아일랜드, 위스키와 크림, 17%. 세계에서 가장 많이 팔리는 리큐르'), ('깔루아', '1936년 멕시코, 럼과 아라비카 커피, 20%(미국 판매 제품)'), ('말리부', '럼 바탕 코코넛')],
+             desc='EU는 우유 리큐르에 “크림”이라는 말을 허용. 달걀 리큐르는 노른자 140 g/L에 14%로, 유일하게 15% 아래.'),
     ], cols=2))
     o.append('</section>')
 
@@ -475,6 +472,32 @@ SOURCES = [
     ('같은 사전, Limoncello', 'https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-1125'),
     ('같은 사전, Fernet', 'https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-1085'),
     ('같은 사전, Galliano', 'https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-1350'),
+    ('Disaronno, Dis is our tradition', 'https://www.disaronno.com/en/?p=222'),
+    ('Disaronno, 제품 소개(견과 알레르기 표시)', 'https://www.disaronno.com/en/?p=10'),
+    ('Difford’s Guide, Disaronno Originale', 'https://www.diffordsguide.com/beer-wine-spirits/1209/disaronno-originale-amaretto'),
+    ('Difford’s Guide, Disaronno legend', 'https://www.diffordsguide.com/producer/1276/disaronno/legend'),
+    ('The Nibble, 아마레토의 역사(2017. 4. 19.)', 'https://blog.thenibble.com/2017/04/19/food-101-the-history-of-amaretto/'),
+    ('Galliano, Heritage', 'https://galliano.com/heritage/'),
+    ('Lucas Bols, Galliano Brand Bible USA(2025. 8.)', 'https://trade.lucasbols.com/wp-content/uploads/2025/08/Galliano-Brand-Bible-USA.pdf'),
+    ('Campari Group, 노비 리구레 공장 증설(2024. 4. 19.)', 'https://camparigroup.com/en/news/2024-04-19/campari-group-doubles-production-capacity-aperol-expanding-novi-ligure-plant-groups'),
+    ('Fratelli Branca, The company', 'https://www.brancadistillerie.com/en/the-company'),
+    ('Cointreau, Visit', 'https://www.cointreau.com/int/en/art-cointreau/visit'),
+    ('Difford’s Guide, Grand Marnier history', 'https://www.diffordsguide.com/producer/1126/grand-marnier/history'),
+    ('Difford’s Guide, Grand Marnier elaboration', 'https://www.diffordsguide.com/producer/1126/grand-marnier/elaboration'),
+    ('Difford’s Guide, Distillerie Chartreuse Aiguenoire', 'https://www.diffordsguide.com/producers/14/distillerie-chartreuse-aiguenoire'),
+    ('고미요, Bénédictine: le renouveau', 'https://fr.gaultmillau.com/en/news/benedictine-le-renouveau'),
+    ('INAO, Cassis de Dijon', 'https://inao.gouv.fr/node/4548/printable/pdf'),
+    ('Difford’s Guide, Lejay-Lagoute', 'https://www.diffordsguide.com/producers/783/lejay-lagoute-sas'),
+    ('Difford’s Guide, Ricard Pastis de Marseille', 'https://www.diffordsguide.com/beer-wine-spirits/188/ricard-pastis'),
+    ('Molinari, Sambuca history', 'https://molinari.it/en/sambuca-history'),
+    ('감베로 로소, Sambuca Molinari', 'https://www.gamberorossointernational.com/?p=314486'),
+    ('Luxardo, 역사', 'https://www.luxardo.it/?p=388'),
+    ('Difford’s Guide, Girolamo Luxardo', 'https://www.diffordsguide.com/en-au/producer/1181/girolamo-luxardo'),
+    ('In Your Pocket Zadar, Maraschino', 'https://inyourpocket.com/zadar/Maraschino-liqueur_116395v'),
+    ('Diageo, Baileys', 'https://www.diageo.com/en/our-brands/liqueurs/baileys'),
+    ('Difford’s Guide, Baileys', 'https://www.diffordsguide.com/beer-wine-spirits/526/baileys-original-irish-cream-liqueur-'),
+    ('Kahlúa, About', 'https://www.kahlua.com/us/about/'),
+    ('Kahlúa, Original coffee liqueur', 'https://www.kahlua.com/en-us/products/original-coffee-liqueur/'),
     ('Difford’s Guide, How is gin made(2014)', 'https://www.diffordsguide.com/encyclopedia/238/bws/how-is-gin-made'),
     ('Difford’s Guide, Gin production', 'https://www.diffordsguide.com/g/1108/gin/production'),
     ('Difford’s Guide, Gin styles', 'https://www.diffordsguide.com/g/1108/gin/gin-styles'),
@@ -505,19 +528,20 @@ SEARCH = ('욧빠라테(SK YOPPALATTE LAB)의 열한 번째 주제 진과 리큐
           '한국 주세법 일반증류주 리큐르 불휘발분, 런던 드라이 진, 증류 진, 플리머스 진, 네이비 스트렝스, 예네버르 jenever genever 몰트바인, 올드 톰, 슬로 진, 파차란, 콜드 컴파운드, '
           '증기 바구니 카터 헤드, 원샷 멀티샷, 고수 안젤리카 오리스, 진 광풍 gin craze, 진 법, 호가스 진 거리, 실비우스, 볼스, 코페이, 토닉, 배스텁 진, 시프스미스, 봄베이 사파이어, '
           '히네브라 산 미겔, 고든스, 탱커레이, 비피터, 예거마이스터 Jägermeister 56가지 크로이터리쾨르 볼펜뷔텔 시드니 프랭크 예거 밤, 샤르트뢰즈, 베네딕틴, 캄파리, 아페롤, 페르네트 브랑카, '
-          '쿠앵트로, 그랑 마르니에, 퀴라소, 트리플 섹, 삼부카, 파스티스, 크렘 드 카시스, 키르, 마라스키노, 리몬첼로, 베일리스, 깔루아, 베르무트, 네그로니, 마티니, 라스트 워드, 톰 콜린스.')
+          '쿠앵트로, 그랑 마르니에, 퀴라소, 트리플 섹, 삼부카, 파스티스, 크렘 드 카시스, 키르, 마라스키노, 리몬첼로, 디사론노 Disaronno 아마레토 사론노, 갈리아노, 베일리스, 깔루아, 베르무트, 네그로니, 마티니, 라스트 워드, 톰 콜린스.')
 
 
 def build(home='../index.html', sul_href='../sul/index.html', vodka_href='../vodka/index.html', brandy_href='../brandy/index.html', wine_href='../wine/index.html'):
     facts = [('37.5', '%', 'EU 진의 최소 도수'), ('100', 'g/L', 'EU 리큐르의 최소 당분'),
              ('56', '가지', '예거마이스터의 재료'), ('40.8', '백만 상자', '세계 1위 진, 필리핀의 히네브라\u00a0산\u00a0미겔')]
-    return chap.page(key='gin', no='11', title='진과 리큐르: 향을 입힌 술, 달게 만든 술', h1='진과 <em>리큐르</em>',
+    html = chap.page(key='gin', no='11', title='진과 리큐르: 향을 입힌 술, 달게 만든 술', h1='진과 <em>리큐르</em>',
                      sub='진은 노간주 열매로 향을 낸 <b>증류주</b>, 리큐르는 단맛을 넣은 <b>증류주</b>. 둘을 가르는 법의 단맛 문턱, 런던 드라이와 예네버르, 만드는 법, '
                          '진 광풍과 부활, 약초·쓴맛·오렌지 리큐르, 예거마이스터, 판매 순위와 칵테일까지 정리.',
                      facts=facts, toc=TOC, body=body_html(sul_href, vodka_href, brandy_href, wine_href), sources=SOURCES,
                      src_lead='모두 직접 열어 본 자료. EU·미국·한국 법령과 네덜란드·영국 정부 자료를 먼저, 회사 자료는 회사의 주장으로, 사전(옥스퍼드 증류주·칵테일 사전)과 업계지는 그렇다고 밝혀 적음. '
                               '자료끼리 다른 곳은 둘 다 적음.',
                      search=SEARCH, colors=(PC, PS, PL, MARK), css=CSS)
+    return html.replace('</body>', gin_places.pops() + '\n</body>', 1)      # 고장 지도의 창
 
 
 def door(href):

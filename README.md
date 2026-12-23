@@ -74,6 +74,7 @@ python3 src/build.py
 - `toc.py`: 목차. 다 만들어진 쪽의 작은 제목, 그림 제목, 카드를 읽어 세부 목차를 자동으로 뽑음. 폭 1190px부터 본문 오른쪽을 따라다니고, 그보다 좁으면 얇은 줄과 「목차」 창. 자리의 주소는 이름 그대로(`#카베르네-소비뇽`)
 - `note.py`: 모든 쪽 맨 윗줄 한가운데의 「일러두기」. 글과 메일 주소는 여기 한 곳에서만 수정(방문한 분께 드리는 인사라 이 글만 존댓말)
 - `beer.py`: 맥주저장창고 세 쪽. 사실은 `beer_data.py`와 `beer_origin_data.py`, 회사마다 파는 맥주는 `beer_groups.py`, 계보 그림 원본은 `beer_tree_jp.svg`와 `beer_tree_kr.svg`. 계보 그림을 고치면 `make_beer_png.py`로 PNG도 다시 생성
+- `gin.py`: 진과 리큐르의 글. 고장 지도와 도시마다의 대표 술, 누르면 열리는 창은 `gin_places.py` 한 곳. 고친 뒤 `python3 src/gin_places.py`로 이름표가 겹치는 곳을 확인
 - `jeontongju.py`: 한국 전통주의 글. 고장마다의 막걸리와 전국지도는 `jeontongju_makgeolli.py`, 같은 크기의 칸·한 줄 흐름과 연표·가로 눈금·창은 `jeontongju_ui.py`
 - `sul.py`: 「술이란 무엇인가」의 글과 그림(다섯 단계, 거꾸로 선 나무).
 - `lib.py`: 와인 쪽 공통 스타일과 도표·지도 함수
