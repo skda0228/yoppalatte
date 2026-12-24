@@ -113,3 +113,7 @@ python3 src/build.py
 
 - 만드는 순서처럼 이어지는 그림은 어느 폭에서나 한 줄. 칸 크기와 글자 줄 수는 모두 같게. 칸의 이름은 세 글자 안팎, 긴 설명은 누르면 열리는 창에.
 - 작은 아이콘은 `art.picto`와 `run_icons.py`. `lib.flow`(칸이 dict면 창이 열림), `making.steps(run=…)`, `parts.stages`가 모두 이 규칙을 따르고, 폰에서 쓰는 짧은 이름은 `skin.py`의 `SHORT`.
+
+## 일본어 병기
+
+니혼슈 페이지의 일본어는 `src/ja.py`가 마지막에 넣음. 낱말은 `WORDS`, 술마다 다른 이름은 `ONLY`, 구역 제목은 `H2`에 추가.

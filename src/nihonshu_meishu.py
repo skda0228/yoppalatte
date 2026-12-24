@@ -76,6 +76,10 @@ M = [
 NO = {m[0]: i + 1 for i, m in enumerate(M)}
 PALE, SHAPE = ['#F1EBCF', '#EFEFE0', '#F3E9C2'], ['bordeaux', 'burgundy', 'flute']
 
+# 이름의 읽기
+KANA = {
+    'densyu': 'でんしゅ', 'aramasa': 'あらまさ', 'juyondai': 'じゅうよんだい', 'dewazakura': 'でわざくら', 'urakasumi': 'うらかすみ', 'hiroki': 'ひろき', 'kubota': 'くぼた', 'hakkaisan': 'はっかいさん', 'kanbai': 'こしのかんばい', 'masumi': 'ますみ', 'kokuryu': 'こくりゅう', 'isojiman': 'いそじまん', 'zaku': 'ざく', 'jikon': 'じこん', 'gekkeikan': 'げっけいかん', 'kenbishi': 'けんびし', 'kikumasamune': 'きくまさむね', 'hakutsuru': 'はくつる', 'kamotsuru': 'かもつる', 'dassai': 'だっさい', 'suigei': 'すいげい', 'nabeshima': 'なべしま'}
+
 # 값 칸에 나오는 상품 이름의 뜻. 한자의 뜻이거나 양조장 설명. 확인한 것만.
 NAMES = {
     'aramasa': 'No.6은 이곳에서 나온 6호 효모의 번호. R, S, X 순서로 쌀을 더 많이 깎은 술.',
@@ -110,7 +114,7 @@ def btn(k, name):
 def side():
     """지도 옆: 지역마다 번호와 이름."""
     return '<ul class="lk" style="grid-template-columns:1fr">' + ''.join(
-        f'<li><i class="sw" style="background:{c}"></i><span><b>{rn}</b><br>' + ', '.join(f'<span style="white-space:nowrap">{NO[m[0]]} {btn(m[0], m[2])}</span>' for m in M if m[1] == r) + '</span></li>'
+        f'<li><i class="sw" style="background:{c}"></i><span><b>{rn}</b><br>' + ', '.join(f'<span style="white-space:nowrap">{NO[m[0]]} {btn(m[0], m[2])} <bdi class="j" lang="ja">{m[3]}</bdi></span>' for m in M if m[1] == r) + '</span></li>'
         for r, (rn, c) in enumerate(REGIONS)) + '</ul>'
 
 
@@ -147,9 +151,9 @@ def pops():
     for i, m in enumerate(M):
         k, r, nm, ja, pl, co, _x, _y, _o, _l, _v, _s, own, est, why, taste, price, extra, src = m
         pic = art.bottle_svg(shape=SHAPE[i % 3], liquid=PALE[i % 3], cap=REGIONS[r][1], glass='#E4ECE6')
-        o += pop('ms-' + k, f'{REGIONS[r][0]} · {pl}', nm, ja, pic,
+        o += pop('ms-' + k, f'{REGIONS[r][0]} · {pl}', nm, f'{ja} <small>{KANA[k]}</small>', pic,
                   [('양조장', f'{co}. {est} 창업'), ('이름난 점', why), ('맛', taste),
-                   ('값', f'{price}.<br><small>{"양조장이 밝힌 값" if own == OWN else "양조장 값을 찾지 못해 전문점 값"}, {"720 mL" if "750" not in price else "750 mL"}</small>'), ('이름 풀이', NAMES.get(k, '')), (RICE if k == 'hakutsuru' else ('', '')), ('웃돈', extra)], src)
+                   ('값', f'{price}.<br><small>{"양조장이 밝힌 값" if own == OWN else "양조장 값을 찾지 못해 전문점 값"}, {"750 mL" if "750 mL" in price else "720 mL"}</small>'), ('이름 풀이', NAMES.get(k, '')), (RICE if k == 'hakutsuru' else ('', '')), ('웃돈', extra)], src)
     return o
 
 

@@ -106,7 +106,7 @@ def cells(items, left='', right='', n=None):
 
 def band(items, left='', right='', ticks=(), pins=(), aria='', line=True):
     """정도를 나타내는 가로 띠 하나. 세로로 쌓지 않음. 칸은 모두 같은 너비.
-    items: dict(n=이름, s=폰에서 쓰는 짧은 이름, v=칸 아래 값, c=연한 바탕색, t=창 제목, e=원어, d=창의 글). d가 있으면 눌러서 창이 열림(skin.band).
+    items: dict(n=이름, s=폰에서 쓰는 짧은 이름, j=넓은 화면에서 이름 아래에 적는 일본어, v=칸 아래 값, c=연한 바탕색, t=창 제목, e=원어, d=창의 글). d가 있으면 눌러서 창이 열림(skin.band).
     ticks: (칸 경계의 자리, 글자). 자리는 0(왼쪽 끝)~칸 수. pins: (자리, 글자, 강조?) — 띠 위의 점. line=False면 점을 잇지 않음."""
     n = len(items)
     X = lambda v: f'{v / n * 100:.2f}%'
@@ -117,7 +117,7 @@ def band(items, left='', right='', ticks=(), pins=(), aria='', line=True):
     li = ''
     for x in items:
         s = x.get('s', x['n'])
-        li += (f'<li style="--b:{x["c"]}"><b class="lg">{x["n"]}</b><b class="sh">{s}</b>' + (f'<small>{x["v"]}</small>' if x.get('v') else '')
+        li += (f'<li style="--b:{x["c"]}"><b class="lg">{x["n"]}</b><b class="sh">{s}</b>' + (f'<small class="lg" lang="ja">{x["j"]}</small>' if x.get('j') else '') + (f'<small>{x["v"]}</small>' if x.get('v') else '')
                + (f'<template><h3>{x.get("t", x["n"])}</h3>{"<p class=en>" + x["e"] + "</p>" if x.get("e") else ""}{x["d"]}</template>' if x.get('d') else '') + '</li>')
     ax = f'<div class="ax" aria-hidden="true">' + ''.join(f'<span style="left:{X(p)}">{t}</span>' for p, t in ticks) + '</div>' if ticks else ''
     return f'<div class="bandbox" role="group" aria-label="{aria}">{h}<ol class="bd" style="--n:{n}">{li}</ol>{ax}</div>'

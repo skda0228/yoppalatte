@@ -44,6 +44,8 @@ P = [
      '아사히슈조(朝日酒造), 기카이지마. 1916년 창업', '오키나와와 아마미의 흑당, 타이 쌀 코지, 백국. 상압 증류. 30%', '사탕수수를 직접 유기 재배하는 양조장(가고시마현 주조조합).',
      '넉넉한 감칠맛에 날렵하고 깔끔한 끝(양조장 설명).', '30% 720 mL 1,727엔. 세금을 포함했는지는 적혀 있지 않음', '아마미 군도의 가장 동쪽, 아침 해를 먼저 보는 섬이라는 뜻.', '', '아사히슈조, 가고시마현 주조조합'),
 ]
+# 이름의 읽기. 이이치코는 이름이 곧 가나
+KANA = {'kirishima': 'くろきりしま', 'moriizo': 'もりいぞう', 'murao': 'むらお', 'maou': 'まおう', 'mitake': 'みたけ', 'iichiko': '', 'nikaido': 'にかいどう · きっちょむ', 'hyakunen': 'ひゃくねんのこどく', 'hakutake': 'はくたけ', 'unkai': 'うんかい', 'satoake': 'さとのあけぼの', 'asahi': 'あさひ'}
 NO = {p[0]: i + 1 for i, p in enumerate(P)}
 
 
@@ -54,7 +56,7 @@ def btn(k, name):
 def side():
     """지도 옆: 원료마다 번호와 이름."""
     return '<ul class="lk" style="grid-template-columns:1fr">' + ''.join(
-        f'<li><i class="sw" style="background:{c}"></i><span><b>{m}</b><br>' + ', '.join(f'<span style="white-space:nowrap">{NO[p[0]]} {btn(p[0], p[1])}</span>' for p in P if p[3] == m) + '</span></li>'
+        f'<li><i class="sw" style="background:{c}"></i><span><b>{m}</b><br>' + ', '.join(f'<span style="white-space:nowrap">{NO[p[0]]} {btn(p[0], p[1])} <bdi class="j" lang="ja">{p[2]}</bdi></span>' for p in P if p[3] == m) + '</span></li>'
         for m, c in MAT.items()) + '</ul>'
 
 
@@ -71,7 +73,7 @@ def pops():
     o = ''
     for i, (k, nm, ja, mat, pl, _x, _y, _o, _l, _v, _s, own, co, spec, why, taste, price, name, extra, src) in enumerate(P):
         pic = art.bottle_svg(shape=['bordeaux', 'burgundy'][i % 2], liquid='#DDA95A' if k == 'hyakunen' else '#EEF3F4', cap=MAT[mat], glass='#E4ECE6')
-        o += pop('sc-' + k, f'{mat}소주 · {pl}', nm, ja, pic, [('양조장', co), ('원료', spec), ('이름난 점', why), ('맛', taste),
+        o += pop('sc-' + k, f'{mat}소주 · {pl}', nm, f'{ja} <small>{KANA[k]}</small>' if KANA[k] else ja, pic, [('양조장', co), ('원료', spec), ('이름난 점', why), ('맛', taste),
                  ('값', f'{price}.<br><small>{"양조장이 밝힌 값" if own == OWN else "양조장 값을 찾지 못해 판매점 값"}</small>'), ('이름 풀이', name), ('웃돈', extra)], src)
     return o
 

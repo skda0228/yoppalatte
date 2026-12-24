@@ -45,13 +45,15 @@ S = {
     'ni-tome': ('덧술', lambda c: _vat(3), '마지막 덧술, 도메', '留仕込み', [('때', '넷째 날'), ('담는 것', '찐 쌀, 코지, 물을 마지막으로 더함'), ('그다음', '10~18℃에서 약 3주 발효. 마칠 때 알코올 <b>약 18~20%</b>')]),
     'ni-press': ('짜기', '거르기', '짜서 거르기', '上槽', [('하는 일', '술과 술지게미로 나눔. 니혼슈가 되는 순간'), ('핵심', '낮은 온도, 지나친 압력과 <b>공기 접촉을 피하는</b> 공정. 법의 정의 「거른 것(こしたもの)」이 이 단계.')]),
     'ni-store': ('저장', _tank, '화입 · 저장 · 물 맞추기', '火入れ・貯蔵・割水', [('화입', '60~70℃로 가열 살균. 저장 전과 병입 전후, 보통 두 번'), ('물 맞추기', '물을 더해 <b>15~16%</b>로.')]),
-    'sho-steam': ('찌기', _steam, '원료 찌기', '', [('하는 일', '코지를 피울 쌀이나 보리, 나중에 더할 고구마나 곡물을 찜')]),
+    'sho-steam': ('찌기', _steam, '원료 찌기', '蒸し', [('하는 일', '코지를 피울 쌀이나 보리, 나중에 더할 고구마나 곡물을 찜')]),
     'sho-koji': ('코지', lambda c: _grain('#4A4A4A'), '코지', '麹', [('원료', '쌀, 보리, 고구마'), ('핵심', '흑국이나 백국 코지가 <b>구연산</b>을 만들어 잡균을 막음. 코지 만들기 약 2일(사쓰마).')]),
     'sho-first': ('밑술', '효모', '1차 모로미', '一次もろみ', [('담는 것', '코지, 물, 효모'), ('하는 일', '효모를 충분히 키우는 밑술. 니혼슈의 주모에 해당.')]),
     'sho-second': ('덧술', lambda c: _vat(3), '2차 모로미', '二次もろみ', [('담는 것', '1차 모로미에 <b>찐 고구마나 곡물</b>과 물을 더함'), ('기간', '약 2주'), ('역사', '1903년 무렵 가고시마 시내에서 쓰이기 시작한 이차 담금.')]),
     'sho-still': ('증류', '내리기', '단식 증류 한 번', '単式蒸留', [('하는 일', '단식 증류기로 한 번만 내림. 상압이면 원료의 맛이 진하게, 감압이면 가볍게'), ('역사', '1960년대 후반 스테인리스 증류기, 1972년 무렵 감압 증류기 도입.')]),
     'sho-store': ('저장', _tank, '저장과 블렌드', '貯蔵・ブレンド', [('하는 일', '전년도부터 숙성한 원주와 섞어 맛을 맞춤(도쿄 국세국)'), ('도수', '대개 25%')]),
 }
+# 칸 이름 아래에 적는 일본어. 폰의 좁은 칸에도 들어가게 세 글자까지
+UNDER = {'ni-polish': '精米', 'ni-steam': '蒸米', 'ni-koji': '製麹', 'ni-shubo': '酒母', 'ni-three': '三段', 'ni-moromi': '発酵', 'ni-soe': '添', 'ni-naka': '仲', 'ni-tome': '留', 'ni-press': '上槽', 'ni-store': '貯蔵', 'sho-steam': '蒸し', 'sho-koji': '製麹', 'sho-first': '一次', 'sho-second': '二次', 'sho-still': '蒸留', 'sho-store': '貯蔵'}
 KEY = {'ni-press', 'sho-still'}         # 두 갈래가 갈라지는 단계
 SIX = ['sho-steam', 'sho-koji', 'sho-first', 'sho-second', 'sho-still', 'sho-store']
 # 맨 위 그림: 여덟 칸짜리 자리에 두 술의 같은 단계를 위아래로 맞춤. (칸 번호, 단계)
@@ -72,7 +74,7 @@ def _cell(k, c, g, gap, arrow, at='', way=0):
     return (f'<button type="button" data-pop="st-{k}" data-g="{g}" aria-label="{S[k][2]} 설명 열기" style="{at}position:relative;display:grid;justify-items:center;gap:5px;padding:10px 0 9px;border-radius:10px;'
             f'background:var(--tint{"2" if on else ""}){f";box-shadow:inset 0 0 0 1.5px {c}" if on else ""}">'
             + line + (f'<i style="left:calc({gap} / -2);{head}"></i>' if arrow else '') + _icon(k, c, 'width:clamp(26px,6.4vw,54px);height:auto')
-            + f'<b style="font:600 clamp(.8125rem,.7rem + .55vw,1.0625rem)/1.3 var(--sans);letter-spacing:-.03em;white-space:nowrap">{S[k][0]}</b></button>')
+            + f'<b style="font:600 clamp(.8125rem,.7rem + .55vw,1.0625rem)/1.3 var(--sans);letter-spacing:-.03em;white-space:nowrap">{S[k][0]}</b><small class="j" lang="ja" style="margin-top:-4px;font-size:clamp(.75rem,.62rem + .5vw,.9rem);line-height:1.4;white-space:nowrap">{UNDER[k]}</small></button>')
 
 
 GAP = 'clamp(3px,1vw,12px)'

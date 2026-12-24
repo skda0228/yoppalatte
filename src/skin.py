@@ -19,6 +19,7 @@ JS = open(os.path.join(HERE, 'skin.js'), encoding='utf-8').read()
 V = '?v=' + hashlib.md5((CSS + JS).encode()).hexdigest()[:8]             # 스타일이 바뀌면 주소도 바뀌어, 브라우저에 남은 옛 스타일이 쓰이지 않음
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">')
+JFONTS = FONTS.replace('&family=IBM+Plex+Sans:', '&family=IBM+Plex+Sans+JP:wght@400;600&family=IBM+Plex+Sans:')      # 일본어를 나란히 적는 쪽만
 STAMP = '2026.12.23'
 COPY = '<span class="copy"></span>'               # 창을 열 때 누른 카드의 그림을 옮겨 그림(skin.js)
 YO = '<span class="yo">욧</span>빠라테'
@@ -46,7 +47,7 @@ UP_CSS = '''
 '''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
-import note, photos, run_icons, toc as index, wrap
+import ja, note, photos, run_icons, toc as index, wrap
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP, WORD          # 페이지마다의 한 줄 소개와 예외
 
 
@@ -844,7 +845,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{search}">
 <meta name="theme-color" content="{sky}">
-{FONTS}
+{JFONTS if path in ('index.html', 'nihonshu/index.html') else FONTS}
 <link rel="stylesheet" href="{up}skin.css{V}">{f'<style>{extra_css}</style>' if extra_css else ''}
 </head>
 <body style="--pc:{pc};--sky:{sky}">
@@ -916,7 +917,8 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
     word = f'<p class="word">{WORD[s.path]}</p>' if s.path in WORD else ''
     b = (f'<div class="wrap">{word}{nums}</div><nav class="toc{k}" aria-label="이 페이지 차례">{t}</nav><div class="col{k}"><main class="wrap">{body}{around}</main>{idx}</div>'
          '<dialog id="tocd" aria-label="목차"><div class="dlg-bar"><b>목차</b><button type="button" class="x">닫기</button></div><div class="idx-d"></div><div class="rd-d"></div></dialog>')
-    return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<div class="band" role="img" aria-label="{scenes.NAMES.get(name, "")} 그림" style="background-image:url({s.up}img/{name}-b.svg)"></div>', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
+    html = shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<div class="band" role="img" aria-label="{scenes.NAMES.get(name, "")} 그림" style="background-image:url({s.up}img/{name}-b.svg)"></div>', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
+    return ja.put(html) if s.path == 'nihonshu/index.html' else html            # 일본어 병기
 
 
 def skin(path, html):

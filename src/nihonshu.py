@@ -54,8 +54,12 @@ def koji_svg():
 
 
 # ── 04 정미비율 ──────────────────────────────────────────
+def _k(ko, ja):
+    return f'{ko}<br><bdi class="j" lang="ja">{ja}</bdi>'
+
+
 def polish_svg():
-    h = parts.polished([(100, '그대로', '현미'), (70, '이하', '혼조조'), (60, '이하', '긴조'), (50, '이하', '다이긴조'), (23, '예', '닷사이 23')])
+    h = parts.polished([(100, '그대로', _k('현미', '玄米')), (70, '이하', _k('혼조조', '本醸造')), (60, '이하', _k('긴조', '吟醸')), (50, '이하', _k('다이긴조', '大吟醸')), (23, '예', _k('닷사이 23', '獺祭'))])
     i = h.rindex('<li>')
     h = h[:i] + '<li class="eg">' + h[i + 4:]
     return h.replace('<b>100</b>', '<b>100%</b>').replace('class="picrow n5 "', 'class="picrow n5" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,14px)"')
@@ -68,7 +72,7 @@ SMV = [('오아마쿠치', '大甘口', '−6.0 이하', '아주 단맛', '#F3DD
        ('오카라쿠치', '大辛口', '+6.0 이상', '아주 드라이', '#C8D5E8')]
 
 
-ENDS = ('← 아마쿠치, 달게', '카라쿠치, 드라이하게 →')         # 세 그래프가 함께 쓰는 양 끝
+ENDS = ('← 아마쿠치 <bdi class="j" lang="ja">甘口</bdi>, 달게', '카라쿠치 <bdi class="j" lang="ja">辛口</bdi>, 드라이하게 →')         # 세 그래프가 함께 쓰는 양 끝
 CUTS = (-9, -6, -3.5, -1.5, 1.5, 3.5, 6, 9)                  # 니혼슈도 띠의 칸 경계. 양 끝 칸은 ±9까지로 그림
 SMV_TICKS = ((1, '−6'), (2, '−3.5'), (3, '−1.5'), (3.5, '0'), (4, '+1.5'), (5, '+3.5'), (6, '+6'))
 SMV_SHORT = ('오아마', '아마', '야야', '보통', '야야', '카라', '오카라')
@@ -76,7 +80,7 @@ SMV_SHORT = ('오아마', '아마', '야야', '보통', '야야', '카라', '오
 
 def smv_band(pins=(), tap=True, aria=''):
     """아마쿠치에서 카라쿠치까지 가로 띠 하나."""
-    return parts.band([dict(n=ko, s=s, c=c, t=ko, e=f'<span lang="ja">{ja}</span>', d=f'<p><b>{t}</b><br>니혼슈도 {v}</p>' if tap else '')
+    return parts.band([dict(n=ko, s=s, j=ja, c=c, t=ko, e=f'<span lang="ja">{ja}</span>', d=f'<p><b>{t}</b><br>니혼슈도 {v}</p>' if tap else '')
                        for (ko, ja, v, t, c), s in zip(SMV, SMV_SHORT)], *ENDS, SMV_TICKS, pins, aria)
 
 
@@ -100,7 +104,7 @@ def av_svg():
     """감신 4단계 (AV = G − A). 니혼슈도 띠와 같은 높이, 같은 색, 같은 양 끝."""
     rows = [('아마쿠치', '아마쿠치', '甘口', '1.9 이상', '달게 느끼는 술', 0), ('야야 아마쿠치', '야야 아마쿠치', 'やや甘口', '1.1~1.8', '조금 달게 느끼는 술', 2),
             ('야야 카라쿠치', '야야 카라쿠치', 'やや辛口', '0.3~1.0', '조금 드라이하게 느끼는 술', 4), ('카라쿠치', '카라쿠치', '辛口', '0.2 이하', '드라이하게 느끼는 술', 6)]
-    return parts.band([dict(n=n, s=s, c=SMV[k][4], t=n, e=f'<span lang="ja">{ja}</span>', d=f'<p><b>{t}</b><br>포도당 − 산도 {v}</p>') for n, s, ja, v, t, k in rows],
+    return parts.band([dict(n=n, s=s, j=ja, c=SMV[k][4], t=n, e=f'<span lang="ja">{ja}</span>', d=f'<p><b>{t}</b><br>포도당 − 산도 {v}</p>') for n, s, ja, v, t, k in rows],
                       *ENDS, ((1, '1.9'), (2, '1.1'), (3, '0.3')), [(parts.at(-g, (-2.7, -1.9, -1.1, -.3, .5)), n) for n, g in (('일반주', .95), ('준마이', -.03))], aria='감신 4단계. 일반주 0.95는 야야 카라쿠치, 준마이 마이너스 0.03은 카라쿠치', line=False)
 
 
@@ -113,9 +117,9 @@ def temp_svg():
     """차가운 술에서 뜨거운 술까지 가로 띠 하나. 폰에서는 칸에 온도, 이름은 아래 줄에."""
     import art
     col = lambda t: art.mix('#C9DCEC', '#EEF2F2', min(t / 20, 1)) if t < 25 else art.mix('#F8F0E4', '#EDBBAA', (t - 30) / 25)
-    b = parts.band([dict(n=ko, s=f'{t}°', c=col(t), t=ko, e=f'<span lang="ja">{ja}</span>', d=f'<p><b>{t}℃{" 이상" if t == 55 else " 무렵"}</b><br>{"차게 마시는 술" if g == "cold" else "데워 마시는 술"}</p>') for t, ko, ja, g in TEMPS],
+    b = parts.band([dict(n=ko, s=f'{t}°', j=ja, c=col(t), t=ko, e=f'<span lang="ja">{ja}</span>', d=f'<p><b>{t}℃{" 이상" if t == 55 else " 무렵"}</b><br>{"차게 마시는 술" if g == "cold" else "데워 마시는 술"}</p>') for t, ko, ja, g in TEMPS],
                    '← 차게', '뜨겁게 →', [(i + .5, f'{t}℃') for i, (t, *_r) in enumerate(TEMPS)], aria='술의 온도와 이름')
-    names = lambda g: ', '.join(f'<span style="white-space:nowrap">{ko} {t}</span>' for t, ko, _j, k in TEMPS if k == g)
+    names = lambda g: ', '.join(f'<span style="white-space:nowrap">{ko} <bdi class="j" lang="ja">{ja}</bdi> {t}</span>' for t, ko, ja, k in TEMPS if k == g)
     return b.replace('class="bandbox"', 'class="bandbox temps"', 1) + f'<p class="memo onph"><b>차게</b> {names("cold")}<br><b>데워서</b> {names("hot")}</p>'
 
 
@@ -123,27 +127,27 @@ def temp_svg():
 GI_SAKE = [  # (번호, 이름, 지정, 범위 종류 'all'|'pref'|'local', ISO 또는 lon,lat, 범위). 국세청 일람과 대조 2026-12-22
     (1, '니혼슈(日本酒)', '2015.12', 'all', None, '일본 전체'),
     (2, '하쿠산(白山)', '2005.12', 'local', (136.56, 36.51), '이시카와현 하쿠산시'),
-    (3, '야마가타', '2016.12', 'pref', 'JP-06', '야마가타현'),
+    (3, '야마가타(山形)', '2016.12', 'pref', 'JP-06', '야마가타현'),
     (4, '나다고고(灘五郷)', '2018.6', 'local', (135.27, 34.72), '고베시 나다구·히가시나다구, 아시야시, 니시노미야시'),
-    (5, '하리마', '2020.3', 'local', (134.69, 34.85), '효고현 22개 시정'),
-    (6, '미에', '2020.6', 'pref', 'JP-24', '미에현'),
-    (7, '도네누마타', '2021.1', 'local', (139.06, 36.66), '군마현 누마타시와 도네군 4개 정촌'),
+    (5, '하리마(はりま)', '2020.3', 'local', (134.69, 34.85), '효고현 22개 시정'),
+    (6, '미에(三重)', '2020.6', 'pref', 'JP-24', '미에현'),
+    (7, '도네누마타(利根沼田)', '2021.1', 'local', (139.06, 36.66), '군마현 누마타시와 도네군 4개 정촌'),
     (8, '하기(萩)', '2021.3', 'local', (131.40, 34.41), '야마구치현 하기시, 아부정'),
-    (9, '야마나시', '2021.4', 'pref', 'JP-19', '야마나시현'),
-    (10, '사가', '2021.6', 'pref', 'JP-41', '사가현'),
-    (11, '나가노', '2021.6', 'pref', 'JP-20', '나가노현'),
-    (12, '니가타', '2022.2', 'pref', 'JP-15', '니가타현'),
-    (13, '시가', '2022.4', 'pref', 'JP-25', '시가현'),
-    (14, '시나노오마치', '2023.6', 'local', (137.85, 36.50), '나가노현 오마치시'),
-    (15, '이와테', '2023.9', 'pref', 'JP-03', '이와테현'),
-    (16, '시즈오카', '2023.11', 'pref', 'JP-22', '시즈오카현'),
-    (17, '미나미아이즈', '2024.8', 'local', (139.77, 37.20), '후쿠시마현 미나미아이즈정'),
+    (9, '야마나시(山梨)', '2021.4', 'pref', 'JP-19', '야마나시현'),
+    (10, '사가(佐賀)', '2021.6', 'pref', 'JP-41', '사가현'),
+    (11, '나가노(長野)', '2021.6', 'pref', 'JP-20', '나가노현'),
+    (12, '니가타(新潟)', '2022.2', 'pref', 'JP-15', '니가타현'),
+    (13, '시가(滋賀)', '2022.4', 'pref', 'JP-25', '시가현'),
+    (14, '시나노오마치(信濃大町)', '2023.6', 'local', (137.85, 36.50), '나가노현 오마치시'),
+    (15, '이와테(岩手)', '2023.9', 'pref', 'JP-03', '이와테현'),
+    (16, '시즈오카(静岡)', '2023.11', 'pref', 'JP-22', '시즈오카현'),
+    (17, '미나미아이즈(南会津)', '2024.8', 'local', (139.77, 37.20), '후쿠시마현 미나미아이즈정'),
     (18, '이타미(伊丹)', '2024.11', 'local', (135.40, 34.78), '효고현 이타미시'),
-    (19, '기타카타', '2024.12', 'local', (139.87, 37.65), '후쿠시마현 기타카타시, 니시아이즈정'),
-    (20, '아오모리', '2025.6', 'pref', 'JP-02', '아오모리현'),
-    (21, '교토', '2025.10', 'pref', 'JP-26', '교토부'),
-    (22, '돗토리', '2025.10', 'pref', 'JP-31', '돗토리현'),
-    (23, '후쿠오카', '2025.10', 'pref', 'JP-40', '후쿠오카현'),
+    (19, '기타카타(喜多方)', '2024.12', 'local', (139.87, 37.65), '후쿠시마현 기타카타시, 니시아이즈정'),
+    (20, '아오모리(青森)', '2025.6', 'pref', 'JP-02', '아오모리현'),
+    (21, '교토(京都)', '2025.10', 'pref', 'JP-26', '교토부'),
+    (22, '돗토리(鳥取)', '2025.10', 'pref', 'JP-31', '돗토리현'),
+    (23, '후쿠오카(福岡)', '2025.10', 'pref', 'JP-40', '후쿠오카현'),
 ]
 GI_C = '#8A3B78'
 
@@ -207,7 +211,7 @@ def gi_map():
 
 def gi_side():
     """지도 옆: 일본 전체 1, 현 전체 13, 시·군 단위 9. 더하면 23."""
-    g = lambda k: [f'{n}\u00a0{name.split("(")[0]}' for n, name, _w, kind, _p, _d in GI_SAKE if kind == k]
+    g = lambda k: [f'<span style="white-space:nowrap">{n} {name.split("(")[0]} <bdi class="j" lang="ja">{name.split("(")[1][:-1]}</bdi></span>' for n, name, _w, kind, _p, _d in GI_SAKE if kind == k]
     return '<ul class="lk" style="grid-template-columns:1fr">' + ''.join(
         f'<li><i class="sw" style="background:{c}"></i><span><b>{t} {len(g(k))}곳</b><br>{", ".join(g(k))}</span></li>'
         for t, k, c in [('일본 전체', 'all', INK), ('현 전체', 'pref', GI_C), ('시·군 단위', 'local', '#D9C3D4')]) + '</ul>'
@@ -422,7 +426,7 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
                  '니혼슈는 그 술을 <b>걸러서</b> 마시고, 본격소주는 <b>한 번 증류</b>해서 마시는 술.'))
     o.append('<p class="nh-one">니혼슈 = 쌀과 쌀 코지와 물로 빚어 <em>거른</em> 술.<br>'
              '본격소주 = 곡물·고구마와 그 코지로 빚어 <em>단식 증류기로 한 번</em> 내린 술.<br>'
-             '코지 = 찐 쌀이나 보리에 곰팡이 하나만 골라 피운 낱알. 한국 이름은 <em>입국</em>, 우리 <em>누룩</em>과는 다름.</p>')
+             '코지(麹) = 찐 쌀이나 보리에 곰팡이 하나만 골라 피운 낱알. 한국 이름은 <em>입국</em>, 우리 <em>누룩</em>과는 다름.</p>')
     o.append(steps.top())
     o.append(chart('도수의 범위: 빚은 술과 내린 술', strength_svg(), '니혼슈는 발효만으로, 소주는 증류로',
                    '니혼슈 수치는 주류종합연구소 「청주 2」, 원주가 20%를 넘는다는 서술은 국세청 코지 보고서. 상한은 주세법 제3조(청주 22% 미만, 단식 증류 소주 45% 이하). '
@@ -617,9 +621,9 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
     ], '주세법 3조 10호 ヘ와 시행령 3조의2·4조의2(e-Gov 법령 데이터), 국세청 「주류 표시 설명 사항」(2026. 10.).'))
     o.append(steps.shochu())
     o.append(cards([
-        dict(no='常圧', name='상압 증류', color=SHO, soft=SHO_S, line='예부터의 방법',
+        dict(no='', name='상압 증류', color=SHO, soft=SHO_S, line='예부터의 방법',
              desc='보통 기압에서 끓여 내림. 원료 본래의 풍미를 즐기는 방식. 고구마소주는 상압이 주류. 구마 소주는 전통적으로 나무 통 모양 증류기와 숯불로 상압 증류.'),
-        dict(no='減圧', name='감압 증류', color='#C9A27E', soft='#FBF3EC', line='새로운 기법',
+        dict(no='', name='감압 증류', color='#C9A27E', soft='#FBF3EC', line='새로운 기법',
              desc='증류기 안 기압을 낮춰 낮은 온도에서 증류. 입에 닿는 맛이 가벼운 소주. 보리소주는 근래 감압 증류나 이온 교환 수지로 향을 가볍게 한 것이 주류(도쿄 국세국).'),
     ], cols=2))
     o.append('</section>')
@@ -627,7 +631,7 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
     # 09 본격소주의 지도
     o.append(sec('09', 'shochumap', '본격소주의 지도',
                  '본격소주는 규슈의 술. 2018년도 국세청 조사(후쿠오카·구마모토 국세국 관내, 오키나와 제외)에서 출하량 1위는 <b>미야자키</b>, 양조장 수 1위는 <b>가고시마</b>(263곳 가운데 106곳).'))
-    o.append(mapbox(kyushu_map(), side=soju.side(), below=legend([(t, c) for _, c, t in SHIP_BINS] + [('류큐(아와모리)', AWA_S), ('아마미 흑당소주', '#E7D7C8')])
+    o.append(mapbox(kyushu_map(), side=soju.side(), below=legend([(t, c) for _, c, t in SHIP_BINS] + [('<span>류큐(아와모리)</span>', AWA_S), ('<span>아마미 흑당소주</span>', '#E7D7C8')])
                     + '<p class="note">번호나 이름을 누르면 술마다 설명</p>'
                       '<p class="note">색은 2018년도 현별 과세 출하량. 굵은 테두리는 지역 이름이 지리적 표시인 다섯 곳: 사쓰마(가고시마, 아마미 제외), 이키(나가사키현 이키시), 구마(구마모토현 구마군과 히토요시시), 류큐(오키나와현), 도쿄시마자케(이즈 제도 8개 정촌). 아와모리 양조장은 자리를 확인하지 못해 번호 없음.</p>'))
     o.append(maker('이름난 본격소주', '열두 가지. 원료를 누르면 목록.'))
