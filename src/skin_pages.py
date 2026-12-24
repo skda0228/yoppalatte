@@ -20,13 +20,18 @@ SUBS = {
     'wine/argentina.html': '안데스 동쪽 기슭의 사막. 성격을 가르는 것은 포도밭의 높이',
     'wine/oceania.html': '호주는 시라즈와 여러 산지, 뉴질랜드는 말버러의 소비뇽 블랑',
     'wine/others.html': '독일, 포르투갈, 남아프리카공화국, 일본과 중국',
-    'nihonshu/index.html': '같은 코지에서 출발하는 일본의 두 술. 하나는 걸러 마시고 하나는 내려 마심',
+    'nihonshu/index.html': '코지로 빚는 일본의 두 술. 하나는 걸러 마시고 하나는 내려 마심',
     'baijiu/index.html': '중국의 곡물 증류주. 땅속에서 발효해 항아리에서 익히는, 향이 열두 갈래인 술',
     'rum/index.html': '사탕수수의 럼과 용설란의 테킬라. 덥고 습한 해안과 마르고 선선한 고원의 두 술',
     'jeontongju/index.html': '막걸리, 약주, 소주. 누룩으로 빚는 한 독의 술과 고장의 술 지도',
     'vodka/index.html': '무엇으로 만들어야 보드카인가. 2005~2008년 유럽을 가른 질문',
     'brandy/index.html': '과실을 발효해 증류한 술, 브랜디. 그 가운데 프랑스 샤랑트의 이름, 코냑',
     'gin/index.html': '노간주 열매로 향을 낸 진, 단맛을 넣은 리큐르',
+}
+WORD = {        # 맨 위 그림 띠 바로 아래, 이름의 뜻부터 풀어 주는 두세 줄
+    'nihonshu/index.html': '<b>사케</b>(<span lang="ja">お酒</span>, 오사케)는 일본말로 <b>술</b>이라는 뜻.<br>'
+                           '<i>우리가 흔히 말하는 사케는</i> <i><b>니혼슈</b>(<span lang="ja">日本酒</span>), 특히 청주(<span lang="ja">清酒</span>).</i><br>'
+                           '<i>이미 국제적으로 니혼슈를 사케로 통칭,</i> <i>섞어 써도 무방.</i>',
 }
 OPEN = {'wine/france.html': ('1855년 1등급 다섯',), 'nihonshu/index.html': ('온도마다 다른 이름',)}
 FOLD = {}

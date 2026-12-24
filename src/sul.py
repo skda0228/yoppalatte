@@ -654,7 +654,7 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu
              + (f'<a href="{whisky_href}" style="--c:#9C5B14"><p class="k">곡식 줄기 · 보리 가지의 증류주</p><h3>위스키의 풍미</h3>'
                 '<p>곡물, 피트, 증류기, 통, 기후와 시간. 한 잔의 향이 오는 길.</p></a>' if whisky_href else '')
              + (f'<a href="{nihonshu_href}" style="--c:#2F4B7C"><p class="k">곡식 줄기 · 쌀 가지의 발효주와 증류주</p><h3>니혼슈와 본격소주</h3>'
-                '<p>같은 코지에서 갈라진 두 술. 곰팡이, 빚는 단계, 정미비율, 산지 지도, 아와모리.</p></a>' if nihonshu_href else '')
+                '<p>코지로 빚는 두 술. 곰팡이, 빚는 단계, 정미비율, 산지 지도.</p></a>' if nihonshu_href else '')
              + (f'<a href="{baijiu_href}" style="--c:#A3352B"><p class="k">곡식 줄기 · 수수 가지의 증류주</p><h3>바이주?백주?빼갈?</h3>'
                 '<p>곡을 띄우고 구덩이에 묻어 시루로 내리는 중국의 술. 열두 향형, 산지 지도, 규칙과 마시는 법.</p></a>' if baijiu_href else '')
              + ''.join(f'<a href="{h}" style="--c:{c}"><p class="k">{k}</p><h3>{t}</h3><p>{d}</p></a>' for h, c, k, t, d in more) + '</div>')

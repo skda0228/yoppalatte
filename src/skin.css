@@ -53,6 +53,9 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 .hero .scene{display:block;width:100%;height:clamp(84px,8.4vw,108px);object-fit:cover;object-position:50% 100%;margin-top:14px}
 
 /* 숫자 네 개 */
+.word{margin-top:22px;text-align:center;text-wrap:balance;color:var(--ink2)}      /* 이름의 뜻: 맨 위 그림 바로 아래 두세 줄 */
+.word b{font-weight:600;color:var(--pc)}
+.word i{display:inline-block;font-style:normal}      /* 좁은 화면에서는 말마디째로 줄을 바꿈 */
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;text-align:center}
 .nums dt{font:var(--tw) var(--t5)/1.2 var(--title);white-space:nowrap}
 .nums dt small{margin-left:3px;font-size:var(--t2);color:var(--ink2)}
@@ -824,6 +827,7 @@ mark{background:none;font-weight:600;color:var(--pc)}
   .vl li{grid-template-columns:1fr auto}
   .vl li>span:last-child{grid-column:1/3}
   .bar .wrap{height:54px}
+  .word{font-size:var(--t2);line-height:1.65}
   .nums{grid-template-columns:repeat(2,1fr);gap:20px 12px}
   .lands{grid-template-columns:repeat(2,1fr);gap:20px 12px}
   .land strong{font-size:var(--t3)}

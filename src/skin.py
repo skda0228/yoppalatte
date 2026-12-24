@@ -47,7 +47,7 @@ UP_CSS = '''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
 import note, photos, run_icons, toc as index, wrap
-from skin_pages import ICON, SUBS, OPEN, FOLD, CROP          # 페이지마다의 한 줄 소개와 예외
+from skin_pages import ICON, SUBS, OPEN, FOLD, CROP, WORD          # 페이지마다의 한 줄 소개와 예외
 
 
 def scene_of(path):
@@ -913,7 +913,8 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
     pops += ''.join(s.pops[was:])                                              # 새로 생긴 창
     body, idx = index.build(body, toc, roads(s, chap, sibs))                                   # 넓은 화면의 오른쪽 목차. 좁으면 얇은 줄과 「목차」 창
     k = ' ww' if 'wideout' in body else ' n'                                   # 본문 밖으로 넓게 펴는 그림이 있는 쪽은 창이 아주 넓을 때만 오른쪽에
-    b = (f'<div class="wrap">{nums}</div><nav class="toc{k}" aria-label="이 페이지 차례">{t}</nav><div class="col{k}"><main class="wrap">{body}{around}</main>{idx}</div>'
+    word = f'<p class="word">{WORD[s.path]}</p>' if s.path in WORD else ''
+    b = (f'<div class="wrap">{word}{nums}</div><nav class="toc{k}" aria-label="이 페이지 차례">{t}</nav><div class="col{k}"><main class="wrap">{body}{around}</main>{idx}</div>'
          '<dialog id="tocd" aria-label="목차"><div class="dlg-bar"><b>목차</b><button type="button" class="x">닫기</button></div><div class="idx-d"></div><div class="rd-d"></div></dialog>')
     return shell(title=title, search=search, path=s.path, pc=s.pc, sky=sky, up=s.up, crumb=crumb, h1=h1, sub=sub, scene=hero or photos.hero(name, s.up) or f'<div class="band" role="img" aria-label="{scenes.NAMES.get(name, "")} 그림" style="background-image:url({s.up}img/{name}-b.svg)"></div>', body=b, foot=foot, pops=pops, cur=s.dir, extra_css=extra_css)
 

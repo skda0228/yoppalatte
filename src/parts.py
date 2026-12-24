@@ -160,7 +160,7 @@ def koji_grains(rows):
             a = math.pi * k / 14
             g += f'<path d="M{80 + math.cos(a) * 43:.1f},{75 - math.sin(a) * 20:.1f}L{80 + math.cos(a) * 58:.1f},{74 - math.sin(a) * 50:.1f}" stroke="{lt(col, .3)}" stroke-width="1.6"/><circle cx="{80 + math.cos(a) * 58:.1f}" cy="{74 - math.sin(a) * 50:.1f}" r="5.4" fill="{spore}"/>'
         it.append((f'<svg viewBox="8 14 144 96" aria-hidden="true">{g}</svg>', nm, f'<i>{sci}</i>'))
-    return picrow(it)
+    return picrow(it).replace('class="picrow', 'style="align-items:start" class="picrow', 1)          # 학명의 줄 수가 달라도 쌀알의 높이는 같게
 
 
 def polished(rows):
