@@ -12,7 +12,7 @@
 <text class="bd" x="250" y="112" text-anchor="middle" style="font-size:13.5px">現 삿포로 · 아사히 계열</text>
 <text class="bd" x="640" y="92" text-anchor="middle" style="font-weight:700">기린맥주 (日)</text>
 <text class="bd" x="640" y="112" text-anchor="middle" style="font-size:13.5px">現 기린홀딩스</text>
-<text class="bd" x="700" y="150" style="font-size:13.5px">1933년 <tspan style="font-weight:700">설립 자본일 뿐</tspan> — 1945년 광복 후 적산기업으로 접수되며 자본 관계 단절.</text>
+<text class="bd" x="700" y="150" style="font-size:13.5px">1933년 <tspan style="font-weight:700">설립 자본일 뿐</tspan> — 1945년 광복 뒤 나라가 거두며 자본 관계 단절.</text>
 <text class="bd" x="700" y="171" style="font-size:13.5px">오늘의 하이트진로·OB맥주는 이 두 일본 회사와 지분·경영상 <tspan style="font-weight:700">무관.</tspan></text>
 <path class="rib h" d="M250 200 L250 1920"/>
 <path class="rib b" d="M640 310 L640 1920"/>
@@ -57,16 +57,15 @@
 <g transform="translate(250,515)"><path d="M-8 -11 h16 l-2 22 h-12 z" fill="var(--hite)"/><rect x="-9" y="-13" width="18" height="4" rx="1.5" fill="var(--hite)"/></g>
 <text class="hd" x="300" y="508" style="font-size:18.2px">1952 · <tspan class="pr">크라운</tspan> 출시</text>
 <text class="bd" x="300" y="532">조선맥주의 첫 간판 상표.</text>
-<text class="bd" x="300" y="551" style="font-size:13.5px">일부 정부 자료는 1953년으로 기재.</text>
 <text class="hd" x="690" y="438" style="font-size:18.2px">1948 · <tspan class="pr">동양맥주</tspan>(주)로 상호 변경 — 상표 <tspan class="pr">OB</tspan> 등장</text>
-<text class="bd" x="690" y="462">광복 후 적산관리를 거쳐 민간 이관. 소화기린이라는 이름은 여기서 소멸.</text>
-<text class="bd" x="690" y="483">이때 붙은 상표 OB는 오늘의 <tspan class="pr">오비라거</tspan>까지 77년째 이어짐.</text>
+<text class="bd" x="690" y="462">광복 뒤 나라가 맡았다가 민간으로. 소화기린이라는 이름은 여기서 소멸.</text>
+<text class="bd" x="690" y="483">이때 붙은 상표 OB가 오늘의 <tspan class="pr">오비라거</tspan>까지 이어짐.</text>
 
 <rect x="628" y="568" width="24" height="24" rx="4" fill="var(--ob)" stroke="var(--panel)" stroke-width="4"/>
 <path d="M656 580 H1195" stroke="var(--ob)" stroke-width="2.6" stroke-dasharray="3 6" fill="none"/>
 <text class="hd fb" x="1210" y="570" style="font-size:18.2px">1991 · 낙동강 페놀 유출</text>
-<text class="bd" x="1210" y="594">OB 모기업 두산 계열 공장 사고.</text>
-<text class="bd" x="1210" y="615">전국 불매운동으로 확산.</text>
+<text class="bd" x="1210" y="594">OB 모기업 두산의 계열 공장 사고.</text>
+<text class="bd" x="1210" y="615">전국의 불매운동이 OB로 번짐.</text>
 
 <circle class="disc" cx="870" cy="670" r="24" stroke="var(--jinro)" stroke-width="4"/>
 <g transform="translate(870,670)"><path d="M-14 -2 l7 -6 7 5 7 -5 7 6 -14 10 z" fill="var(--jinro)"/></g>
@@ -79,15 +78,15 @@
 <circle class="disc" cx="250" cy="760" r="30" stroke="var(--hite)"/>
 <g transform="translate(250,760)"><path d="M0 -15 q10 12 10 19 a10 10 0 0 1 -20 0 q0 -7 10 -19 z" fill="var(--hite)"/><path d="M-4 4 h8" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round"/></g>
 <text class="hd" x="300" y="748">1993 · <tspan class="pr">하이트</tspan> 출시</text>
-<text class="bd" x="300" y="772">"지하 150m 천연암반수" —</text>
-<text class="bd" x="300" y="793">페놀 사건의 반사 마케팅.</text>
+<text class="bd" x="300" y="772">「지하 150m 천연암반수」. 페놀로</text>
+<text class="bd" x="300" y="793">물이 불안하던 때를 파고든 맥주.</text>
 
 <circle class="disc" cx="990" cy="845" r="28" stroke="var(--jinro)"/>
 <g transform="translate(990,845)"><path d="M-9 -13 h18 v26 h-18 z" fill="var(--jinro)"/><rect x="-10" y="-15" width="20" height="3.5" rx="1.5" fill="var(--jinro)"/></g>
 <path d="M1020 845 H1195" stroke="var(--jinro)" stroke-width="2.6" stroke-dasharray="3 6" fill="none"/>
 <text class="hd fj" x="1210" y="836" style="font-size:18.2px">1994 · <tspan class="pr">카스</tspan> 출시</text>
-<text class="bd" x="1210" y="860">Cold filtering · Advanced technology ·</text>
-<text class="bd" x="1210" y="881">Smooth taste · Satisfying feeling의 두문자.</text>
+<text class="bd" x="1210" y="860">이름은 Cold, Advanced, Smooth,</text>
+<text class="bd" x="1210" y="881">Satisfying의 첫 글자.</text>
 
 <circle class="disc" cx="640" cy="920" r="26" stroke="var(--ob)"/>
 <g transform="translate(640,920)"><path d="M-10 -6 h20 v12 h-20 z" fill="var(--ob)"/></g>
@@ -101,7 +100,7 @@
 <text class="bd" x="300" y="1008">페놀 사건으로 OB가 흔들린 틈에</text>
 <text class="bd" x="300" y="1029"><tspan class="pr">하이트</tspan>가 3년 만에 판도 역전.</text>
 <text class="bd" x="300" y="1050">조선맥주 점유율 <tspan class="pr">30%</tspan>(1993) → <tspan class="pr">43%</tspan>(1996).</text>
-<text class="bd" x="300" y="1071">1948년 이래 이어진 OB 1위 체제 종료.</text>
+<text class="bd" x="300" y="1071">40년 이어진 OB의 1위가 끝남.</text>
 
 <rect x="861" y="1096" width="18" height="18" rx="4" fill="var(--jinro)" stroke="var(--panel)" stroke-width="4"/>
 <text class="bd" x="846" y="1112" text-anchor="end">진로그룹 부도</text>
@@ -137,19 +136,19 @@
 <text class="bd" x="690" y="1560">주주가 AB InBev로 변경</text>
 <path d="M1132 1565 H1195" stroke="var(--lotte)" stroke-width="2.6" stroke-dasharray="3 6" fill="none"/>
 <text class="hd ft" x="1210" y="1556" style="font-size:18.2px">2014 · <tspan class="pr">클라우드</tspan> 출시</text>
-<text class="bd" x="1210" y="1580">두 선이 81년을 달린 뒤 진입한</text>
-<text class="bd" x="1210" y="1601">4번째 메이저.</text>
+<text class="bd" x="1210" y="1580">조선맥주, 소화기린, 진로에 이어</text>
+<text class="bd" x="1210" y="1601">네 번째로 뛰어든 큰 회사.</text>
 
 <circle class="disc" cx="250" cy="1655" r="28" stroke="var(--hite)"/>
 <g transform="translate(250,1655)"><path d="M-8 -12 h16 v5 l2.5 6 v18 h-21 v-18 l2.5 -6 z" fill="var(--hite)"/></g>
 <text class="hd" x="300" y="1644">2019 · <tspan class="pr">테라</tspan> 출시</text>
-<text class="bd" x="300" y="1668">"청정라거". 노재팬 반사이익까지</text>
-<text class="bd" x="300" y="1689">얹혀 1년 만에 점유율 2배.</text>
+<text class="bd" x="300" y="1668">「청정 라거」. 일본 맥주 불매까지</text>
+<text class="bd" x="300" y="1689">겹쳐 1년 만에 점유율 2배.</text>
 
 <circle class="disc" cx="640" cy="1730" r="28" stroke="var(--ob)"/>
 <g transform="translate(640,1730)"><path d="M-9 -13 h18 v26 h-18 z" fill="var(--ob)"/><rect x="-10" y="-15" width="20" height="3.5" rx="1.5" fill="var(--ob)"/></g>
 <text class="hd" x="690" y="1722">2021 · <tspan class="pr">한맥</tspan> 출시</text>
-<text class="bd" x="690" y="1746">국산 쌀을 표방한 "대한민국 대표 라거".</text>
+<text class="bd" x="690" y="1746">국산 쌀을 내세운 「대한민국 대표 라거」.</text>
 
 <circle class="disc" cx="250" cy="1810" r="26" stroke="var(--hite)"/>
 <circle class="disc" cx="1100" cy="1810" r="26" stroke="var(--lotte)"/>
@@ -158,8 +157,8 @@
 <text class="bd" x="300" y="1845">100만 상자 — 국내 최단 기록.</text>
 <path d="M1132 1810 H1195" stroke="var(--lotte)" stroke-width="2.6" stroke-dasharray="3 6" fill="none"/>
 <text class="hd ft" x="1210" y="1800" style="font-size:18.2px">2023 · <tspan class="pr">크러시</tspan> 출시</text>
-<text class="bd" x="1210" y="1824">5년 사이 클라우드→피츠→크러시→</text>
-<text class="bd" x="1210" y="1845">클라우드. 정체성 방황의 역사.</text>
+<text class="bd" x="1210" y="1824">클라우드, 피츠에 이은 세 번째 이름.</text>
+<text class="bd" x="1210" y="1845">지금은 다시 클라우드로 돌아옴.</text>
 
 <circle class="disc" cx="250" cy="1952" r="33" stroke="var(--hite)"/>
 <g transform="translate(250,1952)"><path d="M-9 -18 h18 v6 l3 7 v22 h-24 v-22 l3 -7 z" fill="var(--hite)"/><path d="M-6 0 h12" stroke="var(--panel)" stroke-width="3.2" stroke-linecap="round"/></g>
@@ -182,7 +181,7 @@
 <rect x="1093" y="2088" width="15" height="9" rx="4.5" fill="var(--lotte)"/>
 <text class="shp ft" x="1100" y="2126" text-anchor="middle">5%</text>
 <text class="shn" x="880" y="2106" text-anchor="middle">크래프트 170여 곳 · 합계 4%대</text>
-<text class="axn" x="150" y="2154">굵은 선 = 맥주 계보 · 가는 선 = 비(非)맥주(소주 진로) — 주제 밖 맥락으로 표시</text>
+<text class="axn" x="150" y="2154">굵은 선은 맥주, 가는 선은 소주 회사 진로</text>
 <text class="axn" x="150" y="2176">세로축은 사건 순서 — 연도 간격은 등간격이 아님 · 아이콘·제품 그림은 브랜드 로고가 아닌 자체 제작</text>
 <text class="axn" x="150" y="2198">점유율은 제조사 기준 근사치 · 진로는 소주 부문으로 하이트진로에 포함</text>
 

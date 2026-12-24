@@ -90,7 +90,7 @@
 <!-- ═══ 1907 기린 독자노선 ═══ -->
 <circle cx="230" cy="740" r="13" fill="var(--panel)" stroke="var(--kirin)" stroke-width="5"/>
 <text class="hd" x="272" y="748" style="font-size:16.5px">1907 · 기린맥주(주) 독립</text>
-<text class="bd" x="272" y="769">합병 카르텔에 참여하지 않고</text>
+<text class="bd" x="272" y="769">세 회사의 합병에 끼지 않고</text>
 <text class="bd" x="272" y="787">미쓰비시 자본으로 새 출발.</text>
 <text class="bd" x="272" y="805">156년간 한 번도 합병·분할되지</text>
 <text class="bd" x="272" y="823">않은 유일한 계보.</text>
@@ -108,8 +108,8 @@
   <rect x="-16" y="12" width="32" height="7" rx="2.5" fill="var(--trunk)"/>
 </g>
 <text class="hd" x="620" y="928">1949 · GHQ에 의한 강제 분할</text>
-<text class="bd" x="620" y="949">과도경제력집중배제법에 의해 대일본맥주가</text>
-<text class="bd" x="620" y="967">닛폰맥주(1964년 삿포로맥주로 개명)와 아사히맥주 두 갈래로 분할.</text>
+<text class="bd" x="620" y="949">점령군 사령부가 독점 기업을 쪼개는 법으로 대일본맥주를</text>
+<text class="bd" x="620" y="967">닛폰맥주(1964년 삿포로맥주로 개명)와 아사히맥주로 나눔.</text>
 
 <!-- ═══ 1957 오리온 : 야자수 ═══ -->
 <circle class="disc" cx="980" cy="1080" r="30" stroke="var(--orion)"/>
@@ -135,7 +135,7 @@
 <text class="hd fu" x="1075" y="1176" style="font-size:16.5px">1963 · 산토리 진출</text>
 <text class="bd" x="1075" y="1196">1899년 토리이 상점으로 시작해</text>
 <text class="bd" x="1075" y="1214">위스키에 집중하다, 창업 64년</text>
-<text class="bd" x="1075" y="1232">만에 맥주 양조 시작. 4대 체제 완성.</text>
+<text class="bd" x="1075" y="1232">만에 맥주 시작. 본토 네 회사가 됨.</text>
 
 <!-- ═══ 1971 에비스 부활 ═══ -->
 <circle class="disc" cx="430" cy="1360" r="26" stroke="var(--yebisu)"/>
@@ -168,9 +168,9 @@
 </g>
 <path d="M722 1580 H1065" stroke="var(--asahi)" stroke-width="2.4" stroke-dasharray="3 6" fill="none" opacity="1"/>
 <text class="hd fa" x="1075" y="1560" style="font-size:16.5px">1987 · 수퍼드라이</text>
-<text class="bd" x="1075" y="1580">카라구치(辛口) 혁명. 만년 하위</text>
-<text class="bd" x="1075" y="1598">아사히가 1990년대 기린을 제치고</text>
-<text class="bd" x="1075" y="1616">1위 등극.</text>
+<text class="bd" x="1075" y="1580">단맛을 뺀 가라쿠치(辛口). 만년</text>
+<text class="bd" x="1075" y="1598">하위 아사히가 1990년대 기린을</text>
+<text class="bd" x="1075" y="1616">제치고 1위 등극.</text>
 
 <!-- 1990 kirin ichiban shibori -->
 <circle class="disc" cx="230" cy="1690" r="26" stroke="var(--kirin)"/>
@@ -244,7 +244,7 @@
 <text class="tst" x="560" y="2176" text-anchor="middle">맥아 100% 사용</text>
 <text class="tst" x="560" y="2193" text-anchor="middle">진한 몰트 단맛</text>
 <text class="tst" x="560" y="2210" text-anchor="middle">묵직한 바디</text>
-<text class="tst" x="690" y="2176" text-anchor="middle">카라구치(辛口)</text>
+<text class="tst" x="690" y="2176" text-anchor="middle">가라쿠치(辛口)</text>
 <text class="tst" x="690" y="2193" text-anchor="middle">단맛 없이 예리한</text>
 <text class="tst" x="690" y="2210" text-anchor="middle">드라이한 뒷맛</text>
 <text class="tst" x="840" y="2176" text-anchor="middle">유럽산 아로마 홉</text>

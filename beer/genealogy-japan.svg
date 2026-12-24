@@ -74,7 +74,7 @@
 
 <circle cx="230" cy="740" r="13" fill="#FFFEFC" stroke="#54A275" stroke-width="5"/>
 <text x="272" y="748" font-size="16.5px" font-weight="600" fill="#2B2623">1907 · 기린맥주(주) 독립</text>
-<text x="272" y="769" font-size="14.4px" fill="#5C5550">합병 카르텔에 참여하지 않고</text>
+<text x="272" y="769" font-size="14.4px" fill="#5C5550">세 회사의 합병에 끼지 않고</text>
 <text x="272" y="787" font-size="14.4px" fill="#5C5550">미쓰비시 자본으로 새 출발.</text>
 <text x="272" y="805" font-size="14.4px" fill="#5C5550">156년간 한 번도 합병·분할되지</text>
 <text x="272" y="823" font-size="14.4px" fill="#5C5550">않은 유일한 계보.</text>
@@ -90,8 +90,8 @@
   <rect x="-16" y="12" width="32" height="7" rx="2.5" fill="#A6ABB1"/>
 </g>
 <text x="620" y="928" font-size="17.6px" font-weight="600" fill="#2B2623">1949 · GHQ에 의한 강제 분할</text>
-<text x="620" y="949" font-size="14.4px" fill="#5C5550">과도경제력집중배제법에 의해 대일본맥주가</text>
-<text x="620" y="967" font-size="14.4px" fill="#5C5550">닛폰맥주(1964년 삿포로맥주로 개명)와 아사히맥주 두 갈래로 분할.</text>
+<text x="620" y="949" font-size="14.4px" fill="#5C5550">점령군 사령부가 독점 기업을 쪼개는 법으로 대일본맥주를</text>
+<text x="620" y="967" font-size="14.4px" fill="#5C5550">닛폰맥주(1964년 삿포로맥주로 개명)와 아사히맥주로 나눔.</text>
 
 <circle cx="980" cy="1080" r="30" fill="#FFFEFC" stroke-width="5" stroke="#EEA35E"/>
 <g transform="translate(980,1080)">
@@ -115,7 +115,7 @@
 <text x="1075" y="1176" font-size="16.5px" font-weight="600" fill="#724A99">1963 · 산토리 진출</text>
 <text x="1075" y="1196" font-size="14.4px" fill="#5C5550">1899년 토리이 상점으로 시작해</text>
 <text x="1075" y="1214" font-size="14.4px" fill="#5C5550">위스키에 집중하다, 창업 64년</text>
-<text x="1075" y="1232" font-size="14.4px" fill="#5C5550">만에 맥주 양조 시작. 4대 체제 완성.</text>
+<text x="1075" y="1232" font-size="14.4px" fill="#5C5550">만에 맥주 시작. 본토 네 회사가 됨.</text>
 
 <circle cx="430" cy="1360" r="26" fill="#FFFEFC" stroke-width="5" stroke="#D6B260"/>
 <g transform="translate(430,1360)">
@@ -145,9 +145,9 @@
 </g>
 <path d="M722 1580 H1065" stroke="#E0636B" stroke-width="2.4" stroke-dasharray="3 6" fill="none" opacity="1"/>
 <text x="1075" y="1560" font-size="16.5px" font-weight="600" fill="#C43038">1987 · 수퍼드라이</text>
-<text x="1075" y="1580" font-size="14.4px" fill="#5C5550">카라구치(辛口) 혁명. 만년 하위</text>
-<text x="1075" y="1598" font-size="14.4px" fill="#5C5550">아사히가 1990년대 기린을 제치고</text>
-<text x="1075" y="1616" font-size="14.4px" fill="#5C5550">1위 등극.</text>
+<text x="1075" y="1580" font-size="14.4px" fill="#5C5550">단맛을 뺀 가라쿠치(辛口). 만년</text>
+<text x="1075" y="1598" font-size="14.4px" fill="#5C5550">하위 아사히가 1990년대 기린을</text>
+<text x="1075" y="1616" font-size="14.4px" fill="#5C5550">제치고 1위 등극.</text>
 
 <circle cx="230" cy="1690" r="26" fill="#FFFEFC" stroke-width="5" stroke="#54A275"/>
 <g transform="translate(230,1690)">
@@ -216,7 +216,7 @@
 <text x="560" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">맥아 100% 사용</text>
 <text x="560" y="2193" text-anchor="middle" font-size="12.8px" fill="#5C5550">진한 몰트 단맛</text>
 <text x="560" y="2210" text-anchor="middle" font-size="12.8px" fill="#5C5550">묵직한 바디</text>
-<text x="690" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">카라구치(辛口)</text>
+<text x="690" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">가라쿠치(辛口)</text>
 <text x="690" y="2193" text-anchor="middle" font-size="12.8px" fill="#5C5550">단맛 없이 예리한</text>
 <text x="690" y="2210" text-anchor="middle" font-size="12.8px" fill="#5C5550">드라이한 뒷맛</text>
 <text x="840" y="2176" text-anchor="middle" font-size="12.8px" fill="#5C5550">유럽산 아로마 홉</text>
