@@ -241,7 +241,7 @@ class Plain:
                     to = next((x for x in side if x.text().lstrip('0123456789 ').startswith(n) and not x.find('.of')), None)
                     if to:                                                     # 곁의 이름 아래에 바로
                         y.drop(y.find('b'))
-                        to.els()[-1].kids.append(El('small', {'class': 'of'}, [re.sub(r'^[\s·,]+', '', y.inner())]))
+                        to.els()[-1].kids.append(El('small', {'class': 'of'}, [re.sub(r'^[\s·,]+', '', re.sub(r'</?(?:div|small|p|span)[^>]*>', '', y.inner())).strip()]))
                     else:
                         left.append(y)
                 up.kids[i:i + 1] = [El('ul', {'class': 'nm'}, left)] if left else []
