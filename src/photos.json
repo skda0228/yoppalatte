@@ -346,7 +346,7 @@
   },
   "w-usa": {
    "file": "img/ph/c-w-usa.jpg",
-   "alt": "우드퍼드 리저브의 숙성 창고",
+   "alt": "우드포드 리저브의 숙성 창고",
    "pos": "50% 50%",
    "title": "Woodford Reserve Distillery-27527-4",
    "author": "Ken Thomas",
@@ -836,7 +836,7 @@
   "beer/index.html#fam-wild": [
    {
     "file": "img/ph/beer-fam-wild-1.jpg",
-    "alt": "칸티용의 람빅 숙성통",
+    "alt": "캉티용의 람빅 숙성통",
     "pos": "50% 50%",
     "title": "Brasserie Cantillon’s wooden casks",
     "author": "Ekrem Canli",
@@ -847,7 +847,7 @@
    },
    {
     "file": "img/ph/beer-fam-wild-2.jpg",
-    "alt": "칸티용의 당화조",
+    "alt": "캉티용의 당화조",
     "pos": "50% 50%",
     "title": "Brasserie Cantillon 02",
     "author": "Abujoy",
@@ -858,7 +858,7 @@
    },
    {
     "file": "img/ph/beer-fam-wild-3.jpg",
-    "alt": "칸티용의 구리 솥",
+    "alt": "캉티용의 구리 솥",
     "pos": "50% 50%",
     "title": "Cantillon Brewery",
     "author": "Michael Kranewitter",
@@ -1210,7 +1210,7 @@
   "wine/spain.html#cava": [
    {
     "file": "img/ph/wine-spain-cava-1.jpg",
-    "alt": "코도르뉴의 지하 저장고",
+    "alt": "코도르니우의 지하 저장고",
     "pos": "50% 50%",
     "title": "Codorniu - Cellars 1",
     "author": "LimoWreck",
@@ -1221,7 +1221,7 @@
    },
    {
     "file": "img/ph/wine-spain-cava-2.jpg",
-    "alt": "코도르뉴의 포도밭",
+    "alt": "코도르니우의 포도밭",
     "pos": "50% 50%",
     "title": "Vineyard of Codorníu 2012",
     "author": "JopkeB",
@@ -1689,7 +1689,7 @@
    },
    {
     "file": "img/ph/whisky-still-3.jpg",
-    "alt": "글렌 그랜트의 증류기",
+    "alt": "글렌 그란트의 증류기",
     "pos": "50% 50%",
     "title": "GlenGrant1",
     "author": "S8z11",
@@ -1912,7 +1912,7 @@
   "whisky/speyside.html#gear": [
    {
     "file": "img/ph/whisky-speyside-gear-1.jpg",
-    "alt": "글렌 그랜트의 키 큰 증류기",
+    "alt": "글렌 그란트의 키 큰 증류기",
     "pos": "50% 50%",
     "title": "GlenGrant1",
     "author": "S8z11",
@@ -2122,7 +2122,7 @@
   "whisky/usa.html#mash": [
    {
     "file": "img/ph/whisky-usa-mash-1.jpg",
-    "alt": "우드퍼드 리저브의 발효조",
+    "alt": "우드포드 리저브의 발효조",
     "pos": "50% 50%",
     "title": "Woodford Reserve Distillery-27527-1",
     "author": "Ken Thomas",
@@ -2133,7 +2133,7 @@
    },
    {
     "file": "img/ph/whisky-usa-mash-2.jpg",
-    "alt": "우드퍼드 리저브의 증류기",
+    "alt": "우드포드 리저브의 증류기",
     "pos": "50% 50%",
     "title": "Woodford Reserve Distillery-27527-3",
     "author": "Ken Thomas",
@@ -2144,7 +2144,7 @@
    },
    {
     "file": "img/ph/whisky-usa-mash-3.jpg",
-    "alt": "버펄로 트레이스의 오크통",
+    "alt": "버팔로 트레이스의 오크통",
     "pos": "50% 50%",
     "title": "Buffalo Trace barrels",
     "author": "Acdixon",
@@ -2157,7 +2157,7 @@
   "whisky/usa.html#kentucky": [
    {
     "file": "img/ph/whisky-usa-kentucky-1.jpg",
-    "alt": "버펄로 트레이스의 벽돌 창고",
+    "alt": "버팔로 트레이스의 벽돌 창고",
     "pos": "50% 50%",
     "title": "Buffalo trace warehouse",
     "author": "Kaplansa at English Wikipedia",
@@ -2168,7 +2168,7 @@
    },
    {
     "file": "img/ph/whisky-usa-kentucky-2.jpg",
-    "alt": "우드퍼드 리저브의 돌 창고",
+    "alt": "우드포드 리저브의 돌 창고",
     "pos": "50% 50%",
     "title": "Woodford Reserve Distillery-27527-7",
     "author": "Ken Thomas",

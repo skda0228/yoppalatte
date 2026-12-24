@@ -323,6 +323,7 @@ button.card:hover,a.card:hover{background:var(--tint2)}
 .door>span{padding:16px 20px 14px 0}
 .door strong{display:block;font:var(--tw) var(--t4)/1.4 var(--title)}
 .door span span{display:block;margin-top:4px;font-size:var(--t2);line-height:1.6;color:var(--ink2)}
+.door .door-go{display:block;margin-top:8px;font-size:var(--t2);font-weight:600;color:var(--ink)}
 /* 창 */
 dialog{width:min(600px,100%);max-width:none;max-height:min(86dvh,860px);margin:auto;padding:0;border:0;border-radius:22px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px rgba(43,38,35,.28)}
 dialog.w{width:min(860px,100%)}

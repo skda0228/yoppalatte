@@ -636,7 +636,7 @@ class Page:
                 opens.append(s.strip(k))
             elif k.has('door'):                               # 딸린 쪽으로 가는 큰 문 하나
                 h = k.a['href']
-                opens.append(f'<a class="door" href="{h}">{thumb(scene_of(s.dir + "/" + h), s.up)}<span><strong>{k.find("h3").inner()}</strong><span>{k.find("p").inner()}</span><b class="rd">{k.find("b").inner()}</b></span></a>')
+                opens.append(f'<a class="door" href="{h}">{thumb(scene_of(s.dir + "/" + h), s.up)}<span><strong>{k.find("h3").inner()}</strong><span>{k.find("p").inner()}</span><b class="door-go">{k.find("b").inner()}</b></span></a>')
             elif k.has('kj', 'cgrid', 'wk-next', 'bj-next', 'nh-next', 'ch-next', 'su-next'):
                 opens.append(s.links(k))
             elif k.has('flow', 'mk'):
