@@ -219,7 +219,7 @@ FOLD = '''<style>
 def when(name, sub, days, end):
     """담근 날과 마시는 날을 가는 가로줄 하나에. days: [(날, 이름)], end: (날, 날수, 말)"""
     last = days[-1][0]
-    up = [(d, n, f'{d}일', 'd-samhae', 0, 2 if d == 0 else 0) for d, n in days] + [(end[0], end[1], end[2], 'd-samhae', 0, -2)]
+    up = [(d, n, f'{d}일', 'd-samhae', 0, 2 if d == 0 else (2 if d != last else 4) if last < 40 else 0) for d, n in days] + [(end[0], end[1], end[2], 'd-samhae', 0, -2)]
     aria = name + ' 담그는 법. ' + ', '.join(f'{n} 담금 {d}일' for d, n in days) + f', {end[2]} {end[1]}'
     return (f'<div class="jt-fl"><p><b>{name}</b><small>{sub}</small></p>'
             + scale(0, 120, (), [(0, last, lt(YAK, .25)), (last + .6, end[0], lt(YAK, .7))], up=up, g='cal', aria=aria) + '</div>')
