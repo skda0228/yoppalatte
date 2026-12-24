@@ -22,6 +22,13 @@ LINES = {       # 카드 한 줄
 TOP = '<div class="drinks" role="img" aria-label="보르도잔, 샴페인잔, 브랜디잔 등 빈 유리잔 열여섯 개를 한 줄로 세운 사진"><i></i></div>'
 
 
+# 큰 제목 위의 한 줄: 영상 링크
+YT = ('<a class="yt" href="https://youtu.be/nUkWMRwFXL0" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="#D98873"/><path d="M8,4l5,3l-5,3z" fill="#fff"/></svg>'
+      '유튜브 「술의 세계」 1편 보기</a>')
+YT_CSS = ('.hero .crumb{margin-bottom:0}.crumb .yt{padding:0 6px;white-space:nowrap;font-size:var(--t1);line-height:1.6;color:var(--ink2)}'
+          '.yt svg{display:inline-block;width:18px;height:13px;margin-right:6px;vertical-align:-2px}')
+
+
 def build():
     o = []
     for i, (k, n, href, sc) in enumerate(skin.CHAPS):
@@ -29,6 +36,6 @@ def build():
         o.append(f'<a class="land{" first" if k == "sul" else ""}" href="{href}">{img}<em>{i + 1:02d}</em><strong>{n}</strong><span>{LINES[k]}</span></a>')
     body = f'<main class="wrap home"><div class="lands">{"".join(o)}</div></main>'
     ja = '<span class="ja"><b lang="ja">酔っ払って</b> <span lang="ja">よっぱらって</span>, 일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</span>'
-    return skin.shell(title=TITLE, search=SEARCH, path='index.html', pc='#A4492E', sky='#F3EBDE', up='', crumb='', h1=skin.YO,
-                      sub=f'SK님과 함께하는 알콜여행~!{ja}', scene=TOP,
+    return skin.shell(title=TITLE, search=SEARCH, path='index.html', pc='#A4492E', sky='#F3EBDE', up='', crumb=YT, h1=skin.YO,
+                      sub=f'SK님과 함께하는 알콜여행~!{ja}', scene=TOP, extra_css=YT_CSS,
                       body=body, foot='그림은 모두 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.', cur='')
