@@ -47,7 +47,7 @@ UP_CSS = '''
 '''
 W_SCENE = {'usa': 'w-usa', 'japan': 'w-japan', 'korea': 'w-korea', 'others': 'w-others'}
 
-import ja, note, photos, run_icons, toc as index, wrap
+import ja, note, photos, plain as flat, run_icons, toc as index, wrap
 from skin_pages import ICON, SUBS, OPEN, FOLD, CROP, WORD          # 페이지마다의 한 줄 소개와 예외
 
 
@@ -912,6 +912,9 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
             pops, s.pops[i] = pops.replace(s.pops[i], new, 1), new
     s.log = getattr(s, 'log', []) + ['compact: ' + x for x in c.log]
     pops += ''.join(s.pops[was:])                                              # 새로 생긴 창
+    fl = flat.Plain(s.path, body, pops)                                        # 겉글과 다름없는 창은 본문으로
+    body, pops = fl.go()
+    s.flat = fl.log
     body, idx = index.build(body, toc, roads(s, chap, sibs))                                   # 넓은 화면의 오른쪽 목차. 좁으면 얇은 줄과 「목차」 창
     k = ' ww' if 'wideout' in body else ' n'                                   # 본문 밖으로 넓게 펴는 그림이 있는 쪽은 창이 아주 넓을 때만 오른쪽에
     word = f'<p class="word">{WORD[s.path]}</p>' if s.path in WORD else ''

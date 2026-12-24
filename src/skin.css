@@ -211,7 +211,7 @@ main .sec .say{max-width:none}
 
 /* 세로로 쌓지 않는 부품(compact.py): 단추 줄, 연표 칸, 견줌 칸, 견줌 표 */
 /* 줄거리: 이야기의 뼈대가 되는 말은 문장으로 바로 보이고, 누르면 자세한 설명 */
-.kls{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:22px}
+.kls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;margin-top:22px}
 .kls+.fds{margin-top:14px}
 .kls>li{border-top:1px solid var(--line)}
 .kls>li:last-child:nth-child(odd){grid-column:1/3}
@@ -578,11 +578,6 @@ tbody th{white-space:nowrap}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .show th small,.show td small{display:block;line-height:1.5}
 .show tbody th{padding-right:18px;white-space:normal}
-.fame{margin-top:10px}
-.fame td span{white-space:nowrap}
-.fame th[colspan]{padding-top:26px;border-top:0;font-size:var(--t3)}
-.fame th[scope=row]{width:11.5em}
-.fame .sw{width:10px;height:10px;margin-right:7px}
 .heat td.h{padding:8px 4px;text-align:center;border-left:2px solid var(--paper)}
 .heat td{vertical-align:middle}
 table.ckt td,table.ckt thead th+th{text-align:center}
@@ -764,7 +759,7 @@ mark{background:none;font-weight:600;color:var(--pc)}
   .gl14{grid-template-columns:repeat(7,1fr);gap:16px 4px}
   .bsts{grid-template-columns:1fr;gap:26px}
   /* 세로로 쌓지 않는 부품 */
-  .kls{grid-template-columns:1fr;margin-top:18px}.kls>li:last-child:nth-child(odd){grid-column:auto}
+  .kls{grid-template-columns:minmax(0,1fr);margin-top:18px}.kls>li:last-child:nth-child(odd){grid-column:auto}
   .kl{padding:9px 4px 10px 0}
   .fds{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:20px}
   .fds>.fd:only-child,.fds>.kl{grid-column:1/3}
@@ -806,11 +801,6 @@ mark{background:none;font-weight:600;color:var(--pc)}
   th,td{word-break:keep-all;overflow-wrap:break-word}
   .c5{font-size:var(--t1)}
   .c5 th,.c5 td{padding-right:6px}
-  .fame th[scope=row]{width:8.2em}
-  .fame th,.fame td{padding-top:6px;padding-bottom:6px}
-  .fame td{font-size:var(--t1);line-height:1.6}
-  .fame th small{line-height:1.35}
-  .fame th[colspan]{padding-top:18px}
   .share{height:19px;border-radius:5px}
   .sh-row+.sh-row{margin-top:9px}
   .sh-row{gap:3px 14px}
@@ -917,3 +907,28 @@ mark{background:none;font-weight:600;color:var(--pc)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.toc,.idx-w,.menu-b,.note-b,dialog{display:none}}
+
+/* 창 없이 본문에 바로 적은 짧은 글 (plain.py) */
+.kl.say{grid-template-columns:minmax(0,1fr);height:auto}
+.kl.say::after{display:none}
+.kl.say:hover b{color:inherit}
+.kl.say a,.memo a,.card.say .tx a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.24em}
+.kls.c1{grid-template-columns:minmax(0,1fr)}
+div.card.say{cursor:default}
+.card.say .tx{margin-top:6px;font-size:var(--t2);line-height:1.6;color:var(--ink2)}
+.stages.tap li>div{width:100%;text-align:center}
+.st-l{display:none}
+.yr div>p{margin-top:3px;font-size:var(--t1);line-height:1.5;color:var(--ink2)}
+.run li>div{cursor:default}
+.nm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 22px;margin-top:14px;font-size:var(--t1);line-height:1.5;color:var(--ink2)}
+.nm b{color:var(--ink)}
+.jt-c small{display:block;font-size:var(--t1);line-height:1.4;color:var(--ink3)}
+@media (max-width:640px){
+  .nm{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+  .stages.tap li>div{display:grid;justify-items:center;align-content:center;gap:5px;padding:10px 0 9px;border-radius:10px;background:var(--tint)}
+  .cards:has(>.say){grid-template-columns:minmax(0,1fr)}
+  .cards>.card.say{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;align-items:center;padding:12px 14px 12px 12px;text-align:left}
+  .cards>.card.say svg{width:44px;height:44px;margin:0}
+  .st-l{display:grid;gap:4px;margin-top:12px;font-size:var(--t2);line-height:1.55;color:var(--ink2)}
+  .st-l b{margin-right:4px;color:var(--ink)}
+}
