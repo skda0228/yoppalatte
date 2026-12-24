@@ -223,6 +223,25 @@ def body_html(sul_href, baijiu_href, wine_href):
     ], cols=3))
     o.append('</section>')
 
+    # 과거와 현재
+    o.append(sec('04', 'rum-now', '럼의 과거와 현재', '「럼은 설탕 찌꺼기의 술」이라는 말은 지금도 반쯤 사실. 예전 럼은 <b>설탕을 만들고 남은 것</b>으로 빚었고, 지금도 열에 아홉은 <b>당밀</b>. 달라진 것은 당밀이 농장의 남는 것에서 <b>사 오는 원료</b>가 된 점, 그리고 처음부터 럼을 위해 짠 사탕수수 즙의 럼이 늘어나는 점.'))
+    pad = 'style="padding-left:14px;width:20%"'
+    o.append('<div class="tbl-wrap"><table class="cmp show" style="table-layout:fixed;width:100%"><thead><tr>' + f'<th {pad}>무엇이</th><th style="width:40%">17~18세기</th><th style="width:40%">지금</th></tr></thead><tbody>'
+             + ''.join(f'<tr><th scope="row" {pad}>{x}</th><td>{y}</td><td>{z}</td></tr>' for x, y, z in [
+                 ('원료', '설탕 솥에서 걷어 낸 거품, 17세기 말부터 당밀', '90% 이상 당밀, 나머지는 즙과 시럽'),
+                 ('당밀', '설탕 농장의 남는 것', '사 오는 원료. 바베이도스와 자메이카도 수입'),
+                 ('증류', '단식으로 두 번. 1657년 책에 기록', '단식 두 번 또는 연속식 탑'),
+                 ('초류·후류', '따로 잘라 냈다는 기록은 찾지 못함', '처음과 끝을 빼고 가운데만 술로'),
+                 ('증류기', '납 관을 쓴 곳도 있어 납 중독', '구리 솥과 탑')]) + '</tbody></table></div>')
+    o.append('<p class="note">당밀의 몫은 매체마다 90~99%(럼포터 90%, 펀치 99%). 공식 통계는 찾지 못함</p>')
+    o.append(box('처음부터 럼을 위한 사탕수수', '마르티니크의 농업 럼과 아이티의 바르방쿠르는 막 짜낸 즙만 사용. 바베이도스의 세인트 니컬러스 애비는 직접 기른 사탕수수의 시럽으로, 마운트 게이는 사탕수수를 심고 설탕을 덜 뽑는 제당소를 지어 럼에 알맞은 당밀을 직접 만드는 길을 준비. '
+                 '설탕 산업이 줄고 당밀 값이 오른 것이 까닭(Rum Wonk). 2021년에 쓴 글이라 그 뒤의 일은 확인하지 못함.'))
+    o.append(box('옛 럼은 머리가 아팠을까', '<b>두 번 증류</b> 리건의 1657년 책은 첫 증류의 약한 술을 솥에 다시 넣어 센 술을 얻는다고 적음. 1707년 슬론도 같은 순서를 적음. 다만 초류와 후류를 따로 잘라 냈는지는 이번에 읽은 옛 기록에 나오지 않음.<br>'
+                 '<b>옛 평</b> 슬론은 럼에서 탄내가 난다고 했고, 로즈메리를 넣거나 항아리째 땅에 묻어 냄새를 뺐다고 적음.<br>'
+                 '<b>머리와 배</b> 두통을 적은 옛 기록은 찾지 못함. 기록에 남은 것은 배앓이와 납 중독. 프랭클린은 1768년 편지에서 납으로 만든 증류 관의 피해가 커 뉴잉글랜드가 법으로 금지했다고 적음.<br>'
+                 '<b>숙취</b> 향 성분이 많은 버번이 보드카보다 숙취가 심했다는 실험은 있음(2010). 초류와 후류에는 그런 성분이 몰리므로, 덜 잘라 낸 술이 더 괴로웠으리라는 것은 추정.'))
+    o.append('</section>')
+
     # 04 럼의 규칙
     o.append(sec('04', 'rum-law', '럼의 규칙: 어디서 무엇으로',
                  'EU와 미국은 럼을 <b>원료와 도수</b>로만 정의하고 산지는 묻지 않음. 산지의 이름을 지키는 것은 나라별 원산지 표시.'))
@@ -477,10 +496,18 @@ SOURCES = [
     ('IBA 마르가리타', 'https://iba-world.com/iba-cocktail/margarita/'),
     ('IBA 팔로마', 'https://iba-world.com/?p=282'),
     ('IBA 테킬라 선라이즈', 'https://iba-world.com/iba-cocktail/tequila-sunrise/'),
+    ('Rumporter, 당밀의 모든 것', 'https://rumporter.com/en/molasses-in-all-its-states/'),
+    ('Punch, 사탕수수 즙의 럼 1%', 'https://punchdrink.com/articles/meet-rhums-one-percent/'),
+    ('Rum Wonk, 럼 원료의 공급', 'https://www.rumwonk.com/p/rum-trends-strengthening-the-source-supply-chain'),
+    ('Got Rum?, 리건의 책에 적힌 바베이도스의 증류', 'https://gotrum.com/the-rum-university/rum-in-history/a-tale-of-rum-4-barbados'),
+    ('The Pirate Surgeon’s Journal, 슬론(1707)과 올드믹슨(1708)의 럼', 'https://piratesurgeon.com/pages/surgeon_pages/booze10.html'),
+    ('미국 국립문서보관소, 프랭클린의 1768년 편지', 'https://founders.archives.gov/documents/Franklin/01-15-02-0029'),
+    ('PubMed, 버번과 보드카의 숙취 실험(2010)', 'https://pubmed.ncbi.nlm.nih.gov/20028364/'),
+    ('Everglow Spirits, 럼의 초류와 후류', 'https://everglowspirits.com/the-spirit-of-the-tropics-an-introduction-to-the-art-of-rum-distillation/'),
     ('Natural Earth (지도 경계, 퍼블릭 도메인)', 'https://www.naturalearthdata.com/'),
 ]
 
-TOC = [('tropics', '열대인가', PC), ('plants', '두 식물', CANE), ('rum-make', '럼 만들기', RUM), ('rum-law', '럼의 규칙', '#8A5A44'),
+TOC = [('tropics', '열대인가', PC), ('plants', '두 식물', CANE), ('rum-make', '럼 만들기', RUM), ('rum-now', '과거와 현재', '#A8551E'), ('rum-law', '럼의 규칙', '#8A5A44'),
        ('rum-place', '럼 산지', '#7A3A14'), ('rum-history', '럼의 역사', '#6B4A2F'), ('teq-law', '테킬라 규칙', AGV), ('teq-make', '테킬라 만들기', '#5E8C4E'),
        ('mezcal', '메스칼', MEZ), ('numbers', '숫자', '#5B6B7A'), ('drink', '마시는 법', '#C2577A'), ('next', '이어서', INK2), ('sources', '출처', INK3)]
 
