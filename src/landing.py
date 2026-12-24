@@ -21,7 +21,7 @@ LINES = {       # 카드 한 줄
 def build():
     o = []
     for i, (k, n, href, sc) in enumerate(skin.CHAPS):
-        img = ((skin.photos.hero(sc, '') or f'<img class="scene" src="img/{sc}.svg" alt="" width="1200" height="420">') if k == 'sul' else skin.thumb(sc, ''))
+        img = ((skin.photos.first(sc, '') or f'<img class="scene" src="img/{sc}.svg" alt="" width="1200" height="420">') if k == 'sul' else skin.thumb(sc, ''))
         o.append(f'<a class="land{" first" if k == "sul" else ""}" href="{href}">{img}<em>{i + 1:02d}</em><strong>{n}</strong><span>{LINES[k]}</span></a>')
     body = f'<main class="wrap home"><div class="lands">{"".join(o)}</div></main>'
     ja = '<span class="ja"><b lang="ja">酔っ払って</b> <span lang="ja">よっぱらって</span>, 일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</span>'
