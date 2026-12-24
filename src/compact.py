@@ -255,7 +255,7 @@ class Compact:
             o += f'<tr data-pop="{pid}" data-g="{g}"><th scope="row"><button type="button" data-pop="{pid}" data-g="{g}">{name}</button></th>{td}</tr>'
         note = m['note'] + '. ' if m.get('note') else ''
         return (f'<table class="mx"><thead><tr><th></th>{"".join(f"<th>{c}</th>" for c in m["cols"])}</tr></thead><tbody>{o}</tbody></table>'
-                f'<p class="memo">{note}줄을 누르면 자세한 조건{". –는 자료에 따로 적지 않았거나 확인하지 못한 칸" if any("" in r[1] for r in m["rows"]) else ""}</p>')
+                f'<p class="memo">{note}줄을 누르면 자세한 조건{". –는 정해진 값이 없거나 자료에 나오지 않는 칸" if any("" in r[1] for r in m["rows"]) else ""}</p>')
 
     def terms(s, ul):
         g, o = s.g(), ''
