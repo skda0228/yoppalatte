@@ -56,12 +56,13 @@ def rows(path, body, up):
     return body
 
 
-GLASS = [16, 22, 23, 27, 32, 36, 39, 40, 52, 55, 56, 64, 65, 66]      # 대문 맨 위에 한 줄로 이어 붙인 유리잔 사진
+GLASS = [21, 22, 27, 31, 32, 36, 39, 47, 52, 56, 58, 59, 62, 64, 65]      # 대문 맨 위에 한 줄로 이어 붙인 유리잔 사진
 
 
 def glasses():
     a = ', '.join(f'<a href="https://commons.wikimedia.org/wiki/File:Glas{n}.jpg">Glas{n}</a>' for n in GLASS)
-    return f'<li>맨 위의 유리잔 열네 개: {a}, Jan Lehnen, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. 잔만 오려 바탕색을 맞추고 한 줄로 이어 붙임. 이어 붙인 사진도 같은 조건</li>'
+    return (f'<li>맨 위의 유리잔 열다섯 개: {a}, Jan Lehnen, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. 잔만 오려 바탕색을 맞추고 한 줄로 이어 붙임. 이어 붙인 사진도 같은 조건</li>'
+            '<li>맨 위 왼쪽의 보르도 모양 와인잔: <a href="https://commons.wikimedia.org/wiki/File:Foto_De_Produto_(51567216).jpeg">Foto De Produto</a>, Jonatas Florencio, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>. 앞의 잔만 오리고, 뒤의 잔과 겹친 쪽은 반대쪽을 뒤집어 채움</li>')
 
 
 def credits(ps, more=(0, '')):

@@ -19,7 +19,7 @@ LINES = {       # 카드 한 줄
 }
 
 # 맨 위의 유리잔 한 줄. 저작자 표기는 photos.glasses()
-TOP = '<div class="drinks" role="img" aria-label="빈 유리잔 열네 개를 한 줄로 세운 사진"><i></i></div>'
+TOP = '<div class="drinks" role="img" aria-label="보르도잔, 샴페인잔, 브랜디잔 등 빈 유리잔 열여섯 개를 한 줄로 세운 사진"><i></i></div>'
 
 
 def build():

@@ -308,11 +308,12 @@ button.card:hover,a.card:hover{background:var(--tint2)}
 .home .first{grid-column:span 2}
 .home .first .scene{aspect-ratio:2.77}
 /* 대문 머리: 실제 유리잔 사진 한 줄 */
-.drinks{margin-top:calc(-.94% + 13px);overflow:hidden}
-.drinks i{display:block;padding-bottom:8.24%;background:url(img/ph/hero-r.jpg) 50% 100%/100% auto no-repeat}
+.hero>.wrap{position:relative;z-index:1}
+.drinks{margin-top:calc(-2.64% + 13px);overflow:hidden}      /* 키 큰 와인잔은 글이 없는 양쪽에 두어 제목 옆까지 올라옴 */
+.drinks i{display:block;padding-bottom:9.94%;background:url(img/ph/hero-g.jpg) 50% 100%/100% auto no-repeat}
 @media(max-width:759px){      /* 휴대폰: 잔을 줄이지 않고, 한 줄이 천천히 옆으로 오감 */
   .drinks{margin-top:2px}
-  .drinks i{height:96px;padding:0;width:max(100%,490px);background:url(img/ph/hero-rm.jpg) 0 100%/max(100%,490px) auto no-repeat;animation:drift 22s ease-in-out infinite alternate}
+  .drinks i{height:96px;padding:0;width:max(100%,490px);background:url(img/ph/hero-gm.jpg) 0 100%/max(100%,490px) auto no-repeat;animation:drift 22s ease-in-out infinite alternate}
 }
 @keyframes drift{0%,8%{transform:none}92%,100%{transform:translateX(min(0px,100vw - 490px))}}
 @media(prefers-reduced-motion:reduce){.drinks{overflow-x:auto}.drinks i{animation:none}}

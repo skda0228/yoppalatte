@@ -832,7 +832,7 @@ def menu(cur, up):
 
 def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot, pops='', cur='', extra_css='', extra_js=''):
     """모든 페이지가 함께 쓰는 바깥 틀."""
-    ph = photos.credits(photos.used(scene + body, up), (len(photos.GLASS), photos.glasses()) if 'class="drinks"' in scene else (0, ''))
+    ph = photos.credits(photos.used(scene + body, up), (len(photos.GLASS) + 1, photos.glasses()) if 'class="drinks"' in scene else (0, ''))
     if ph:
         foot = foot.replace('그림은 모두 직접 그린', '사진이 아닌 그림은 모두 직접 그린').replace('어느 회사의 로고도', '그림에는 어느 회사의 로고도')
     return wrap.fix(f'''<!DOCTYPE html>
