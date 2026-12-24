@@ -938,6 +938,7 @@ div.card.say{cursor:default}
   .nl.sub{gap:9px 12px}
   .nl.sub li{grid-template-columns:24px minmax(0,1fr)}
   .nl.sub small,.nl.sub .ot,.nl.sub .ch-ot,.nl.sub .bj-hz{display:block;margin:0;letter-spacing:-.02em}
-  .yr.say{display:flex;gap:0;margin-right:calc(50% - 50vw);padding:6px 20px 6px 0;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .yr.say{display:flex;gap:0;margin-right:calc(50% - 50vw);padding:6px 20px 6px 0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  .yr.say::-webkit-scrollbar{display:none}
   .yr.say li{flex:0 0 156px;scroll-snap-align:start}
 }
