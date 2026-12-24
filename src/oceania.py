@@ -107,8 +107,8 @@ def nz_map():
                        (170.6, -43.9, '남섬', dict(size=11, weight=500, fill=INK3, anchor='middle', halo=False))],
                extra=''.join(mapdot('newzealand', *ll, NZ) for _, ll, _, _, _, _ in P),
                aria='뉴질랜드 와인 산지 지도. 남섬 북쪽 끝 말버러에 포도밭의 72%가 집중.')
-    bars = hbar([(f'{n} {name}', ha, NZ if n == 1 else '#7FB392') for n, _, _, _, name, ha in P], lw='9.5em', fmt=lambda v: f'{v:,}')
-    side = (chart('산지별 포도밭', bars, '2025 · ha', '전체 42,520 ha 가운데 말버러가 72%.')
+    bars = hbar([(f'{n} {name}', ha, NZ if n == 1 else '#7FB392') for n, _, _, _, name, ha in P] + [('그 밖의 산지', 397, '#C9CEC4')], lw='9.5em', fmt=lambda v: f'{v:,}')
+    side = (chart('산지별 포도밭', bars, '2025 · ha', '전체 42,520 ha 가운데 말버러가 72%. 그 밖의 산지는 오클랜드 258 ha 등.')
             + chart('소비뇽 블랑의 비중', share([('소비뇽 블랑', 67.5, WHITE), ('그 밖의 품종', 32.5, '#D8D3C6')], d=1), '포도밭 · %',
                     '둘째는 피노 누아. 남위 45도의 센트럴 오타고가 이름난 산지.'))
     return mapbox(svg, side, cls='tall', below='<p class="note">New Zealand Winegrowers 2025. 번호 위치는 대략의 표시.</p>')

@@ -49,6 +49,7 @@ EXTRA = [
     ('캐나다 식품의약품 규정 B.02.023: 작은 나무통 3년, 더하는 술은 2년', 'https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.%2C_c._870/section-B.02.023.html'),
     ('캐나다 식품검사청, 식품 성분 기준(40% 이상, 3년 이상)', 'https://inspection.canada.ca/en/about-cfia/transparency/consultations-and-engagement/canadian-food-compositional-standards'),
     ('위스키 매거진, 맥미라의 파산과 인수(2024)', 'https://whiskymag.com/articles/mackmyra-purchased-after-filing-for-bankruptcy/'),
+    ('스뫼겐 증류소: 농장 안의 소량 생산, 2020년부터의 스웨덴 피트 보리', 'https://smogenwhisky.se/'),
     ('위스키 애드버킷, 뉴질랜드의 증류소', WA + 'new-zealand-whisky-distilleries'),
     ('Natural Earth: 지도 경계(퍼블릭 도메인)', 'https://www.naturalearthdata.com/'),
 ]
@@ -75,6 +76,7 @@ def build():
     o.append(sec('03', 'world', '새로 떠오른 산지', '와인의 나라는 와인 통으로, 호밀의 나라는 호밀로, 옥수수의 나라는 옥수수로. 저마다 <b>가까이 있는 것</b>으로 만드는 위스키. 웨일스와 잉글랜드, 이스라엘은 카발란을 도운 짐 스완 박사의 자문까지.'))
     o.append(shelf(WORLD, WD))
     o.append('<div class="g2">' + box('스웨덴 맥미라', '1999년에 시작한 스웨덴의 첫 위스키 증류소. 2024년에 파산해 옛 주주가 사들였고, 새로 증류하기보다 갖고 있던 술을 병에 담는 중.')
+             + box('스웨덴 스뫼겐', '서해안의 농장 한 곳에서 증류와 숙성, 병입까지 하는 아주 작은 몰트 증류소. 2020년부터 주로 피트로 짙게 말린 스웨덴 보리를 써서, 보리의 맛 위에 연기 향이 뚜렷함.')
              + box('뉴질랜드', '1997년 마지막 증류소가 문을 닫으며 끊겼다가, 지금은 싱글 몰트 증류소가 20곳이 넘음.') + '</div></section>')
     return page('others', title='캐나다 · 그 외 위스키', h1='호밀과 와인 통<br><em>캐나다</em> 그리고 더',
                 sub='크라운 로열과 롯 넘버 40의 <b>캐나다</b>, 웨일스에서 태즈메이니아까지 새 산지의 대표 병 <b>열일곱 가지</b>.',

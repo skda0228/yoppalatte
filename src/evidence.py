@@ -64,6 +64,7 @@ MORE = {
         ('Wine Folly: 멘도사 말벡과 카오르 말벡', 'https://winefolly.com/argentina/mendoza-malbec-vs-cahors-malbec/'),
     ],
     'wine/oceania.html': [
+        ('Winetitles, 뉴질랜드 와인 통계: 산지별 포도밭 면적(2025), 오클랜드와 그 밖의 산지', 'https://winetitles.com.au/statistics-2/nz-wine-industry-statistics/'),
         ('말버러 와인 협회(Wine Marlborough): 기후', 'https://www.marlboroughwinenz.com/climate'),
         ('New Zealand Winegrowers: 말버러', 'https://www.nzwine.com/en/regions/marlborough/'),
     ],

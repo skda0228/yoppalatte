@@ -221,8 +221,8 @@ def za_map():
                labels=[(18.42, -33.92, '케이프타운', dict(size=10.5, weight=500, fill=INK2, anchor='end', extra='dx="-7" dy="-6"'))],
                extra=mapdot('southafrica', 18.42, -33.92),
                aria='남아프리카공화국 웨스턴케이프 와인 산지 지도. 케이프타운 둘레에 산지가 집중.')
-    side = (grp('코스털 리전', CO, [(n, c, name, sub) for n, _, name, c, sub, _ in R[1:6]]) + grp('케이프 사우스 코스트', SC, [(n, c, name, sub) for n, _, name, c, sub, _ in R[6:8]])
-            + grp('내륙', BR, [(n, c, name, sub) for n, _, name, c, sub, _ in (R[8], R[0])]))
+    side = (grp('북쪽', OL, [(n, c, name, sub) for n, _, name, c, sub, _ in R[:1]]) + grp('코스털 리전', CO, [(n, c, name, sub) for n, _, name, c, sub, _ in R[1:6]]) + grp('케이프 사우스 코스트', SC, [(n, c, name, sub) for n, _, name, c, sub, _ in R[6:8]])
+            + grp('내륙', BR, [(n, c, name, sub) for n, _, name, c, sub, _ in R[8:]]))
     return mapbox(svg, side, cls='even', below='<p class="note">남극에서 올라오는 찬 벵겔라 해류와 바닷바람이 더위를 식혀, 산지가 대부분 남서쪽 끝 웨스턴케이프주에 모임. 모양과 위치는 대략의 표시.</p>')
 
 

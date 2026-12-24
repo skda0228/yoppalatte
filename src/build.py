@@ -15,7 +15,7 @@
   beer/{index,genealogy,origin}.html 맥주저장창고 세 쪽 (beer.py). 2026-12-22에 맥주 사이트(skda0228/beer)에서 옮겨 옴
 
 지도 좌표(geo.json)를 다시 만들려면 make_geo.py를 먼저 돌린다."""
-import importlib, os, sys
+import importlib, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lib, skin, landing, beer as beer_pages, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka, brandy, gin, speyside, evidence
@@ -29,12 +29,20 @@ WHISKY_LANDS = [('scotland', 'whisky_scot'), ('ireland', 'whisky_ireland'), ('us
                 ('india', 'whisky_india'), ('korea', 'whisky_korea'), ('others', 'whisky_others')]
 
 
+def tab_title(html):
+    """브라우저 탭 제목을 「쪽 이름 — 욧빠라테」 한 가지로."""
+    def f(m):
+        t = re.sub(r'\s*[—|]\s*(욧빠라테|와인의 세계|위스키의 풍미)$', '', m[1])
+        return m[0] if t.startswith('욧빠라테') else f'<title>{t.replace(" — ", ": ")} — 욧빠라테</title>'
+    return re.sub(r'<title>([^<]*)</title>', f, html, count=1)
+
+
 def put(rel, html):
     if rel != 'index.html' and not rel.startswith('beer/') and rel != speyside.PATH:              # 디자인 층. 첫 화면(landing.py), 맥주(beer.py), 스페이사이드(speyside.py)는 새 틀을 직접 사용
         html, log = skin.skin(rel, html)
         if log:
             print('   낯선 조각:', rel, sorted(set(log)))
-    html = evidence.add(rel, html)
+    html = tab_title(evidence.add(rel, html))
     with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
         f.write(html)
     print(f'{rel:22s} {len(html.encode()) / 1024:7.1f} KB')

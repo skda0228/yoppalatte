@@ -74,7 +74,8 @@ def credits(ps, more=(0, '')):
         seen.add(p['source'])
         lic = f'<a href="{e(p["license_url"])}">{e(p["license"])}</a>' if p.get('license_url') else e(p['license'])
         li.append(f'<li>{e(p["alt"])}: <a href="{e(p["source"])}">{e(p["title"])}</a>, {e(p["author"])}, {lic}</li>')
-    return f'<details class="note credits"><summary>사진 {len(li) + more[0]}장의 저작자와 이용 조건</summary><p>모두 위키미디어 공용의 사진. 크기를 줄이고 가장자리를 잘라 사용</p><ul>{more[1]}{"".join(li)}</ul></details>' if li else ''
+    same = ' CC BY-SA 사진은 줄이고 자른 사진도 각 사진에 적힌 원본과 같은 조건으로 공유.' if any('BY-SA' in p['license'] for p in ps) else ''
+    return f'<details class="note credits"><summary>사진 {len(li) + more[0]}장의 저작자와 이용 조건</summary><p>모두 위키미디어 공용의 사진. 크기를 줄이고 가장자리를 잘라 사용.{same}</p><ul>{more[1]}{"".join(li)}</ul></details>' if li else ''
 
 
 def used(page, up):
