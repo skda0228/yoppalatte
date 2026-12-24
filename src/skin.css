@@ -260,6 +260,7 @@ main .sec .say{max-width:none}
 .vd b.n{font-weight:400;font-size:var(--t1);line-height:1.5}
 .vd b.n b{display:inline;font-size:inherit}
 .mx{table-layout:auto;font-size:var(--t2)}
+p+.mx{margin-top:14px}
 .mx th,.mx td{padding:0 4px;height:38px;vertical-align:middle;text-align:center;line-height:1.3}
 .mx thead th{height:28px;white-space:nowrap}
 .mx tbody th{padding:0 8px 0 0;text-align:left;white-space:normal;word-break:keep-all}
@@ -598,6 +599,7 @@ mark{background:none;font-weight:600;color:var(--pc)}
 .rl li b{display:block}
 .fig .terms,.fig .rl,.rl{margin-top:20px}
 .flow{display:grid;gap:14px}
+figure+.flow,.memo+.flow{margin-top:20px}
 .fl>b{display:block;margin-bottom:6px;font:var(--tw) var(--t3)/1.4 var(--title);color:var(--c)}
 .run{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gp);--gp:clamp(3px,1vw,12px)}
 .run li{position:relative;display:grid}
