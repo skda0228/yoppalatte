@@ -173,6 +173,7 @@ def page(key, *, h1, title, sub, facts, toc, body, sources, search, css=''):
 {body}
 <section class="sec" id="sources"><div class="sec-h"><span class="no">출처</span><h2>수치와 사실의 근거</h2></div>
 <p class="sec-lead">메이커와 공식 기관의 자료를 우선. 그 밖은 전문지와 판매점, 수입사의 자료. 맛 표현은 대부분 만든 회사의 말. 열어 읽은 날은 2026년 12월.</p>
+<p class="sec-lead">메이커와 공식 기관의 자료를 우선하고, 없으면 전문지와 판매점, 수입사의 자료. 맛 표현은 회사나 전문지의 말을 옮긴 것. 열어 읽은 날은 2026년 12월.</p>
 <ol class="src">{src_h}</ol></section>
 {pager(key)}
 <footer class="sitefoot"><span><b>SK YOPPALATTE LAB</b> 제작 · {STAMP} 작성</span>
