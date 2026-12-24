@@ -51,7 +51,7 @@ def stills3():
         if flow:
             g += ''.join(f'<path d="M50,{y}v14m-5,-5l5,6l5,-6" fill="none" stroke="#5E93B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' for y in (62, 90, 118))
         return f'<svg viewBox="0 0 {212 if sx == 1 else 236} 256" aria-hidden="true">{g}</svg>'
-    return picrow([(one(1.32, flow=True), '목이 길고 좁은 증류기', '가볍고 섬세한 술'), (one(1.0, True), '등불 모양 증류기', '증류소마다 개성'), (one(.42, sx=1.18), '짧고 넓은 증류기', '무겁고 기름진 술')]) + '<p class="memo">파란 화살표는 목에서 식어 솥으로 되돌아가는 증기(환류)</p>'
+    return picrow([(one(1.32, flow=True), '목이 길고 좁은 증류기', '가볍고 섬세한 술'), (one(1.0, True), '등불 모양 증류기', '증류소마다 개성'), (one(.42, sx=1.18), '짧고 넓은 증류기', '무겁고 기름진 술')]) + '<p class="memo">파란 화살표는 증기가 목에서 식어 솥으로 되돌아가는 환류</p>'
 
 
 def cask_sizes(rows):
@@ -61,7 +61,7 @@ def cask_sizes(rows):
         k = (hi if hi else lo) ** (1 / 3) / 700 ** (1 / 3)
         w, h = 100 * k, 74 * k
         o.append((f'<svg viewBox="0 0 110 84" aria-hidden="true">{art.cask_side(55 - w / 2, 80, w, h)}</svg>', a, lab))
-    return picrow(o, 3, 'six') + '<p class="memo">용량은 대략의 값, 펀천은 출처마다 500~700 L. 그림의 크기는 부피의 세제곱근에 비례. 스카치, 아일랜드, 일본, 캐나다 규칙의 상한은 <b>700 L</b></p>'
+    return picrow(o, 3, 'six') + '<p class="memo">대략의 크기. 스카치, 아일랜드, 일본, 캐나다의 규칙은 모두 <b>700 L</b>까지</p>'
 
 
 def cut3():
@@ -75,8 +75,8 @@ def stave():
     grain = ''.join(f'<path d="M250,{18 + k * 19}C350,{10 + k * 19} 450,{28 + k * 19} 600,{18 + k * 19}" fill="none" stroke="#CDAA78" stroke-width="1.6"/>' for k in range(9))
     s = (f'<svg viewBox="0 0 600 190" role="img" aria-label="통 널 단면. 왼쪽부터 술, 숯층, 구운 층, 생나무" preserveAspectRatio="none"><rect width="100" height="190" fill="#F3D58E"/><rect x="100" width="56" height="190" fill="#5A4A42"/><rect x="156" width="94" height="190" fill="#B9804F"/><rect x="250" width="350" height="190" fill="#E8D0AB"/>{grain}'
          '<path d="M20,56H214m-12,-8l14,8l-14,8M214,134H34m12,-8l-14,8l14,8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    it = [('#F3D58E', '술', '통 안에서 나무 속으로 스며들었다 나오기를 거듭하며 성분을 녹여냄'), ('#5A4A42', '숯층(차)', '거름. 황 화합물(예: 다이메틸 설파이드)처럼 거친 성분을 붙잡아 줄임'),
-          ('#B9804F', '구운 층(토스트)', '단맛과 향. 열이 헤미셀룰로스를 당으로(숯층 아래 캐러멜 같은 층), 리그닌을 바닐린(바닐라)과 과이어콜(연기) 같은 성분으로 바꿈'), ('#E8D0AB', '생나무', '향과 떫음. 오크 락톤(코코넛 같은 향), 타닌이 술에 녹아듦')]
+    it = [('#F3D58E', '술', '나무 속으로 스며들었다 나오기를 거듭하며 성분을 녹여 냄'), ('#5A4A42', '숯층(차)', '황 냄새처럼 거친 성분을 붙잡는 거름 구실'),
+          ('#B9804F', '구운 층(토스트)', '나무가 열에 풀려 캐러멜 같은 단맛과 바닐라, 옅은 연기 향을 냄'), ('#E8D0AB', '생나무', '코코넛 같은 향(오크 락톤)과 떫은 타닌이 녹아 나옴')]
     return f'<div class="stave">{s}</div>' + '<ul class="keyl">' + ''.join(f'<li><i style="background:{c}"></i><b>{a}</b><span>{b}</span></li>' for c, a, b in it) + '</ul>'
 
 

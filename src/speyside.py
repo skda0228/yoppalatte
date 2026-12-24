@@ -21,7 +21,7 @@ LINE = {     # 지역마다 한 줄
     'aberlour': '스페이 강이 크게 굽는 자리. 강 건너 맥캘란, 라워 강가의 아벨라워, 벤 리네스 산비탈의 두 곳.',
     'knockando': '강과 옛 철길을 따라 늘어선 다섯 곳. 언덕 위의 카듀만 조금 떨어진 자리.',
     'rothes': '반경 2 km 안에 네 곳. 증류기를 만드는 포사이스의 공방도 이 마을.',
-    'elgin': '옛 도시 엘긴의 둘레. 남쪽 길가에 롱몬, 벤리악, 글렌 엘긴, 글렌로시, 마녹모어가 나란히.',
+    'elgin': '옛 도시 엘긴의 둘레. 1890년대 증류소 붐 때 남쪽 길가에 롱몬, 벤리악, 글렌 엘긴이 나란히 들어섬.',
     'forres': '서쪽 끝, 핀드혼 강 언저리. 옅은 연기의 벤로막, 새로 연 던페일, 박물관이 된 달라스 듀.',
     'keith': '아일라 강가의 옛 방앗간 마을에서 북쪽 바다 버키까지. 블렌디드에 들어가는 술이 많은 곳.',
     'livet': '밀주로 이름난 골짜기. 리벳 강과 에이번 강이 스페이 강으로 내려오는 길목.',
@@ -56,7 +56,7 @@ def pops(p):
         pic = f'<div class="pics">{still(kw)}{mp.locator(k)}</div>' if kw else ''
         body = (f'<div class="dlg-h" style="grid-template-columns:1fr{"" if kw else " 116px"}"><div><p class="pl">{NAME[a]}{" · " + ST[d["st"]] if d["st"] != "on" else ""}</p><h3>{d["ko"]}</h3><p class="en" lang="en">{d["en"]}</p><p class="ln">{one}</p></div>{"" if kw else mp.locator(k)}</div>{pic}'
                 '<dl class="kv">' + ''.join(f'<div><dt>{x}</dt><dd>{y}</dd></div>' for x, y in rows) + '</dl>'
-                f'<p class="src-n">{f"생산 능력은 한 해 {float(cap) * 100:,.0f}만 L(순수 알코올). " if cap.replace(".", "").isdigit() and not any(x == "생산" for x, _y in rows) else ""}출처: {src}.{" 그림은 직접 그린 것으로 실제 설비와 다를 수 있음." if kw else ""}</p>'
+                f'<p class="src-n">{f"생산 능력은 한 해 {float(cap) * 100:,.0f}만 L(순수 알코올). " if cap.replace(".", "").isdigit() and not any("만 L" in y for _x, y in rows) else ""}출처: {src}.{" 그림은 직접 그린 것으로 실제 설비와 다를 수 있음." if kw else ""}</p>'
                 f'<p><a class="go" href="#a-{a}">{NAME[a]} 확대 지도로</a></p>')
         assert p.pop(body, k) == k, k
 
@@ -65,7 +65,7 @@ def pops(p):
 def overview():
     li = ''.join(f'<li><i style="background:{c};width:13px;height:13px;margin:5px 5px 0"></i><span><a href="#a-{k}">{n}</a> <small style="display:inline">{len(MEM[k])}곳</small></span></li>' for k, n, c in AREA)
     return (f'<div class="mapwrap side" style="margin-top:26px"><div>{mp.overview().svg()}</div><div><ol class="nl solo ar-l">{li}</ol>{KEY}</div></div>'
-            '<p class="memo">위치는 좌표 그대로, 강과 해안은 단순화. 로즈아일만 대략의 자리. 북쪽 바다는 모레이&nbsp;만.</p>')
+            '<p class="memo">강과 해안은 단순화. 북쪽 바다는 모레이&nbsp;만.</p>')
 
 
 KEY = ('<p class="key" style="margin-top:18px"><span><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#7B736C"/></svg>협회 지도에 있는 50곳</span>'
@@ -85,39 +85,39 @@ def areas():
 
 # ── 3. 경계 ──────────────────────────────────────────────
 def law():
-    t = facts([('법이 정한 범위', '아홉 구역', '모레이 지방정부의 여덟 구역과 하일랜드 지방정부에 속한 스페이 강 상류 지역(배드녹·스트래스스페이). 2009년 스카치 위스키 규칙 제10조'),
-               ('하일랜드와의 관계', '하일랜드 안의 스페이사이드', '두 이름 모두 법이 지키는 지방. 이곳의 증류소는 라벨에 어느 쪽이든 골라 쓸 수 있음(스카치 위스키 협회)'),
-               ('하일랜드를 고른 술', '녹듀와 달위니', '녹듀 증류소의 아녹은 메이커가 하일랜드로 소개. 달위니는 법의 경계로는 안쪽이지만 디아지오와 협회 모두 하일랜드로 분류'),
-               ('이름의 조건', '증류한 곳', '그 지방에서 증류해야 쓸 수 있는 이름. 맛에 대한 기준은 없음')])
-    return (f'<div class="mapwrap side" style="margin-top:26px"><div>{mp.region().svg()}<p class="memo">점은 이 페이지의 증류소 55곳. 색은 위 지도의 지역과 같음</p></div><div class="f1">{t}</div></div>')
+    t = facts([('법이 정한 범위', '아홉 구역', '모레이 지방정부의 여덟 구역과 스페이 강 상류'),
+               ('하일랜드와의 관계', '하일랜드 안의 스페이사이드', '법의 하일랜드 안에 든 땅이라 라벨에 어느 쪽이든 골라 쓸 수 있음'),
+               ('하일랜드를 고른 술', '녹듀와 달위니', '법의 경계 안쪽이지만 만드는 회사가 하일랜드로 소개'),
+               ('이름의 조건', '증류한 곳', '이곳에서 증류해야 쓸 수 있는 이름. 맛의 기준은 없음')])
+    return (f'<div class="mapwrap side" style="margin-top:26px"><div>{mp.region().svg()}<p class="memo">점은 증류소 55곳. 색은 위 지도와 같음</p></div><div class="f1">{t}</div></div>')
 
 
 # ── 4. 까닭 ──────────────────────────────────────────────
 def why(p):
     B = lambda *ks: '<div class="chips">' + ''.join(btn(k, cls='chip') for k in ks) + '</div>'
     its = [
-        ('물', '샘', '#7FA9C4', '강과 샘이 촘촘한 산기슭', '당화하고 식히는 데 물이 많이 드는 일. 증류소마다 제 샘이나 개울을 하나씩 가짐.',
-         [('강', '스페이 강과 그 지류 에이번, 리벳, 피딕, 아일라. 엘긴 쪽은 로시 강, 포레스 쪽은 핀드혼 강'), ('샘', '글렌리벳의 조시스 웰, 글렌피딕의 로비 두, 토민톨의 발란트루안, 밀튼더프의 블랙 번'), ('물의 성질', '녹은 광물질이 스코틀랜드에서 가장 적은 편이라는 설명(위키백과가 옮긴 파인워터스)')], ('glenlivet', 'glenfiddich', 'tomintoul', 'miltonduff'), '각 증류소의 창에 적은 자료, 위키백과'),
-        ('보리', '몰트', '#D9B25A', '보리밭 곁의 마른 바닷가', '모레이 만을 낀 낮은 땅은 스코틀랜드치고 따뜻하고 마른 곳. 보리밭이 가까워 증류소에 알맞다는 설명(BBC).',
-         [('제 밭의 보리', '발린달록은 영지에서 기른 보리만, 던페일은 가까운 알타이어 영지의 보리, 발베니도 일부를 직접 재배'), ('직접 몰팅', '바닥에 펴서 싹 틔우는 플로어 몰팅은 발베니, 벤리악, 던페일 세 곳'), ('지금', '나머지는 대부분 전문 몰팅 회사에서 사 오는 맥아')], ('ballindalloch', 'dunphail', 'balvenie', 'benriach'), '모레이 스페이사이드 관광청, 위스키 매거진, 위키백과가 옮긴 BBC'),
-        ('밀주', '밀주', '#8E7B62', '세관의 눈을 피한 골짜기', '19세기 초 글렌리벳에는 많게는 200대, 카브락에는 100대가 넘는 밀주 증류기.',
-         [('글렌리벳', '술을 실은 무리가 언덕을 넘어 퍼스, 애버딘, 에든버러까지(글렌리벳 영지)'), ('카브락', '농가마다 한 대꼴. 단속이 오면 두드려 알리던 울림돌'), ('카듀', '헬렌 커밍이 농장에 붉은 깃발을 올려 이웃에 알림'), ('임금의 술', '1822년 에든버러에 온 조지 4세가 아직 불법이던 글렌리벳을 찾음(내셔널 트러스트 포 스코틀랜드)')], ('glenlivet', 'cabrach', 'cardhu', 'balmenach'), '글렌리벳 영지, 스카치위스키닷컴, 디아지오, 내셔널 트러스트 포 스코틀랜드'),
-        ('1823년 법', '법률', '#A8741A', '밀주에서 면허로', '1823년의 소비세법 뒤로 합법 증류가 한결 할 만한 일이 됨. 이듬해 조지 스미스가 글렌리벳 교구의 첫 면허.',
-         [('1824년 면허', '더 글렌리벳, 맥캘란, 카듀, 밀튼더프, 발메나크. 한 해에 다섯 곳'), ('이웃의 위협', '스미스는 권총 두 자루를 차고 다님(글렌리벳)'), ('확인하지 못한 것', '면허 비용과 세율의 정확한 조건은 원문을 읽지 못해 적지 않음')], ('glenlivet', 'macallan', 'cardhu', 'miltonduff', 'balmenach'), '모레이 스페이사이드 관광청, 더 글렌리벳, 위스키피디아'),
-        ('철도', '철도', '#7A8C93', '1863년, 강을 따라 놓인 철길', '7월 1일 더프타운에서 애버네시까지 개통. 석탄과 보리가 들어오고 술통이 나가는 길.',
-         [('첫 전용 선로', '1869년 크래건모어, 철길 옆에 지은 첫 증류소(캔모어)'), ('위스키 열차', '1887년 발린달록 역에서 크래건모어 300통을 싣고 애버딘으로(디아지오)'), ('그 뒤', '여객은 1965년 10월, 화물은 1971년에 끝. 지금은 강을 따라 걷는 스페이사이드 웨이')], ('cragganmore', 'tamdhu', 'dalmunach'), '위키백과(스트래스스페이 철도), 캔모어, 디아지오 말츠닷컴'),
-        ('블렌더', '블렌딩', '#B07A45', '섞을 몰트를 찾던 회사들', '블렌디드가 팔리자 1890년대에 증류소가 잇달아 들어섬. 이 지도의 55곳 가운데 18곳이 그 십 년에 세운 곳.',
-         [('사들인 집', '1893년 존 워커 앤드 선즈가 카듀를, 1923년에는 몰트락을'), ('무너짐', '1898년 블렌딩 회사 패티슨이 파산. 그해에 세운 벤리악은 두 해 만에, 글렌 엘긴은 첫 원액을 낸 지 다섯 달 만에 멈춤'), ('지금도', '달유인이 싱글 몰트로 내는 몫은 약 2%, 링크우드는 90% 넘게 블렌딩으로')], ('cardhu', 'mortlach', 'benriach', 'glenelgin', 'glenfarclas'), '위스키피디아, 벤리악, 스피리츠 비즈니스, 위스키닷컴'),
+        ('물', '샘', '#7FA9C4', '강과 샘이 촘촘한 산기슭', '당을 뽑고 증기를 식히는 데 많은 물이 드는 일. 스페이 강과 그 지류가 흐르고 샘이 많은 이곳에서는 증류소마다 제 물을 하나씩 가질 수 있었음.',
+         [('제 샘', '글렌리벳의 조시스 웰, 글렌피딕의 로비 두, 토민톨의 밸런트루언'), ('물의 성질', '녹은 광물질이 스코틀랜드에서 가장 적은 편이라는 설명')], ('glenlivet', 'glenfiddich', 'tomintoul', 'miltonduff'), '각 증류소의 창에 적은 자료, 위키백과'),
+        ('보리', '몰트', '#D9B25A', '보리밭 곁의 마른 바닷가', '모레이 만을 낀 낮은 땅은 스코틀랜드치고 따뜻하고 마른 곳. 보리밭이 바로 곁이라 증류소에 알맞은 땅.',
+         [('지금', '대부분은 몰팅 회사에서 맥아를 사 옴'), ('제 손으로', '발린달록은 영지에서 기른 보리만, 던페일은 이웃 영지의 보리를 씀. 바닥에서 직접 싹 틔우는 곳은 발베니, 벤리악, 던페일')], ('ballindalloch', 'dunphail', 'balvenie', 'benriach'), '모레이 스페이사이드 관광청, 위스키 매거진, 위키백과가 옮긴 BBC'),
+        ('밀주', '밀주', '#8E7B62', '세관의 눈을 피한 골짜기', '물과 보리가 있고 길은 험해 숨어서 빚기 좋은 곳. 19세기 초 글렌리벳에는 많게는 200대, 카브락에는 100대가 넘는 밀주 증류기.',
+         [('신호', '카듀의 헬렌 커밍은 세무 관리가 오면 농장에 붉은 깃발을 올림. 카브락에서는 돌을 두드려 알림'), ('임금의 술', '이름이 널리 퍼져 1822년 에든버러에 온 조지 4세가 아직 불법이던 글렌리벳을 찾음')], ('glenlivet', 'cabrach', 'cardhu', 'balmenach'), '글렌리벳 영지, 스카치위스키닷컴, 디아지오, 내셔널 트러스트 포 스코틀랜드'),
+        ('1823년 법', '법률', '#A8741A', '밀주에서 면허로', '1823년 소비세법이 면허료를 10파운드로 낮추고, 세금을 물기 전에 술을 창고에 재워 둘 수 있게 함. 숨어서 빚는 것보다 면허를 받는 편이 나아짐.',
+         [('이듬해', '더 글렌리벳, 맥캘란, 카듀, 밀튼더프, 발메나크까지 한 해에 다섯 곳이 면허를 받음'), ('위협', '먼저 돌아선 글렌리벳의 조지 스미스는 밀주꾼들의 위협에 권총 두 자루를 차고 다님')], ('glenlivet', 'macallan', 'cardhu', 'miltonduff', 'balmenach'), 'SMWS, 모레이 스페이사이드 관광청, 더 글렌리벳, 위스키피디아'),
+        ('철도', '철도', '#7A8C93', '1863년, 강을 따라 놓인 철길', '그때까지 산골의 술은 언덕을 넘어 날라야 했음. 1863년 7월 스페이 강을 따라 철길이 놓이자 석탄과 보리가 들어오고 술통이 도시로 나감.',
+         [('첫 선로', '1869년 크래건모어가 전용 선로를 두고 지은 첫 증류소. 1887년에는 300통을 실은 위스키 특별 열차가 애버딘으로'), ('그 뒤', '1971년 화물까지 끝나고, 지금은 강을 따라 걷는 길 스페이사이드 웨이')], ('cragganmore', 'tamdhu', 'dalmunach'), '위키백과(스트래스스페이 철도), 캔모어, 디아지오 말츠닷컴'),
+        ('블렌더', '블렌딩', '#B07A45', '섞을 몰트를 찾던 회사들', '그레인과 섞은 블렌디드가 세계에 팔리자 회사들이 섬세한 이곳의 몰트를 찾음. 1890년대 십 년에만 이 지도의 55곳 가운데 18곳이 들어섬.',
+         [('사들인 집', '존 워커 앤드 선즈가 1893년 카듀를, 1923년 몰트락을'), ('무너짐', '1898년 블렌딩 회사 패티슨이 파산하자 붐도 끝. 그해에 세운 벤리악은 두 해 만에 멈춤'), ('지금도', '링크우드의 90%, 달유인의 98%는 블렌디드로')], ('cardhu', 'mortlach', 'benriach', 'glenelgin', 'glenfarclas'), '위스키피디아, SMWS, 벤리악, 스피리츠 비즈니스, 위스키닷컴'),
     ]
     o = ''
     for n, pic, c, h, t, rows, ks, src in its:
         g = art.picto(pic, c) if pic not in PICS else PICS[pic]
         pid = p.pop(f'<div class="dlg-h">{skin.COPY}<div><h3>{n}</h3><p class="ln">{h}</p></div></div><p>{t}</p><dl class="kv">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows) + f'</dl>{B(*ks)}<p class="src-n">출처: {src}.</p>', 'why-' + {'물': 'water', '보리': 'barley', '밀주': 'smuggling', '1823년 법': 'act', '철도': 'railway', '블렌더': 'blenders'}[n])
         o += f'<button type="button" class="card" data-pop="{pid}" data-at="{pid}">{g}<div><h3>{n}</h3><p>{h}</p></div></button>'
-    tl = [('1822', '조지 4세가 글렌리벳을 찾음', '아직 밀주이던 때'), ('1824', '조지 스미스의 면허', '글렌리벳 교구의 첫 합법 증류'), ('1863', '스트래스스페이 철도 개통', '더프타운에서 애버네시까지'), ('1884', '"더 글렌리벳"의 이름', '한 집만 The를 쓰기로 합의'),
-          ('1889', '달유인의 새 굴뚝', '찰스 도이그가 그린 파고다 지붕의 시작'), ('1898', '패티슨 파산', '증류소 붐의 끝'), ('1963', '글렌피딕, 싱글 몰트로 세계에', '1969년에는 방문자 센터도'), ('2018', '맥캘란의 새 증류소', '물결 지붕 아래 증류기 36대'), ('2026', '협회 지도에 50곳', '4월판 기준')]
-    li = [f'<li><b>{a}</b><p><strong>{b}</strong>{c}</p></li>' for a, b, c in tl]
-    return f'<div class="cards k3">{o}</div>' + folds(p.fold('연표', '1822년 임금의 글렌리벳부터 2026년까지 아홉 장면', f'<ol class="tl">{"".join(li)}</ol>'))
+    tl = [('1822', '조지 4세가 에든버러에서 아직 밀주이던 글렌리벳을 찾음'), ('1824', '법이 바뀐 이듬해, 조지 스미스가 글렌리벳 골짜기의 첫 면허'), ('1863', '스트래스스페이 철도 개통. 더프타운에서 애버네시까지'), ('1884', '「더 글렌리벳」이라는 이름을 한 집만 쓰기로 합의'),
+          ('1889', '달유인의 새 굴뚝. 건축가 찰스 도이그가 그린 파고다 지붕의 시작'), ('1898', '블렌딩 회사 패티슨의 파산으로 증류소 붐이 끝남'), ('1963', '글렌피딕이 싱글 몰트를 세계에 팔기 시작'), ('2018', '맥캘란이 물결 지붕의 새 증류소로 옮김')]
+    li = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in tl)
+    return f'<div class="cards k3">{o}</div>' + folds(p.fold('연표', '밀주의 골짜기에서 싱글 몰트의 고장까지', f'<dl class="kv">{li}</dl>'))
 
 
 PICS = {
@@ -139,47 +139,47 @@ def floor_svg():
 
 
 def gear(p):
-    its = [('worm', '웜 텁', WORM, still(dict(neck='mid', worm=True)), '물통 속 구리관으로 천천히 식힘', '찬물을 채운 큰 통에 뱀처럼 감은 구리관(웜)을 담가 식히는 옛 방식. 구리에 닿는 시간이 짧아 황과 고기 같은 결이 남고 술이 묵직해짐. 요즘 증류소 대부분은 가는 관 다발에 물을 흘리는 셸 앤드 튜브 냉각기.', '달라스 듀 박물관에도 웜 텁이 그대로 남아 있음. 묵직한 술만 나오는 것은 아니라 글렌 엘긴처럼 긴 발효의 과일 향과 함께 쓰는 곳도.'),
-           ('purifier', '정류기', PURI, still(dict(neck='tall', purifier=True)), '무거운 증기를 솥으로 돌려보냄', '증류기에서 나오는 관 중간에 붙인 작은 냉각 장치(퓨리파이어). 무거운 증기가 먼저 물방울이 되어 솥으로 되돌아가고, 가볍고 맑은 술만 넘어감.', '글렌 그란트는 물로 식히는 정류기, 스트라스밀은 스피릿 스틸에만.'),
-           ('direct', '직화', FIRE, still(dict(neck='mid', big=True, fire=True)), '솥 바닥을 불로 바로 데움', '증기관 대신 불꽃으로 솥 바닥을 달구는 방식. 글렌파클라스는 1980년 한 대를 증기로 바꿨다가 3주 만에 되돌림(디퍼즈 가이드).', '글렌피딕은 옛 증류동의 스피릿 스틸, 카브락은 세 대 가운데 한 대만.'),
-           ('floor', '플로어 몰팅', FLOOR, floor_svg(), '보리를 바닥에 펴서 싹 틔움', '물에 불린 보리를 돌바닥에 펴고 사람이 뒤집으며 싹을 틔우는 옛 방식. 지금은 대부분 몰팅 회사의 큰 기계로.', '던페일은 맥아 전부, 발베니는 일부, 벤리악은 한 해 여덟 주쯤.')]
+    its = [('worm', '웜 텁', WORM, still(dict(neck='mid', worm=True)), '구리에 덜 닿아 묵직한 술', '찬물을 채운 큰 통에 뱀처럼 감은 구리관(웜)을 담가 증기를 식히는 옛 방식. 구리는 황 냄새를 붙잡아 줄이는데, 이 관에서는 구리에 닿는 시간이 짧아 황과 고기 같은 결이 남음.', '요즘은 대부분 가는 관 다발로 구리에 많이 닿게 해 깨끗한 술을 냄. 그래도 열한 곳은 웜 텁을 지킴. 글렌 엘긴처럼 긴 발효로 과일 향을 함께 얻는 곳도 있음.'),
+           ('purifier', '정류기', PURI, still(dict(neck='tall', purifier=True)), '무거운 증기를 되돌려 가벼운 술', '증류기에서 나오는 관 중간에 붙인 작은 냉각 장치(퓨리파이어). 무거운 증기가 먼저 물방울이 되어 솥으로 되돌아가고, 가볍고 맑은 술만 넘어감.', '글렌 그란트는 물로 식히는 정류기, 스트라스밀은 스피릿 스틸에만.'),
+           ('direct', '직화', FIRE, still(dict(neck='mid', big=True, fire=True)), '솥 바닥을 불로 데워 힘 있는 술', '증기관 대신 불꽃으로 솥 바닥을 달구는 옛 방식. 글렌파클라스는 1980년대 초 한 대를 간접 가열로 바꿔 보았지만 술의 힘이 빠져 곧 되돌림.', '글렌피딕은 옛 증류동의 스피릿 스틸, 카브락은 세 대 가운데 한 대만.'),
+           ('floor', '플로어 몰팅', FLOOR, floor_svg(), '사람 손으로 보리에 싹 틔움', '물에 불린 보리를 돌바닥에 펴고 사람이 뒤집으며 싹을 틔우는 옛 방식. 손이 많이 들어 지금은 대부분 몰팅 회사의 큰 기계로.', '던페일은 맥아 전부, 발베니는 일부, 벤리악은 한 해 여덟 주쯤.')]
     o = ''
     for i, n, ks, pic, line, t, m in its:
-        pid = p.pop(f'<div class="dlg-h" style="grid-template-columns:1fr"><div><h3>{n}</h3><p class="ln">{line}</p></div></div><div class="pics">{pic}</div><p>{t}</p><p>{m}</p><div class="chips">' + ''.join(btn(k, cls='chip') for k in ks) + f'</div><p class="src-n">증류소 이름을 누르면 그곳의 설명. 출처는 각 증류소의 창.</p>', 'gear-' + i)
+        pid = p.pop(f'<div class="dlg-h" style="grid-template-columns:1fr"><div><h3>{n}</h3><p class="ln">{line}</p></div></div><div class="pics">{pic}</div><p>{t}</p><p>{m}</p><div class="chips">' + ''.join(btn(k, cls='chip') for k in ks) + f'</div><p class="src-n">증류소 이름을 누르면 그곳의 설명과 출처.</p>', 'gear-' + i)
         o += f'<li><button type="button" class="gr" data-pop="{pid}" data-at="{pid}" data-g="gear">{pic}<b>{n} <small>{len(ks)}곳</small></b><span>{line}</span></button></li>'
     # 2.81번
     c1, c2, c3 = '#C98A5B', '#B4552F', '#7F8E5A'
-    m281 = (parts.fork(('워시 스틸 1, 2', '증류기', c1, '여기서 나온 술을 앞과 뒤로 나눔'), [('스피릿 스틸 2', '증류기', c1, '앞의 80%', '보통의 두 번 증류'), ('스피릿 스틸 1, 위 위치', '증류기', c2, '뒤의 약한 20%', '이 줄기는 사실상 세 번 증류')])
+    m281 = (parts.fork(('워시 스틸 1, 2', '증류기', c1, '여기서 나온 술을 앞과 뒤로 나눔'), [('스피릿 스틸 2', '증류기', c1, '앞의 80%', '보통의 두 번 증류'), ('스피릿 스틸 1, 위 위치', '증류기', c2, '뒤의 약한 20%', '세 번 되풀이해 끓여 마지막 가운데만')])
             + parts.stages([('워시 스틸 3', '증류기', c3, '나머지 한 대', ''), ('스피릿 스틸 3', '증류기', c3, '둘이 한 짝', '보통의 두 번 증류')]).replace('class="stages"', 'class="stages duo"')
-            + '<p class="memo">세 줄기를 합친 평균이 2.81번이라는 설명. 술 한 방울이 2.81번을 지난다는 뜻은 아님. 계산의 전체 과정은 공개된 자료를 찾지 못함. 자료: 디아지오 바 아카데미, 위스키피디아, 마스터 오브 몰트.</p>')
+            + '<p class="memo">세 줄기를 합쳐 회사가 셈한 숫자가 2.81번. 술 한 방울이 2.81번을 지난다는 뜻은 아님. 자료: 디아지오 바 아카데미, 위스키피디아, 마스터 오브 몰트.</p>')
     cut = parts.spanbars([('크레이겔라키', '', 63, 72, '#B4552F', '72% → 약 63%'), ('벤로막', '', 60.8, 74, '#4C6FA8', '74% → 60.8%'), ('탐나불린', '', 60, 75, '#3F8A62', '75% → 60%'), ('카브락', '', 65, 75, '#B4552F', '75% → 65%')], 55, 80, (55, 60, 65, 70, 75), '%', aria='증류소마다 통에 담는 술의 도수 구간')
-    cut += '<p class="memo">증류가 이어질수록 도수가 내려가므로 오른쪽에서 왼쪽으로 진행. 구간 대신 비율을 밝힌 곳은 맥캘란 약 16%, 글렌피딕 약 15%. 원리는 <a href="index.html#cuts">위스키의 미들컷</a>.</p>'
+    cut += '<p class="memo">나오는 술의 도수가 점점 내려가므로 오른쪽에서 왼쪽으로 진행. 원리는 <a href="index.html#cuts">위스키의 미들컷</a>.</p>'
     v = sorted(((float(f[4]), k) for k, f in F.items() if f[4].replace('.', '').isdigit()), key=lambda x: -x[0])
     show = v[:10] + v[-3:]
     li = ''.join(f'<li><span class="hb-l">{PL[k]["ko"]}</span><span class="hb-t"><i style="width:{100 * x / v[0][0]:.1f}%;background:{art.soften(COL[PL[k]["area"]])}"></i></span><span class="hb-v">{x:g}</span></li>' for x, k in show)
-    cap = f'<ul class="hb" style="--lw:7em">{li}</ul><p class="memo">한 해에 만들 수 있는 순수 알코올, 단위 백만 L. 위 열 곳과 가장 작은 세 곳. 공표된 해가 서로 달라 순서는 대략. 증설 중인 아벨라워와 밀튼더프의 새 수치, 자료가 엇갈리는 곳은 제외.</p>'
-    return (f'<ul class="mk" style="margin-top:26px">{o}</ul>' + folds(p.fold('몰트락의 2.81번', '술 줄기를 셋으로 나누는 셈법', m281, 'm281'), p.fold('통에 담는 구간, 미들컷', '도수를 밝힌 네 곳과 비율을 밝힌 두 곳', cut), p.fold('증류소의 크기', '2,100만 L부터 10만 L까지', cap)))
+    cap = f'<ul class="hb" style="--lw:7em">{li}</ul><p class="memo">한 해에 만들 수 있는 순수 알코올, 단위 백만 L. 가장 큰 열 곳과 가장 작은 세 곳. 순서는 대략.</p>'
+    return (f'<ul class="mk" style="margin-top:26px">{o}</ul>' + folds(p.fold('몰트락의 2.81번', '세 줄기로 나누어 끓이는 술', m281, 'm281'), p.fold('통에 담는 구간, 미들컷', '어디서 시작해 어디서 끊나', cut), p.fold('증류소의 크기', '2,100만 L부터 10만 L까지', cap)))
 
 
 # ── 6. 병 ────────────────────────────────────────────────
 WPU = 'https://scotchwhisky.com/whiskypedia/'
 NEW = {
-    'tamdhu': w('탐듀 12년', 'Tamdhu 12', '노칸두 · 싱글 몰트', ('통', '<b>올로로소 셰리</b>로 길들인 오크통만'), ('도수', '12년, 43%'), ('맛', '향기로운 과일에 꿀과 사과(위스키피디아, 증류소의 결)'), src=[TWE + 'p/51196/tamdhu-12-year-old', 'https://whiskymag.com/articles/tamdhu-releases-new-15-year-old-single-malt/']),
-    'glenrothes': w('글렌로시스 15년', 'The Glenrothes 15', '로시스 · 싱글 몰트', ('통', '셰리로 길들인 유럽 오크'), ('도수', '15년, 43%'), ('맛', '설탕에 절인 오렌지, 굽는 향신료(위스키 매거진)'), ('이야기', '지금의 상시 병은 15년, 18년, 25년'), src=['https://whiskymag.com/articles/the-glenrothes-adds-15-year-old-single-malt-to-core-collection/']),
-    'glenallachie': w('글렌알라키 12년', 'The GlenAllachie 12', '아벨라워 · 싱글 몰트', ('만듦', '약 160시간의 긴 발효'), ('도수', '12년, 46%'), ('맛', '마지팬, 과수원 과일(글렌알라키)'), src=['https://theglenallachie.com/our-whisky/core-collection/', MOM + 'blog/post/how-glenallachie-makes-whisky/']),
-    'benriach': w('벤리악 오리지널 텐', 'Benriach The Original Ten', '엘긴 남쪽 · 싱글 몰트', ('통', '버번 통, 셰리 통, 새 오크의 세 가지'), ('도수', '10년, 43%'), ('이야기', '피트를 쓴 짝은 스모키 트웰브, 46%'), src=['https://www.thespiritsbusiness.com/2020/09/benriach-unveils-new-core-whisky-range-and-redesign/']),
-    'longmorn': w('롱몬 18년', 'Longmorn 18', '엘긴 남쪽 · 싱글 몰트', ('통', '미국 오크 버번 통'), ('도수', '18년, <b>57.6%</b>. 물을 타지 않은 통 도수, 2024년 첫 배치'), ('맛', '크림 같은 토피(시바스의 블렌더, 위스키 매거진)'), src=['https://whiskyadvocate.com/Longmorn-Releases-Two-Bottlings-With-a-Hint-of-More-to-Come', 'https://whiskymag.com/articles/longmorn-unveils-two-new-single-malts/']),
-    'tamnavulin': w('탐나불린 더블 캐스크', 'Tamnavulin Double Cask', '리벳 골짜기 · 싱글 몰트', ('통', '미국 오크에서 익힌 뒤 셰리 통에서 마무리'), ('도수', '연수 없음, 40%'), ('이야기', '2022년에 260만 병. 스웨덴에서 가장 많이 팔리는 싱글 몰트(마스터 오브 몰트)'), src=[MOM + 'blog/post/tamnavulin-at-60-the-single-malt-people-actually-drink/']),
-    'tormore': w('토모어 12년', 'Tormore 12', '크롬데일 · 싱글 몰트', ('만듦', '여덟 대 모두 정류기를 단 증류기'), ('도수', '12년, 46%'), ('이야기', '새 주인 엘릭서가 2026년 6월에 낸 첫 상시 병. 블렌더의 목표는 복숭아 타르트(위스키 매거진)'), src=['https://whiskymag.com/articles/tormore-the-pearl-of-speyside-shines-with-core-range-launch/']),
-    'cardhu': w('카듀 12년', 'Cardhu 12', '노칸두 · 싱글 몰트', ('만듦', '날씬하고 키 큰 증류기로 천천히'), ('도수', '12년, 40%'), ('맛', '부드럽고 꿀 같은 맛(디아지오)'), src=['https://www.diffordsguide.com/beer-wine-spirits/355/cardhu-12-year-old', 'https://www.malts.com/en/cardhu']),
-    'dufftown': w('싱글톤 오브 더프타운 12년', 'The Singleton of Dufftown 12', '더프타운 · 싱글 몰트', ('도수', '12년, 40%'), ('맛', '구운 헤이즐넛, 구운 사과, 흑설탕(디아지오)'), ('이야기', '영국과 유럽의 싱글톤. 미국의 싱글톤은 글렌둘란'), src=['https://www.malts.com/en/products/the-singleton-of-dufftown-12-year-old-single-malt-scotch-whisky-70cl']),
-    'aultmore': w('올트모어 12년', 'Aultmore 12', '키스 · 싱글 몰트', ('통', '다시 채운 통. 섬세하고 풀 내음 나는 결을 그대로'), ('도수', '12년, 46%'), ('맛', '아삭한 사과, 싱싱한 허브(메이커)'), src=['https://shop.dewars.com/products/aultmore-12-70cl']),
-    'speyburn': w('스페이번 10년', 'Speyburn 10', '로시스 · 싱글 몰트', ('통', '버번 통과 셰리 통'), ('도수', '10년, 40%'), ('맛', '가볍고 매끄러운 맛(스페이번)'), src=['https://www.speyburn.com/our-whisky', MOM + 'blog/?p=52588']),
-    'ancnoc': w('아녹 12년', 'anCnoc 12', '녹 · 싱글 몰트', ('도수', '12년, 40%'), ('맛', '가볍고 과일 향(메이커)'), ('이야기', '녹듀 증류소의 술. 노칸두와 헷갈리지 않게 붙인 이름, 라벨의 산지는 하일랜드'), src=['https://www.ancnoc.com/our-distillery/the-ancnoc-way', TWE + 'b/40/ancnoc-single-malt-scotch-whisky']),
-    'mortlach': w('몰트락 16년 디스틸러스 드램', "Mortlach 16 Distiller's Dram", '더프타운 · 싱글 몰트', ('만듦', '2.81번 증류, 웜 텁'), ('도수', '16년, 43.4%(미국 기준)'), ('이야기', '별명은 "더프타운의 야수". 12년 위 위치, 20년 카위스 블루 실과 한 줄'), src=['https://www.diageobaracademy.com/en-zz/home/our-brands/mortlach', 'https://www.pastemagazine.com/drink/whiskey/mortlach-scotch-review-tasting-12-16-20-year-flavors-price']),
-    'craigellachie': w('크레이겔라키 13년', 'Craigellachie 13', '크레이겔라키 · 싱글 몰트', ('통', '대부분 버번 통'), ('도수', '13년, 46%'), ('만듦', '웜 텁과 기름 가마로 말린 맥아'), ('맛', '진한 파인애플과 황(크레이겔라키)'), src=['https://www.craigellachie.com/faq/', 'https://www.diffordsguide.com/producers/1071/craigellachie-distillery']),
-    'cragganmore': w('크래건모어 12년', 'Cragganmore 12', '발린달록 · 싱글 몰트', ('도수', '12년, 40%'), ('만듦', '지붕이 납작한 스피릿 스틸과 웜 텁'), ('맛', '꽃 같은 단맛, 백단향, 옅은 연기(디아지오)'), src=['https://www.malts.com/en/products/cragganmore-12-year-old-single-malt-scotch-whisky-70cl']),
-    'benromach': w('벤로막 10년', 'Benromach 10', '포레스 · 싱글 몰트', ('통', '처음 채우는 셰리 통과 버번 통만'), ('도수', '10년, 43%'), ('맛', '옅은 피트 연기가 스민 옛 스페이사이드의 결(위스키피디아)'), src=['https://www.benromach.com/whisky/aged-10-years']),
+    'tamdhu': w('탐듀 12년', 'Tamdhu 12', '노칸두 · 싱글 몰트', ('이야기', '버번 통을 섞지 않고 셰리 통만 쓰니 과일과 꿀 맛이 앞에 섬'), ('맛', '향기로운 과일에 꿀과 사과'), ('통', '<b>올로로소 셰리</b>로 길들인 오크통만'), ('도수', '12년, 43%'), src=[TWE + 'p/51196/tamdhu-12-year-old', 'https://whiskymag.com/articles/tamdhu-releases-new-15-year-old-single-malt/']),
+    'glenrothes': w('글렌로시스 15년', 'The Glenrothes 15', '로시스 · 싱글 몰트', ('이야기', '블렌디드 커티 삭의 바탕이던 몰트. 섬세한 술에 셰리 통이 오렌지와 향신료를 입힘'), ('맛', '설탕에 절인 오렌지, 굽는 향신료'), ('통', '셰리로 길들인 유럽 오크'), ('도수', '15년, 43%'), src=['https://whiskymag.com/articles/the-glenrothes-adds-15-year-old-single-malt-to-core-collection/']),
+    'glenallachie': w('글렌알라키 12년', 'The GlenAllachie 12', '아벨라워 · 싱글 몰트', ('이야기', '보통의 두 배가 넘는 약 160시간의 발효가 과일 향을 키움'), ('맛', '마지팬, 과수원 과일'), ('도수', '12년, 46%'), src=['https://theglenallachie.com/our-whisky/core-collection/', MOM + 'blog/post/how-glenallachie-makes-whisky/']),
+    'benriach': w('벤리악 오리지널 텐', 'Benriach The Original Ten', '엘긴 남쪽 · 싱글 몰트', ('이야기', '세 가지 통을 섞어 과일 향을 겹겹이. 연기 나는 짝은 스모키 트웰브'), ('통', '버번 통, 셰리 통, 새 오크'), ('도수', '10년, 43%'), src=['https://www.thespiritsbusiness.com/2020/09/benriach-unveils-new-core-whisky-range-and-redesign/']),
+    'longmorn': w('롱몬 18년', 'Longmorn 18', '엘긴 남쪽 · 싱글 몰트', ('이야기', '시바스 리갈에 들어가던 몰트가 2024년 물을 타지 않은 채 제 이름으로 나섬. 크림 같은 토피 맛'), ('통', '미국 오크 버번 통'), ('도수', '18년, <b>57.6%</b>'), src=['https://whiskyadvocate.com/Longmorn-Releases-Two-Bottlings-With-a-Hint-of-More-to-Come', 'https://whiskymag.com/articles/longmorn-unveils-two-new-single-malts/']),
+    'tamnavulin': w('탐나불린 더블 캐스크', 'Tamnavulin Double Cask', '리벳 골짜기 · 싱글 몰트', ('이야기', '가볍고 맑은 술을 셰리 통에서 마무리한 단맛. 2022년 260만 병, 스웨덴에서 가장 많이 팔리는 싱글 몰트'), ('통', '미국 오크에서 익힌 뒤 셰리 통에서 마무리'), ('도수', '연수 없음, 40%'), src=[MOM + 'blog/post/tamnavulin-at-60-the-single-malt-people-actually-drink/']),
+    'tormore': w('토모어 12년', 'Tormore 12', '크롬데일 · 싱글 몰트', ('이야기', '오래 블렌디드에 들어가던 술. 새 주인 엘릭서가 2026년에 낸 첫 정규 병. 정류기의 가벼운 술로 복숭아 타르트 같은 맛을 노림'), ('도수', '12년, 46%'), src=['https://whiskymag.com/articles/tormore-the-pearl-of-speyside-shines-with-core-range-launch/']),
+    'cardhu': w('카듀 12년', 'Cardhu 12', '노칸두 · 싱글 몰트', ('이야기', '날씬하고 키 큰 증류기로 천천히 끓인 부드러운 술. 조니 워커의 몰트'), ('맛', '꿀'), ('도수', '12년, 40%'), src=['https://www.diffordsguide.com/beer-wine-spirits/355/cardhu-12-year-old', 'https://www.malts.com/en/cardhu']),
+    'dufftown': w('싱글톤 오브 더프타운 12년', 'The Singleton of Dufftown 12', '더프타운 · 싱글 몰트', ('이야기', '영국과 유럽에서 파는 「싱글톤」. 같은 이름이라도 미국의 싱글톤은 글렌둘란'), ('맛', '구운 헤이즐넛, 구운 사과, 흑설탕'), ('도수', '12년, 40%'), src=['https://www.malts.com/en/products/the-singleton-of-dufftown-12-year-old-single-malt-scotch-whisky-70cl']),
+    'aultmore': w('올트모어 12년', 'Aultmore 12', '키스 · 싱글 몰트', ('이야기', '통의 맛에 가려지지 않게 이미 쓴 통에 담아 풀 내음을 살림'), ('맛', '아삭한 사과, 싱싱한 허브'), ('통', '다시 채운 통'), ('도수', '12년, 46%'), src=['https://shop.dewars.com/products/aultmore-12-70cl']),
+    'speyburn': w('스페이번 10년', 'Speyburn 10', '로시스 · 싱글 몰트', ('이야기', '구리에 덜 닿는 웜 텁이 몸집을 더하지만 가볍고 매끄러운 편'), ('통', '버번 통과 셰리 통'), ('도수', '10년, 40%'), src=['https://www.speyburn.com/our-whisky', MOM + 'blog/?p=52588']),
+    'ancnoc': w('아녹 12년', 'anCnoc 12', '녹 · 싱글 몰트', ('이야기', '녹듀 증류소의 술. 노칸두와 헷갈리지 않게 이름을 바꾸고, 라벨에는 하일랜드라 적음'), ('맛', '가볍고 과일 향'), ('도수', '12년, 40%'), src=['https://www.ancnoc.com/our-distillery/the-ancnoc-way', TWE + 'b/40/ancnoc-single-malt-scotch-whisky']),
+    'mortlach': w('몰트락 16년 디스틸러스 드램', "Mortlach 16 Distiller's Dram", '더프타운 · 싱글 몰트', ('이야기', '별명은 「더프타운의 야수」. <b>2.81번</b> 증류하고 구리에 덜 닿는 웜 텁으로 식혀 고기 같은 결'), ('도수', '16년, 43.4%'), src=['https://www.diageobaracademy.com/en-zz/home/our-brands/mortlach', 'https://www.pastemagazine.com/drink/whiskey/mortlach-scotch-review-tasting-12-16-20-year-flavors-price']),
+    'craigellachie': w('크레이겔라키 13년', 'Craigellachie 13', '크레이겔라키 · 싱글 몰트', ('이야기', '다른 집이 지우려는 황 냄새를 자랑으로 삼는 술. 구리에 덜 닿는 웜 텁이 황을 남김'), ('맛', '진한 파인애플과 황'), ('통', '대부분 버번 통'), ('도수', '13년, 46%'), src=['https://www.craigellachie.com/faq/', 'https://www.diffordsguide.com/producers/1071/craigellachie-distillery']),
+    'cragganmore': w('크래건모어 12년', 'Cragganmore 12', '발린달록 · 싱글 몰트', ('이야기', '납작한 지붕의 증류기가 증기를 되돌리고 웜 텁이 무게를 남겨, 꽃 같은 단맛 아래 진한 결'), ('맛', '꽃 같은 단맛, 백단향, 옅은 연기'), ('도수', '12년, 40%'), src=['https://www.malts.com/en/products/cragganmore-12-year-old-single-malt-scotch-whisky-70cl']),
+    'benromach': w('벤로막 10년', 'Benromach 10', '포레스 · 싱글 몰트', ('이야기', '옅은 피트를 쓰던 옛 스페이사이드의 맛을 10~12 ppm의 맥아로 되살림'), ('맛', '옅은 연기가 스민 과일'), ('통', '처음 채우는 셰리 통과 버번 통만'), ('도수', '10년, 43%'), src=['https://www.benromach.com/whisky/aged-10-years']),
 }
 OLD = dict(zip(('mac-sherry', 'mac-double', 'mac-triple', 'fid12', 'fid15', 'bal12', 'bal14', 'livet12', 'grant12', 'farclas', 'abunadh'), SPEY))
 SHELF = [('셰리 통이 앞서는 병', ['mac-sherry', 'mac-double', 'abunadh', 'farclas', 'tamdhu', 'glenrothes']),
@@ -219,8 +219,7 @@ def table(p):
             own[F[k][2]] = own.get(F[k][2], 0) + 1
     top = sorted(own.items(), key=lambda x: -x[1])[:4]
     own_t = ', '.join(f'{a} {b}곳' for a, b in top)
-    return folds(p.fold('55곳을 한 표로', '세운 해, 주인, 증류기, 생산 능력. 이름을 누르면 설명', t + f'<p class="memo">주인별로는 {own_t}. 백만 L는 한 해 순수 알코올 생산 능력. 자료마다 크게 다르면 엇갈림, 찾지 못하면 미확인으로 표기.</p>'
-                        '<p class="memo">글렌 스페이와 스트라스밀은 협회의 2025년 7월 지도에는 있고 2026년 4월 지도에는 없음. 멈췄다는 발표는 찾지 못함. 2026년 9월 협회 목록은 파일이 열리지 않아 견주지 못함.</p>'))
+    return folds(p.fold('55곳을 한 표로', '세운 해, 주인, 증류기, 생산 능력. 이름을 누르면 설명', t + f'<p class="memo">주인별로는 {own_t}. 백만 L는 한 해 순수 알코올 생산 능력. 자료마다 크게 다르면 엇갈림. 글렌 스페이와 스트라스밀은 협회의 2026년 4월 지도에서 빠져 가동 여부 미확인.</p>'))
 
 
 CSS = '''
@@ -263,23 +262,23 @@ def build():
     assert (len(PL), on) == (55, 50) and sum(1889 < int(f[1]) < 1900 for f in F.values() if f[1].isdigit()) == 18, 'speyside 수'
     nb = len(ALLB)
     body = mp.base()
-    body += f'<section class="sec ukw" id="uk"><h2>영국 지도에서 찾기</h2><p class="lead">스코틀랜드 북동쪽. 이름을 누르면 그 자리로.</p>{mp.uk()}</section>'
-    body += sec('map', '한눈에 보는 지도', overview(), '산에서 북쪽 바다로 흐르는 스페이 강. 강과 지류를 따라 증류소가 모인 자리가 아홉 군데. 이름을 누르면 그 지역의 확대 지도로.')
-    body += sec('areas', '지역별 확대 지도', areas(), '지역을 누르면 지도가 열리고, 증류소 이름을 누르면 세운 해와 증류기, 통과 술 이야기.')
-    body += sec('law', '어디까지가 스페이사이드인가', law(), '강의 이름을 딴 산지. 법으로 정한 경계는 강보다 넓어, 스페이 강가가 아닌 포레스와 엘긴, 바닷가의 버키까지.')
+    body += f'<section class="sec ukw" id="uk"><h2>영국 지도에서 찾기</h2><p class="lead">스코틀랜드 북동쪽, 스페이 강이 흐르는 땅.</p>{mp.uk()}</section>'
+    body += sec('map', '한눈에 보는 지도', overview(), '산에서 북쪽 바다로 흐르는 스페이 강과 지류를 따라 증류소가 모인 자리가 아홉 군데.')
+    body += sec('areas', '지역별 확대 지도', areas(), '지역을 누르면 지도와 증류소마다의 이야기.')
+    body += sec('law', '어디까지가 스페이사이드인가', law(), '강의 이름을 땄지만 법이 정한 경계는 강보다 넓음. 스페이 강가가 아닌 포레스와 엘긴, 바닷가의 버키까지 스페이사이드.')
     body += sec('why', '왜 이곳에 모였나', why(p), '한 가지 까닭이 아니라 물, 보리, 밀주, 법, 철도, 블렌더가 차례로 겹친 결과. 카드를 누르면 자세히.')
-    body += sec('gear', '증류소마다 다른 장치', gear(p), '"부드럽고 과일 향 많은 스페이사이드"는 절반의 이야기. 식히고 데우는 방식에 따라 가벼운 술부터 고기 같은 술까지.')
-    body += sec('bottles', f'대표 병 {nb}가지', shelves(p), '통과 술의 결로 나눈 네 줄. 병을 누르면 통, 도수, 맛.')
+    body += sec('gear', '증류소마다 다른 장치', gear(p), '「부드럽고 과일 향 많은 스페이사이드」는 절반의 이야기. 식히고 데우는 장치에 따라 가벼운 술부터 고기 같은 술까지.')
+    body += sec('bottles', f'대표 병 {nb}가지', shelves(p), '앞의 장치와 통이 맛으로 나타난 결과. 맛의 결에 따라 네 줄.')
     body += sec('all', '증류소 전체 표', table(p))
     seen, src = set(), []
     for t, u in SOURCES + [(f'위스키피디아, {PL[k]["ko"]}', u) for k, u in WPS.items()] + EXTRA + srcs_of(list(ALLB.values())):
         if u not in seen:
             seen.add(u)
             src.append((t, u))
-    body += srcs(p, src, '<p>협회와 법령, 메이커의 자료를 우선. 전문지와 데이터베이스에서 가져온 내용은 본문에 이름을 함께 표시. 맛 표현은 괄호 안의 회사나 매체의 말. 열어 읽은 날은 2026년 12월 22일.</p>'
+    body += srcs(p, src, '<p>협회와 법령, 메이커의 자료를 우선. 그 밖은 전문지와 데이터베이스. 맛 표현은 대부분 만든 회사의 말. 열어 읽은 날은 2026년 12월 22일.</p>'
                  '<p>지도 자료: Contains OS data © Crown copyright and database right 2026. Contains National Statistics data © Crown copyright and database right. Open Government Licence v3.0으로 이용. 강, 호수, 마을, 해안은 단순화해 새로 그림. 첫머리의 영국 지도는 Natural Earth(퍼블릭 도메인). 두 도시까지의 거리는 좌표로 셈한 직선거리.</p>')
     toc = [('#uk', '영국 지도'), ('#map', '전체 지도'), ('#areas', '지역별 지도'), ('#law', '법의 경계'), ('#why', '모인 까닭'), ('#gear', '장치'), ('#bottles', '대표 병'), ('#all', '전체 표'), ('#sources', '출처')]
-    fc = [('50<small>곳</small>', '스카치 위스키 협회 지도의 스페이사이드 증류소(2026.4)'), ('32<small>%</small>', '같은 지도의 스코틀랜드 증류소 154곳 가운데 몫'), ('1824<small>년</small>', '글렌리벳 골짜기의 첫 면허'), (f'{len(WORM)}<small>곳</small>', '옛 방식 웜 텁으로 식히는 증류소')]
+    fc = [('50<small>곳</small>', '스카치 위스키 협회 지도의 스페이사이드 증류소(2026.4)'), ('32<small>%</small>', '그 지도의 스코틀랜드 증류소 가운데 몫'), ('1824<small>년</small>', '글렌리벳 골짜기의 첫 면허'), (f'{len(WORM)}<small>곳</small>', '옛 방식 웜 텁으로 식히는 증류소')]
     return skin.page(p, title='스페이사이드, 지도로 보는 증류소 55곳 | 위스키의 풍미', h1='<small>강 하나에 증류소 쉰 곳</small> 스페이사이드',
                      search='스페이사이드 위스키 지도. 스페이 강을 따라 더프타운, 크레이겔라키, 로시스, 엘긴, 포레스, 키스, 글렌리벳, 스페이 상류의 아홉 지역 확대 지도와 증류소 55곳의 세운 해, 주인, 증류기, 웜 텁, 정류기, 직화, 대표 병 ' + f'{nb}가지. 맥캘란, 글렌피딕, 발베니, 글렌리벳, 몰트락, 글렌파클라스, 아벨라워, 크레이겔라키, 벤로막.',
                      sub='스코틀랜드 북동쪽. 더프타운까지 직선으로 에든버러에서 약 165&nbsp;km, 런던에서 약 690&nbsp;km', facts=fc, toc=toc, body=body,
