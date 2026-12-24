@@ -512,7 +512,7 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu
     o = []
     # 01 한눈에
     o.append(sec('01', 'story', '한 줄로 줄인 술', '재료가 무엇이든 술이 되는 길은 하나. 당이 있어야 하고, 효모가 그 당을 알코올로 바꿔야 함. 나머지는 그 위에 쌓는 선택.'))
-    o.append('<p class="su-one">술 = <em>당</em>을 <em>효모</em>가 알코올로 바꾼 음료.<br>알코올은 기분을, 남은 재료의 향과 맛은 술의 개성을, 숙성은 부드러움을, 병과 잔은 문화를 담당.</p>')
+    o.append('<p class="su-one">술 = <span style="white-space:nowrap"><em class="hi">당</em>을</span> 효모가 <span style="white-space:nowrap"><em class="hi">알코올</em>로</span> 바꾼 음료.<br>알코올은 <span style="white-space:nowrap"><em class="hi">기분</em>을</span>, 남은 재료의 향과 맛은 술의 <span style="white-space:nowrap"><em class="hi">개성</em>을</span>, 숙성은 부드러움을, 병과 잔은 <span style="white-space:nowrap"><em class="hi">문화</em>를</span> 담당.</p>')
     o.append(steps_html())
 
     # 02 나무

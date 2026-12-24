@@ -129,6 +129,7 @@ small{font-size:var(--t1);font-weight:400;color:var(--ink3)}
 .sec h2{font:var(--tw) var(--t5)/1.35 var(--title);letter-spacing:-.015em}
 .lead{margin-top:10px;color:var(--ink2)}      /* 글은 그림, 표와 같은 폭까지. 따로 좁히지 않음 */
 main .sec .say{max-width:none}
+.one em.hi{color:var(--yo);font-weight:700}
 .lead b{font-weight:400;color:var(--ink)}
 .sec h3.sub{margin-top:44px;font:var(--tw) var(--t4)/1.4 var(--title)}
 .sec h3.sub:has(>span+small),.fig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}      /* 제목과 짧은 풀이는 자리가 되면 한 줄 */
