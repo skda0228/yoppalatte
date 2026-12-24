@@ -422,7 +422,7 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
                  '니혼슈는 그 술을 <b>걸러서</b> 마시고, 본격소주는 <b>한 번 증류</b>해서 마시는 술.'))
     o.append('<p class="nh-one">니혼슈 = 쌀과 쌀 코지와 물로 빚어 <em>거른</em> 술.<br>'
              '본격소주 = 곡물·고구마와 그 코지로 빚어 <em>단식 증류기로 한 번</em> 내린 술.<br>'
-             '코지 = 찐 쌀알에 곰팡이 하나만 골라 피운 것. 한국 이름은 <em>입국</em>, 우리 <em>누룩</em>과는 다름.</p>')
+             '코지 = 찐 쌀이나 보리에 곰팡이 하나만 골라 피운 낱알. 한국 이름은 <em>입국</em>, 우리 <em>누룩</em>과는 다름.</p>')
     o.append(steps.top())
     o.append(chart('도수의 범위: 빚은 술과 내린 술', strength_svg(), '니혼슈는 발효만으로, 소주는 증류로',
                    '니혼슈 수치는 주류종합연구소 「청주 2」, 원주가 20%를 넘는다는 서술은 국세청 코지 보고서. 상한은 주세법 제3조(청주 22% 미만, 단식 증류 소주 45% 이하). '
@@ -882,7 +882,7 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다. 니혼�
     ('Natural Earth: 지도의 현 경계(퍼블릭 도메인)', 'https://www.naturalearthdata.com/'),
 ]
 
-TOC = [('map', '두 갈래', PC), ('koji', '코지', KI), ('brew', '빚는 순서', SAKE), ('grade', '정미비율 · 여덟 이름', '#4D689A'),
+TOC = [('map', '두 술', PC), ('koji', '코지', KI), ('brew', '빚는 순서', SAKE), ('grade', '정미비율 · 여덟 이름', '#4D689A'),
        ('rice', '쌀 · 물 · 효모', RICE), ('taste', '맛과 온도', '#A4402A'), ('sakemap', '지도와 명주', GI_C), ('shochu', '본격소주', SHO),
        ('shochumap', '소주 지도', '#B65E33'), ('numbers', '숫자', INK2), ('drink', '마시는 법', '#C97A0A'),
        ('history', '연표', INK), ('next', '이어지는 이야기', INK)]
