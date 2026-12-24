@@ -205,7 +205,7 @@ def index():
     p = new('beer/index.html')
     nb = sum(len(s['brands']) for s in STYLES)
     # 갈래
-    ing = [(art.picto('몰트', PC), '맥아', '싹 틔워 말린 보리·밀. 몸과 단맛, 그리고 색을 만듦. 볶을수록 짙어짐.'), (hop(), '홉', '쓴맛과 꽃·시트러스 향을 더하고, 맥주를 오래 가게 함.'),
+    ing = [(art.picto('몰트', PC), '맥아', '싹튼 보리·밀. 아밀라아제가 녹말을 당으로 분해. 볶을수록 짙은 색.'), (hop(), '홉', '쓴맛과 꽃·시트러스 향을 더하고, 맥주를 오래 가게 함.'),
            (art.picto('효모', '#D9A441'), '효모', '당을 알코올과 탄산으로 전환. 종류에 따라 갈래가 나뉨.'), (art.picto('샘', '#7FA9C4'), '물', '90% 이상. 플젠의 단물과 버턴의 센물이 각 지역 맥주의 성격을 좌우.')]
     b = '<div class="cards k4">' + ''.join(f'<div class="card">{a}<div><h3>{n}</h3><p>{t}</p></div></div>' for a, n, t in ing) + '</div>'
     kind = {'lager': ('flute', 3), 'ale': ('nonic', 12), 'wild': ('tumbler', 5)}

@@ -390,6 +390,29 @@ def eq_html():
             '<div style="--k:#E9F0F3"><b>2 CO₂</b><span>이산화탄소 2</span></div></div>')
 
 
+# ── 당과 효모가 오는 곳: 포도, 몰트, 누룩 ─────────────────
+def start_html():
+    import art
+    # 싹 튼 보리 낟알 셋
+    grain = lambda x, y, r: (f'<g transform="translate({x},{y}) rotate({r})"><path d="M0,-15q-2,-13 7,-21" fill="none" stroke="#8FAA6B" stroke-width="3.4" stroke-linecap="round"/>'
+                             '<path d="M-3,14q-5,6 -4,12M1,15q0,7 3,12M4,13q5,4 9,9" fill="none" stroke="#D8C69A" stroke-width="1.8" stroke-linecap="round"/>'
+                             '<ellipse rx="8.5" ry="16" fill="#D9B25A"/><path d="M0,-14v28" stroke="#B98E38" stroke-width="1.6"/></g>')
+    malt = grain(24, 46, -14) + grain(48, 40, 6) + grain(71, 47, 18)
+    # 둥글게 디딘 떡누룩
+    dots = ((30, 38), (42, 33), (56, 36), (66, 41), (36, 45), (50, 43), (60, 48), (44, 50))
+    nuruk = ('<path d="M12,42v13q0,16 36,16t36,-16v-13z" fill="#C79F5E"/><ellipse cx="48" cy="42" rx="36" ry="17" fill="#E3C68F"/>'
+             '<ellipse cx="48" cy="42" rx="24" ry="10" fill="none" stroke="#C9A566" stroke-width="1.6"/>'
+             + ''.join(f'<circle cx="{x}" cy="{y}" r="{2.6 if i % 2 else 2}" fill="{"#FFFDF6" if i % 3 else "#A9B98A"}"/>' for i, (x, y) in enumerate(dots)))
+    pic = lambda g: f'<svg viewBox="0 0 96 88" aria-hidden="true">{g}</svg>'
+    head = [(pic(art.grapes(48, 50, .84, FRUIT)), '포도', '와인'), (pic(malt), '몰트', '맥주 · 위스키'), (pic(nuruk), '누룩', '막걸리 · 증류식 소주')]
+    rows = [('당', [(1, '즙에 이미 있음'), (0, '녹말을 쪼개 만듦'), (0, '녹말을 쪼개 만듦')]),
+            ('효소', [(0, '필요 없음'), (1, '싹트며 생긴 아밀라아제'), (1, '곰팡이가 낸 아밀라아제')]),
+            ('효모', [(1, '껍질에 이미 있음'), (0, '따로 넣음'), (1, '누룩에 이미 있음')])]
+    th = ''.join(f'<th scope="col">{g}<b>{n}</b><small>{d}</small></th>' for g, n, d in head)
+    tr = ''.join('<tr>' + ''.join(f'<td{" class=on" if on else ""}><small>{k}</small>{t}</td>' for on, t in c) + '</tr>' for k, c in rows)
+    return f'<div class="st3"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+
+
 # ── 증류기 그림 ──────────────────────────────────────────
 def still_svg():
     import art
@@ -533,14 +556,19 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu
     # 03 당
     o.append('</section>')
     o.append(sec('03', 'sugar', '출발점은 당', '효모가 알코올로 바꾸는 것은 당. 녹말은 먼저 당으로 바꿔야 함. 그래서 재료가 무엇이냐에 따라 술의 첫 단계가 갈림.'))
+    o.append(chart('포도, 몰트, 누룩: 당과 효모가 오는 곳', start_html(), '붉은 글씨 = 재료가 이미 갖춘 것',
+                   '<b>몰트</b>: 알파 아밀라아제는 보리가 싹튼 지 이틀째부터 생기고, 묶여 있던 베타 아밀라아제는 싹트는 동안 풀려남. 알파가 긴 녹말을 토막 내면 베타가 끝에서부터 맥아당을 떼어 냄. '
+                   '<b>포도</b>: 껍질의 효모는 대부분 발효 초반에 일하는 여러 야생 효모. 끝까지 발효하는 사카로미세스 세레비시아는 포도에 드물고, 양조장에 살던 것이 뒤를 잇는 경우가 많음. 20세기 말부터는 배양한 효모를 넣는 방식이 널리 퍼짐. '
+                   '<b>누룩</b>: 곰팡이, 효모, 젖산균이 함께 자란 덩어리. 녹말을 쪼개는 효소는 곰팡이가, 알코올은 효모가 담당. 일본의 코지는 곰팡이만 키운 것이라 효모는 따로 기름.'))
+    o.append('<p class="memo">요즘은 와인에도 배양한 효모를 넣는 곳이 많고, 증류식 소주도 누룩 대신 입국(쌀에 곰팡이만 키운 것)을 주로 사용. 흔히 마시는 희석식 소주는 주정에 물을 탄 술.</p>')
     c3 = [
         (GRAIN, GRAIN_S, 'GRAIN', '곡식', '녹말을 당으로: 당화',
          '보리, 쌀, 수수, 옥수수의 알갱이는 <b>녹말</b> 덩어리. 녹말은 당이 길게 이어진 사슬이라 효소로 끊어 줘야 발효 시작.',
-         [('맥아', '싹 틔운 보리가 스스로 만든 효소로 당화. 맥주와 위스키의 방식'),
-          ('누룩 · 코지', '곡식에 피운 곰팡이의 효소로 당화. 막걸리, 청주, 사케, 황주의 방식. 바이주도 누룩(대곡) 사용')]),
+         [('맥아(몰트)', '싹 틔운 보리가 스스로 만든 효소 아밀라아제로 당화. 맥주와 위스키의 방식'),
+          ('누룩 · 코지', '곡식에 피운 곰팡이의 효소로 당화. 막걸리, 청주, 사케, 황주의 방식. 바이주도 누룩(대곡) 사용. 한국의 누룩에는 효모까지 함께 있음')]),
         (FRUIT, FRUIT_S, 'FRUIT', '과일', '당이 이미 있음',
          '포도와 사과의 즙에는 효모가 바로 먹을 수 있는 <b>당</b>이 들어 있음. 으깨거나 짜면 곧바로 발효 가능.',
-         [('포도', '즙의 당이 그대로 알코올로. 와인'), ('사과 · 배', '짠 즙을 발효. 사이더와 페리')]),
+         [('포도', '즙의 당이 그대로 알코올로. 껍질에 효모도 있어 으깨 두기만 해도 시작. 와인'), ('사과 · 배', '짠 즙을 발효. 사이더와 페리')]),
         (PLANT, PLANT_S, 'PLANT', '풀', '줄기와 속살의 당',
          '사탕수수는 볏과의 풀, 용설란은 잎이 두꺼운 다육식물. 둘 다 열매가 아닌 <b>몸통</b>에 당분을 저장.',
          [('용설란', '속살(피냐)을 구운 뒤 으깨 즙을 얻음. 테킬라의 첫 단계'), ('사탕수수', '줄기 즙이 곧 설탕물. 즙이나 설탕을 뽑고 남은 당밀을 발효')]),
@@ -634,15 +662,6 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu
     o.append('</section>')
     o.append(sec('07', 'serve', '병과 잔: 마시는 방식이 문화', '같은 술도 어디에 담아 어떤 잔으로 마시느냐에 따라 자리가 달라짐. 그릇의 모양에는 저마다 이유가 있음.'))
     o.append(chart('술마다 다른 그릇', vessels_html(), '직접 그린 그림', '그릇은 맛을 지키는 도구이자 자리의 약속. 잔의 크기가 한 번에 마시는 양을, 병의 크기가 나누는 사람 수를 결정.'))
-    o.append(chart('담는 법과 마시는 법', table(
-        ['', '담는 그릇', '마시는 온도', '마시는 자리'],
-        [['맥주', '병, 캔, 생맥주 통', '차게', '큰 잔에 따라 거품과 함께'],
-         ['와인', '코르크나 돌림 마개로 막은 유리병', '화이트와 스파클링은 차게, 레드는 서늘하게', '식사와 함께, 잔을 돌려 향부터'],
-         ['막걸리', '병. 흔들어 가라앉은 것을 섞음', '차게', '사발에 따라 나눠 마심'],
-         ['청주 · 사케', '병', '차게도, 데워서도', '작은 잔에 조금씩 따라 주고받음'],
-         ['소주', '병', '차게', '작은 잔을 서로 채워 주며'],
-         ['위스키 · 브랜디', '병. 병 안에서는 더 익지 않음', '실온, 또는 얼음과 함께', '적은 양을 천천히'],
-         ], minw=640), '대표적인 방식', '정해진 법은 아니며 나라와 집마다 다름. 술 문화는 이 차이에서 출발.'))
 
     # 08 이어지는 이야기
     o.append('</section>')
@@ -664,6 +683,13 @@ def body_html(beer_href, wine_href, whisky_href=None, nihonshu_href=None, baijiu
 
 SOURCES = [   # (제목, 주소) — 직접 열어 읽은 자료만 적는다.
     ('식품안전나라(식품의약품안전처), 술의 정의와 종류: 주세법의 술 정의, 발효주와 증류주, 발효 방식 세 갈래, 리큐르', 'https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/alType.do'),
+    ('Comprehensive Reviews in Food Science and Food Safety (2025), 제분과 당화 총설: 싹트는 보리의 아밀라아제와 녹말 분해', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12333336'),
+    ('The Open University OpenLearn, 맥아 만들기: 싹이 트며 깨어나는 아밀라아제', 'https://www.open.edu/openlearn/mod/oucontent/view.php?id=83423&section=1.4'),
+    ('Truth in wine yeast (2022): 포도 껍질의 효모와 사카로미세스, 배양 효모를 넣는 관행', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9049622'),
+    ('Frontiers in Microbiology (2016), 포도밭의 효모: 사카로미세스는 포도에 드물고 양조장의 효모가 뒤를 이음', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4770031'),
+    ('IntechOpen (2017), Concept of Nuruk on Brewing Technology: 누룩의 곰팡이, 효모, 젖산균과 아밀라아제', 'https://www.intechopen.com/chapters/56133'),
+    ('국내 전통누룩에서 분리한 증류식 소주용 효모의 특성 (2015): 누룩 속의 효모, 희석식 소주의 등장', 'https://www.koreascience.or.kr/article/JAKO201530861234979.pdf'),
+    ('무증자 쌀 발효 증류식 소주의 제조 가능성 (2023): 요즘 증류식 소주의 입국과 누룩', 'https://koreascience.kr/article/JAKO202307957740787.pdf'),
     ('The Open University OpenLearn, The science of alcohol: 효모의 알코올 발효', 'https://www.open.edu/openlearn/mod/oucontent/view.php?id=83424&section=2.3'),
     ('The Canadian Encyclopedia, Yeast: 효모는 단세포 균류', 'https://www.thecanadianencyclopedia.ca/en/article/yeast'),
     ('LibreTexts Chemistry, Distilled Spirits: 에탄올의 끓는점, 증류기, 증류주의 재료, 통 숙성', 'https://chem.libretexts.org/Bookshelves/Biological_Chemistry/Fermentation_in_Food_Chemistry_(Graham)/01:_Modules/1.16:_Distilled_Spirits'),

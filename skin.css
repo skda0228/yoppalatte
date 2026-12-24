@@ -143,6 +143,18 @@ main .sec .say{max-width:none}
 .one small{display:block;margin-top:6px;font-family:var(--sans);line-height:1.6}
 .memo{margin-top:12px;font-size:var(--t1);line-height:1.65;color:var(--ink3)}
 
+/* 재료 셋을 나란히: 칸의 높이가 줄마다 맞음 */
+.st3 table{width:calc(100% + 24px);margin:0 -12px;table-layout:fixed;border-collapse:separate;border-spacing:12px 0}
+.st3 th,.st3 td{padding:0 14px 12px;background:var(--tint);text-align:center;vertical-align:top;font-size:var(--t2);line-height:1.45;font-weight:400;border:0}
+.st3 th{padding-top:16px;border-radius:14px 14px 0 0}
+.st3 tr:last-child td{padding-bottom:16px;border-radius:0 0 14px 14px}
+.st3 thead tr:last-child th{border-radius:14px 14px 0 0}
+.st3 th svg{display:block;width:76px;margin:0 auto 4px}
+.st3 th b{display:block;font-size:var(--t3);color:var(--ink)}
+.st3 small{display:block;color:var(--ink3)}
+.st3 td.on{color:var(--pc);font-weight:600}
+@media(max-width:560px){.st3 table{width:calc(100% + 12px);margin:0 -6px;border-spacing:6px 0}.st3 th,.st3 td{padding-left:6px;padding-right:6px;font-size:var(--t1)}.st3 th svg{width:68px}}
+
 /* 그림과 도표: 상자 없이 */
 .fig{margin-top:28px}
 .fig figcaption{margin-bottom:14px}
