@@ -70,7 +70,21 @@ def svg_skin(s):
     s = re.sub(r' letter-spacing="[^"]*"', '', s)
     s = re.sub(r'(<rect [^>]*rx="[3-9]" fill=")(#[0-9A-Fa-f]{6})"', lambda m: m.group(1) + soften(m.group(2)) + '"', s)     # 막대
     s = re.sub(r'(<svg[^>]*?) style="display:block;max-width:(\d+)px[^"]*"', r'\1 style="max-width:\2px"', s, count=1)
-    return s.replace('#F7F6F1', '#FAF7F2')
+    return bigpins(s).replace('#F7F6F1', '#FAF7F2')
+
+
+PIN = re.compile(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="(8.5|9|9.5)"([^>]*stroke-width="1.8"/>)<text x="[\d.]+" y="[\d.]+" font-size="([\d.]+)"')
+
+
+def bigpins(s):
+    """지도의 번호: 폰에서도 6과 5가 가려지도록 키움. 서로 겹치지 않을 만큼 떨어진 지도만."""
+    c = [(float(m[1]), float(m[2])) for m in PIN.finditer(s)]
+    if 'gmap' not in s[:300] or not c or any((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 < 25 ** 2 for i, a in enumerate(c) for b in c[:i]):
+        return s
+    def big(m):
+        fs = 15 if float(m[5]) > 9 else 13
+        return f'<circle cx="{m[1]}" cy="{m[2]}" r="12"{m[4]}<text x="{m[1]}" y="{float(m[2]) + fs * .36:.1f}" font-size="{fs}"'
+    return PIN.sub(big, s)
 
 
 def maptone(c):

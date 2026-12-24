@@ -2,7 +2,7 @@
 skin.page()가 목차를 뽑기 바로 전에 한 번 지나감. 이야기, 만드는 법, 이름의 유래처럼 읽을거리가 있는 창은 그대로 둠."""
 import re
 from dom import El, Raw, parse, ser
-from plain_text import BOTTLE, DROP, LINE, ONE, SAY
+from plain_text import BOTTLE, DROP, LINE, OF, ONE, SAY, YEAR
 
 NT, FD = 112, 112                      # 이보다 짧은 글은 본문에 바로 (설명과 근거, 이름만 있는 단추)
 HINT = re.compile(r'\s*(칸|이름|줄)을 누르면 (자세한 조건|설명 창|설명)\.?')
@@ -34,7 +34,7 @@ class Plain:
     def __init__(s, path, body, pops):
         s.path, s.root = path, parse(body)
         s.P = {m[1]: m[0] for m in re.finditer(r'(?s)<template id="pop-([^"]+)"[^>]*>.*?</template>', pops)}
-        s.pops, s.log = pops, []
+        s.pops, s.log, s.rec = pops, [], []
 
     def body(s, pid):
         """창의 제목을 뺀 알맹이."""
@@ -57,6 +57,12 @@ class Plain:
         o = ' '.join(x if re.search(r'[.?!)」]$', plain(x)) or i == len(o) - 1 else x + '.' for i, x in enumerate(o) if x)
         return o if o and len(plain(o)) <= cap else None
 
+    def keep(s, name, pid):
+        """본문에서 줄인 글의 원래 글. 끝에 쪽 전체와 견주어, 어디에도 없는 말이 있으면 출처에 남김."""
+        k = s.body(pid)
+        if k:
+            s.rec.append((name, ' '.join((' · '.join(f'{d.find("dt").inner()} {d.find("dd").inner()}' for d in x.els()) if x.tag == 'dl' else x.inner()).strip() for x in k if isinstance(x, El))))
+
     def say(s, what, name, new=''):
         s.log.append(f'{what} | {name} | {new}')
 
@@ -67,6 +73,7 @@ class Plain:
             for li in box.find('.bd').els():
                 b = li.els()[0]
                 if b.tag == 'button':
+                    s.keep(b.find('.lg').text(), b.a['data-pop'])
                     b.tag, b.a, hit = 'div', {}, hit + 1
             if not hit:
                 continue
@@ -79,6 +86,7 @@ class Plain:
                 else:
                     up.kids.insert(i + 1, El('p', {'class': 'memo'}, [BAND[key]]))
             if key in DROP_NT:
+                s.keep(key, next(x for x in up.els() if x.has('nt')).a['data-pop'])
                 up.kids = [x for x in up.kids if not (isinstance(x, El) and x.has('nt'))]
             s.say('띠', key, f'{hit}칸. {BAND.get(key, "")}')
 
@@ -92,8 +100,15 @@ class Plain:
             return
         for b, w in li:
             sp = s.up(b)
+            s.say_list(b)
             sp.kids[sp.kids.index(b):sp.kids.index(b) + 1] = [*b.kids, El('small', {}, [w])]
             s.say('지도 이름', b.text(), plain(w))
+
+    def say_list(s, node):
+        """이름 아래에 말이 붙은 목록이라는 표시. 폰에서도 말은 이름 아래 줄에 나란히."""
+        ol = next(e for e in s.root.all('.nl') if any(x is node for x in e.walk()))
+        if not ol.has('sub'):
+            ol.a['class'] += ' sub'
 
     def flows(s):
         for ol in [x for x in s.root.walk() if x.tag == 'ol' and x.has('stages') and x.has('tap')]:
@@ -128,9 +143,13 @@ class Plain:
             bs = [li.els()[0] for li in ol.els()]
             T = [b.tag == 'button' and s.words(b.a['data-pop'], 150) for b in bs]
             if len(T) > 3 and all(T) and sorted(len(plain(t)) for t in T)[len(T) // 2] <= 62:
+                Y = YEAR[s.path]
                 for b, t in zip(bs, T):
+                    n = b.find('b').text()
+                    s.keep(f'{n} {b.find("span").text()}', b.a['data-pop'])
                     b.tag, b.a = 'div', {}
-                    b.kids.append(El('p', {}, [t]))
+                    b.kids.append(El('p', {}, [next(v for k, v in Y.items() if n.startswith(k))]))
+                ol.a['class'] += ' say'
                 s.say('연표', bs[0].text(), f'{len(bs)}칸')
 
     def more(s, b):
@@ -143,6 +162,7 @@ class Plain:
         for x in [x for x in s.root.walk() if x.tag == 'button' and x.has('card')]:
             t = ONE.get(s.path, {}).get(x.find('h3').text())
             if t:
+                s.keep(x.find('h3').text(), x.a['data-pop'])
                 x.tag = 'div'
                 x.a = {k: v for k, v in x.a.items() if k in ('class', 'style', 'id')}
                 x.all('p')[-1].kids = [t]
@@ -156,6 +176,7 @@ class Plain:
             if box.has('steps') or s.path in STEPS and first.startswith('①'):
                 to = STEPS.get(s.path) or [re.search(r'<a class="go" href="#([^"]+)"', s.P[x.a['data-pop']])[1] for x in c]
                 for x, h in zip(c, to):
+                    s.keep(x.find('h3').find('.lg').text() if x.find('.lg') else x.find('h3').text(), x.a['data-pop'])
                     x.tag = 'a'
                     x.a = {'class': x.a['class'], 'href': '#' + h, **{k: v for k, v in x.a.items() if k in ('style', 'id')}}
                 s.say('구역 바로가기', first, f'{len(c)}칸')
@@ -164,6 +185,7 @@ class Plain:
                     k = s.body(x.a['data-pop'])
                     t = '. '.join(re.sub(r'\.$', '', (' '.join(f'{d.find("dt").inner()} {d.find("dd").inner()}' for d in y.els()) if y.tag == 'dl' else y.inner()).strip()) for y in k if isinstance(y, El)) + '.'
                     t = SAY.get(x.find('h3').text(), t)
+                    s.keep(x.find('h3').text(), x.a['data-pop'])
                     x.tag = 'div'
                     x.a = {'class': x.a['class'] + ' say', **{k: v for k, v in x.a.items() if k in ('style', 'id')}}
                     x.find('div').kids.append(El('p', {'class': 'tx'}, [t]))
@@ -176,6 +198,7 @@ class Plain:
             k = next((k for k in T if b.find('b').text().startswith(k)), None)
             if k:
                 old = b.find('span')
+                s.keep(b.find('b').text(), b.a['data-pop'])
                 link = re.search(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', ''.join(x.inner() for x in s.body(b.a['data-pop']) if isinstance(x, El)))
                 b.tag, b.a = 'div', {'class': 'kl say', **({'id': b.a['id']} if 'id' in b.a else {})}
                 s.say('글', b.find('b').text(), T[k] or '겉글 그대로')
@@ -190,6 +213,7 @@ class Plain:
                 w = b.has('fd') and b.tag == 'button' and s.words(b.a['data-pop'], FD)
                 if b.has('fd') and b.find('b').text() in DROP.get(s.path, []):
                     add.append((b, None))
+                    s.keep(b.find('b').text(), b.a['data-pop'])
                     s.say('뺌', b.find('b').text(), '본문에 같은 말')
                 elif w and b.find('b').text().startswith('덧붙임'):                  # 덧말은 작은 글씨 한 줄로
                     add.append((b, El('p', {'class': 'memo'}, [w])))
@@ -230,9 +254,19 @@ class Plain:
                     up.kids[i] = El('p', {'class': 'memo'}, [w])
                 s.say('근거', '', plain(w))
             elif k and len(k) == 1 and isinstance(k[0], El) and k[0].tag == 'ul' and '지도 속 이름' in b.text():
-                if s.path == 'whisky/scotland.html':                           # 스물두 곳은 이름마다 병의 창이 따로 있고 같은 내용이 거기에 다 있음(하나씩 맞춰 봄)
-                    up.kids.pop(i)
-                    s.say('지도 이름', f'{len(k[0].els())}곳', '병의 창과 같은 말이라 뺌')
+                if s.path == 'whisky/scotland.html':
+                    s.say_list(s.root.find('.pn'))
+                    # 스물두 곳의 특징은 읽을거리라 창으로 남김. 칸을 다시 눌러야 끝까지 읽히던 것을 한 번에
+                    pid, lis = b.a['data-pop'], ''
+                    for li in k[0].els():
+                        x = li.els()[0]
+                        full = s.body(x.a['data-pop'])[0].inner() if x.tag == 'button' else x.find('small').inner().strip()
+                        lis += f'<li><div>{ser(x.find("b"))}<small>{full}</small></div></li>'
+                    t = f'<template id="pop-{pid}" data-w><div class="dlg-t"><h3>증류소 스물두 곳의 특징</h3></div><ul class="gd">{lis}</ul></template>'
+                    s.pops = s.pops.replace(s.P[pid], t, 1)
+                    s.P[pid] = t
+                    b.kids = ['증류소 스물두 곳의 특징']
+                    s.say('지도 이름', '22곳', '한 창에 모음')
                     continue
                 f = next(e for e in reversed([x for x in s.root.walk() if x.has('fig')]) if any(x is b for x in e.walk()))
                 side, left = [x for x in f.walk() if x.tag == 'li' and s.up(x).has('nl')], []
@@ -241,7 +275,11 @@ class Plain:
                     to = next((x for x in side if x.text().lstrip('0123456789 ').startswith(n) and not x.find('.of')), None)
                     if to:                                                     # 곁의 이름 아래에 바로
                         y.drop(y.find('b'))
-                        to.els()[-1].kids.append(El('small', {'class': 'of'}, [re.sub(r'^[\s·,]+', '', re.sub(r'</?(?:div|small|p|span)[^>]*>', '', y.inner())).strip()]))
+                        t = re.sub(r'^[\s·,]+', '', re.sub(r'</?(?:div|small|p|span)[^>]*>', '', y.inner())).strip()
+                        if t in OF:
+                            s.rec.append((n, t))
+                        to.els()[-1].kids.append(El('small', {'class': 'of'}, [OF.get(t, t)]))
+                        s.say_list(to.els()[-1])
                     else:
                         left.append(y)
                 up.kids[i:i + 1] = [El('ul', {'class': 'nm'}, left)] if left else []
@@ -318,4 +356,19 @@ class Plain:
         for k, t in s.P.items():
             if k not in used and re.match(r'(p-\d+|jt-b\d+)$', k):
                 pops = pops.replace(t, '', 1)
+        # 줄이면서 빠진 말: 쪽 어디에도 없으면 출처에 한 창으로
+        W = lambda h: set(re.findall(r'[0-9][0-9,.]*[0-9]|[0-9]|[가-힣A-Za-z一-龥]{2,}', plain(re.sub(r'(?s)<svg.*?</svg>', ' ', h))))
+        have = W(body + ' '.join(t for k, t in s.P.items() if k in used))
+        flat = ' '.join(sorted(have))
+        lost = []
+        for n, h in s.rec:
+            miss = [w for w in W(h) if w not in flat]
+            if len(miss) > 1 or any(w[0].isdigit() or len(w) > 4 for w in miss) or '<a ' in h and h not in body:
+                lost.append((n, h))
+        s.lost = lost
+        if lost:
+            i = body.rindex('</div></section>', body.index('id="sources"'))
+            body = body[:i] + '<button type="button" class="fd" data-pop="more-rec"><b>본문에서 줄인 기록</b><small>해와 수치의 근거</small></button>' + body[i:]
+            pops += ('<template id="pop-more-rec"><div class="dlg-t"><h3>본문에서 줄인 기록</h3><p class=ln>짧게 적은 곳의 원래 글과 근거</p></div><div class="in">'
+                     + ''.join(f'<p><b>{n}</b>. {re.sub(r"^<b>|</b>$", "", h) if h.startswith("<b>") and h.endswith("</b>") else h}</p>' for n, h in lost) + '</div></template>')
         return body, pops

@@ -1,8 +1,11 @@
 /* 욧빠라테 공용 디자인. 모든 페이지가 이 한 장만 사용.
    글자 크기 여섯 단계(--t1~--t6), 굵기 두 가지(400, 600). 제목과 큰 숫자의 글꼴은 --title, 굵기는 --tw 한 곳에서 결정. */
+/* 낫표 네 글자만 담은 작은 글꼴. 전각 폭 때문에 」 뒤 마침표가 떨어져 보여 여백을 좁힘. IBM Plex Sans KR(OFL 1.1)에서 잘라 냄: font/README.md */
+@font-face{font-family:"Yop Kakko";font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAJIAA0AAAAABGwAAAH3AAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgADQREAqBHIEJATYCJAMSCwwABCAFgkQHIBtsAwiuB3hDTPUbIoAqfGhXo7seYUTaZ3WEfV1DPDyt/e/c2XnfzKMJJlHEKlUsERoxUn9ohGSJ/Wu/9TCJ5I8kF9nFrBQqoREipVtIN5d2YFiNQUJLrxhJO2xOT1tV/Nbg/+BNnk30Ggxts9sBDizO+gznW2Aj6IAmEoin3vxnEnGmcnPJq0CdAQTS4XE8D0wZyoBAnQVKlNpzvCcsR0C8YLsEQjkGubjFdxXStxRwjmfjFnusgFRPo9DIFMg8/3VmPyGI3ZWGleYCl1/IW/EDASmTXxhBQUKBDhSBDlQjQJYFK81lVhrKP38LEAo16rSglTWDCqhDFSaARQAyIIQkVWGhVa8uswt1waFxWo07VRqKBGiqj6lcl4cuOPp7hxH4+8pizvDu4qO+ixXfvY3U7nvdzgsAgbDftUy3mzd/19RT/uGk3+HX1UXEpbie/qFWAkHe+n8XxIkZ4riOBADI8TMSi4KxSBzvHRMjoaKhqyDt1XiEIjILuAaChRZVljR51i7u7Wysos+RVelx/3qTDU8HEOxkbWJkbEtAS03DTCDCK0HAB1nDlAQ85uYEot0sPWAw0Hv46FOqQLCYjpkZJGtgZGeuY62oLG1MIEsCGkrq9/l6oqBXQGNb26yVispG7xOLYZWNes4axctGVFKC4ihAyaYEAAA=) format("woff2");unicode-range:U+300C-300F}
+@font-face{font-family:"Yop Kakko";font-weight:600;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAJAAA0AAAAABHAAAAHxAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgADQREAqBIIEJATYCJAMSCwwABCAFgkQHIBtsAwiuB3hDTL0bhkMuNkK7Tc9IezobVdjXNMTD01z5/mSOsnsEIIkKrBiVAFXhKmXtCVehSDUKrWlKIKu/oBgcEd+VYDNiRqCQKPTkhFzW241VpWeGFfE11RdfuBLhrsR/sx1nnQcSzCC0snaTgAOLsyiG5CGhyBINJBAPGFNv/phEjKncJC0VKI1gsE7Pk0UIZagCAqUVRpzaPtl76wmYz/ZrMA6CXDym+3ikb2rgOoynqrEJqSbg8NgcsMu7rh6nFHG4Ud9oL2j1BfJe/AABqWR/gAkcJBTowRHowTUBsizYaK+yUa/+JEAoNCt14FW1gwZQohEzYBVABoSQpEagTk2Zxb0yJDxJp9UqVnpkQbtqiSvNsBnh7O8+lHfgfFU/AN14buLmud+urdi/ycQHACAQjtdO+rF993dzjfMPl8Mz4Ne95yrq6nif/qFFAkHe+/8C4tICdbzHAgDk+DMR14TjGnV8F6bGQoO6BALNmr3FEVkEHkJS6FCnpM3Hvjj3OajBkDM1GvB0e5sd7wII6mJrZmJqT8HKzMJNIcYvRSGA2KKMFHyWlhSm7CaPVI34iBVDRjUEldCzsEDkjUwcLPVslR24M0OsKVgYmb1v+9nAqWCn9va1l4nJzuAToRDjRV7qQcTWhElGWBIHqKgi) format("woff2");unicode-range:U+300C-300F}
 :root{color-scheme:light;--paper:#FFFEFC;--ink:#2B2623;--ink2:#5C5550;--ink3:#7B736C;--line:#EBE6DF;--pc:#8A5A24;--yo:#C2452D;
   --t1:.8125rem;--t2:.9375rem;--t3:1.0625rem;--t4:1.25rem;--t5:clamp(1.5rem,1.32rem + .8vw,1.875rem);--t6:clamp(2rem,1.5rem + 2.3vw,3.25rem);
-  --title:var(--sans);--tw:600;--sans:"IBM Plex Sans KR","IBM Plex Sans","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --title:var(--sans);--tw:600;--sans:"Yop Kakko","IBM Plex Sans KR","IBM Plex Sans","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
   --tint:#F8F4EE;--tint2:#EFE8DD}
 @supports (color:color-mix(in srgb,red,blue)){body{--tint:color-mix(in srgb,var(--pc) 6%,#fff);--tint2:color-mix(in srgb,var(--pc) 13%,#fff)}}
 *{box-sizing:border-box;min-width:0}
@@ -914,6 +917,7 @@ mark{background:none;font-weight:600;color:var(--pc)}
 .kl.say:hover b{color:inherit}
 .kl.say a,.memo a,.card.say .tx a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.24em}
 .kls.c1{grid-template-columns:minmax(0,1fr)}
+.nl.sub+.nl{margin-top:9px}
 div.card.say{cursor:default}
 .card.say .tx{margin-top:6px;font-size:var(--t2);line-height:1.6;color:var(--ink2)}
 .stages.tap li>div{width:100%;text-align:center}
@@ -931,4 +935,9 @@ div.card.say{cursor:default}
   .cards>.card.say svg{width:44px;height:44px;margin:0}
   .st-l{display:grid;gap:4px;margin-top:12px;font-size:var(--t2);line-height:1.55;color:var(--ink2)}
   .st-l b{margin-right:4px;color:var(--ink)}
+  .nl.sub{gap:9px 12px}
+  .nl.sub li{grid-template-columns:24px minmax(0,1fr)}
+  .nl.sub small,.nl.sub .ot,.nl.sub .ch-ot,.nl.sub .bj-hz{display:block;margin:0;letter-spacing:-.02em}
+  .yr.say{display:flex;gap:0;margin-right:calc(50% - 50vw);padding:6px 20px 6px 0;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .yr.say li{flex:0 0 156px;scroll-snap-align:start}
 }
