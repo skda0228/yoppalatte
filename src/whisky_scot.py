@@ -10,7 +10,7 @@ SPEY = [
       ('이야기', '작은 증류기의 진한 술을 스페인에서 셰리로 길들인 통에만 담음. 색소를 넣지 않아 짙은 색도 통에서 온 것'), ('맛', '말린 과일, 생강, 오크 향신료'), ('통', '셰리로 길들인 오크통. <b>유럽 오크</b>가 이끎'), ('도수', '12년, 40%'),
       src=['https://themacallan.com/en-us/single-malt-scotch-whisky/sherry-oak-12-years-old', 'https://www.themacallan.com/en/whisky/single-malts/sherry-oak/sherry-oak-12-years-old', MOM + 'whiskies/the-macallan/the-macallan-12-year-old-sherry-oak-whisky/?srh=1']),
     w('맥캘란 더블 캐스크 12년', 'The Macallan Double Cask 12', '스페이사이드 · 싱글 몰트',
-      ('이야기', '같은 셰리 통이라도 미국 오크가 섞이면 단맛이 늘어, 셰리 오크보다 부드러움'), ('맛', '퍼지, 감귤, 부드러운 향신료'), ('통', '셰리로 길들인 <b>유럽 오크와 미국 오크</b>. 버번 통은 없음'), ('도수', '12년, 43%'),
+      ('이야기', '같은 셰리 통이라도 미국 오크를 섞어, 셰리 오크보다 바닐라와 신선한 과일의 단맛이 앞섬'), ('맛', '퍼지, 감귤, 부드러운 향신료'), ('통', '셰리로 길들인 <b>유럽 오크와 미국 오크</b>. 버번 통은 없음'), ('도수', '12년, 43%'),
       src=['https://www.themacallan.com/en/single-malt-scotch-whisky/double-cask-12-years-old', 'https://www.bevnet.com/spirits/2016/macallan-unveils-double-cask-12-years-old']),
     w('맥캘란 트리플 캐스크 12년', 'Triple Cask Matured 12', '스페이사이드 · 싱글 몰트',
       ('이야기', '셰리 통만 쓰던 맥캘란이 버번 통까지 더한 갈래. 옛 이름은 <b>파인 오크</b>'), ('통', '셰리로 길들인 유럽 오크와 미국 오크, 그리고 버번 통'), ('도수', '12년, 40~43%'),
@@ -138,7 +138,7 @@ def build():
     o.append(shelf(HIGH, HI) + '</section>')
     o.append(sec('04', 'islay', '아일라', '바람이 세어 나무가 드문 섬이라, 땔감으로 캐던 피트(이탄)로 맥아를 말림. 그 연기가 섬의 맛이 됨. 다만 브룩라디처럼 피트를 쓰지 않는 술도 있고, 같은 피트라도 <a href="index.html#cuts">어디서 끊느냐</a>에 따라 연기의 세기가 다름.'))
     o.append(shelf(ISLAY, IS) + '</section>')
-    o.append(sec('05', 'south', '캠벨타운과 로랜드', '캠벨타운은 증류소가 서른 곳 넘던 위스키의 도시. 1920년대 미국의 금주법으로 판로가 막히고 블렌딩 회사들이 더 섬세한 스페이사이드로 돌아서며 무너져, 지금은 세 곳. 로랜드에는 세 번 증류해 가볍게 만드는 방식이 남음.'))
+    o.append(sec('05', 'south', '캠벨타운과 로랜드', '캠벨타운은 증류소가 서른 곳 넘던 위스키의 도시. 서둘러 만든 질 낮은 술로 이름을 잃은 데다, 1920년대 미국의 금주법으로 판로가 막히고 블렌딩 회사들도 더 섬세한 스페이사이드로 돌아서며 무너져, 지금은 세 곳. 로랜드에는 세 번 증류해 가볍게 만드는 방식이 남음.'))
     o.append(shelf(SOUTH, LO) + '</section>')
     o.append(sec('06', 'blends', '블렌디드 스카치', '여기까지의 싱글 몰트는 스카치의 한쪽. 향이 센 몰트에 가벼운 그레인을 섞는 일을 1860년 법이 허락하자 순하고 맛이 고른 블렌디드가 나오고, 포도밭의 벌레로 귀해진 코냑의 자리까지 채우며 세계로 퍼짐. 라벨의 연수는 병 속 <b>가장 어린 위스키</b> 기준.'))
     o.append(shelf(BLENDS, BL))

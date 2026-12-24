@@ -454,7 +454,7 @@ def body_html(home, sul_href, beer_href, wine_href):
         dict(no='MIZUNARA', name='미즈나라', color='#3E6FA0', soft='#E6EEF6', line='일본 참나무의 백단향',
              desc='외국 통을 들여오기 어렵던 20세기 중반, 일본이 제 땅의 참나무로 통을 짠 것이 시작. 다루기 어렵고 술이 잘 새지만, 15년 넘게 두면 백단향과 코코넛 같은 향이 남. 야마자키 18년 미즈나라가 이름난 병.'),
     ], cols=3))
-    o.append(chart('통의 크기', casks_svg(), '작을수록 술이 나무에 많이 닿아 빨리 익음'))
+    o.append(chart('통의 크기', casks_svg(), '작을수록 술이 나무에 많이 닿아 나무 맛이 빨리 뱀'))
     o.append(chart('굽고 태운 정도', table(
         ['', '하는 일', '예'],
         [['토스트', '열로 천천히 구워 나무 속 성분을 단맛과 바닐라 향으로 바꿈', '숯층 아래의 캐러멜 같은 층'],

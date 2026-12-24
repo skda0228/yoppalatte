@@ -18,7 +18,7 @@
 import importlib, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import lib, skin, landing, beer as beer_pages, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka, brandy, gin, speyside
+import lib, skin, landing, beer as beer_pages, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka, brandy, gin, speyside, evidence
 ROOT = os.path.dirname(HERE)
 BEER = 'https://skda0228.github.io/beer/'
 PAGES = [('index.html', 'hub'), ('france.html', 'france'), ('italy.html', 'italy'), ('spain.html', 'spain'), ('usa.html', 'usa'),
@@ -34,6 +34,7 @@ def put(rel, html):
         html, log = skin.skin(rel, html)
         if log:
             print('   낯선 조각:', rel, sorted(set(log)))
+    html = evidence.add(rel, html)
     with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
         f.write(html)
     print(f'{rel:22s} {len(html.encode()) / 1024:7.1f} KB')
