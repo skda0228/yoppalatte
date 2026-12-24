@@ -18,13 +18,8 @@ LINES = {       # 카드 한 줄
     'gin': '노간주의 향과 단맛의 문턱',
 }
 
-# 맨 위의 술잔 두 가지. 자바스크립트가 꺼져 있으면 d2
-TOP = ('<div class="drinks d2" role="img" aria-label="맥주부터 진까지, 열한 가지 술을 잔에 담아 한 줄로 놓은 이미지"><i></i><small>AI 이미지</small></div>'
-       '<div class="drinks d1" role="img" aria-label="빈 유리잔 열네 개를 한 줄로 세운 사진"><i></i></div>')
-# 그리기 전에 고름: 첫 방문은 2, 그 뒤로는 지난번과 반대. 뒤로 가기로 돌아오면 보던 것 그대로. 저장이 막혀 있으면 무작위
-PICK = ("<script>(function(){var v;try{var k='yop-top',o=localStorage.getItem(k),n=performance.getEntriesByType('navigation')[0];"
-        "v=o&&n&&n.type=='back_forward'?o:o=='2'?'1':'2';localStorage.setItem(k,v)}catch(e){v=Math.random()<.5?'1':'2'}"
-        "if(v=='1')document.documentElement.classList.add('t1')})()</script>")
+# 맨 위의 유리잔 한 줄. 저작자 표기는 photos.glasses()
+TOP = '<div class="drinks" role="img" aria-label="빈 유리잔 열네 개를 한 줄로 세운 사진"><i></i></div>'
 
 
 def build():
@@ -34,8 +29,6 @@ def build():
         o.append(f'<a class="land{" first" if k == "sul" else ""}" href="{href}">{img}<em>{i + 1:02d}</em><strong>{n}</strong><span>{LINES[k]}</span></a>')
     body = f'<main class="wrap home"><div class="lands">{"".join(o)}</div></main>'
     ja = '<span class="ja"><b lang="ja">酔っ払って</b> <span lang="ja">よっぱらって</span>, 일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</span>'
-    page = skin.shell(title=TITLE, search=SEARCH, path='index.html', pc='#A4492E', sky='#F3EBDE', up='', crumb='', h1=skin.YO,
+    return skin.shell(title=TITLE, search=SEARCH, path='index.html', pc='#A4492E', sky='#F3EBDE', up='', crumb='', h1=skin.YO,
                       sub=f'SK님과 함께하는 알콜여행~!{ja}', scene=TOP,
-                      body=body, foot='맨 위의 술잔은 들어갈 때마다 실제 사진과 AI 이미지가 번갈아 나옴. 그 밖에 그림은 모두 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.', cur='')
-    assert page.count('</head>') == 1
-    return page.replace('</head>', PICK + '</head>')
+                      body=body, foot='그림은 모두 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.', cur='')
