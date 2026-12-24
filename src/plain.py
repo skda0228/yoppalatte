@@ -222,7 +222,12 @@ class Plain:
             up = s.up(b)
             i = up.kids.index(b)
             if w:
-                up.kids[i] = El('p', {'class': 'memo'}, [w])
+                pre = next((x for x in reversed(up.kids[:i]) if isinstance(x, El)), None)
+                if pre and pre.has('memo') and not pre.has('onph') and not HINT.search(pre.text()) and not pre.find('button') and len(pre.text() + plain(w)) <= 170:
+                    pre.kids += ['' if re.search(r'[.」)]$', pre.text()) else '.', ' ' + w]      # 바로 위의 덧말에 이어서
+                    up.kids.pop(i)
+                else:
+                    up.kids[i] = El('p', {'class': 'memo'}, [w])
                 s.say('근거', '', plain(w))
             elif k and len(k) == 1 and isinstance(k[0], El) and k[0].tag == 'ul' and '지도 속 이름' in b.text():
                 if s.path == 'whisky/scotland.html':                           # 스물두 곳은 이름마다 병의 창이 따로 있고 같은 내용이 거기에 다 있음(하나씩 맞춰 봄)
@@ -251,6 +256,8 @@ class Plain:
                 b.a = {k: v for k, v in b.a.items() if k in ('class', 'style')}
                 b.els()[-1].kids.append(El('small', {}, [t]))
                 s.say('병', n, t)
+            elif n == '경주법주':                                                # 회사의 술이 된 내력이 있어 창을 남김
+                b.els()[-1].kids.append(El('small', {}, ['1972년 개발']))
 
     def rows(s):
         """줄을 눌러 조건을 보던 표: 창의 말이 짧으면 표에 바로."""
