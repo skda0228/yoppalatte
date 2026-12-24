@@ -48,6 +48,6 @@ GROUP = {('baijiu/index.html', '열두 향형'): 1, ('whisky/speyside.html', '55
 NAME = {
     ('baijiu/index.html', '이름, 글자'): '네 이름의 뜻', ('nihonshu/index.html', '마시는 법'): '마시는 법 여섯 가지', ('wine/chile.html', '구역'): '세 구역 견주기',
     ('wine/france.html', '산지, 등급'): '산지마다의 등급', ('wine/france.html', '샤토 디켐'): '디켐의 숫자와 사실', ('wine/france.html', '라벨의 말'): '샴페인 라벨의 말', ('wine/france.html', '샴페인'): '일곱 샴페인 견주기', ('wine/france.html', '산지, 이름'): '이름이 가리키는 것',
-    ('wine/index.html', '나라, 생산'): '여덟 나라 견주기', ('wine/index.html', '나라, 품종'): '라벨 표기의 기준', ('wine/italy.html', '이름, 방식'): '스파클링 견주기', ('wine/others.html', '포트'): '포트 네 가지',
+    ('wine/index.html', '나라, 소비'): '여덟 나라 견주기', ('wine/index.html', '나라, 품종'): '라벨 표기의 기준', ('wine/italy.html', '이름, 방식'): '스파클링 견주기', ('wine/others.html', '포트'): '포트 네 가지',
     ('wine/spain.html', '종류'): '셰리 일곱 가지', ('wine/spain.html', '스페인 이름'): '품종의 다른 이름', ('wine/usa.html', '무엇을'): 'AOC와 AVA 견주기',
 }
