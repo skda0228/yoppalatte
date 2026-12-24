@@ -56,7 +56,15 @@ def rows(path, body, up):
     return body
 
 
-def credits(ps):
+GLASS = [16, 22, 23, 27, 32, 36, 39, 40, 52, 55, 56, 64, 65, 66]      # 대문 맨 위에 한 줄로 이어 붙인 유리잔 사진
+
+
+def glasses():
+    a = ', '.join(f'<a href="https://commons.wikimedia.org/wiki/File:Glas{n}.jpg">Glas{n}</a>' for n in GLASS)
+    return f'<li>맨 위의 유리잔 열네 개: {a}, Jan Lehnen, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. 잔만 오려 바탕색을 맞추고 한 줄로 이어 붙임. 이어 붙인 사진도 같은 조건</li>'
+
+
+def credits(ps, more=(0, '')):
     """저작자 표기. 쪽 맨 아래에 작게, 누르면 펴짐."""
     seen, li = set(), []
     for p in ps:
@@ -65,7 +73,7 @@ def credits(ps):
         seen.add(p['source'])
         lic = f'<a href="{e(p["license_url"])}">{e(p["license"])}</a>' if p.get('license_url') else e(p['license'])
         li.append(f'<li>{e(p["alt"])}: <a href="{e(p["source"])}">{e(p["title"])}</a>, {e(p["author"])}, {lic}</li>')
-    return f'<details class="note credits"><summary>사진 {len(li)}장의 저작자와 이용 조건</summary><p>모두 위키미디어 공용의 사진. 크기를 줄이고 가장자리를 잘라 사용</p><ul>{"".join(li)}</ul></details>' if li else ''
+    return f'<details class="note credits"><summary>사진 {len(li) + more[0]}장의 저작자와 이용 조건</summary><p>모두 위키미디어 공용의 사진. 크기를 줄이고 가장자리를 잘라 사용</p><ul>{more[1]}{"".join(li)}</ul></details>' if li else ''
 
 
 def used(page, up):
