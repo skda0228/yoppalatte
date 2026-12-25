@@ -290,6 +290,10 @@ NEW = {
         ('Te Ara, Wine', 'https://teara.govt.nz/en/wine/print'),
     ],
     'wine/others.html': [
+        ('청수로 빚은 와인 논문(2014): 유럽종은 추위에 약하고, 청수는 1993년 선발', 'https://koreascience.kr/article/JAKO201431057371133.pdf'),
+        ('서울신문(2019.7.15): 대부도의 청수 와인, 캠벨얼리', 'https://m.seoul.co.kr/news/2019/07/15/20190715022001'),
+        ('농촌진흥청(2026.11.12): 캠벨얼리에 기댄 국산 와인, 전국의 와인 양조장 150여 곳', 'https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789002'),
+        ('보그 코리아, 한국 와이너리 순례기: 영동의 와이너리 40여 곳', 'https://www.vogue.co.kr/?p=278852'),
         ('일본 국세청 세무대학교 조세사료실', 'https://www.nta.go.jp/about/organization/ntc/sozei/network/300.htm'),
         ('Wikipedia, Pinotage', 'https://en.wikipedia.org/wiki/Pinotage'),
         ('De Grendel, The History of Pinotage', 'https://degrendel.co.za/blogs/news/the-history-of-pinotage-in-south-africa'),

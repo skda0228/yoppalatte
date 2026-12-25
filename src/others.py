@@ -95,7 +95,7 @@ def overview():
     o = ['<div class="cgrid c3">']
     for a, g, en, ko, col, line in items:
         o.append(f'<a class="tile ct" href="#{a}" style="--pc:{col}"><span><b>{en}</b><strong>{ko}</strong><p>{line}</p></span>{sil(g, col, 54)}</a>')
-    o.append(f'<a class="tile ct" href="#more" style="--pc:{C}"><span><b>AND MORE</b><strong>그리고 더</strong><p>조지아, 헝가리, 오스트리아, 그리스, 영국</p></span></a>')
+    o.append(f'<a class="tile ct" href="#more" style="--pc:{C}"><span><b>AND MORE</b><strong>그리고 더</strong><p>조지아, 헝가리, 오스트리아, 그리스, 영국, 한국</p></span></a>')
     o.append('</div>')
     prod = hbar([('남아프리카공화국', 1020, ZA), ('독일', 760, DE), ('포르투갈', 600, PT_), ('중국', 220, CN)], lw='9em', fmt=lambda v: f'{v:,}')
     exp = hbar([('독일', 9.9, DE), ('포르투갈', 9.6, PT_), ('남아프리카공화국', 5.6, ZA)], d=1, lw='9em')
@@ -344,6 +344,8 @@ def more():
              desc='바람 센 화산섬 산토리니에서는 포도나무를 바구니 모양으로 낮게 감아 키움. 그 안에서 익은 아시르티코는 산도가 높고 짭짤한 화이트. 본토의 레드는 시노마브로와 아요르기티코.'),
         dict(no='GREAT BRITAIN', name='영국', color=SPARK, soft=SOFT[SPARK], line='더워진 기온이 연 스파클링',
              desc='잉글랜드 남부의 백악질 땅은 샹파뉴와 이어진 지층. 추워서 익지 않던 샤르도네와 피노 누아가 기온이 오르며 익게 되자, 샴페인과 같은 방식의 스파클링이 빠르게 늘어남. 포도밭은 약 4,800 ha.'),
+        dict(no='KOREA', name='한국', color=RED, soft=SOFT[RED], line='추위를 견디는 청포도 청수',
+             desc='유럽의 와인 포도는 영하 20도의 겨울에 얼기 쉬워, 레드는 주로 그냥 먹는 캠벨얼리로 빚음. 1993년 농촌진흥청이 추위를 견디게 만든 청포도 청수가 나오면서 산뜻한 화이트도 가능해짐. 충북 영동에 마흔 곳 남짓, 전국에 150여 곳이 와인을 빚고, 고장 포도로 빚은 와인은 법으로 <a href="../jeontongju/index.html">전통주</a>에 들기도 함.'),
     ], cols=3))
     b.append('</section>')
     return ''.join(b)
