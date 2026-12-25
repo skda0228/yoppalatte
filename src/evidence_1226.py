@@ -135,6 +135,10 @@ NEW = {
         ('더프린트', 'https://theprint.in/ground-reports/indias-sticky-problem-with-molasses-old-monk-thats-not-rum-whisky-thats-rum/3021911/'),
     ],
     'whisky/korea.html': [
+        ('한국일보(2026.11.19), 김창수위스키: 김포 300㎡와 통 300개, 안동의 계획', 'https://www.hankookilbo.com/news/article/A2026111910580000329'),
+        ('대한금융신문(2024.11.2), 김창수위스키 김포의 증류기와 컷', 'https://www.kbanker.co.kr/news/articleView.html?idxno=217063'),
+        ('헤럴드경제(2026.7.7), 안동 증류소 준공: 연 140 kL', 'https://biz.heraldcorp.com/article/10801370'),
+        ('매일신문(2026.7.7), 안동 증류소와 예천 보리', 'https://www.imaeil.com/page/view/2026070714274932293'),
         ('아시아경제(영문)', 'https://view.asiae.co.kr/en/article/2023042616440166971'),
         ('삼쩜삼 도움말', 'https://help.3o3.co.kr/hc/ko/articles/21659243360793-%EC%9D%B4%EA%B1%B0-%EC%99%9C-%EB%82%B4%EC%A7%80-%EC%88%A0%EC%97%90-%EB%B6%99%EB%8A%94-%EC%84%B8%EA%B8%88-%EC%A3%BC%EB%A5%98%EC%84%B8%EC%9D%98-%EB%AA%A8%EB%93%A0-%EA%B2%83'),
         ('ㅍㅍㅅㅅ', 'http://www.ppss.kr/news/articleView.html?idxno=264451'),
