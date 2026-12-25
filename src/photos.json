@@ -694,14 +694,14 @@
    },
    {
     "file": "img/ph/sul-aging-2.jpg",
-    "alt": "바베이도스 포스퀘어의 럼",
+    "alt": "마르티니크 클레망의 럼",
     "pos": "50% 50%",
-    "title": "Foursquare Rum Distillery Barrel Warehouse",
-    "author": "촬영자 미상, 포스퀘어 증류소의 리처드 실 제공",
-    "license": "CC BY 2.5",
-    "license_url": "https://creativecommons.org/licenses/by/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Foursquare_Rum_Distillery_Barrel_Warehouse.jpg",
-    "orig": "b60058aa88bc.jpg"
+    "title": "Les chais de l'habitation Clément en Martinique",
+    "author": "Grégory Rohard",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Les_chais_de_l%27habitation_Cl%C3%A9ment_en_Martinique.jpg",
+    "orig": "641c277059aa.jpg"
    },
    {
     "file": "img/ph/sul-aging-3.jpg",
@@ -2636,14 +2636,14 @@
    },
    {
     "file": "img/ph/rum-rum-make-3.jpg",
-    "alt": "바베이도스 포스퀘어의 숙성 창고",
+    "alt": "마르티니크 클레망의 숙성 창고",
     "pos": "50% 50%",
-    "title": "Foursquare Rum Distillery Barrel Warehouse",
-    "author": "촬영자 미상, 포스퀘어 증류소의 리처드 실 제공",
-    "license": "CC BY 2.5",
-    "license_url": "https://creativecommons.org/licenses/by/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Foursquare_Rum_Distillery_Barrel_Warehouse.jpg",
-    "orig": "b60058aa88bc.jpg"
+    "title": "Les chais de l'habitation Clément en Martinique",
+    "author": "Grégory Rohard",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Les_chais_de_l%27habitation_Cl%C3%A9ment_en_Martinique.jpg",
+    "orig": "641c277059aa.jpg"
    }
   ],
   "rum/index.html#teq-make": [
