@@ -10,7 +10,6 @@ MERGE = set()                 # 길어도 모으는 묶음
 TITLE = {
     ('beer/genealogy.html', '1870 스프링 밸리 브루어리'): '일본 맥주의 갈림길 열여섯',
     ('beer/genealogy.html', '1933.08 조선맥주(주)'): '한국 맥주의 갈림길 열여덟',
-    ('beer/origin.html', '아사히 수퍼드라이'): '해외에서 들여오는 맥주 열 가지',
     ('nihonshu/index.html', '정미'): '니혼슈를 빚는 여덟 걸음',
     ('nihonshu/index.html', '원료 찌기'): '본격소주를 빚는 순서',
     ('baijiu/index.html', '마오타이茅台'): '지도의 술 스무 가지',
@@ -44,3 +43,9 @@ FIGS = {
     'wine/others.html': [(('많이 심은 품종', '청포도와'), '독일의 품종', '많이 심은 순서와 색')],
     'wine/usa.html': [(('가장 넓게 심은', '가장 많이 거두는'), '캘리포니아의 품종, 숫자로', '심은 넓이와 거둔 양')],
 }
+
+# 짧아도 창으로 남길 것
+FOLD = {'wine/index.html': ('소비의 6년',)}
+
+# 길어도 본문에 펼칠 것
+OPEN = {'wine/index.html': ('여덟 나라 견주기',)}

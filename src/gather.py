@@ -7,8 +7,9 @@
 import os
 import re
 from dom import El, Raw, parse, ser
-from gather_text import FIGS, KEEP, MERGE, TITLE
+from gather_text import FIGS, FOLD, OPEN, KEEP, MERGE, TITLE
 
+SPREAD = 290                             # 홀로 선 단추의 창이 이보다 짧으면 본문에 펼침
 IN, OUT = 130, 110                       # 가운뎃값이 이보다 짧은 묶음만 (창 안, 본문)
 
 
@@ -237,10 +238,45 @@ class Gather:
             s.body = r.inner()
             s.log.append(f'도표 | {title} | {len(bs)}개')
 
+    # ── 4. 홀로 선 작은 단추: 짧은 창은 본문에 펼치고, 긴 창은 한 줄 단추로 ──
+    def lone(s):
+        r = parse(s.body)
+        pv = {}
+        for e in [r, *r.walk()]:
+            ks = [x for x in e.kids if isinstance(x, (El, Raw)) or str(x).strip()]
+            pv.update({id(b): a for a, b in zip(ks, ks[1:])})
+        for box in list(r.walk()):
+            if not box.has('fds'):
+                continue
+            bs = box.els()
+            if len(bs) != 1 or bs[0].tag != 'button' or not bs[0].has('fd'):
+                continue
+            b = bs[0]
+            i, t = b.a['data-pop'], b.find('b').text()
+            if t.startswith('근거 자료') or i not in s.T:
+                b.a['class'] += ' one'
+                box.a['class'] += ' solo'
+                continue
+            if (s.size(i) > SPREAD and t.strip() not in OPEN.get(s.path, ())) or t.strip() in FOLD.get(s.path, ()) or s.body.count(f'data-pop="{i}"') > 1 or any(f'data-pop="{i}"' in v[1] for v in s.T.values()):
+                b.a['class'] += ' one'
+                box.a['class'] += ' solo'
+                continue
+            h, sb, k = s.split(i)
+            ln = next((x for c, x in sb if c == 'ln'), '')
+            up = pv.get(id(box))
+            bare = isinstance(up, El) and up.tag == 'h3'                      # 바로 위가 제목이면 제목을 되풀이하지 않음
+            hd = '' if bare else f'<figcaption{chr(32)+"id=" + chr(34) + b.a["id"] + chr(34) if b.a.get("id") else ""}><b>{h}</b>{f"<span>{ln}</span>" if ln else ""}</figcaption>'
+            box.tag, box.a = 'figure', {**{x: y for x, y in box.a.items() if x != 'class'}, 'class': 'fig un'}
+            box.kids = parse(hd + ''.join(ser(x) for x in k)).kids
+            s.dead.add(i)
+            s.log.append(f'펼침 | {t} | {s.size(i)}자')
+        s.body = r.inner()
+
     def go(s):
         s.inside()
         s.figs()
         s.merge()
+        s.lone()
         used, todo = set(), re.findall(r'data-pop="([^"]+)"', s.body)
         while todo:
             i = todo.pop()

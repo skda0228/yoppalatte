@@ -1,4 +1,4 @@
-<svg viewBox="0 -46 1590 2332" role="img" aria-label="한국 맥주 계보도. 1933년 조선맥주와 소화기린맥주가 서로 다른 일본 자본으로 설립되고, 1948년 소화기린은 동양맥주로 바뀌며 상표 OB가 등장한 뒤 1995년 사명까지 OB맥주가 된다. 조선맥주는 1952년 크라운을 출시한다. 두 선은 90년간 만나지 않는다. 1992년 진로쿠어스가 세워져 1994년 카스를 내지만 1999년 카스는 OB로, 2005년 진로 자신은 하이트로 넘어가며 두 선이 교차한다. 롯데는 2014년 클라우드로 진입한다.">
+<svg viewBox="0 -46 1590 2332" role="img" aria-label="한국 맥주 계보도. 1933년 조선맥주와 소화기린맥주가 서로 다른 일본 자본으로 설립되고, 1948년 소화기린은 동양맥주로 바뀌며 상표 OB가 등장한 뒤 1996년 사명까지 OB맥주가 된다. 조선맥주는 1952년 크라운을 출시한다. 두 선은 90년간 만나지 않는다. 1992년 진로쿠어스가 세워져 1994년 카스를 내지만 1999년 카스는 OB로, 2005년 진로 자신은 하이트로 넘어가며 두 선이 교차한다. 롯데는 2014년 클라우드로 진입한다.">
 <defs>
 <linearGradient id="g99" x1="990" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
   <stop offset="0" stop-color="var(--jinro)"/><stop offset="0.45" stop-color="var(--jinro)"/><stop offset="1" stop-color="var(--ob)"/>
@@ -29,8 +29,8 @@
 <line class="grid" x1="150" y1="670" x2="1540" y2="670"/><text class="yr" x="128" y="676" text-anchor="end">1992</text>
 <line class="grid" x1="150" y1="760" x2="1540" y2="760"/><text class="yr" x="128" y="766" text-anchor="end">1993</text>
 <line class="grid" x1="150" y1="845" x2="1540" y2="845"/><text class="yr" x="128" y="851" text-anchor="end">1994</text>
-<line class="grid" x1="150" y1="920" x2="1540" y2="920"/><text class="yr" x="128" y="926" text-anchor="end">1995</text>
-<line class="grid" x1="150" y1="1000" x2="1540" y2="1000"/><text class="yr" x="128" y="1006" text-anchor="end">1996</text>
+<line class="grid" x1="150" y1="920" x2="1540" y2="920"/><text class="yr" x="128" y="926" text-anchor="end">1996</text>
+<line class="grid" x1="150" y1="1000" x2="1540" y2="1000"/>
 <line class="grid" x1="150" y1="1105" x2="1540" y2="1105"/><text class="yr" x="128" y="1111" text-anchor="end">1997</text>
 <line class="grid" x1="150" y1="1165" x2="1540" y2="1165"/><text class="yr" x="128" y="1171" text-anchor="end">1998</text>
 <line class="grid" x1="150" y1="1255" x2="1540" y2="1255"/><text class="yr" x="128" y="1261" text-anchor="end">1999</text>
@@ -91,8 +91,8 @@
 <circle class="disc" cx="640" cy="920" r="26" stroke="var(--ob)"/>
 <g transform="translate(640,920)"><path d="M-10 -6 h20 v12 h-20 z" fill="var(--ob)"/></g>
 <path d="M668 920 H1195" stroke="var(--ob)" stroke-width="2.6" stroke-dasharray="3 6" fill="none"/>
-<text class="hd fb" x="1210" y="936" style="font-size:18.2px">1995 · 사명을 <tspan class="pr">OB맥주</tspan>(주)로 변경</text>
-<text class="bd" x="1210" y="960">47년간 상표였던 OB가 회사 이름이 됨.</text>
+<text class="hd fb" x="1210" y="936" style="font-size:18.2px">1996.01 · 사명을 <tspan class="pr">OB맥주</tspan>(주)로 변경</text>
+<text class="bd" x="1210" y="960">48년간 상표였던 OB가 회사 이름이 됨.</text>
 
 <circle class="disc" cx="250" cy="1000" r="30" stroke="var(--hite)"/>
 <g transform="translate(250,1000)"><path d="M0 -15 l12 14 h-6.5 v14 h-11 v-14 h-6.5 z" fill="var(--hite)"/></g>
@@ -136,8 +136,8 @@
 <text class="bd" x="690" y="1560">주주가 AB InBev로 변경</text>
 <path d="M1132 1565 H1195" stroke="var(--lotte)" stroke-width="2.6" stroke-dasharray="3 6" fill="none"/>
 <text class="hd ft" x="1210" y="1556" style="font-size:18.2px">2014 · <tspan class="pr">클라우드</tspan> 출시</text>
-<text class="bd" x="1210" y="1580">조선맥주, 소화기린, 진로에 이어</text>
-<text class="bd" x="1210" y="1601">네 번째로 뛰어든 큰 회사.</text>
+<text class="bd" x="1210" y="1580">조선맥주, 소화기린, 한독맥주,</text>
+<text class="bd" x="1210" y="1601">진로에 이어 뛰어든 큰 회사.</text>
 
 <circle class="disc" cx="250" cy="1655" r="28" stroke="var(--hite)"/>
 <g transform="translate(250,1655)"><path d="M-8 -12 h16 v5 l2.5 6 v18 h-21 v-18 l2.5 -6 z" fill="var(--hite)"/></g>

@@ -50,7 +50,7 @@
 </g>
 <text class="hd" x="286" y="182">1870 · 스프링 밸리 브루어리</text>
 <text class="bd" x="286" y="203">미국인 윌리엄 코플랜드가 요코하마에 세운</text>
-<text class="bd" x="286" y="221">일본 최초의 상업용 양조장. 기린맥주의 모태.</text>
+<text class="bd" x="286" y="221">일본 최초로 꼽히는 상업용 양조장. 기린맥주의 모태.</text>
 
 <!-- ═══ 1876 삿포로 : 개척사 별 ═══ -->
 <circle class="disc" cx="430" cy="350" r="30" stroke="var(--sapporo)"/>
@@ -65,7 +65,8 @@
   <rect x="-5" y="0" width="10" height="8" fill="var(--panel)"/>
 </g>
 <text class="hd" x="608" y="432">1887 · 에비스 (일본맥주양조회사)</text>
-<text class="bd" x="608" y="452">미쓰이 자본. <tspan style="font-weight:700">1890년 에비스 출시</tspan> — 훗날 도쿄 지명이 됨.</text>
+<text class="bd" x="608" y="452"><tspan style="font-weight:700">1890년 에비스 출시</tspan>. 1901년 맥주를 나르려 연 화물역이 그 이름을</text>
+<text class="bd" x="608" y="470">따고, 1928년에는 동네 이름까지 에비스로.</text>
 
 <!-- ═══ 1889 아사히 ═══ -->
 <circle class="disc" cx="690" cy="520" r="30" stroke="var(--asahi)"/>
@@ -92,13 +93,14 @@
 <text class="hd" x="272" y="748" style="font-size:16.5px">1907 · 기린맥주(주) 독립</text>
 <text class="bd" x="272" y="769">세 회사의 합병에 끼지 않고</text>
 <text class="bd" x="272" y="787">미쓰비시 자본으로 새 출발.</text>
-<text class="bd" x="272" y="805">156년간 한 번도 합병·분할되지</text>
-<text class="bd" x="272" y="823">않은 유일한 계보.</text>
+<text class="bd" x="272" y="805">1949년의 강제 분할도 비껴가,</text>
+<text class="bd" x="272" y="823">이름이 끊기지 않은 갈래.</text>
 
 <!-- ═══ 1943 에비스 소멸 ═══ -->
 <rect x="548" y="848" width="24" height="24" rx="4" fill="var(--yebisu)" stroke="var(--panel)" stroke-width="4"/>
 <text class="hd" x="600" y="856" style="font-size:16.5px">1943 · 에비스 상표 소멸</text>
-<text class="bd" x="600" y="876">전시 브랜드 통제령으로 이름 말소.</text>
+<text class="bd" x="600" y="876">전시 통제로 모든 라벨이 「맥주」 하나로.</text>
+<text class="bd" x="600" y="894">기린은 1949년에 이름을 되찾음.</text>
 
 <!-- ═══ 1949 GHQ 분할 : 법봉 ═══ -->
 <circle class="disc" cx="560" cy="940" r="42" stroke="var(--trunk)" stroke-width="6"/>
@@ -120,9 +122,9 @@
 <path d="M1012 1080 H1065" stroke="var(--orion)" stroke-width="2.4" stroke-dasharray="3 6" fill="none"/>
 <text class="hd fo" x="1075" y="1058" style="font-size:16.5px">1957 · 오리온 맥주</text>
 <text class="bd" x="1075" y="1078">미군정기 오키나와 나고시에서</text>
-<text class="bd" x="1075" y="1096">창업. 본토와 다른 시장에서</text>
-<text class="bd" x="1075" y="1114">독자 노선. 1959년 공모로</text>
-<text class="bd" x="1075" y="1132">사명 ‘오리온’ 확정.</text>
+<text class="bd" x="1075" y="1096">창업. 1958년 공모로 맥주 이름이,</text>
+<text class="bd" x="1075" y="1114">이듬해 회사 이름도 ‘오리온’.</text>
+<text class="bd" x="1075" y="1132">본토와 다른 시장에서 독자 노선.</text>
 
 <!-- ═══ 1963 산토리 ═══ -->
 <circle class="disc" cx="840" cy="1200" r="30" stroke="var(--suntory)"/>
@@ -133,9 +135,12 @@
 </g>
 <path d="M872 1200 H1065" stroke="var(--suntory)" stroke-width="2.4" stroke-dasharray="3 6" fill="none" opacity="1"/>
 <text class="hd fu" x="1075" y="1176" style="font-size:16.5px">1963 · 산토리 진출</text>
-<text class="bd" x="1075" y="1196">1899년 토리이 상점으로 시작해</text>
-<text class="bd" x="1075" y="1214">위스키에 집중하다, 창업 64년</text>
-<text class="bd" x="1075" y="1232">만에 맥주 시작. 본토 네 회사가 됨.</text>
+<text class="bd" x="1075" y="1196">1930년에도 맥주를 냈으나, 위스키가</text>
+<text class="bd" x="1075" y="1214">익기를 기다리다 돈이 말라 1934년</text>
+<text class="bd" x="1075" y="1232">맥주 공장을 300만 엔에 팔고 물러남.</text>
+<text class="bd" x="1075" y="1250">그 위스키로 일어서 29년 만의</text>
+<text class="bd" x="1075" y="1268">재도전. 다카라가 1967년 물러나며</text>
+<text class="bd" x="1075" y="1286">본토 네 회사로 굳음.</text>
 
 <!-- ═══ 1971 에비스 부활 ═══ -->
 <circle class="disc" cx="430" cy="1360" r="26" stroke="var(--yebisu)"/>

@@ -55,6 +55,7 @@ class Plain:
             return None
         o = [x.inner().strip() for x in k]
         o = ' '.join(x if re.search(r'[.?!)」]$', plain(x)) or i == len(o) - 1 else x + '.' for i, x in enumerate(o) if x)
+        o = re.sub(r'\s*<br ?/?>\s*(<br ?/?>)?\s*', ' ', o)
         return o if o and len(plain(o)) <= cap else None
 
     def say(s, what, name, new=''):
@@ -176,7 +177,7 @@ class Plain:
                     t = SAY.get(x.find('h3').text(), t)
                     x.tag = 'div'
                     x.a = {'class': x.a['class'] + ' say', **{k: v for k, v in x.a.items() if k in ('style', 'id')}}
-                    x.find('div').kids.append(El('p', {'class': 'tx'}, [t]))
+                    x.kids.append(El('div', {'class': 'tx'}, [El('p', {}, [t])]))
                     s.say('카드', x.find('h3').text(), plain(t))
             else:
                 T = [s.rich(x.a['data-pop']) for x in c]
@@ -185,7 +186,7 @@ class Plain:
                     for x, t in zip(c, T):
                         x.tag = 'div'
                         x.a = {'class': x.a['class'] + ' say', **{k: v for k, v in x.a.items() if k in ('style', 'id')}}
-                        x.find('div').kids.append(El('div', {'class': 'tx'}, parse(t).kids))
+                        x.kids.append(El('div', {'class': 'tx'}, parse(t).kids))
                         s.say('카드', x.find('h3').text(), plain(t))
 
     def rich(s, pid):

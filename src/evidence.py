@@ -1,5 +1,6 @@
 """까닭 설명을 받치는 자료. 쪽마다 「근거 자료」 목록 끝에 더한다. 모두 열어 읽은 쪽(2026-12-24)."""
 import html as H, re
+from evidence_1226 import NEW
 
 MORE = {
     'sul/index.html': [
@@ -138,7 +139,8 @@ MORE = {
 
 def add(rel, s):
     """근거 자료 창의 목록 끝에 더하고 건수를 맞춘다."""
-    new = MORE.get(rel)
+    have = set(re.findall(r'href="([^"]+)"', s))
+    new = [r for r in MORE.get(rel, []) + NEW.get(rel, []) if H.escape(r[1]) not in have]
     if not new:
         return s
     m = next((m for m in re.finditer(r'(?s)<template id="pop-([^"]+)"[^>]*>(?:(?!</template>).)*?<h3>근거 자료 ([\d,]+)건</h3>.*?</template>', s)), None)

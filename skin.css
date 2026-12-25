@@ -978,3 +978,38 @@ div.card.say{cursor:default}
   .gx>li{padding:9px 0 10px}
   .gx>li.p{grid-template-columns:56px minmax(0,1fr);gap:0 12px}
 }
+
+/* 글까지 적은 카드: 그림은 이름 곁에 작게, 글은 카드 폭 전체에 */
+.cards>.card.say,.cards>li>.card.say{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto 1fr;gap:9px 12px;align-items:center;padding:14px 16px 15px;text-align:left}
+.cards>.card.say>svg,.card.say>.pic,.card.say>.glass,.card.say>.sil,.card.say>.cap{width:40px;height:44px;margin:0}
+.card.say p{margin-top:0}
+.card.say .tx{grid-column:1/3;margin-top:0;align-self:start}
+.card.say .tx p{font-size:var(--t2);line-height:1.6;color:var(--ink2)}
+.card.say .tx p+p{margin-top:4px}
+.card.say .tx .ch{color:var(--ink3);font-size:var(--t1)}
+.cards.mini:has(>.say):has(>:nth-child(5)),.cards:not(.mini):has(>.say):has(>:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards:has(>.say):has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 하나뿐인 작은 단추: 상자 대신 한 줄 */
+.fds.solo{display:block;margin-top:16px}
+.fds>.fd.one{display:inline-grid;grid-template-columns:auto auto 7px;gap:0 10px;width:auto;max-width:100%;min-height:0;padding:7px 15px 8px 14px}
+.fds>.fd.one:not(:has(small)){grid-template-columns:auto 7px}
+.fd.one small{display:block;grid-column:auto;white-space:normal}
+.fd.one::after{grid-column:auto;grid-row:auto}
+.fig.un{margin-top:26px}
+.fig.un .tbl{margin-top:4px}
+@media (max-width:640px){
+  .cards.mini:has(>.say),.cards:has(>.say),.cards:has(>.say):has(>:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}
+  .cards.mini:has(>.say):has(>:nth-child(5)),.cards:has(>.say):has(>:nth-child(5)){display:flex;gap:8px;margin-right:calc(50% - 50vw);padding-right:20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  .cards:has(>.say):has(>:nth-child(5))::-webkit-scrollbar{display:none}
+  .cards:has(>.say):has(>:nth-child(5))>*{flex:0 0 78%;scroll-snap-align:start}
+}
+@media (max-width:640px){
+  .fds>.fd.one{grid-template-columns:minmax(0,1fr) 7px}
+  .fd.one small{grid-row:2;grid-column:1}
+  .fd.one:has(small)::after{grid-row:1/span 2;grid-column:2}
+}
+@media (min-width:641px){
+  .cards.q4:has(>.say):has(>:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cards.q4>.card.say{padding:13px 13px 14px;column-gap:9px;grid-template-columns:32px minmax(0,1fr)}
+  .cards.q4>.card.say>svg{width:32px;height:40px}
+}

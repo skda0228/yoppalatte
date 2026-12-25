@@ -63,7 +63,7 @@ STYLES = [
   dict(id='bock', fam='lager', name='복 · 도펠복', en='Bock · Doppelbock', bjcp='9A', glass='chalice',
        srm=(6,25), ibu=(16,26), abv=(7.0,10.0),
        taste='진하고 달콤한 맥아, 높은 도수. ‘마시는 빵’',
-       origin='사순절에 음식을 끊던 수도사들이 끼니 대신 마시려고 진하게 빚은 맥주. 그래서 맥아를 많이 쓰고 도수도 높음. 도펠복은 「두 배의 복」.',
+       origin='복은 독일 북부 아인베크의 진한 맥주에서 온 이름. 뮌헨의 수도사들이 사순절에 끼니 대신 마시려고 더 진하게 빚은 것이 도펠복, 곧 「두 배의 복」.',
        brands=['paulaner','einbecker','ayinger']),
   # ── 에일 ──
   dict(id='weiss', fam='ale', name='밀맥주 · 바이젠', short='바이젠', en='Weissbier · Hefeweizen', bjcp='10A', glass='weizen',
@@ -96,7 +96,8 @@ STYLES = [
        box=('진짜 트라피스트는 지금 8곳',
             '트라피스트는 수도원 안에서 수도사의 손이나 감독으로 빚은 맥주에만 허락되는 이름. 인증을 받은 곳은 '
             '벨기에의 시메이·오르발·로슈포르·베스트말레·베스트블레테렌, 네덜란드의 라 트라페, 이탈리아의 트레 폰타네, 영국의 틴트 메도. '
-            '레페처럼 수도원의 이름만 빌린 맥주는 「애비 맥주」.')),
+            '레페처럼 수도원의 이름만 빌린 맥주는 「애비 맥주」. '
+            '2025년까지는 아홉 곳. 네덜란드 준데르트의 수도원에 일흔 명이 넘던 수도사가 여섯만 남아 문을 닫기로 하면서 인증도 끝남. 맛이 아니라 사람에게 주는 이름이라는 증거.')),
   dict(id='saison', fam='ale', name='세종', en='Saison', bjcp='25B', glass='tulip',
        srm=(5,14), ibu=(20,35), abv=(5.0,7.0),
        taste='후추 같은 효모 향, 아주 드라이하고 톡 쏨',
@@ -137,7 +138,7 @@ BRANDS = {
    fact='1883년 이 회사 연구소의 에밀 한센이 라거 효모 하나만 골라 길러내는 데 성공. 잡균이 섞이지 않으니 맛이 한결같아짐. 특허를 내지 않고 다른 양조장에도 나누어 줌.'),
  'budweiser': dict(ko='버드와이저', orig='Budweiser', mono='B', c='#B8102D', year='1876', place='미국 · 세인트루이스',
    owner='AB 인베브 (세계 1위 그룹)', products=['Budweiser','Bud Light'],
-   fact='이름은 체코 도시 부트바이스에서 따옴. 그 도시의 맥주 부드바르도 같은 이름을 쓰니 100년 넘게 상표를 다툼. 그래서 유럽에서는 이 맥주가 Bud, 미국에서는 체코 맥주가 Czechvar.'),
+   fact='이름은 체코 도시 부트바이스에서 따옴. 그 도시의 맥주 부드바르도 같은 이름을 쓰니 100년 넘게 상표를 다툼. 그래서 유럽 여러 나라에서는 이 맥주가 Bud, 미국에서는 체코 맥주가 Czechvar.'),
  'corona': dict(ko='코로나', orig='Corona', mono='Co', c='#C79A12', year='1925', place='멕시코 · 멕시코시티',
    owner='AB 인베브 (미국 판권은 컨스텔레이션)', products=['Corona Extra'],
    fact='병목에 라임을 꽂아 마시는 맥주로 이름남. 어디서 시작된 습관인지는 정설이 없음. 미국에서 파는 권리만은 다른 회사, 컨스텔레이션 브랜즈의 것.'),
@@ -146,7 +147,7 @@ BRANDS = {
    fact='1926년 크리스마스 한정 맥주로 나와, 이름이 라틴어로 별. 라벨의 1366년은 이 맥주가 아니라 양조장의 뿌리를 내세운 회사의 주장.'),
  'tsingtao': dict(ko='칭다오', orig='Tsingtao', mono='青', c='#0E6E50', year='1903', place='중국 · 칭다오',
    owner='칭다오맥주 그룹 (세계 6위)', products=['Tsingtao Beer'],
-   fact='독일이 칭다오를 차지하고 있던 1903년, 독일과 영국 이주민이 세운 양조장이 뿌리. 중국 맥주의 뿌리가 독일식인 까닭.'),
+   fact='독일이 칭다오를 차지하고 있던 1903년, 독일과 영국 이주민이 세운 양조장이 뿌리. 칭다오가 독일식 라거인 까닭.'),
  'snow': dict(ko='쉐화(스노우)', orig='Snow 雪花', mono='雪', c='#3576C8', year='1993', place='중국',
    owner='CR 스노우 (세계 3위 그룹)', products=['Snow 雪花'],
    fact='거의 중국 안에서만 팔리는데도 세계에서 가장 많이 팔리는 맥주로 꼽힘. 모회사 지분의 40%는 하이네켄의 것.'),
@@ -207,7 +208,7 @@ BRANDS = {
    fact='이름의 1664는 양조장이 문을 연 해. 본래의 1664는 페일 라거이고, 한국에서 흔히 보는 블랑이 밀을 섞어 빚은 위트비어.',
    link=('origin.html','수입맥주 원산지')),
  'bass': dict(ko='바스', orig='Bass', mono='Ba', c='#B0222B', year='1777', place='영국 · 버턴어폰트렌트',
-   owner='AB 인베브 (양조는 마스턴스 위탁)', products=['Draught Bass','Bass Pale Ale'],
+   owner='AB 인베브 (양조는 칼스버그 브리트빅의 버턴 공장에 위탁)', products=['Draught Bass','Bass Pale Ale'],
    fact='페일 에일의 고향 버턴을 세계에 알린 맥주. 라벨의 빨간 삼각형은 1876년 영국 상표 제1호. 마네의 그림 「폴리베르제르의 술집」에도 이 병이 있음.'),
  'sierranevada': dict(ko='시에라 네바다', orig='Sierra Nevada', mono='SN', c='#2F6A3A', year='1980', place='미국 · 치코',
    owner='그로스먼 가문 (독립)', products=['Pale Ale','Torpedo Extra IPA'],
