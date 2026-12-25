@@ -51,7 +51,7 @@ CSS = '''<style>
 #napa .card::after,#napa .fd::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin:-4px 0 0;border:solid var(--ink3);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}#napa .card:hover,#napa .fd:hover{background:var(--tint2)}
 @media (min-width:860px){#napa{grid-template-columns:400px minmax(0,1fr) minmax(0,1fr);gap:0 10px}#napa>h2,#napa>.lead{grid-column:1/4}#napa>.fig{grid-column:1/2;grid-row:3/5;margin:22px 26px 0 0}#napa>.cards,#napa>.fds{grid-row:3;margin-top:22px}#napa>.cards{grid-column:2/3}#napa>.fds{grid-column:3/4}#napa>.jt{grid-column:2/4;grid-row:4;margin-top:24px}}
 #napa>.phs{grid-column:1/3;grid-row:3}#napa>.fig{grid-row:4}#napa>.cards{grid-column:1/3;grid-row:5}#napa>.jt{grid-row:6}
-@media (min-width:860px){#napa>.phs{grid-column:1/4}#napa>.fig{grid-row:4/6}#napa>.cards{grid-column:2/4;grid-row:4}#napa>.jt{grid-row:5}}
+@media (min-width:860px){#napa{grid-template-rows:auto auto auto auto 1fr}#napa>.phs{grid-column:1/4}#napa>.fig{grid-row:4/6}#napa>.cards{grid-column:2/4;grid-row:4}#napa>.jt{grid-row:5}}
 </style><noscript><style>.fz-b{max-height:none!important}.fz-b::after,.jt .fz-o,.pj-t{display:none!important}.pj-w[hidden]{display:block!important}</style></noscript>'''
 
 # 접고 펴기와 1차, 2차 칸. 나란한 부등호와 따옴표 없이 적어 본문에 그대로 실림
