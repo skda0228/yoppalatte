@@ -97,6 +97,7 @@ NEW = {
         ('Whisky Advocate, 2026. 11. 23.', 'https://whiskyadvocate.com/whisky-news-roundup-november-23-2026'),
     ],
     'whisky/usa.html': [
+        ('FRED, 켄터키의 인구(2025년 460만 7천 명)', 'https://fred.stlouisfed.org/series/KYPOP'),
         ('PR Newswire, GALLO Completes Acquisition of Four Roses Bourbon', 'https://www.prnewswire.com/news-releases/gallo-completes-acquisition-of-four-roses-bourbon-from-kirin-holdings-302732001.html'),
         ('드링크스 비즈니스(2026.2)', 'https://www.thedrinksbusiness.com/2026/02/gallo-to-snap-up-four-roses-from-kirin-for-us775m/'),
         ('헤븐 힐 공식 발표', 'https://heavenhill.com/news-and-notes/heaven-hill-fills-first-barrel-at-new-heaven-hill-springs-distillery-cementing-status-as-largest-independent-bourbon-producer/'),
@@ -124,6 +125,8 @@ NEW = {
         ('미러 미디어(2025)', 'https://www.mirrormedia.mg/story/20250108-watch-luxury-spirits-and-wine-2025-special-report-omar'),
     ],
     'whisky/india.html': [
+        ('드링크스 비즈니스(2026.7.23): 관세 150%에서 75%로, 10년에 걸쳐 40%로. 인도 시장의 3%쯤', 'https://www.thedrinksbusiness.com/2026/07/india-tariff-cut-opens-door-to-wider-scotch-whisky-market/'),
+        ('Scotch Whisky Association, 영국과 인도의 무역 협정', 'https://www.scotch-whisky.org.uk/industry-insights/international-trade/uk-india-trade-talks'),
         ('스피리츠 비즈니스(2026.6), 인도 위스키 순위', 'https://www.thespiritsbusiness.com/2026/06/top-10-biggest-selling-indian-whisky-brand-champions/'),
         ('위스키 워시', 'https://thewhiskeywash.com/whiskey-articles/how-an-mba-student-took-indian-whisky-to-glasgow-and-beat-scotch-at-its-own-game/'),
         ('더프린트', 'https://theprint.in/ground-reports/indias-sticky-problem-with-molasses-old-monk-thats-not-rum-whisky-thats-rum/3021911/'),
