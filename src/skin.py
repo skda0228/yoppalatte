@@ -12,6 +12,7 @@ from dom import El, Raw, parse, ser
 import art, scenes
 from compact import Compact
 from art import dk, lt, mix
+from gather import Gather
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, 'skin.css'), encoding='utf-8').read()
@@ -929,6 +930,10 @@ def page(s, *, title, search, h1, sub, facts, toc, body, foot, pops, extra_css='
     fl = flat.Plain(s.path, body, pops)                                        # 겉글과 다름없는 창은 본문으로
     body, pops = fl.go()
     s.flat = fl.log
+    if True:
+        ga = Gather(s.path, body, pops)                                        # 한두 줄뿐인 창은 하나로 모음
+        body, pops = ga.go()
+        s.gather = ga.log
     body, idx = index.build(body, toc, roads(s, chap, sibs))                                   # 넓은 화면의 오른쪽 목차. 좁으면 얇은 줄과 「목차」 창
     k = ' ww' if 'wideout' in body else ' n'                                   # 본문 밖으로 넓게 펴는 그림이 있는 쪽은 창이 아주 넓을 때만 오른쪽에
     word = f'<p class="word">{WORD[s.path]}</p>' if s.path in WORD else ''

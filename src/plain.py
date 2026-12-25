@@ -4,7 +4,7 @@ import re
 from dom import El, Raw, parse, ser
 from plain_text import BOTTLE, DROP, LINE, OF, ONE, SAY, YEAR
 
-NT, FD = 112, 112                      # 이보다 짧은 글은 본문에 바로 (설명과 근거, 이름만 있는 단추)
+NT, FD = 170, 185                      # 이보다 짧은 글은 본문에 바로 (설명과 근거, 이름만 있는 단추)
 HINT = re.compile(r'\s*(칸|이름|줄)을 누르면 (자세한 조건|설명 창|설명)\.?')
 
 # 가로 띠의 칸마다 있던 창 대신 띠 아래에 한 번만 적는 말. aria-label로 찾음
@@ -17,6 +17,7 @@ BAND = {
     '향형의 축': '왼쪽은 간장과 볶은 견과의 향, 가운데는 파인애플 같은 과일 향, 오른쪽은 맑고 깨끗한 향.',
     '니혼슈의 온도': '15℃까지는 차게, 30℃부터는 데워 마시는 술. 맨 오른쪽은 55℃ 이상.',
 }
+SAY_NOT = {('whisky/speyside.html', '물')}                 # 창을 그대로 둘 카드 묶음
 DROP_NT = {'와인 종류별 마시는 온도'}   # 띠 아래 글에 이미 담은 근거 단추
 # 아래 구역을 미리 보여 주기만 하던 순서 카드: 누르면 그 구역으로
 STEPS = {'sul/index.html': ['sugar', 'ferment', 'distill', 'aging', 'serve'], 'beer/origin.html': ['license', 'import', 'third']}
@@ -133,12 +134,12 @@ class Plain:
         for ol in s.root.all('.yr'):
             bs = [li.els()[0] for li in ol.els()]
             T = [b.tag == 'button' and s.words(b.a['data-pop'], 150) for b in bs]
-            if len(T) > 3 and all(T) and sorted(len(plain(t)) for t in T)[len(T) // 2] <= 62:
-                Y = YEAR[s.path]
+            if len(T) > 3 and all(T) and sorted(len(plain(t)) for t in T)[len(T) // 2] <= 95:
+                Y = YEAR.get(s.path) if any(b.find('b').text().startswith(k) for b in bs for k in YEAR.get(s.path, {})) else None
                 for b, t in zip(bs, T):
                     n = b.find('b').text()
                     b.tag, b.a = 'div', {}
-                    b.kids.append(El('p', {}, [next(v for k, v in Y.items() if n.startswith(k))]))
+                    b.kids.append(El('p', {}, [next(v for k, v in Y.items() if n.startswith(k)) if Y else t]))
                 ol.a['class'] += ' say'
                 s.say('연표', bs[0].text(), f'{len(bs)}칸')
 
@@ -177,6 +178,31 @@ class Plain:
                     x.a = {'class': x.a['class'] + ' say', **{k: v for k, v in x.a.items() if k in ('style', 'id')}}
                     x.find('div').kids.append(El('p', {'class': 'tx'}, [t]))
                     s.say('카드', x.find('h3').text(), plain(t))
+            else:
+                T = [s.rich(x.a['data-pop']) for x in c]
+                L = [len(re.sub(r'\s', '', plain(t or ''))) for t in T]
+                if all(T) and max(L) <= {1: 0, 2: 200, 3: 200, 4: 190, 5: 135, 6: 135}.get(len(c), 0) and (s.path, first) not in SAY_NOT:
+                    for x, t in zip(c, T):
+                        x.tag = 'div'
+                        x.a = {'class': x.a['class'] + ' say', **{k: v for k, v in x.a.items() if k in ('style', 'id')}}
+                        x.find('div').kids.append(El('div', {'class': 'tx'}, parse(t).kids))
+                        s.say('카드', x.find('h3').text(), plain(t))
+
+    def rich(s, pid):
+        """글과 짧은 목록으로만 된 창의 알맹이를 문단들로. 그림이나 표가 있으면 None."""
+        o = ''
+        for y in s.body(pid) or []:
+            if not isinstance(y, El) or any(e.tag in ('table', 'figure', 'button', 'img', 'ol') or any(isinstance(q, Raw) for q in e.kids) for e in [y, *y.walk()]):
+                return None
+            if y.has('wl'):
+                o += ''.join(f'<p>{li.inner()}</p>' for li in y.els())
+            elif y.has('chips'):
+                o += '<p class="ch">' + ', '.join(ser(q) if q.tag == 'a' else q.inner() for q in y.els()) + '</p>'
+            elif y.tag == 'p' and not y.has('src-n'):
+                o += f'<p>{y.inner()}</p>'
+            else:
+                return None
+        return re.sub(r'<br ?/?>\s*<br ?/?>', '</p><p>', o) or None
 
     def lines(s):
         """짧은 글 단추: 창의 글이 겉글보다 조금 길 뿐이면 그 글을 그대로 적음. 이름만 있던 단추도 짧으면 같은 꼴로."""

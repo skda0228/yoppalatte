@@ -944,3 +944,37 @@ div.card.say{cursor:default}
   .yr.say::-webkit-scrollbar{display:none}
   .yr.say li{flex:0 0 156px;scroll-snap-align:start}
 }
+
+/* 한두 줄뿐이던 창을 모은 창 (gather.py) */
+.gx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.gx>li{padding:11px 0 12px;border-top:1px solid var(--line);font-size:var(--t2);line-height:1.6}
+.gx>li.p{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 14px;align-items:start}
+.gx>li.p .pc svg{display:block;width:100%;height:auto;max-height:76px}
+.gx>li.p .pc svg+svg{display:none}
+.gx b{display:block;color:var(--ink);line-height:1.45}
+.gx p b,.gx p strong{display:inline}
+.gx b small,.gx b .ot,.gx b .ch-ot,.gx b .bj-hz{margin-left:6px;font-weight:400;font-size:var(--t1);color:var(--ink3)}
+.gx p{color:var(--ink2);font-size:var(--t2);line-height:1.6}
+.gx p br+br{display:none}
+.gx .k{margin-right:4px;font-style:normal;color:var(--ink3)}
+.gx .y{display:block;font-style:normal;font-size:var(--t1);line-height:1.4;color:var(--pc)}
+.gx .ch{font-size:var(--t1);color:var(--ink3)}
+.gx .mt{margin-top:2px}
+.gx .hit{border-top-color:var(--pc);box-shadow:inset 0 2px 0 var(--pc)}
+.gx.yy>li>div>span{display:block;font-weight:600;line-height:1.45;color:var(--ink)}
+.gx.yy>li>div>b{font-size:var(--t1);color:var(--c,var(--pc))}
+.gx a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.24em}
+.gx+.memo,.memo+.gx,.mx+.gx{margin-top:12px}
+.gf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.gf h4{margin-bottom:8px;font-size:var(--t2);font-weight:600;line-height:1.45}
+.gf h4 small{display:block;font-weight:400;font-size:var(--t1);color:var(--ink3)}
+.gf section{min-width:0}
+.st-l.on{display:grid;gap:4px;margin-top:12px;font-size:var(--t2);line-height:1.55;color:var(--ink2)}
+.st-l.on b{margin-right:4px;color:var(--ink)}
+.card.say .tx p+p{margin-top:4px}
+.card.say .tx .ch{color:var(--ink3);font-size:var(--t1)}
+@media (max-width:640px){
+  .gx,.gf{grid-template-columns:minmax(0,1fr)}
+  .gx>li{padding:9px 0 10px}
+  .gx>li.p{grid-template-columns:56px minmax(0,1fr);gap:0 12px}
+}

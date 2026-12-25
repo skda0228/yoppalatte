@@ -14,7 +14,9 @@ function leave(x){shut(x);if(pushed){pushed=false;try{history.back()}catch(e){}}
 function show(id,from){if(!d||!tpl(id))return false;
  if(from&&d.open&&d.contains(from))back.push([cur,list,d.scrollTop]);else back=[];
  var k=from&&from.getAttribute('data-g'),g=k?document:from&&from.closest('.shelf,.cards,.fds');list=g?[].map.call((k&&from&&d.contains(from)?b:g).querySelectorAll(k?'[data-g="'+k+'"]':'[data-pop]'),function(e){return e.getAttribute('data-pop')}).filter(function(v,i,l){return l.indexOf(v)===i}):(from&&d.contains(from)?list:[]);
- draw(id);open(d);return true}
+ draw(id);open(d);var to=from&&from.getAttribute('data-to'),hi=to&&b.querySelector('[data-k="'+to+'"]');
+ if(hi){hi.classList.add('hit');d.scrollTop=Math.max(0,hi.getBoundingClientRect().top-d.getBoundingClientRect().top+d.scrollTop-76)}                       // 모음 창: 누른 것의 자리로
+ return true}
 function reveal(id){if(!id)return;try{id=decodeURIComponent(id)}catch(e){}
  var e=document.getElementById(id);
  if(e){for(var p=e;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;                            // 접혔거나 가려진 칸 안의 자리도 먼저 펴고 이동
