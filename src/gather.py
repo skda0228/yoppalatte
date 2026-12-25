@@ -270,6 +270,13 @@ class Gather:
             box.kids = parse(hd + ''.join(ser(x) for x in k)).kids
             s.dead.add(i)
             s.log.append(f'펼침 | {t} | {s.size(i)}자')
+        # 나파 밸리: 펼친 글은 지도 그림 아래 칸으로
+        for sec in r.walk():
+            if sec.tag == 'section' and sec.a.get('id') == 'napa':
+                F, U = [x for x in sec.els() if x.has('fig') and not x.has('un')], [x for x in sec.els() if x.has('un')]
+                for u in U if F else ():
+                    sec.kids.remove(u)
+                    F[0].kids.append(u)
         s.body = r.inner()
 
     def go(s):

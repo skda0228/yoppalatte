@@ -997,6 +997,7 @@ div.card.say{cursor:default}
 .fd.one::after{grid-column:auto;grid-row:auto}
 .fig.un{margin-top:26px}
 .fig.un .tbl{margin-top:4px}
+#napa .fig.un figcaption{margin-bottom:0}#napa .fig.un .terms{margin-top:8px}
 @media (max-width:640px){
   .cards.mini:has(>.say),.cards:has(>.say),.cards:has(>.say):has(>:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}
   .cards.mini:has(>.say):has(>:nth-child(5)),.cards:has(>.say):has(>:nth-child(5)){display:flex;gap:8px;margin-right:calc(50% - 50vw);padding-right:20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
