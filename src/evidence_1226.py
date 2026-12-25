@@ -3,6 +3,9 @@ NEW = {
     'beer/genealogy.html': [],
     'beer/index.html': [
         ('인사이드 비어(2025.5): 네덜란드 준데르트의 트라피스트 인증 종료', 'https://www.inside.beer/news/detail/netherlands-trappist-beer-zundert-loses-authentic-status'),
+        ('브라우벨트(2022.5): 미국 스펜서 양조장의 폐업', 'https://brauwelt.com/en/international-report/the-americas/644436-the-only-trappist-abbey-brewery-in-the-us-is-closing'),
+        ('인사이드 비어(2023.5): 오스트리아 엥겔스첼 수도원', 'https://www.inside.beer/news/detail/austria-will-lose-its-only-trappist-brewery'),
+        ('BJCP 2021 25C: 벨기에 골든 스트롱 에일(듀벨)', 'https://www.bjcp.org/style/2021/25/25C'),
         ('피직스 투데이: 칼스버그의 과학', 'https://physicstoday.aip.org/news/brewing-scientific-knowledge-at-carlsberg'),
         ('모닝 애드버타이저(2026.3): 바스 에일의 지금', 'https://www.morningadvertiser.co.uk/Article/2026/03/19/bass-ale-how-is-the-heritage-cask-icon-faring'),
         ('서울신문(1992.5.25): 맥주 전쟁과 주류 시장', 'https://m.seoul.co.kr/news/1992/05/25/19920525007001'),

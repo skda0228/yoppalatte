@@ -284,6 +284,22 @@ class Gather:
         s.figs()
         s.merge()
         s.lone()
+        # 같은 목록을 두 창이 되풀이하면 한 창으로
+        L = {}
+        for i, v in s.T.items():
+            m = re.search(r'(?s)<([ou]l) class="gx.*?</\1>', v[1])
+            if m:
+                L.setdefault(re.sub(r'\s|<[^>]+>|\u2060', '', m[0]), []).append(i)
+        for ks in L.values():
+            k = next((x for x in ks if x.startswith('all-')), None)
+            for i in ks if k and len(ks) > 1 else ():
+                if i != k:
+                    ids = re.findall(r'<li data-k="([^"]+)"', s.T[k][1])
+                    ids.reverse()
+                    s.T[k] = (s.T[i][0].replace(f'pop-{i}"', f'pop-{k}"'), re.sub(r'<li(?= style)', lambda m: f'<li data-k="{ids.pop()}"' if ids else m[0], s.T[i][1]))
+                    s.body = s.body.replace(f'data-pop="{i}"', f'data-pop="{k}"')
+                    s.dead.add(i)
+                    s.log.append(f'겹친 창 | {i} -> {k}')
         def small(m):
             n = re.sub(r'<[^>]+>|\u2060', '', m[2]).replace('\xa0', ' ')
             t = next((v for k, v in SMALL.items() if n.startswith(k)), None)
