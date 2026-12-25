@@ -53,6 +53,9 @@ NEW = {
         ('규슈 지방정비국: 고리야마 하치만 신사', 'https://www.qsr.mlit.go.jp/suishin/story2019/02_6.html'),
     ],
     'whisky/index.html': [
+        ('올로로소의 숙성과 향 성분, 몬티야 모릴레스 15곳의 0~14년 (Int. J. Food Sci. Technol., 2010)', 'https://academic.oup.com/ijfst/article/45/11/2425/7865042'),
+        ('셰리로 길들인 통과 브랜디의 당 (카디스 대학, 2024)', 'https://rodin.uca.es/xmlui/bitstream/handle/10498/32400/OA_2024_0350.pdf'),
+        ('위스키의 향은 어디서 오나 (Beverages, 2023)', 'https://www.mdpi.com/2306-5710/9/3/64'),
         ('Whisky Invest Direct, 통의 크기', 'https://www.whiskyinvestdirect.com/about-whisky/scotch-whisky-casks-and-barrels'),
         ('Whisky Magazine, Sizing up casks', 'https://www.whiskymag.com/articles/sizing-up-casks/'),
         ('Whisky Advocate, Octomore 17', 'https://whiskyadvocate.com/octomore-17-details'),
@@ -237,6 +240,8 @@ NEW = {
         ('Wikipedia, Prosecco', 'https://en.wikipedia.org/wiki/Prosecco'),
     ],
     'wine/spain.html': [
+        ('포르투갈 포트·도루 와인 협회(IVDP), 포트 규정집: 단맛 다섯 단계', 'https://www.ivdp.pt/media/pnwe55km/pdo-pt-a1540-porto.pdf'),
+        ('올로로소의 숙성과 향 성분, 몬티야 모릴레스 15곳의 0~14년 (Int. J. Food Sci. Technol., 2010)', 'https://academic.oup.com/ijfst/article/45/11/2425/7865042'),
         ('셰리 협회 게재 헤레스 규정집(2026.5.21) B.2', 'https://www.sherry.wine/documents/595/21052026_Pliego_Jerez.pdf'),
         ('EU 관보 C/2026/4549', 'https://eur-lex.europa.eu/eli/C/2026/4549/oj/eng/pdf'),
         ('셰리 협회 게재 만사니야 규정집(2026.5.21) B.2', 'https://www.sherry.wine/documents/596/21052026_Pliego_Manzanilla.pdf'),

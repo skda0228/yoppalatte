@@ -33,7 +33,7 @@ WORD = {        # 맨 위 그림 띠 바로 아래, 이름의 뜻부터 풀어 �
                            '<i>우리가 흔히 말하는 사케는</i> <i><b>니혼슈</b>(<span lang="ja">日本酒</span>), 특히 청주(<span lang="ja">清酒</span>).</i><br>'
                            '<i>이미 국제적으로 니혼슈를 사케로 통칭,</i> <i>섞어 써도 무방.</i>',
 }
-OPEN = {'vodka/index.html': ('두 편의 말',), 'wine/france.html': ('1855년 1등급 다섯',), 'nihonshu/index.html': ('온도마다 다른 이름',)}
+OPEN = {'vodka/index.html': ('두 편의 말',), 'wine/france.html': ('1855년 1등급 다섯',), 'nihonshu/index.html': ('온도마다 다른 이름',), 'wine/spain.html': ('셰리와 포트의 단맛', '종류별 도수')}
 FOLD = {}
 CROP = {'speyside': (398, 60, 480, 360)}
 

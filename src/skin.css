@@ -416,6 +416,22 @@ dialog:focus{outline:none}
 .sp .ax{position:relative;height:20px;margin-top:8px;font-size:var(--t1);color:var(--ink3)}
 .sp .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .sp .ax span:first-child{transform:none}
+.lanes{font-size:var(--t1);line-height:1.35}
+.lanes>p{display:flex;align-items:baseline;gap:8px;margin:0}
+.lanes>p b{font-size:var(--t2)}
+.lanes>p span{color:var(--ink2)}
+.lanes>p:last-child{margin-top:10px}
+.lanes .lb{position:relative;height:36px;margin:8px 0 6px}
+.lanes .lb span{position:absolute;top:0;white-space:nowrap}
+.lanes .lb .c{transform:translateX(-50%);text-align:center}
+.lanes .lb .r{text-align:right}
+.lanes .lb b,.lanes .lb small{display:block;font-size:var(--t1);line-height:18px}
+.lanes .lb small{color:var(--ink2)}
+.lanes .tr{position:relative;height:12px;border-radius:4px;overflow:hidden;background:var(--tint)}
+.lanes .tr i{position:absolute;top:0;height:100%}
+.lanes .ax{position:relative;height:26px;color:var(--ink3)}
+.lanes .ax span{position:absolute;top:0;line-height:26px;transform:translateX(-50%);white-space:nowrap}
+.lanes .ax span:first-child{transform:none}
 .key i.ln{width:0;height:13px;border-radius:0;background:none;border-left:1.5px dashed var(--ink2)}
 .picrow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 14px;text-align:center}
 .picrow li{display:flex;flex-direction:column;justify-content:flex-end}
