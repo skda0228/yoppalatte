@@ -3,10 +3,20 @@ import html as H, re
 
 MORE = {
     'sul/index.html': [
+        ('영국 맥아 협회(UK Malt): 맥아 만들기', 'https://www.ukmalt.com/?p=26'),
+        ('옥스퍼드 맥주 안내서: 맥아 만들기', 'https://beerandbrewing.com/dictionary/kJavT7eNYH/'),
         ('디캔터: 토기에서 익힌 와인의 맛', 'https://www.decanter.com/learn/can-you-taste-amphora-ageing-ask-decanter-410096'),
         ('바르셀로나대 외 LWT 논문(2026): 토기가 와인에 하는 일', 'https://diposit.ub.edu/bitstreams/c575e891-9fa7-41e5-bc78-465d2d64f7ec/download'),
     ],
     'beer/index.html': [
+        ('영국 맥아 협회(UK Malt): 맥아 만들기', 'https://www.ukmalt.com/?p=26'),
+        ('옥스퍼드 맥주 안내서: 맥아 만들기', 'https://beerandbrewing.com/dictionary/kJavT7eNYH/'),
+        ('미국홈브루어협회 2015 발표(브리스): 말린 맥아와 볶은 맥아', 'https://www.homebrewersassociation.org/attachments/presentations/pdf/2015/2015%20AHA%20Kilned%20vs%20Roasted%20-%20Do%20You%20Really%20Know%20Your%20Specialty%20Malt.pdf'),
+        ('옥스퍼드 맥주 안내서: 인디아 페일 에일', 'https://beerandbrewing.com/dictionary/MPYebz08UV/india-pale-ale/'),
+        ('CAMRA: 인디아 페일 에일의 역사', 'https://learn.camra.org.uk/courses/india-pale-ale-a-history'),
+        ('옥스퍼드 맥주 안내서: 드라이 호핑', 'https://beerandbrewing.com/dictionary/96jvGQTSdT/'),
+        ('옥스퍼드 맥주 안내서: 밀', 'https://beerandbrewing.com/dictionary/eoj4aWUzeb'),
+        ('옥스퍼드 맥주 안내서: 호가든', 'https://www.beerandbrewing.com/dictionary/rirPYQpTS8'),
         ('칼스버그: 에밀 한센과 순수 효모', 'https://www.carlsberg.com/en/pioneers/emil-c-hansen'),
         ('옥스퍼드 맥주 안내서: 에밀 크리스티안 한센', 'https://beerandbrewing.com/dictionary/iq3dcW8sAR/'),
         ('올 어바웃 비어: 메르첸과 옥토버페스트', 'https://allaboutbeer.com/article/marzenoktoberfest/'),

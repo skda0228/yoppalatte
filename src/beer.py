@@ -111,6 +111,38 @@ def facts(rows):
     return '<ul class="facts">' + ''.join(f'<li><small>{a}</small><b>{b}</b><p>{c}</p></li>' for a, b, c in rows) + '</ul>'
 
 
+def grains(c, line, sprout):
+    """보리 낟알 셋. sprout면 싹과 뿌리가 난 모습."""
+    g = lambda x, y, r: (f'<g transform="translate({x},{y}) rotate({r})">' + ('<path d="M0,-15q-2,-13 7,-21" fill="none" stroke="#8FAA6B" stroke-width="3.4" stroke-linecap="round"/>'
+                         '<path d="M-3,14q-5,6 -4,12M1,15q0,7 3,12M4,13q5,4 9,9" fill="none" stroke="#D8C69A" stroke-width="1.8" stroke-linecap="round"/>' if sprout else '')
+                         + f'<ellipse rx="8.5" ry="16" fill="{c}"/><path d="M0,-14v28" stroke="{line}" stroke-width="1.6"/></g>')
+    return f'<svg class="pic" viewBox="0 0 96 80" aria-hidden="true">{g(24, 46, -14)}{g(48, 42, 6)}{g(71, 47, 18)}</svg>'
+
+
+MALT = [('싹 틔우기', grains('#D9B25A', '#B98E38', True), '아밀라아제가 생김', '녹말을 당으로 쪼개는 효소'),
+        ('말리기', art.picto('가마', '#B4622D'), '싹을 멈춤', '더 자라면 싹이 녹말을 먹어 술의 몫이 줄어듦'),
+        ('볶기', grains('#8A5A3A', '#5E3A24', False), '색과 구수한 향', '일부만 더 뜨겁게. 아밀라아제는 사라짐'),
+        ('당화', art.picto('술덧', '#8A5A44'), '녹말이 당으로', '더운물에서 아밀라아제가 다시 일함'),
+        ('발효', art.picto('발효', '#C08A1E'), '당이 술로', '효모가 당을 알코올로 바꿈')]
+
+
+def stages(rows):
+    """한 줄로 가는 순서. 폰에서는 그림과 이름만 한 줄에, 글은 바로 아래 목록에."""
+    li = ''.join(f'<li><div>{p}<span class="tx"><b><i class="lg">{a}</i><i class="sh">{a}</i></b><span>{t}</span><small>{d}</small></span></div></li>' for a, p, t, d in rows)
+    return f'<ol class="stages tap" style="--n:{len(rows)};--m:{len(rows)}">{li}</ol><ol class="st-l">' + ''.join(f'<li><b>{a}</b> {t}. {d}</li>' for a, _p, t, d in rows) + '</ol>'
+
+
+ALE_WHY = [
+    ('IPA에 홉을 더 넣은 까닭', '영국에서 인도로 가는 맥주는 덥고 먼 바닷길을 견뎌야 했음. 홉은 맥주가 상하는 것을 늦추니, 독하고 홉 많은 페일 에일이 그 길에 알맞은 술. 항해를 위해 새로 발명한 것은 아니고, 오래 묵히려고 홉을 많이 넣던 「10월 맥주」에서 이어짐. 오늘날의 IPA는 보존보다 자몽과 솔 같은 향을 즐기려고 홉을 듬뿍.'),
+    ('호가든의 밀이 당이 되는 길', '바이젠의 밀은 싹을 틔운 맥아, 호가든 같은 위트비어의 밀은 싹을 틔우지 않은 날밀. 날밀은 녹말을 쪼갤 아밀라아제가 모자라, 함께 넣은 보리맥아의 아밀라아제가 밀의 녹말까지 당으로 바꿈. 위트비어에 보리맥아가 꼭 들어가는 까닭.'),
+]
+
+
+def says(rows):
+    """누르지 않고 읽는 짧은 이야기."""
+    return '<ul class="kls">' + ''.join(f'<li><div class="kl say"><b>{a}</b><span>{t}</span></div></li>' for a, t in rows) + '</ul>'
+
+
 def srcs(p, rows, intro=''):
     li = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in rows)
     return sec('sources', '출처', folds(p.fold(f'근거 자료 {len(rows)}건', '제목을 누르면 원문', intro + f'<ol class="src">{li}</ol>')))
@@ -205,9 +237,10 @@ def index():
     p = new('beer/index.html')
     nb = sum(len(s['brands']) for s in STYLES)
     # 갈래
-    ing = [(art.picto('몰트', PC), '맥아', '싹튼 보리와 밀. 싹이 만든 아밀라아제가 녹말을 당으로 쪼갬. 볶을수록 색이 짙음.'), (hop(), '홉', '맥아의 단맛을 쓴맛과 꽃 향으로 잡아 주고, 맥주를 오래 가게 함.'),
+    ing = [(art.picto('몰트', PC), '맥아', '싹을 틔워 말린 보리와 밀. 아밀라아제가 녹말을 당으로 쪼갬. 볶을수록 색이 짙음.'), (hop(), '홉', '맥아의 단맛을 쓴맛과 꽃 향으로 잡아 주고, 맥주를 오래 가게 함.'),
            (art.picto('효모', '#D9A441'), '효모', '당을 먹고 알코올과 탄산을 냄. 종류에 따라 갈래가 나뉨.'), (art.picto('샘', '#7FA9C4'), '물', '맥주의 90% 이상. 광물이 적은 플젠은 부드러운 필스너, 많은 버턴은 쌉쌀한 페일 에일.')]
     b = '<div class="cards k4">' + ''.join(f'<div class="card">{a}<div><h3>{n}</h3><p>{t}</p></div></div>' for a, n, t in ing) + '</div>'
+    b += fig('보리 한 알이 술이 되기까지', '싹이 만든 아밀라아제를 살려 두고, 싹만 멈추는 일', stages(MALT))
     kind = {'lager': ('flute', 3), 'ale': ('nonic', 12), 'wild': ('tumbler', 5)}
     cs = ''
     for f in FAMILIES:
@@ -231,7 +264,7 @@ def index():
     for f in FAMILIES:
         ss = [s for s in STYLES if s['fam'] == f['id']]
         n = sum(len(s['brands']) for s in ss)
-        body += sec('fam-' + f['id'], f'{f["name"]}: {f["line"].rstrip(".")}', '<div class="bsts">' + ''.join(style(p, s) for s in ss) + '</div>', f'{len(ss)}개 스타일, {n}개 브랜드. 잔을 누르면 스타일 설명, 병뚜껑을 누르면 브랜드 이야기.')
+        body += sec('fam-' + f['id'], f'{f["name"]}: {f["line"].rstrip(".")}', '<div class="bsts">' + ''.join(style(p, s) for s in ss) + '</div>' + (says(ALE_WHY) if f['id'] == 'ale' else ''), f'{len(ss)}개 스타일, {n}개 브랜드. 잔을 누르면 스타일 설명, 병뚜껑을 누르면 브랜드 이야기.')
     # 회사
     mx = GROUPS[0]['hl']
     li = ''.join(f'<li><button type="button" class="hb-b" data-pop="{company(p, g)}" data-g="grp">{cap(BG[g["name"]]["mono"], g["c"])}<span class="hb-l"><u>{g["ko"]}</u><small>{g["rank"]}위</small></span><span class="hb-t"><i style="width:{100 * g["hl"] / mx:.1f}%;background:{art.soften(g["c"])}"></i></span><span class="hb-v">{fmt(g["hl"])}</span></button></li>' for g in GROUPS)
