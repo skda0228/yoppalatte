@@ -86,7 +86,7 @@ def inside():
     o.append(bottles([
         dict(name='마르케스 데 리스칼 레세르바', en='Marqués de Riscal Reserva', place='리오하 DOCa',
              grapes=[(TE, 90, None, '90 이상'), (GR, 10, None, '10 이하')], basis='2021년산. 그라시아노는 10%를 넘지 않음',
-             facts=[('명성', '1862년 리오하 와인을 처음 병에 담은 집(생산자 설명). 1895년 보르도 박람회에서 프랑스 밖 와인으로 처음 명예상을 받고, 그 상장을 라벨에 넣음.'),
+             facts=[('명성', '1862년 리오하 와인을 처음 병에 담은 집(생산자 설명). 1895년 보르도 박람회에서 프랑스 밖 와인으로 처음 명예상을 받고, 그 상장을 라벨에 넣음. 이름이 나자 빈 병에 다른 와인을 채워 파는 가짜가 따라붙어, 뜯으면 티가 나게 병을 금빛 철망으로 쌈. 리오하의 표시가 된 그 철망을 이 집은 2024년에 벗김.'),
                     ('맛', '1970년대 이전에 심은 템프라니요를 미국산 오크통에서 2년 안팎, 병에서 1년 이상 익힘. 오래된 나무의 과일 맛에 통의 바닐라 향이 겹침.')]),
         dict(name='비냐 톤도니아 레세르바', en='R. López de Heredia Viña Tondonia Reserva', place='리오하 DOCa · 아로',
              grapes=[(TE, 75), (GA, 15), ('그라시아노 · 마수엘로', 10, '#5E2B4A')], basis='2012년산',
@@ -230,7 +230,7 @@ def build():
 
     # 04 카바
     b.append(sec('04', 'cava', '카바: 병 속에서 만드는 기포',
-                 '카바는 샴페인과 같은 방식, 곧 병 속 2차 발효로 생산. 포도와 기후가 달라 맛은 더 부드럽고, 병에서 보내는 최소 기간도 짧아 값이 가벼운 편. 대부분 카탈루냐 페네데스 일대에서 생산. 만드는 순서는 <a href="index.html#making-sparkling">그림</a>으로.'))
+                 '카바는 샴페인과 같은 방식, 곧 병 속 2차 발효로 생산. 이름은 스페인 말로 동굴, 병을 재우던 지하 저장고. 샴페인은 샹파뉴의 이름이라 1970년 생산자들이 새로 정한 것. 포도와 기후가 달라 맛은 더 부드럽고, 병에서 보내는 최소 기간도 짧아 값이 가벼운 편. 대부분 카탈루냐 페네데스 일대에서 생산. 만드는 순서는 <a href="index.html#making-sparkling">그림</a>으로.'))
     cav = hbar([('카바 데 과르다', 9, '#B5B15A'), ('레세르바', 18, SPARK), ('그란 레세르바', 30, '#6F6C22'), ('파라헤 칼리피카도', 36, '#55521A')], unit='개월', lw='10em')
     b.append('<div class="g2">'
              + chart('효모와 함께 숙성하는 최소 기간', cav, '병 속',
@@ -250,8 +250,8 @@ def build():
     # 05 셰리
     b.append(sec('05', 'sherry', '셰리: 강화하고 섞어서 숙성',
                  '발효가 끝난 와인에 포도 증류주를 넣은 술.'))
-    sh = ranges([('피노', 15, 18, '#E3CB6B', '15~18%'), ('만사니야', 15, 17, '#E8D27A', '15~17%'), ('아몬티야도', 16, 22, '#C98A2E', '16~22%'), ('팔로 코르타도', 17, 22, '#A8632A', '17~22%'),
-                 ('올로로소', 17, 22, '#8A4A1F', '17~22%'), ('크림', 15.5, 22, '#6B3418', '15.5~22%'), ('페드로 히메네스', 15, 22, '#3A1C10', '15~22%')],
+    sh = ranges([('피노', 14, 17, '#E3CB6B', '14~17%'), ('만사니야', 14, 17, '#E8D27A', '14~17%'), ('아몬티야도', 16, 22, '#C98A2E', '16~22%'), ('팔로 코르타도', 17, 22, '#A8632A', '17~22%'),
+                 ('올로로소', 17, 22, '#8A4A1F', '17~22%'), ('크림', 15, 22, '#6B3418', '15~22%'), ('페드로 히메네스', 15, 22, '#3A1C10', '15~22%')],
                 14, 23, [15, 17, 19, 21], '%', w=480, lw=118, aria='셰리 종류별 알코올 도수 범위')
     b.append('<div class="g2">'
              + chart('종류별 도수', sh, '다 익은 술의 알코올 % · 막대 색은 와인 색',
@@ -269,7 +269,7 @@ def build():
         [sw('#6B3418', '크림'), '올로로소에 단 와인 블렌딩', '단맛.'],
         [sw('#3A1C10', '페드로 히메네스(PX)'), '햇볕에 말린 포도로 양조', '매우 강한 단맛. 건포도, 무화과 향.'],
     ], minw=620))
-    b.append('<p class="note">여러 해가 섞이므로 나이는 평균으로 셈. VOS는 평균 20년, VORS는 평균 30년 넘게 익힌 셰리. 포도는 팔로미노가 거의 전부이고, 이웃한 몬티야 모릴레스만 페드로 히메네스.</p>')
+    b.append('<p class="note">여러 해가 섞이므로 나이는 평균으로 셈. VOS는 평균 20년, VORS는 평균 30년 넘게 익힌 셰리. 포도는 팔로미노가 거의 전부이고, 이웃한 몬티야 모릴레스만 페드로 히메네스. 세비야 근처 로마 무덤에서 나온 2천 년 된 화이트 와인도 무기질의 짜임이 이 두 산지의 와인에 가까움.</p>')
     b.append(chart('이름으로 기억할 셰리', '<div class="g2">'
                    + winelist([('티오 페페', 'González Byass Tío Pepe', '플로르 아래 4년 넘게 익힌 피노'),
                                ('이노센테', 'Valdespino Inocente', '발데스피노 양조장의 피노')], '피노')
@@ -366,8 +366,8 @@ def build():
             ('Decanter: 안나 데 코도르니우 블랑 드 블랑(샤르도네 70%, 파레야다 15%)', 'https://www.decanter.com/wine-reviews/spain/catalonia/codorniu-anna-blanc-de-blancs-brut-reserva-cava-31944'),
             ('D.O. Cava: 등급과 최소 숙성 기간', 'https://www.cava.wine/en/categories-types/'),
             ('González Byass: 티오 페페 자료(팔로미노 피노 100%, 15.5% 강화, 최소 4년)', 'https://www.tiopepe.com/sites/default/files/2020-01/Ficha%20TioPepe.pdf'),
-            ('Consejo Regulador Jerez-Xérès-Sherry: 피노(15%로 강화, 도수 15~18%, 2년 이상)', 'https://www.sherry.wine/sherry-wine/dry-sherry-wines/fino'),
-            ('Consejo Regulador Jerez-Xérès-Sherry: 만사니야(산루카르에서만 숙성, 도수 15~17%)', 'https://www.sherry.wine/sherry-wine/dry-sherry-wines/manzanilla'),
+            ('Consejo Regulador Jerez-Xérès-Sherry: 피노(15%로 강화, 2년 이상)', 'https://www.sherry.wine/sherry-wine/dry-sherry-wines/fino'),
+            ('Consejo Regulador Jerez-Xérès-Sherry: 만사니야(산루카르에서만 숙성)', 'https://www.sherry.wine/sherry-wine/dry-sherry-wines/manzanilla'),
             ('Consejo Regulador Jerez-Xérès-Sherry: 페드로 히메네스(햇볕에 말린 포도, 212 g/L 초과)', 'https://www.sherry.wine/sherry-wine/naturally-sweet-sherry-wine/pedro-ximenez'),
             ('Foods & Wines from Spain: 아로 역 지구(1863년 철도, 필록세라와 프랑스 상인, 오크통 숙성)', 'https://www.foodswinesfromspain.com/en/wine/articles/2019/july/haro-rioja-station-district'),
             ('위키백과(영어): 리오하 와인의 역사(보르도 상인, 루시아노 무리에타의 오크통)', 'https://en.wikipedia.org/wiki/History_of_Rioja_wine'),

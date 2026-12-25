@@ -91,7 +91,7 @@ def mash_html():
 def peat_svg():
     """피트 맥아의 세기: 가로 띠 하나. 칸 너비는 모두 같음."""
     it = [('탈리스커', '22', '탈리스커 10년', '하일랜드(스카이섬)', '22 ppm'), ('라가불린', '35', '라가불린, 쿨 일라 12년', '아일라', '둘 다 35 ppm'), ('라프로익', '40~45', '라프로익', '아일라', '40~45 ppm'),
-          ('아드벡', '50~65', '아드벡', '아일라', '50~65 ppm. 출처마다 다름'), ('옥토모어<br>16', '101~190', '옥토모어 16', '아일라 · 브룩라디', '16.1은 101.4 ppm, 16.3은 189.5 ppm'), ('옥토모어<br>8.3', '약 309', '옥토모어 8.3', '아일라 · 브룩라디', '약 309 ppm')]
+          ('아드벡', '50~65', '아드벡', '아일라', '50~65 ppm. 출처마다 다름'), ('옥토모어<br>17', '81~132', '옥토모어 17', '아일라 · 브룩라디', '17.1은 81 ppm, 17.3은 132.1 ppm'), ('옥토모어<br>8.3', '약 309', '옥토모어 8.3', '아일라 · 브룩라디', '약 309 ppm')]
     return (parts.band([dict(n=n.replace('<br>', ' '), s=n.split('<br>')[0], v=v, c=c, t=t, e=e, d=f'<p><b>{d}</b></p>') for (n, v, t, e, d), c in zip(it, parts.ramp('#F5F0E8', '#CDBBA6', 6))],
                        '← 옅게', '진하게 →', aria='맥아의 페놀 함량(ppm)')
             )
@@ -115,8 +115,8 @@ CASKS = [  # (이름, 원어, 아래 L, 위 L, 덧말)
     ('쿼터', 'Quarter cask', 125, 125, '125 L'),
     ('배럴', 'American Standard Barrel', 200, 200, '200 L'),
     ('혹스헤드', 'Hogshead', 250, 250, '250 L'),
-    ('파이프', 'Port pipe', 350, 350, '350 L~'),
     ('벗', 'Butt', 500, 500, '500 L'),
+    ('파이프', 'Port pipe', 550, 650, '550~650 L'),
     ('펀천', 'Puncheon', 500, 700, '~700 L'),
 ]
 
@@ -410,12 +410,12 @@ def body_html(home, sul_href, beer_href, wine_href):
         dict(no='GRAIN', name='그레인', color='#C9A24A', soft='#FBF4E0', line='다른 곡물을 섞어 연속식 증류기로',
              desc='탑처럼 생긴 증류기로 쉬지 않고 뽑아 몰트보다 가볍고 깨끗한 술.'),
         dict(no='BLEND', name='블렌디드', color=PC, soft=PS, line='몰트와 그레인을 섞은 술',
-             desc='향이 센 몰트를 가벼운 그레인으로 순하게 맞춘 술. 1860년 영국 법이 이 섞기를 허락한 뒤 스카치를 세계에 알림. 조니 워커가 이 갈래.'),
+             desc='향이 센 몰트를 가벼운 그레인으로 순하게 맞춘 술. 1860년 영국 법이 섞기를 허락. 그레인도 위스키냐는 다툼은 1908년 왕립위원회가 증인 116명을 불러 위스키라 답하며 끝남. 조니 워커가 이 갈래.'),
     ], cols=3))
     # 피트
     o.append(head('peat', '피트: 연기의 숫자', '피트(이탄)는 식물이 오랜 세월 덜 썩은 채 쌓인 흙. 싹 틔운 보리를 말리는 가마에 피트를 때면 연기 속의 냄새 성분 <b>페놀</b>이 맥아에 스며 연기와 약품 같은 향이 됨.'))
     o.append(chart('맥아의 페놀 함량', peat_svg(), '단위 ppm(100만분의 1)',
-                   '라프로익은 수입사 산토리, 옥토모어 16은 브룩라디의 2025년 발표(16.1이 101.4, 16.3이 189.5), 그 밖은 전문지 위스키 애드버킷. 아드벡은 자료마다 달라 범위로 표시.'))
+                   '라프로익은 수입사 산토리, 옥토모어 17은 2026년의 네 가지(17.1이 81, 17.3이 132.1), 그 밖은 전문지 위스키 애드버킷. 아드벡은 자료마다 달라 범위로 표시.'))
     o.append('<div class="g2">' + box('ppm은 병 속 연기의 양이 아님',
                                       '숫자는 <b>맥아</b>에서 잰 값. 당화와 증류를 거치며 많게는 60~80%가 사라짐. 남는 연기의 양은 증류를 어디서 끊느냐에 달려, 같은 35 ppm인 쿨 일라는 은은하고 라가불린은 짙음.')
              + box('왜 아일라섬에 많은가',
@@ -571,7 +571,7 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다.
     ('Diageo malts.com, How to make whisky (2024.8.7): 워시 8~9%, 뉴메이크 약 70%, 발효 시간, 벗·혹스헤드·배럴 크기, 버번 통의 향', 'https://malts.com/en/articles/how-to-make-whisky'),
     ('Laphroaig, How to make whisky: 증류기 일곱 대, 첫 컷 45분, 가마 10~12시간, 메이커스 마크 통', 'https://laphroaig.com/how-to-make-whisky'),
     ('산토리, 라프로익 제조 과정: 맥아 페놀 40~45 ppm, 15%는 증류소에서 몰팅', 'https://www.suntory.co.jp/whisky/laphroaig/process/'),
-    ('Bruichladdich, Octomore 16 시리즈 발표 (2025.9.2): 16.1은 101.4 ppm, 16.3은 189.5 ppm, 시리즈는 80 ppm 넘게', 'https://www.bevnet.com/pr/2025/09/02/bruichladdich-distillery-unveils-octomore-series-16'),
+    ('Whisky Advocate, Octomore 17 시리즈 (2026): 17.1은 81 ppm, 17.3은 132.1 ppm', 'https://whiskyadvocate.com/octomore-17-details'),
     ('Whisky Advocate, The most heavily peated whiskies (2017.6.20): 아드벡, 라가불린, 쿨 일라, 옥토모어 수치와 컷의 영향', 'https://whiskyadvocate.com/most-heavily-peated-whiskies-peatiest'),
     ('Whisky Advocate, What does PPM mean (2017.12.18): ppm은 원료의 수치, 탈리스커 10년, 아드벡 10년', 'https://whiskyadvocate.com/what-does-ppm-mean'),
     ('Whisky Magazine, Phenolic fancies (2010.4.23): ppm의 뜻, 당화와 증류에서 최대 60~80% 감소, 스프링뱅크 쪽의 말', 'https://www.whiskymag.com/articles/phenolic-fancies/'),

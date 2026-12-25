@@ -103,10 +103,9 @@
 <path d="M1012 1080 H1065" stroke="#EEA35E" stroke-width="2.4" stroke-dasharray="3 6" fill="none"/>
 <text x="1075" y="1058" font-size="16.5px" font-weight="600" fill="#D47B29">1957 · 오리온 맥주</text>
 <text x="1075" y="1078" font-size="14.4px" fill="#5C5550">미군정기 오키나와 나고시에서</text>
-<text x="1075" y="1096" font-size="14.4px" fill="#5C5550">창업. 본토와 다른 시장에서</text>
-<text x="1075" y="1114" font-size="14.4px" fill="#5C5550">독자 노선. 1958년 공모로 맥주</text>
-<text x="1075" y="1132" font-size="14.4px" fill="#5C5550">이름이 ‘오리온’, 1959년에는</text>
-<text x="1075" y="1150" font-size="14.4px" fill="#5C5550">회사 이름도 오리온맥주로.</text>
+<text x="1075" y="1096" font-size="14.4px" fill="#5C5550">창업. 1958년 공모로 맥주 이름이,</text>
+<text x="1075" y="1114" font-size="14.4px" fill="#5C5550">이듬해 회사 이름도 ‘오리온’.</text>
+<text x="1075" y="1132" font-size="14.4px" fill="#5C5550">본토와 다른 시장에서 독자 노선.</text>
 
 <circle cx="840" cy="1200" r="30" fill="#FFFEFC" stroke-width="5" stroke="#9B79BD"/>
 <g transform="translate(840,1200)">

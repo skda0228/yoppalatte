@@ -17,7 +17,7 @@ NAME = {k: n for k, n, _c in AREA}
 MEM = {k: [q for q in PL if PL[q]['area'] == k] for k, _n, _c in AREA}
 ST = {'on': '', 'ask': '가동 여부 미확인', 'off': '증류 멈춤', 'hi': '라벨은 하일랜드'}
 LINE = {     # 지역마다 한 줄
-    'dufftown': '증류소 여섯 곳이 마을을 둘러싼 곳. 피딕 강과 덜란 강이 만나는 골짜기, 남쪽 언덕 너머에 카브락.',
+    'dufftown': '증류소 여섯 곳이 마을을 둘러싼 곳. 피딕 강과 덜란 강이 만나는 골짜기, 남쪽 언덕 너머에 카브락. 일곱 증류소가 있던 때의 자랑이 「로마는 일곱 언덕 위에, 더프타운은 일곱 증류기 위에」.',
     'aberlour': '스페이 강이 크게 굽는 자리. 강 건너 맥캘란, 라워 강가의 아벨라워, 벤 리네스 산비탈의 두 곳.',
     'knockando': '강과 옛 철길을 따라 늘어선 다섯 곳. 언덕 위의 카듀만 조금 떨어진 자리.',
     'rothes': '반경 2 km 안에 네 곳. 증류기를 만드는 포사이스의 공방도 이 마을.',
@@ -87,7 +87,7 @@ def areas():
 def law():
     t = facts([('법이 정한 범위', '아홉 구역', '모레이 지방정부의 여덟 구역과 스페이 강 상류'),
                ('하일랜드와의 관계', '하일랜드 안의 스페이사이드', '법의 하일랜드 안에 든 땅이라 라벨에 어느 쪽이든 골라 쓸 수 있음'),
-               ('하일랜드를 고른 술', '녹듀와 달위니', '법의 경계 안쪽이지만 만드는 회사가 하일랜드로 소개'),
+               ('하일랜드를 고른 술', '녹듀, 달위니, 글렌파클라스', '법의 경계 안쪽이지만 라벨이나 회사 소개에는 하일랜드'),
                ('이름의 조건', '증류한 곳', '이곳에서 증류해야 쓸 수 있는 이름. 맛의 기준은 없음')])
     return (f'<div class="mapwrap side" style="margin-top:26px"><div>{mp.region().svg()}<p class="memo">점은 증류소 55곳. 색은 위 지도와 같음</p></div><div class="f1">{t}</div></div>')
 
@@ -168,7 +168,7 @@ NEW = {
     'glenrothes': w('글렌로시스 15년', 'The Glenrothes 15', '로시스 · 싱글 몰트', ('이야기', '블렌디드 커티 삭의 바탕이던 몰트. 섬세한 술에 셰리 통이 오렌지와 향신료를 입힘'), ('맛', '설탕에 절인 오렌지, 굽는 향신료'), ('통', '셰리로 길들인 유럽 오크'), ('도수', '15년, 43%'), src=['https://whiskymag.com/articles/the-glenrothes-adds-15-year-old-single-malt-to-core-collection/']),
     'glenallachie': w('글렌알라키 12년', 'The GlenAllachie 12', '아벨라워 · 싱글 몰트', ('이야기', '보통의 두 배가 넘는 약 160시간의 발효가 과일 향을 키움'), ('맛', '마지팬, 과수원 과일'), ('도수', '12년, 46%'), src=['https://theglenallachie.com/our-whisky/core-collection/', MOM + 'blog/post/how-glenallachie-makes-whisky/']),
     'benriach': w('벤리악 오리지널 텐', 'Benriach The Original Ten', '엘긴 남쪽 · 싱글 몰트', ('이야기', '세 가지 통을 섞어 과일 향을 겹겹이. 연기 나는 짝은 스모키 트웰브'), ('통', '버번 통, 셰리 통, 새 오크'), ('도수', '10년, 43%'), src=['https://www.thespiritsbusiness.com/2020/09/benriach-unveils-new-core-whisky-range-and-redesign/']),
-    'longmorn': w('롱몬 18년', 'Longmorn 18', '엘긴 남쪽 · 싱글 몰트', ('이야기', '시바스 리갈에 들어가던 몰트가 2024년 물을 타지 않은 채 제 이름으로 나섬. 크림 같은 토피 맛'), ('통', '미국 오크 버번 통'), ('도수', '18년, <b>57.6%</b>'), src=['https://whiskyadvocate.com/Longmorn-Releases-Two-Bottlings-With-a-Hint-of-More-to-Come', 'https://whiskymag.com/articles/longmorn-unveils-two-new-single-malts/']),
+    'longmorn': w('롱몬 18년', 'Longmorn 18', '엘긴 남쪽 · 싱글 몰트', ('이야기', '시바스 리갈에 들어가던 몰트. 1993년 15년으로 처음 제 이름을 달았고, 이 18년은 2024년 물을 타지 않고 낸 새 병. 크림 같은 토피 맛'), ('통', '미국 오크 버번 통'), ('도수', '18년, <b>57.6%</b>'), src=['https://whiskyadvocate.com/Longmorn-Releases-Two-Bottlings-With-a-Hint-of-More-to-Come', 'https://whiskymag.com/articles/longmorn-unveils-two-new-single-malts/']),
     'tamnavulin': w('탐나불린 더블 캐스크', 'Tamnavulin Double Cask', '리벳 골짜기 · 싱글 몰트', ('이야기', '가볍고 맑은 술을 셰리 통에서 마무리한 단맛. 2022년 260만 병, 스웨덴에서 가장 많이 팔리는 싱글 몰트'), ('통', '미국 오크에서 익힌 뒤 셰리 통에서 마무리'), ('도수', '연수 없음, 40%'), src=[MOM + 'blog/post/tamnavulin-at-60-the-single-malt-people-actually-drink/']),
     'tormore': w('토모어 12년', 'Tormore 12', '크롬데일 · 싱글 몰트', ('이야기', '오래 블렌디드에 들어가던 술. 새 주인 엘릭서가 2026년에 낸 첫 정규 병. 정류기의 가벼운 술로 복숭아 타르트 같은 맛을 노림'), ('도수', '12년, 46%'), src=['https://whiskymag.com/articles/tormore-the-pearl-of-speyside-shines-with-core-range-launch/']),
     'cardhu': w('카듀 12년', 'Cardhu 12', '노칸두 · 싱글 몰트', ('이야기', '날씬하고 키 큰 증류기로 천천히 끓인 부드러운 술. 조니 워커의 몰트'), ('맛', '꿀'), ('도수', '12년, 40%'), src=['https://www.diffordsguide.com/beer-wine-spirits/355/cardhu-12-year-old', 'https://www.malts.com/en/cardhu']),
@@ -265,7 +265,7 @@ def build():
     body += f'<section class="sec ukw" id="uk"><h2>영국 지도에서 찾기</h2><p class="lead">스코틀랜드 북동쪽, 스페이 강이 흐르는 땅.</p>{mp.uk()}</section>'
     body += sec('map', '한눈에 보는 지도', overview(), '산에서 북쪽 바다로 흐르는 스페이 강과 지류를 따라 증류소가 모인 자리가 아홉 군데.')
     body += sec('areas', '지역별 확대 지도', areas(), '지역을 누르면 지도와 증류소마다의 이야기.')
-    body += sec('law', '어디까지가 스페이사이드인가', law(), '강의 이름을 땄지만 법이 정한 경계는 강보다 넓음. 스페이 강가가 아닌 포레스와 엘긴, 바닷가의 버키까지 스페이사이드.')
+    body += sec('law', '어디까지가 스페이사이드인가', law(), '강의 이름을 땄지만 법이 정한 경계는 강보다 넓음. 스페이 강가가 아닌 포레스와 엘긴, 바닷가의 버키까지 스페이사이드. 그 전에는 골짜기 이름이 그랬음. 1884년 합의로 열 증류소가 이름 뒤에 글렌리벳을 붙일 권리를 얻고 1980년대에는 스물여덟 곳까지 늘어, 글렌리벳은 스코틀랜드에서 <b>가장 긴 골짜기</b>라는 농담이 생김.')
     body += sec('why', '왜 이곳에 모였나', why(p), '한 가지 까닭이 아니라 물, 보리, 밀주, 법, 철도, 블렌더가 차례로 겹친 결과. 카드를 누르면 자세히.')
     body += sec('gear', '증류소마다 다른 장치', gear(p), '「부드럽고 과일 향 많은 스페이사이드」는 절반의 이야기. 식히고 데우는 장치에 따라 가벼운 술부터 고기 같은 술까지.')
     body += sec('bottles', f'대표 병 {nb}가지', shelves(p), '앞의 장치와 통이 맛으로 나타난 결과. 맛의 결에 따라 네 줄.')

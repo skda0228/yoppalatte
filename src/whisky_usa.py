@@ -71,7 +71,7 @@ BF = [
       src=['https://breakingbourbon.com/review/bulleit-bourbon', 'https://thewhiskeywash.com/whiskey-articles/the-ultimate-guide-to-bulleit-bourbon/']),
 ]
 TENN = [
-    w(f'{pn("jackdaniels", "잭 다니엘스")} 올드 No. 7', "Jack Daniel's Old No. 7", '린치버그 · 테네시 위스키', ('이야기', '잭 다니엘스의 간판. 단풍나무 숯을 천천히 지난 뒤에야 통에 들어가는, 버번이 아닌 테네시 위스키의 얼굴'), ('도수', '보통 4~7년, 40%'), ('맛', '말린 과일, 오크, 바닐라'), mash=mash(80, 8, 0, 12), basis=MAKER,
+    w(f'{pn("jackdaniels", "잭 다니엘스")} 올드 No. 7', "Jack Daniel's Old No. 7", '린치버그 · 테네시 위스키', ('이야기', '잭 다니엘스의 간판. 단풍나무 숯을 천천히 지난 뒤에야 통에 들어가는, 버번이 아닌 테네시 위스키의 얼굴. 정작 증류소가 있는 고을은 술 가게를 막는 드라이 카운티라, 증류소 매장의 기념 병 말고는 살 수 없음'), ('도수', '보통 4~7년, 40%'), ('맛', '말린 과일, 오크, 바닐라'), mash=mash(80, 8, 0, 12), basis=MAKER,
       src=['https://www.jackdaniels.com/faqs', 'https://www.jackdaniels.com/en-us/whiskey/old-no-7', 'https://www.jackdaniels.com/articles/charcoal-mellowing', 'https://www.diffordsguide.com/producer/1098/jack-daniels/crafting']),
     w('젠틀맨 잭', 'Gentleman Jack', '린치버그 · 테네시 위스키', ('이야기', '숯을 <b>두 번</b> 지나는 잭. 통에 넣기 전에 한 번, 병에 담기 전에 또 한 번. 그래서 바닐라 커스터드와 꿀처럼 순함'), ('도수', '연수 없음, 40%'), mash=mash(80, 8, 0, 12), basis=MAKER,
       src=[BB + 'jack-daniels-gentleman-jack-tennessee-whiskey']),
@@ -81,7 +81,7 @@ TENN = [
       src=['https://alcademics.com/a-daylong-visit-to-the-george-dickel-distillery/', 'https://vinepair.com/articles/george-dickel-tennessee-whisky-guide/', 'https://whiskyadvocate.com/lincoln-county-process-tennessee-whiskey', 'https://en.wikipedia.org/wiki/George_Dickel']),
 ]
 PINS = [(1, 'beam', -85.654, 37.929, -20, 2, '켄터키 클러몬트'), (2, 'makers', -85.387, 37.636, 16, 14, '켄터키 로레토'), (3, 'wildturkey', -84.88, 38.04, 22, 8, '켄터키 로렌스버그'),
-        (4, 'fourroses', -84.92, 38.00, 4, 24, '켄터키 로렌스버그'), (5, 'buffalotrace', -84.867, 38.200, 12, -20, '켄터키 프랭크퍼트'), (6, 'heavenhill', -85.455, 37.818, -22, 18, '켄터키 바즈타운, 증류는 루이빌'),
+        (4, 'fourroses', -84.92, 38.00, 4, 24, '켄터키 로렌스버그'), (5, 'buffalotrace', -84.867, 38.200, 12, -20, '켄터키 프랭크퍼트'), (6, 'heavenhill', -85.455, 37.818, -22, 18, '켄터키 바즈타운과 루이빌'),
         (7, 'woodford', -84.812, 38.113, 34, -8, '켄터키 버세일스 근처'), (8, 'jackdaniels', -86.358, 35.284, -16, 14, '테네시 린치버그'), (9, 'dickel', -86.213, 35.369, 16, -12, '테네시 털러호마 근처')]
 EXTRA = [
     ('켄터키 증류협회(KDA): 세계 버번의 95%', 'https://kybourbon.com/industry/'),
@@ -144,9 +144,9 @@ def build():
             (pn('beam', '짐 빔'), '같은 효모와 비슷한 곡물에서 도수와 햇수를 바꿔 여러 얼굴을 만드는 집. 베이즐 헤이든만 호밀이 두 배.', BEAM, 'beam'),
             (pn('makers', '메이커스 마크'), '매운 호밀을 밀로 바꾼 부드러움 하나로 이름난 집.', MM, 'makers'),
             (pn('wildturkey', '와일드 터키'), '깊게 태운 통과 높은 도수. 러셀 부자가 지켜 온 진한 맛.', WT, 'wildturkey'),
-            (pn('buffalotrace', '버팔로 트레이스'), '버번 레시피는 셋뿐인데 이글 레어와 블랑톤, 패피까지 이 한 곳에서. 비율은 비공개이고, 차이는 통과 햇수에서.', BUF, 'buffalotrace')):
+            (pn('buffalotrace', '버팔로 트레이스'), '버번 레시피는 셋뿐인데 이글 레어와 블랑톤, 패피까지 이 한 곳에서. 비율은 비공개이고, 차이는 통과 햇수에서. 금주법 때도 약으로 쓰는 위스키의 허가를 받아 불을 끄지 않은 곳.', BUF, 'buffalotrace')):
         o.append(maker(nm, tx_, sid) + shelf(it, C))
-    o.append(maker(pn('fourroses', '포 로제스'), '곡물 배합 둘에 효모 다섯을 곱해 <b>열 가지 버번</b>을 따로 만들고 따로 익힘. 하나만 담으면 싱글 배럴, 넷을 섞으면 스몰 배치.', 'fourroses') + shelf(FR, C, 2))
+    o.append(maker(pn('fourroses', '포 로제스'), '곡물 배합 둘에 효모 다섯을 곱해 <b>열 가지 버번</b>을 따로 만들고 따로 익힘. 하나만 담으면 싱글 배럴, 넷을 섞으면 스몰 배치. 1940년대 새 주인이 미국에서는 블렌디드로 바꾸고 버번은 유럽과 일본으로만 보내, 고향 사람은 반세기 가까이 제맛을 못 봄. 2002년 일본의 기린이 버번을 되돌리고, 2026년 미국의 갤로가 사들임.', 'fourroses') + shelf(FR, C, 2))
     o.append(chart('포 로제스의 열 가지 레시피 읽기', table(['글자', '뜻'], [
         ['첫째 O', '포 로제스라는 표시. 늘 O'], ['둘째, 배합', 'E는 호밀 20%, B는 호밀 35%'], ['셋째 S', '스트레이트 위스키. 늘 S'],
         ['넷째, 효모', 'V 여린 과일, K 향신료, O 진한 과일, Q 꽃, F 허브']], minw=340),
@@ -155,9 +155,9 @@ def build():
     o.append(maker('우드포드, 올드 포레스터, 믹터스, 불릿', '앞의 둘은 브라운포맨 회사의 형제로 곡물 비율이 같음. 믹터스는 낮게 채운 통, 불릿은 많은 호밀이 개성.', 'more') + shelf(BF, C, 2))
     o.append('</section>')
 
-    o.append(sec('04', 'tennessee', '테네시: 숯을 지나는 위스키', '곡물도 통도 버번과 같은 조건. 다른 것은 <b>한 단계</b>뿐. 통에 넣기 전에 단풍나무 숯으로 걸러 거친 맛을 먼저 덜어 냄(링컨 카운티 공정). 이 숯이 버번과 테네시 위스키를 가르는 선.'))
+    o.append(sec('04', 'tennessee', '테네시: 숯을 지나는 위스키', '곡물도 통도 버번과 같은 조건. 다른 것은 <b>한 단계</b>뿐. 통에 넣기 전에 단풍나무 숯으로 걸러 거친 맛을 먼저 덜어 냄(링컨 카운티 공정). 이 숯이 버번과 테네시 위스키를 가르는 선. 소년 잭 대니얼에게 숯 거름을 가르친 스승은 노예 신분이던 <b>니어리스트 그린</b>. 전쟁이 끝나 자유인이 된 그가 잭 다니엘스의 첫 증류 책임자.'))
     o.append(shelf(TENN, TN, 2))
-    o.append('<div class="g2">' + box('법이 정한 숯 거름', '테네시에서, 옥수수 51% 이상으로, 새로 태운 오크통에, 그 전에 단풍나무 숯으로. 이 넷을 지켜야 테네시 위스키. 숯 없이 만들어 온 프리처즈 증류소 한 곳만 예외.')
+    o.append('<div class="g2">' + box('법이 정한 숯 거름', '테네시에서, 옥수수 51% 이상으로, 새로 태운 오크통에, 그 전에 단풍나무 숯으로. 이 넷이 뼈대이고, 증류 80%와 입통 62.5%의 상한은 버번과 같음. 숯 없이 만들어 온 프리처즈 증류소 한 곳만 예외.')
              + box('두 집의 차이', '잭 다니엘스는 약 3 m의 숯을 며칠에 걸쳐 한 방울씩, 조지 디켈은 술을 차게 식혀 큰 통의 숯에. 디켈은 하루치 술이 약 24시간 만에 지나감(앨커데믹스).') + '</div>')
     o.append('</section>')
 

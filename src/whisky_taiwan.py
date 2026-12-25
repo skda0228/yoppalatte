@@ -61,7 +61,7 @@ def build():
     o.append(sec('02', 'kavalan', '카발란의 병들', '2010년 스코틀랜드에서 상표를 가리고 연 시음에서, 문을 연 지 5년도 안 된 카발란이 스코틀랜드 술 셋과 잉글랜드 술 하나를 누르고 <b>1위</b>. 더운 땅에서도 좋은 위스키가 나온다는 것을 보임. 2025년에는 국제위스키대회(IWC)가 올해의 위스키와 증류소로 뽑음.'))
     o.append(shelf(KAV, C) + '</section>')
     o.append(wm.kavalan_section(sec, '03', 'solist'))
-    o.append(sec('04', 'omar', '난터우의 오마르', '1970년대 말부터 포도와 과일로 술을 빚던 국영 와이너리가 2008년 몰트 증류를 시작해 2013년 오마르를 냄. 그래서 다른 곳에 없는 것이 하나. 제 손으로 빚은 <b>과일주를 담았던 통</b>.'))
+    o.append(sec('04', 'omar', '난터우의 오마르', '1970년대 말부터 포도와 과일로 술을 빚던 국영 와이너리. 1999년 대지진에 술 창고가 무너지고 불타 20~30년 묵힌 브랜디까지 잃음. 다시 세운 와이너리가 2008년 새로 채우기 시작한 술이 위스키이고, 2013년에 낸 이름 오마르는 게일어로 <b>호박 보석</b>. 그래서 다른 곳에 없는 것이 하나. 제 손으로 빚은 <b>과일주를 담았던 통</b>.'))
     o.append(shelf(OMAR, OM) + '</section>')
     old = [s for s in wm.SOURCES if any(k in s[1] for k in ('worldwhiskies', 'kyodo', 'spiritsbusiness', 'bevnet', 'shaved'))] + [s for s in wk.SOURCES if any(k in s[1] for k in ('kavalan', 'naturalearth'))]
     return page('taiwan', title='대만 위스키', h1='아열대의 속도<br><em>카발란</em>과 오마르',
