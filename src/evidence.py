@@ -15,6 +15,8 @@ MORE = {
         ('올 어바웃 비어: 베스트말레 트리펠', 'https://allaboutbeer.com/article/westmalle-tripel'),
         ('오르발 수도원 양조장: 만드는 법', 'https://www.orval.be/en/page/485-how-orval-beer-is-made'),
         ('린데만스 양조장: 람빅', 'https://lindemans.be/pages/lambic'),
+        ('BJCP 2021: 바이스비어(바이젠)', 'https://www.bjcp.org/style/2021/10/10A/weissbier/'),
+        ('BJCP 2021: 위트비어', 'https://www.bjcp.org/style/2021/24/24A/witbier/'),
         ('BJCP 2021: 람빅', 'https://www.bjcp.org/style/2021/23/23D/lambic/'),
         ('올 어바웃 비어: 람빅의 마법', 'https://allaboutbeer.com/article/the-magic-of-lambic'),
         ('3 폰타이넌 양조장: 람빅을 빚는 철', 'https://www.3fonteinen.be/blog/why-we-cannot-make-standard-lambic'),
