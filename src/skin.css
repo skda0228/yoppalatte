@@ -247,6 +247,7 @@ main .sec .say{max-width:none}
 .yr button:hover span{text-decoration:underline;text-decoration-color:var(--tint2);text-underline-offset:.22em}
 .yr+.memo,.gd+.memo,.mx+.memo{margin-top:10px}
 .gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gd:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 .gd li{display:grid}
 .gd button,.gd div{display:block;width:100%;padding:9px 11px 10px;border-radius:10px;background:var(--tint);text-align:left}
 .gd button{display:flex;flex-direction:column;justify-content:flex-start}
@@ -479,8 +480,9 @@ dialog:focus{outline:none}
 .nest-t{margin-bottom:14px;font-size:var(--t2);line-height:1.6}
 .nest-t b{margin-right:6px;font:var(--tw) var(--t4)/1.4 var(--title)}
 .nest{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.nest>li{padding:16px;border-radius:14px;background:var(--tint)}
-.nest .pic{float:right;width:46px;height:46px}
+.nest>li{position:relative;padding:16px;border-radius:14px;background:var(--tint)}
+.nest .pic{position:absolute;top:12px;right:12px;width:46px;height:46px}
+.nest>li>b,.nest>li>span{margin-right:50px}
 .nest>li>b{display:block;font:var(--tw) var(--t3)/1.4 var(--title)}
 .nest>li>span{font-size:var(--t1);color:var(--ink2)}
 .nest ul{margin-top:12px}
@@ -743,7 +745,8 @@ figure+.flow,.memo+.flow{margin-top:20px}
   .tree-t svg{width:100%}
   .nest{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .nest>li{padding:11px 9px 6px;border-radius:12px}
-  .nest .pic{float:none;display:block;width:36px;height:36px;margin:0 0 6px}
+  .nest>li>b,.nest>li>span{margin-right:0}
+  .nest .pic{position:static;display:block;width:36px;height:36px;margin:0 0 6px}
   .nest>li>b{font-size:var(--t2)}
   .nest ul{margin-top:8px}
   .nest ul li{padding:5px 0;font-size:var(--t1);line-height:1.4}
@@ -775,7 +778,7 @@ figure+.flow,.memo+.flow{margin-top:20px}
   .yr.x3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .yr.x3 span{font-size:var(--t1)}
   .yr button,.yr div{padding:10px 8px 2px 0}
-  .gd{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .gd,.gd:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .gd.x3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .w .dlg .src{columns:1}
   .dls{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}

@@ -7,7 +7,7 @@
 import os
 import re
 from dom import El, Raw, parse, ser
-from gather_text import FIGS, FOLD, OPEN, KEEP, MERGE, TITLE
+from gather_text import FIGS, FOLD, OPEN, KEEP, MERGE, SMALL, TITLE
 
 SPREAD = 290                             # 홀로 선 단추의 창이 이보다 짧으면 본문에 펼침
 IN, OUT = 130, 110                       # 가운뎃값이 이보다 짧은 묶음만 (창 안, 본문)
@@ -284,6 +284,11 @@ class Gather:
         s.figs()
         s.merge()
         s.lone()
+        def small(m):
+            n = re.sub(r'<[^>]+>|\u2060', '', m[2]).replace('\xa0', ' ')
+            t = next((v for k, v in SMALL.items() if n.startswith(k)), None)
+            return m[1] + m[2] + m[3] + (t or m[4]) + '</small>'
+        s.body = re.sub(r'(?s)(<button[^>]*class="fd[^"]*"[^>]*>(?:(?!</button>|<b[ >]).)*<b[^>]*>)(.*?)(</b>\s*<small>)(.*?)</small>', small, s.body)
         used, todo = set(), re.findall(r'data-pop="([^"]+)"', s.body)
         while todo:
             i = todo.pop()
