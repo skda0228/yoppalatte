@@ -823,6 +823,8 @@ def _vista(c, k):
 
 VISTA = ((('안데스', '산맥', '알프스', '고지', '우코', '알토', '피에몬테', '콜로라도', '동쪽'), 1), (('강', '밸리', '계곡', '론', '루아르', '두에로', '모젤', '도루'), 2),
          (('섬', '바다', '태평양', '해안', '코스트', '남부', '리아스', '시칠리아', '말버러', '만', '프로방스', '코르스', '서쪽'), 3), (('사막', '더운', '햇', '중부', '라 만차', '안달루시아', '토스카나'), 4))
+# 글과 풍경이 어긋나지 않게 이름으로 정한 것(프랑스의 열두 산지)
+VISTA_AT = {'루아르': 2, '알자스': 0, '보졸레': 4, '쥐라': 0, '사부아': 1, '론 북부': 2, '론 남부': 4, '프로방스': 3, '랑그도크': 0, '루시용': 3, '남서부': 4, '코르스': 3}
 NAMEONLY = ('포도', '화이트', '스파클링', '물', '병', '세계', '법', '기간', '도수')
 
 
@@ -832,6 +834,8 @@ def picto(words, color, fallback='hill', used=None):
     if any(g in words[0] for g in GRAPE):
         return f'<svg class="pic" viewBox="0 0 80 80" aria-hidden="true">{grapes(38, 46, .78, color)}</svg>'
     vine = fallback == 'vista'
+    if vine and words[0].strip() in VISTA_AT:
+        return f'<svg class="pic full" viewBox="0 0 80 80" aria-hidden="true">{_vista(color, VISTA_AT[words[0].strip()])}</svg>'
     hits = [i for n, w in enumerate(words) for i, (keys, _fn) in enumerate(PICT) if any(k in w + ' ' for k in keys) and not (vine and n and keys[0] in NAMEONLY)]
     if vine:
         hits = [i for i in hits if PICT[i][0][0] in NAMEONLY]

@@ -223,6 +223,12 @@ NEW = {
         ('메트로폴리탄 미술관, Wine Jars (해리 버턴의 발굴 사진 설명)', 'https://www.metmuseum.org/art/collection/search/893204'),
     ],
     'wine/france.html': [
+        ('INAO, 코트 로티 생산 규정(2023): 시라와 비오니에의 비율, 비탈의 계단밭', 'https://extranet.inao.gouv.fr/fichier/PNO2023AOPCoteRotie.pdf'),
+        ('Wine Enthusiast, 랑그도크와 루시용: 생산 비중, 유기농, 천연 감미 와인', 'https://www.wineenthusiast.com/basics/languedoc-roussillon-wine-guide/'),
+        ('루시용 와인 협회 2019년 자료집: 2018년 생산, 지형', 'https://www.munskankarna.se/media/8658/2019-press-kit-roussillon-wines_gb.pdf'),
+        ('Wine Folly, 사부아: 화이트의 비중, 자케르, 알테스, 몽되즈', 'https://winefolly.com/deep-dive/savoie-wine-guide/'),
+        ('Winesrate, 사부아: 면적과 품종', 'https://winesrate.com/discover/savoie-wine-region/'),
+        ('Decanter, 무너진 산 위의 아프르몽', 'https://www.decanter.com/wine/france/forgotten-france-the-wines-born-on-the-fallen-mountain-of-apremont/'),
         ('Château Cantemerle, Our Origins', 'https://www.cantemerle.com/en/our-origins/'),
         ('Wikipedia, Bordeaux Wine Official Classification of 1855', 'https://en.wikipedia.org/wiki/Bordeaux_Wine_Official_Classification_of_1855'),
         ('Decanter, The official Bordeaux wine classification of 1855', 'https://www.decanter.com/wine/wine-regions/bordeaux-wines/en-primeur-coverage/the-official-bordeaux-wine-classification-of-1855-41072/'),
