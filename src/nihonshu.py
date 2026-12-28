@@ -5,7 +5,7 @@
 nihonshu/index.html 자리에 놓인다(build 인자로 주소를 받는다)."""
 import art, parts
 import json, math, os
-import nihonshu_meishu as meishu, nihonshu_steps as steps, nihonshu_shochu as soju
+import nihonshu_meishu as meishu, nihonshu_steps as steps, nihonshu_shochu as soju, nihonshu_names as names
 from lib import blend
 from lib import (tint, FONTS, CSS as BASE_CSS, INK, INK2, INK3, RULE, SANS, MONO, SERIF, T, badge, sec, chart, box, table, cards,
                  numlist, mapbox, num, hbar, share, flow, timeline, ranges, legend)
@@ -463,8 +463,14 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
 
     # 04 정미비율과 여덟 이름
     o.append(sec('04', 'grade', '정미비율과 여덟 가지 이름',
-                 '쌀의 겉에는 단백질과 지방이 많고, 너무 많으면 잡맛이 되므로 <b>깎아 냄</b>. 그래서 라벨의 이름은 먼저 얼마나 깎았는지로 갈림. 다음은 <b>양조 알코올을 넣었나</b>. 조금 넣으면 향이 잘 우러나고 맛이 가벼워짐. 넣지 않고 쌀과 코지로만 빚으면 이름 앞에 준마이. 당연한 말을 굳이 적는 까닭은 1949년. 쌀이 모자라 알코올에 당과 산까지 넣어 양을 <b>세 배쯤 불린 술</b>이 퍼지자, 쌀로만 빚은 술이 오히려 자랑이 됨.'))
+                 '쌀의 겉에는 단백질과 지방이 많고, 너무 많으면 잡맛이 되므로 <b>깎아 냄</b>. 라벨의 이름은 두 가지 물음의 답. 하나는 <b>얼마나 깎았나</b>, 또 하나는 <b>양조 알코올을 넣었나</b>. 넣지 않고 쌀과 코지로만 빚으면 이름 앞에 준마이. 당연한 말을 굳이 적는 까닭은 1949년. 쌀이 모자라 알코올에 당과 산까지 넣어 양을 <b>세 배쯤 불린 술</b>이 퍼지자, 쌀로만 빚은 술이 오히려 자랑이 됨.'))
     o.append(chart('정미비율: 남긴 쌀의 무게', polish_svg(), '깎기 전의 무게를 100으로 본 값. 숫자가 작을수록 많이 깎은 쌀'))
+    o.append(names.grid())
+    o.append('<div class="g2">'
+             + box('급별 제도(1943~1992)', '세금을 매기려고 나눈 등급. 처음은 1~4급, 전쟁 뒤에 특급·1급·2급. 얼마나 깎았는지, 무엇으로 빚었는지는 말해 주지 않음. 그래서 빚는 법으로 나눈 지금의 이름이 1990년에 시작되자, 급은 1992년에 폐지.')
+             + box('2004년의 변화', '준마이에도 70%까지 깎아야 한다는 조건이 있었지만 2004년 1월 1일 없앰. 그래서 지금의 준마이는 깎은 정도가 아니라 <b>재료</b>를 말하는 이름.') + '</div>')
+    o.append(names.special())
+    o.append(names.not_all())
     o.append(chart('특정명칭 여덟 가지', table(['정미비율', '쌀 · 쌀 코지만 (준마이 계열)', '양조 알코올을 더함 (백미 무게의 10% 이하)'], [
         ['50% 이하', f'<b>준마이다이긴조</b> {ja("純米大吟醸酒")}', f'<b>다이긴조</b> {ja("大吟醸酒")}'],
         ['60% 이하', f'<b>준마이긴조</b> {ja("純米吟醸酒")}', f'<b>긴조</b> {ja("吟醸酒")}'],
@@ -473,9 +479,6 @@ def body_html(home, sul_href, beer_href, wine_href, whisky_href):
         ['규정 없음', f'<b>준마이</b> {ja("純米酒")}', '없음'],
     ], cls='nh-grid', minw=600), '1990년부터 나라가 정한 이름. 여기에 들지 않는 술이 보통주',
         '기준이 「이하」라서 더 깎고도 아래 이름을 쓸 수 있음. 50%까지 깎고 「긴조」라 적은 데와자쿠라의 오카 긴조가 그 예. 60%보다 덜 깎고 「특별」을 붙이려면 어떤 방법이 특별한지 라벨에 적어야 함. 양조 알코올은 녹말이나 당을 발효해 증류한 것.'))
-    o.append('<div class="g2">'
-             + box('급별 제도(1943~1992)', '세금을 매기려고 나눈 등급. 처음은 1~4급, 전쟁 뒤에 특급·1급·2급. 얼마나 깎았는지, 무엇으로 빚었는지는 말해 주지 않음. 그래서 빚는 법으로 나눈 지금의 이름이 1990년에 시작되자, 급은 1992년에 폐지.')
-             + box('2004년의 변화', '준마이에도 70%까지 깎아야 한다는 조건이 있었지만 2004년 1월 1일 없앰. 그래서 지금의 준마이는 깎은 정도가 아니라 <b>재료</b>를 말하는 이름.') + '</div>')
     o.append(chart('라벨에 적을 수 있는 말', table(['표시', '뜻'], [
         [f'나마자케 {ja("生酒")}', '한 번도 데우지 않은 술. 보통은 잡균을 죽이려고 두 번 데움'],
         [f'나마초조슈 {ja("生貯蔵酒")}', '데우지 않고 저장했다가 내보낼 때만 데운 술'],
@@ -740,6 +743,7 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다. 니혼�
     ('4. 戦後の酒と酒税（税務大学校 租税史料特別展示）｜国税庁', 'https://www.nta.go.jp/about/organization/ntc/sozei/tokubetsu/h22shiryoukan/05.htm'),
     ('お酒のはなし【特集：清酒２】（改訂版）｜酒類総合研究所', 'https://www.nrib.go.jp/sake/story/pdf/SeishuNo02.pdf'),
     ('お酒のはなし【特集：清酒１】｜酒類総合研究所', 'https://www.nrib.go.jp/sake/story/pdf/SeishuNo01.pdf'),
+    *names.SOURCES,
     ('酒販サポートニュース なんでもQ&A（日本酒度, 平成19年12月）｜酒類総合研究所', 'https://www.nrib.go.jp/sake/distributor/pdf/syu16.pdf'),
     ('清酒の甘辛区分表示について｜酒類総合研究所', 'https://www.nrib.go.jp/data/pdf/nrt/2005_1.pdf'),
     ('全国市販酒類調査結果 令和5年度調査分（日本酒度・酸度・グルコース・甘辛度の式, 2025年2月）｜国税庁', 'https://www.nta.go.jp/taxes/sake/shiori-gaikyo/seibun/2024/pdf/001.pdf'),
