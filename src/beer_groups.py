@@ -76,7 +76,7 @@ INFO = {
     'Kirin': dict(
         mono='Ki', home='일본 도쿄',
         world=[('기린 이치방시보리', None)],
-        local=[('일본', '기린 라거, 클래식 라거, 하레카제(晴れ風), 굿 에일, 하트랜드, 스프링 밸리'), ('발포주류', '혼키린, 단레이, 노도고시'), ('호주', 'XXXX, 투이스, 한, 리틀 크리처스'), ('뉴질랜드', '스타인라거, 스파이츠, 맥스'), ('미국', '뉴 벨지움(팻 타이어)')],
+        local=[('일본', '기린 라거, 클래식 라거, 하레카제(晴れ風), 굿 에일, 하트랜드, 스프링 밸리'), ('발포주류', '혼키린, 탄레이, 노도고시'), ('호주', 'XXXX, 투이스, 한, 리틀 크리처스'), ('뉴질랜드', '스타인라거, 스파이츠, 맥스'), ('미국', '뉴 벨지움(팻 타이어)')],
         other=['<b>산미겔</b>은 필리핀 산미겔 맥주 회사의 것. 기린은 지분 약 48% 보유', '일본 술집용 생맥주로 <b>하이네켄과 기네스</b>도 판매'],
         korea='하이트진로: 이치방시보리. 캔은 2026년 10월부터 <a href="origin.html#kirin">전주공장에서 생산</a>',
         src=[('기린홀딩스 팩트북 2026', 'https://www.kirinholdings.com/en/investors/files/pdf/factbook_2026.pdf'), ('기린, 업소용 생맥주 목록', 'https://www.kirin.co.jp/alcohol/beer/taruzumenama/ryointen/linup_i.html'), ('라이언, 호주', 'https://lionco.com/who-we-are/what-we-do/lion-australia'), ('라이언, 뉴질랜드', 'https://lionco.com/who-we-are/what-we-do/lion-new-zealand'),

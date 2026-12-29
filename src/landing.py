@@ -1,5 +1,5 @@
-"""욧빠라테 첫 화면. 생김새는 skin.py의 틀과 skin.css의 .home."""
-import skin
+"""욧빠라테 첫 화면. 생김새는 skin.py의 틀과 skin.css의 .home. 제목 위의 「SK생각」 단추는 sk_thoughts.py."""
+import skin, sk_thoughts
 
 TITLE = '욧빠라테 — 술이란 무엇인가, 맥주저장창고, 와인의 세계, 위스키의 풍미, 니혼슈와 본격소주, 바이주?백주?빼갈?, 열대의 술, 한국 전통주, 보드카 전쟁, 브랜디와 코냑, 진과 리큐르'
 SEARCH = ('욧빠라테(SK YOPPALATTE LAB)의 첫 화면. 첫 번째 주제 술이란 무엇인가, 그 아래 맥주저장창고, 와인의 세계, 위스키의 풍미, 니혼슈와 본격소주, 바이주?백주?빼갈?, 열대의 술, '
@@ -22,7 +22,7 @@ LINES = {       # 카드 한 줄
 TOP = '<div class="drinks" role="img" aria-label="보르도잔, 샴페인잔, 브랜디잔 등 빈 유리잔 열여섯 개를 한 줄로 세운 사진"><i></i></div>'
 
 
-# 큰 제목 위의 한 줄: 영상 링크
+# 큰 제목 위의 한 줄: 영상 링크. 그 옆이 SK생각 단추
 YT = ('<a class="yt" href="https://youtu.be/nUkWMRwFXL0" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="#D98873"/><path d="M8,4l5,3l-5,3z" fill="#fff"/></svg>'
       '유튜브 「술의 세계」 1편 보기</a>')
 YT_CSS = ('.hero .crumb{margin-bottom:0}.crumb .yt{padding:0 6px;white-space:nowrap;font-size:var(--t1);line-height:1.6;color:var(--ink2)}'
@@ -36,6 +36,6 @@ def build():
         o.append(f'<a class="land{" first" if k == "sul" else ""}" href="{href}">{img}<em>{i + 1:02d}</em><strong>{n}</strong><span>{LINES[k]}</span></a>')
     body = f'<main class="wrap home"><div class="lands">{"".join(o)}</div></main>'
     ja = '<span class="ja"><b lang="ja">酔っ払って</b> <span lang="ja">よっぱらって</span>, 일본어로 ‘술에 취해서’. 酔っ払う(술에 취하다)의 연결형</span>'
-    return skin.shell(title=TITLE, search=SEARCH, path='index.html', pc='#A4492E', sky='#F3EBDE', up='', crumb=YT, h1=skin.YO,
-                      sub=f'SK님과 함께하는 알콜여행~!{ja}', scene=TOP, extra_css=YT_CSS,
+    return skin.shell(title=TITLE, search=SEARCH, path='index.html', pc='#A4492E', sky='#F3EBDE', up='', crumb=YT + sk_thoughts.BUTTON, h1=skin.YO,
+                      sub=f'SK님과 함께하는 알콜여행~!{ja}', scene=TOP, extra_css=YT_CSS + sk_thoughts.BUTTON_CSS,
                       body=body, foot='그림은 모두 직접 그린 그래픽. 어느 회사의 로고도 사용하지 않음.', cur='')

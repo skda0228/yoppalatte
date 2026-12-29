@@ -2,6 +2,7 @@
 """욧빠라테 사이트를 만든다.   python3 src/build.py
 
   index.html        욧빠라테 첫 화면 (landing.py)
+  sk/index.html     SK생각: SK님의 연재 (sk_thoughts.py). 새 글은 그 파일의 POSTS 맨 위에
   sul/index.html    술이란 무엇인가 (sul.py). 첫 화면의 첫 카드에서 연결
   wine/*.html       와인의 세계 9쪽 (hub.py와 나라별 모듈. 호주·뉴질랜드는 oceania.py, 그 외는 others.py)
   whisky/index.html 위스키의 풍미 (whisky.py). 지도 좌표는 make_whisky_geo.py가 만든 whisky_geo.json
@@ -18,7 +19,7 @@
 import importlib, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import lib, skin, landing, beer as beer_pages, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka, brandy, gin, speyside, evidence
+import lib, skin, landing, beer as beer_pages, sul, whisky, nihonshu, baijiu, chap, rum, jeontongju, vodka, brandy, gin, speyside, evidence, sk_thoughts
 ROOT = os.path.dirname(HERE)
 BEER = 'https://skda0228.github.io/beer/'
 PAGES = [('index.html', 'hub'), ('france.html', 'france'), ('italy.html', 'italy'), ('spain.html', 'spain'), ('usa.html', 'usa'),
@@ -38,7 +39,7 @@ def tab_title(html):
 
 
 def put(rel, html):
-    if rel != 'index.html' and not rel.startswith('beer/') and rel != speyside.PATH:              # 디자인 층. 첫 화면(landing.py), 맥주(beer.py), 스페이사이드(speyside.py)는 새 틀을 직접 사용
+    if rel not in ('index.html', 'sk/index.html') and not rel.startswith('beer/') and rel != speyside.PATH:              # 디자인 층. 첫 화면(landing.py), SK생각(sk_thoughts.py), 맥주(beer.py), 스페이사이드(speyside.py)는 새 틀을 직접 사용
         html, log = skin.skin(rel, html)
         if log:
             print('   낯선 조각:', rel, sorted(set(log)))
@@ -52,12 +53,13 @@ def put(rel, html):
 
 if __name__ == '__main__':
     beer = sys.argv[1] if len(sys.argv) > 1 else BEER
-    for d in ['beer', 'wine', 'sul', 'whisky', 'nihonshu', 'baijiu'] + [k for k, _m in CHAPTERS]:
+    for d in ['sk', 'beer', 'wine', 'sul', 'whisky', 'nihonshu', 'baijiu'] + [k for k, _m in CHAPTERS]:
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
     chap.NAV[1] = ('beer', '맥주저장창고', beer)
     keys = ['sul', 'beer', 'wine', 'whisky', 'nihonshu', 'baijiu'] + [k for k, _m in CHAPTERS]
     nav = lambda html, cur: chap.set_nav(html, keys, '../', cur)         # 모든 주제 페이지의 위쪽 바로가기를 같은 목록으로
     put('index.html', landing.build())
+    put('sk/index.html', sk_thoughts.build(skin, landing.TOP))
     for k in ('index', 'genealogy', 'origin'):
         put(f'beer/{k}.html', getattr(beer_pages, k)())
     for f, t in beer_pages.tree_files().items():                         # 내려받기용 계보 그림

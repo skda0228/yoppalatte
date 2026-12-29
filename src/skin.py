@@ -860,7 +860,7 @@ def shell(*, title, search, path, pc, sky, up, crumb, h1, sub, scene, body, foot
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{search}">
 <meta name="theme-color" content="{sky}">
-{JFONTS if path in ('index.html', 'nihonshu/index.html') else FONTS}
+{JFONTS if path in ('index.html', 'nihonshu/index.html', 'sk/index.html') else FONTS}
 <link rel="stylesheet" href="{up}skin.css{V}">{f'<style>{extra_css}</style>' if extra_css else ''}
 </head>
 <body style="--pc:{pc};--sky:{sky}">
