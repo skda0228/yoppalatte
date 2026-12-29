@@ -43,6 +43,8 @@ def put(rel, html):
         html, log = skin.skin(rel, html)
         if log:
             print('   낯선 조각:', rel, sorted(set(log)))
+    if rel == 'whisky/index.html':                                       # 「라벨 읽기」에만 쓰는 모양
+        html = whisky.labels.finish(html)
     html = tab_title(evidence.add(rel, html))
     if rel == 'nihonshu/index.html':                                     # 이 쪽에만 쓰는 모양
         html = html.replace('</head>', f'<style>{nihonshu.names.CSS}</style>\n</head>', 1)

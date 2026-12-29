@@ -364,6 +364,9 @@ def head(sid, title, lead=''):
     return f'<h3 class="sub-h wk-sub" id="{sid}">{title}</h3>' + (f'<p class="sec-lead wk-subl">{lead}</p>' if lead else '')
 
 
+import whisky_labels as labels          # 「라벨 읽기」 구역
+
+
 # 나라 카드: (키, 옛 바로가기 이름, 설명, (수치 이름, 값) 둘, 태그)
 LAND_CARDS = [
     ('scotland', 'scotland', '하일랜드, 스페이사이드, 아일라, 로랜드, 캠벨타운. 증류소 22곳의 지도와 대표 스물한 병, 스페이사이드 상세 지도.', ('숙성', '3년 이상'), ('원료', '맥아 보리'), ['맥캘란', '글렌피딕', '라프로익', '조니 워커']),
@@ -499,6 +502,7 @@ def body_html(home, sul_href, beer_href, wine_href):
          '위스키에 주정(물 탄 주정 포함)을 섞고 당분·산분·조미료·향료·색소를 더하는 것을 허용'),
     ], '스카치 위스키 규정 3조·12조, 미국 27 CFR 5.143과 5.155, 일본양주주조조합 기준, 일본 주세법 3조 15호, 한국 주세법 별표와 시행령 별표 1(2024. 2. 29. 개정).'))
     o.append('</section>')
+    o.append(labels.section())                                           # 라벨 읽기 (whisky_labels.py)
 
 
     # 05 나라별 위스키
@@ -624,6 +628,7 @@ SOURCES = [   # (제목, 주소) — 열어 읽은 자료만 적는다.
 ]
 
 RULE_SOURCES = [
+    *labels.SOURCES,
     ('대만 재정부, 담배주류관리법 시행세칙 3조: 위스키는 곡물, 나무통 2년 이상, 40% 이상', 'https://law-out.mof.gov.tw/EngLawContent.aspx?id=3&lan=C'),
     ('인도 식품안전기준청(FSSAI), 주류 기준 모음 (2025.12.1)', 'https://fssai.gov.in/upload/uploadfiles/files/Comp_Alcoholic_Beverages_01_12_2025.pdf'),
     ('캐나다 식품검사청, 식품 성분 기준 초안: 40% 이상', 'https://inspection.canada.ca/en/about-cfia/transparency/consultations-and-engagement/canadian-food-compositional-standards'),
@@ -684,6 +689,8 @@ def build(home='../index.html', sul_href='../sul/index.html', beer_href='https:/
 </html>
 '''
 
+
+TOC.insert(-2, ('label', '라벨 읽기', BOT))                         # 차례에서 「나라별 위스키」 앞
 
 if __name__ == '__main__':
     import sys
