@@ -2,7 +2,7 @@
 '열대'라는 말이 두 술에 맞는지(위도와 기후)부터 확인하고, 사탕수수와 용설란, 럼과 테킬라·메스칼의 규칙과 만드는 법,
 산지 지도, 역사, 숫자, 마시는 법으로 정리. 그림은 모두 여기서 직접 그린 SVG.
 지도 좌표는 make_more_geo.py가 만든 more_geo.json(Natural Earth, 퍼블릭 도메인). rum/index.html 자리에 놓인다."""
-import parts
+import art, parts
 from lib import blend
 from lib import INK, INK2, INK3, RULE, SANS, MONO, SERIF, sec, chart, box, table, cards, numlist, mapbox, timeline, hbar, tint
 import math
@@ -107,6 +107,55 @@ def rum_flow_svg():
                          ('숙성·병', '오크', '#6B4A2F', '나무통', '더워서 한 해 10% 넘게 날아감. 스코틀랜드는 약 2%')])
 
 
+# 05 구역의 그림: 윗줄은 설탕이 되는 네 걸음, 아랫줄은 그 걸음에서 갈라져 나와 럼이 되는 것. 폰에서도 네 칸 그대로이고, 칸은 모두 같은 크기
+WAY_CSS = ('.fig:has(.sgw)+.mx{margin-top:26px}.sgw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px;text-align:center}'
+           '.sgw>*{position:relative;padding:12px 8px 14px;border-radius:12px;background:var(--b,var(--tint))}'
+           '.sgw svg{width:64px;height:64px;margin:0 auto 6px}'
+           '.sgw b{display:block;font-size:var(--t2);line-height:1.4}'
+           '.sgw span,.sgw em{display:block;font-style:normal;font-size:var(--t1);line-height:1.45;color:var(--ink2)}'
+           '.sgw .dn{padding-top:0;border:2px solid var(--l)}'
+           '.sgw .dn em{margin:0 -8px 10px;padding:5px 0;border-radius:10px 10px 0 0;background:var(--h);font-size:var(--t2);font-weight:600;color:var(--k)}'
+           '.sgw .dn span+span{margin-top:4px;color:var(--k)}'
+           '.sgw .now,.ky-n{--k:#B3261E;--l:#D9574E;--b:#FEF4F3;--h:#FADBD8}.sgw .old,.ky-o{--k:#1F56B0;--l:#5A8AD6;--b:#F3F7FE;--h:#D8E5FA}'
+           '.ky-n,.ky-o{font-style:normal;font-weight:600;color:var(--k)}'
+           '.fig:has(.sgw)+.mx thead th{height:34px;font-size:var(--t2);font-weight:600}'
+           '.fig:has(.sgw)+.mx thead th:nth-child(2){color:#1F56B0;border-bottom:2px solid #5A8AD6}.fig:has(.sgw)+.mx thead th:nth-child(3){color:#B3261E;border-bottom:2px solid #D9574E}'
+           '.sgw .to::before,.sgw .dn::before{content:"";position:absolute;width:8px;height:8px;border:solid var(--ink3);border-width:2px 2px 0 0}'
+           '.sgw .to::before{left:-14px;top:50%;margin-top:-4px;transform:rotate(45deg)}'
+           '.sgw .dn::before{left:50%;top:-21px;margin-left:-4px;transform:rotate(135deg)}'
+           '@media(max-width:560px){.sgw{gap:22px 8px}.sgw>*{padding:8px 2px 10px;border-radius:10px}.sgw svg{width:46px;height:46px;margin-bottom:4px}'
+           '.sgw b{font-size:var(--t1);letter-spacing:-.04em}.sgw span,.sgw em{letter-spacing:-.05em}'
+           '.sgw .to::before{left:-8px;width:6px;height:6px;margin-top:-3px}.sgw .dn::before{top:-18px;width:7px;height:7px}'
+           '.sgw .dn{padding-top:0}.sgw .dn em{margin:0 -2px 7px;padding:3px 0;border-radius:8px 8px 0 0;font-size:var(--t1)}}')
+
+
+def _way_pics():
+    foam = lambda x, y, k=1: ''.join(f'<circle cx="{x + a * k:.1f}" cy="{y + b * k:.1f}" r="{r * k:.1f}" fill="{c}"/>' for a, b, r, c in
+                                     ((-17, 1, 6, '#EADBB8'), (-8, -3, 7.5, '#F3E8CC'), (2, -1, 6.5, '#E6D4AB'), (11, -4, 7, '#F3E8CC'), (19, 1, 5.5, '#EADBB8')))
+    syrup = '#7A4526'
+    return dict(
+        cane=art._leafcane(CANE),
+        boil='<path d="M27,76q-5,-9 3,-15q1,6 5,7q-1,-9 6,-14q0,8 6,11q3,-3 3,-7q7,9 0,18z" fill="#E9A24A"/><path d="M12,34H68Q67,62 52,64H28Q13,62 12,34Z" fill="#C98255"/><path d="M52,34H68Q67,62 52,64H46Q56,52 52,34Z" fill="#A9623A" opacity=".5"/>'
+             + foam(40, 32) + '<path d="M9,35H71" stroke="#A9623A" stroke-width="4" stroke-linecap="round"/><path d="M28,18q-4,-4 0,-8M40,16q-4,-4 0,-8M52,18q-4,-4 0,-8" fill="none" stroke="#C9BFB2" stroke-width="2.6" stroke-linecap="round"/>',
+        mold=f'<path d="M18,10H62L43,48H37Z" fill="#D39A72"/><path d="M50,10H62L43,48H40Z" fill="#A9623A" opacity=".45"/><path d="M22,10H58L56,15H24Z" fill="#FBF6EA"/><path d="M40,49q3.500,5 0,8q-3.500,-3 0,-8z" fill="{syrup}"/><path d="M24,60H56V70Q56,76 50,76H30Q24,76 24,70Z" fill="#EFE6D8"/><path d="M24,66H56V70Q56,76 50,76H30Q24,76 24,70Z" fill="{syrup}"/>',
+        sugar='<path d="M8,72Q22,46 40,30Q58,46 72,72Z" fill="#F7F1E4" stroke="#DCCFB6" stroke-width="2" stroke-linejoin="round"/><path d="M40,30Q58,46 72,72H48Q50,48 40,30Z" fill="#E9DEC8"/>'
+              + ''.join(f'<rect x="{x}" y="{y}" width="7" height="7" rx="1.2" transform="rotate({r} {x + 3} {y + 3})" fill="#fff" stroke="#D2C3A5" stroke-width="1.4"/>' for x, y, r in ((36, 40, 20), (26, 54, -12), (44, 55, 30), (33, 63, 8), (54, 64, -18), (17, 64, 24))),
+        juice='<path d="M22,16H58L54,72H26Z" fill="#F4F8F0" stroke="#C5D2B4" stroke-width="2.2" stroke-linejoin="round"/><path d="M24.500,32H55.500L53,70H27Z" fill="#C9D77E"/><path d="M46,32H55.500L53,70H46Z" fill="#A9BC5A" opacity=".55"/>',
+        foam='<path d="M50,40L74,12" stroke="#A98B63" stroke-width="5" stroke-linecap="round"/><path d="M8,42H56Q54,62 32,62T8,42Z" fill="#B9A387"/><path d="M42,42H56Q54,62 32,62Q46,56 42,42Z" fill="#8F7A60" opacity=".45"/>' + foam(32, 38, 1.05)
+             + '<path d="M22,66v5M32,68v6M42,66v5" stroke="#D9C79C" stroke-width="3" stroke-linecap="round"/>',
+        syrup=f'<path d="M24,8H56V16H24Z" fill="#CDB08A"/><path d="M26,16H54Q64,22 64,34V66Q64,74 56,74H24Q16,74 16,66V34Q16,22 26,16Z" fill="#F5EEE2" stroke="#DCCFB6" stroke-width="2"/><path d="M18,34H62V65Q62,72 55,72H25Q18,72 18,65Z" fill="{syrup}"/><path d="M50,34H62V65Q62,72 55,72H48Q52,54 50,34Z" fill="#54301A" opacity=".5"/><path d="M24,42V60" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".4"/>')
+
+
+def sugar_way():
+    p = {k: f'<svg viewBox="0 0 80 80" aria-hidden="true">{v}</svg>' for k, v in _way_pics().items()}
+    top = [('cane', '사탕수수 즙', '줄기를 짠 단물'), ('boil', '끓이기', '물을 날려 졸임'), ('mold', '굳히기', '식혀서 알갱이로'), ('sugar', '설탕', '다 굳은 알갱이')]
+    low = [('juice', 'now', '지금 원료', '즙 그대로', '설탕을 빼지 않음', '지금 일부'), ('foam', 'old', '옛 원료', '거품 찌꺼기', '떠올라 걷어 낸 것', '럼의 첫 원료'),
+           ('syrup', 'now', '지금 원료', '당밀', '굳지 않은 검은 시럽', '17세기 말부터 지금까지')]          # 빨강 = 지금, 파랑 = 과거. 아래 표의 머리와 같은 색
+    return ('<div class="sgw" role="group" aria-label="사탕수수 즙을 끓이고 굳히면 설탕. 끓일 때 걷어 낸 것이 거품 찌꺼기, 굳힐 때 남은 시럽이 당밀">'
+            + ''.join(f'<div{" class=to" if i else ""}>{p[k]}<b>{a}</b><span>{b}</span></div>' for i, (k, a, b) in enumerate(top))
+            + ''.join(f'<div class="dn {w}"><em>{m}</em>{p[k]}<b>{a}</b><span>{b}</span><span>{t}</span></div>' for k, w, m, a, b, t in low) + '</div>')
+
+
 def teq_flow_svg():
     return parts.stages([('재배', '용설란', CANE, '6~8년', ''),
                          ('지마', '피냐', '#5E8C4E', '잎을 쳐내고 심만', '100% 용설란 1 L에 피냐 약 7 kg'),
@@ -164,7 +213,7 @@ def body_html(sul_href, baijiu_href, wine_href):
     o = []
     # 01 열대라는 말이 맞나
     o.append(sec('01', 'tropics', '「열대의 술」이라는 말이 맞나', ''))
-    o.append(one('럼 = <em>사탕수수</em>의 당밀이나 즙을 발효해 증류한 술.<br>'
+    o.append(one('럼 = <em>사탕수수</em>의 즙, 또는 그 즙에서 설탕을 빼고 남은 시럽인 당밀을 발효해 증류한 술.<br>'
                  '테킬라 = 멕시코의 <em>푸른 용설란</em>을 구워 짠 즙을 발효해 두 번 증류한 술.'))
     o.append(chart('두 회귀선 사이의 두 술', mapbox(tropics_map(), side=numlist(
         [(n, RUM, nm, d) for n, nm, _x, _y, d, _p in RUM_PLACES] + [('T', AGV, '테킬라 원산지', '할리스코 등 다섯 주'), ('M', MEZ, '메스칼', '오악사카에서 약 90%')])),
@@ -190,7 +239,7 @@ def body_html(sul_href, baijiu_href, wine_href):
     o.append(cards([
         dict(no='SUGARCANE', name='사탕수수 ' + ot('Saccharum officinarum', 'la'), color='#5E7E2E', soft='#EEF4E2', line='설탕을 뽑고 남은 시럽이 럼의 원료',
              desc='줄기에 당을 모으는 풀. 줄기를 베어 짠 즙을 졸여 설탕을 건지면, 더는 굳지 않는 끈적한 시럽이 남음. 이것이 <b>당밀</b>.<br><br>'
-                  '설탕을 만들수록 쌓이는 이 시럽을 발효한 것이 럼의 시작이고, 지금도 대부분의 럼은 당밀로 빚음. 일부는 즙을 그대로 사용.'),
+                  '럼의 첫 원료는 즙을 끓일 때 걷어 낸 거품 찌꺼기. 17세기 말부터 당밀이 더해졌고, 지금은 열에 아홉이 당밀로 빚은 럼. 일부는 즙을 그대로 사용.'),
         dict(no='BLUE AGAVE', name='푸른 용설란 ' + ot('Agave tequilana Weber var. azul', 'la'), color=AGV, soft=AGV_S, line='구워야 술이 되는 다육식물',
              desc='잎 가운데의 심, <b>피냐</b>에 이눌린을 모음. 이눌린은 구워야 효모가 먹을 수 있는 당으로 바뀌니, 테킬라는 굽는 일부터 시작.<br><br>'
                   '심이 다 자라는 데 6~8년, 무게는 평균 32 kg. 꽃을 피우려고 당을 모으는 풀이라, 꽃대가 오르기 전에 칼로 잎을 쳐내고 심만 캠. 그래서 씨 대신 새끼 포기로만 늘려 온 복제품이라 병 하나에 밭이 무너질 수 있음. 요즘은 일부를 꽃피게 두어 박쥐가 꽃가루를 옮기게 하는 농가도 나옴. 테킬라에 쓰는 것은 이 한 종뿐이고, 메스칼은 어느 용설란이든 가능.'),
@@ -231,17 +280,19 @@ def body_html(sul_href, baijiu_href, wine_href):
     o.append('</section>')
 
     # 과거와 현재
-    o.append(sec('05', 'rum-now', '럼의 과거와 현재', '「럼은 설탕 찌꺼기의 술」이라는 말은 지금도 반쯤 사실. 예전 럼은 <b>설탕을 만들고 남은 것</b>으로 빚었고, 지금도 열에 아홉은 <b>당밀</b>. 달라진 것은 당밀이 농장의 남는 것에서 <b>사 오는 원료</b>가 된 점, 그리고 처음부터 럼을 위해 짠 사탕수수 즙의 럼이 늘어나는 점.'))
+    o.append(sec('05', 'rum-now', '럼의 과거와 현재', '럼은 <b>설탕을 만들다 남는 것</b>으로 시작한 술이고, 지금도 열에 아홉은 그대로. 남는 것은 둘. 즙을 끓일 때 떠오르는 <b>거품 찌꺼기</b>와, 설탕이 굳은 뒤에 남는 검은 시럽인 <b>당밀</b>. '
+                 '럼의 원료는 거품 찌꺼기에서 당밀로 옮겨 왔고, 이제는 그 당밀도 <b>사 오는 곳</b>이 많음.'))
+    o.append(chart('설탕이 되는 길, 럼의 원료가 나오는 자리', sugar_way(), '위는 설탕을 만드는 순서, 아래는 그 자리에서 나오는 럼의 원료'))
     pad = 'style="padding-left:14px;width:20%"'
     o.append('<div class="tbl-wrap"><table class="cmp show" style="table-layout:fixed;width:100%"><thead><tr>' + f'<th {pad}>무엇이</th><th style="width:40%">17~18세기</th><th style="width:40%">지금</th></tr></thead><tbody>'
              + ''.join(f'<tr><th scope="row" {pad}>{x}</th><td>{y}</td><td>{z}</td></tr>' for x, y, z in [
-                 ('원료', '설탕 솥에서 걷어 낸 거품, 17세기 말부터 당밀', '열에 아홉은 당밀, 나머지는 즙과 시럽'),
-                 ('당밀', '설탕 농장의 남는 것', '사 오는 원료. 바베이도스와 자메이카도 수입'),
+                 ('원료', '처음엔 <i class="ky-o">거품 찌꺼기</i>, 17세기 말부터 <i class="ky-n">당밀</i>도 함께', '열에 아홉은 <i class="ky-n">당밀</i>, 나머지는 설탕을 빼지 않은 <i class="ky-n">즙</i>과 시럽'),
+                 ('당밀이 오는 곳', '섬마다 제 설탕 농장에서 남은 것', '사 오는 곳이 많음. 바베이도스와 자메이카도 수입'),
                  ('증류', '단식으로 두 번', '단식 두 번 또는 연속식 탑'),
                  ('처음과 끝의 술', '따로 뺐다는 말이 옛 책에 없음', '빼고 가운데만 사용'),
                  ('증류기', '납 관을 쓴 곳도 있어 납 중독', '구리 솥과 탑')]) + '</tbody></table></div>')
     o.append(box('처음부터 럼을 위한 사탕수수', '설탕 산업이 줄어들면서 당밀 값이 오름. 그래서 사탕수수를 처음부터 럼에 쓰는 곳이 늘어남.<br><br>'
-                 '마르티니크와 아이티의 바르방쿠르는 막 짜낸 즙만 사용. 바베이도스의 세인트 니컬러스 애비는 직접 기른 사탕수수의 시럽으로 빚고, 마운트 게이는 설탕을 덜 뽑는 제당소를 지어 럼에 알맞은 당밀을 스스로 만들 채비(2021년 보도).'))
+                 '마르티니크와 아이티의 바르방쿠르는 막 짜낸 즙만 사용. 바베이도스의 세인트 니컬러스 애비는 직접 기른 사탕수수의 즙을 졸인 시럽으로 빚고, 마운트 게이는 설탕을 덜 뽑는 제당소를 지어 럼에 알맞은 당밀을 스스로 만들 채비(2021년 보도).'))
     o.append(box('옛 럼은 머리가 아팠을까', '증류할 때 맨 처음과 끝에 나오는 술에는 숙취를 부르는 성분이 몰림. 1657년 리건의 책과 1707년 슬론의 책은 럼을 두 번 증류한다고 적었지만, 이 부분을 따로 뺀다는 말은 없음. 덜 잘라 낸 술이 더 괴로웠으리라 짐작하는 까닭.<br><br>'
                  '향 성분이 많은 버번이 보드카보다 숙취가 심했다는 실험(2010)도 이를 거듦. 다만 옛 기록에 남은 것은 두통이 아니라 배앓이와 <b>납 중독</b>. 프랭클린은 1768년 편지에서, 납으로 만든 증류 관의 피해가 커 뉴잉글랜드가 법으로 막았다고 적음.<br><br>'
                  '맛도 거칠었던 듯. 슬론은 럼에서 탄내가 나, 로즈메리를 넣거나 항아리째 땅에 묻어 냄새를 뺐다고 적음.'))
@@ -477,6 +528,8 @@ SOURCES = [
     ('Rumporter, 당밀의 모든 것', 'https://rumporter.com/en/molasses-in-all-its-states/'),
     ('Punch, 사탕수수 즙의 럼 1%', 'https://punchdrink.com/articles/meet-rhums-one-percent/'),
     ('Rum Wonk, 럼 원료의 공급', 'https://www.rumwonk.com/p/rum-trends-strengthening-the-source-supply-chain'),
+    ('Jamaica Gleaner 2022-05-29, 자메이카의 당밀 수입', 'https://past.jamaica-gleaner.com/article/business/20220529/jamaica-molasses-imports-climb-rum-demand-recovers'),
+    ('Nation News 2010-10-12, 바베이도스의 당밀 수입', 'https://nationnews.com/2010/10/12/focus-more-on-local-molasses/'),
     ('Got Rum?, 리건의 책에 적힌 바베이도스의 증류', 'https://gotrum.com/the-rum-university/rum-in-history/a-tale-of-rum-4-barbados'),
     ('The Pirate Surgeon’s Journal, 슬론(1707)과 올드믹슨(1708)의 럼', 'https://piratesurgeon.com/pages/surgeon_pages/booze10.html'),
     ('미국 국립문서보관소, 프랭클린의 1768년 편지', 'https://founders.archives.gov/documents/Franklin/01-15-02-0029'),
