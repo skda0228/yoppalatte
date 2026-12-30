@@ -43,7 +43,7 @@ SK님과 함께하는 알콜여행~! 술을 잔과 지도, 도표로 정리해 �
 | `whisky/scotland.html` | 스코틀랜드: 산지 지도와 증류소 22곳, 대표 스물한 병 |
 | `whisky/speyside.html` | 스페이사이드: 영국 지도 위의 자리, 전체 지도와 아홉 지역 확대 지도, 증류소 55곳, 대표 스물일곱 병. 증류소의 글은 `src/speyside_data.py`, 위치는 `src/speyside_places.py` |
 | `whisky/ireland.html` | 아일랜드: 싱글 팟 스틸, 스카치와 다른 점, 대표 열두 병 |
-| `whisky/usa.html` | 미국: 켄터키·테네시 지도, 매시빌 비교, 대표 스물여덟 병, 아메리칸 싱글 몰트 |
+| `whisky/usa.html` | 미국: 켄터키·테네시 지도, 매시빌 비교, 대표 스물여덟 병, 테네시의 헌 숯과 바비큐, 아메리칸 싱글 몰트 |
 | `whisky/japan.html` | 일본: 증류소 지도, 산토리·닛카와 새 증류소의 스물다섯 병, 표시 기준과 지리적 표시 |
 | `whisky/taiwan.html` | 대만: 카발란의 병과 솔리스트, STR 통, 난터우의 오마르 |
 | `whisky/india.html` | 인도: 암룻, 폴 존, 람푸르, 인드리, 당밀 위스키와 법 |
@@ -76,6 +76,7 @@ python3 src/build.py
 - `wrap.py`: 줄넘김. 다 만들어진 쪽에 마지막으로 적용. 칸 수를 담긴 개수와 글 길이에 맞추고, 줄 끝에 한 낱말만 남거나 가운뎃점이 줄 머리에 오는 자리를 붙임. 글 폭은 `skin.css`에서 따로 좁히지 않음
 - `note.py`: 모든 쪽 맨 윗줄 한가운데의 「일러두기」. 글과 메일 주소는 여기 한 곳에서만 수정(방문한 분께 드리는 인사라 이 글만 존댓말)
 - `whisky_labels.py`: 위스키의 풍미 「라벨 읽기」 구역(싱글 캐스크, 캐스크 스트렝스, 배럴 프루프). 그림과 글, 이 쪽에만 쓰는 모양
+- `whisky_charcoal.py`: 미국 위스키 「다 쓴 숯의 두 번째 불」 구역(잭 다니엘스의 헌 숯과 바비큐). 그림과 글, 이 쪽에만 쓰는 모양
 - `beer.py`: 맥주저장창고 세 쪽. 사실은 `beer_data.py`와 `beer_origin_data.py`, 회사마다 파는 맥주는 `beer_groups.py`, 계보 그림 원본은 `beer_tree_jp.svg`와 `beer_tree_kr.svg`. 계보 그림을 고치면 `make_beer_png.py`로 PNG도 다시 생성
 - `gin.py`: 진과 리큐르의 글. 고장 지도와 도시마다의 대표 술, 누르면 열리는 창은 `gin_places.py` 한 곳. 고친 뒤 `python3 src/gin_places.py`로 이름표가 겹치는 곳을 확인
 - `jeontongju.py`: 한국 전통주의 글. 고장마다의 막걸리와 전국지도는 `jeontongju_makgeolli.py`, 같은 크기의 칸·한 줄 흐름과 연표·가로 눈금·창은 `jeontongju_ui.py`
