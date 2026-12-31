@@ -43,6 +43,8 @@ def put(rel, html):
         html, log = skin.skin(rel, html)
         if log:
             print('   낯선 조각:', rel, sorted(set(log)))
+    if rel == 'sul/index.html':                                          # 넷으로 나눈 「당과 효모가 오는 곳」이 폰에서 좁지 않게
+        html = html.replace('</head>', '<style>@media(max-width:560px){.st3.c4 th,.st3.c4 td{padding-left:2px;padding-right:2px}}</style>\n</head>', 1)
     if rel == 'beer/index.html':                                         # 「이름에 담긴 사람의 일」에만 쓰는 모양
         html = html.replace('</head>', f'<style>{beer_pages.MEANING_CSS}</style>\n</head>', 1)
     if rel == 'whisky/index.html':                                       # 「라벨 읽기」에만 쓰는 모양
