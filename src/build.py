@@ -43,6 +43,8 @@ def put(rel, html):
         html, log = skin.skin(rel, html)
         if log:
             print('   낯선 조각:', rel, sorted(set(log)))
+    if rel == 'beer/index.html':                                         # 「이름에 담긴 사람의 일」에만 쓰는 모양
+        html = html.replace('</head>', f'<style>{beer_pages.MEANING_CSS}</style>\n</head>', 1)
     if rel == 'whisky/index.html':                                       # 「라벨 읽기」에만 쓰는 모양
         html = whisky.labels.finish(html)
     if rel == 'whisky/usa.html':                                         # 「다 쓴 숯의 두 번째 불」에만 쓰는 모양
@@ -50,8 +52,6 @@ def put(rel, html):
     html = tab_title(evidence.add(rel, html))
     if rel == 'nihonshu/index.html':                                     # 이 쪽에만 쓰는 모양
         html = html.replace('</head>', f'<style>{nihonshu.names.CSS}</style>\n</head>', 1)
-    if rel == 'beer/index.html':
-        html = html.replace('</head>', f'<style>{beer_pages.MEANING_CSS}</style>\n</head>', 1)
     if rel == 'rum/index.html':
         html = html.replace('</head>', f'<style>{rum.WAY_CSS}</style>\n</head>', 1)
     with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
