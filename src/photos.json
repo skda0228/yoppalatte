@@ -379,25 +379,25 @@
   },
   "india": {
    "file": "img/ph/c-india.jpg",
-   "alt": "콜카타의 위스키 한 잔",
+   "alt": "인도의 사탕수수 수확",
    "pos": "50% 50%",
-   "title": "Whiskey (Chivas Regal), Kolkata, West Bengal",
-   "author": "Hdrsound",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Whiskey_(Chivas_Regal),_Kolkata,_West_Bengal.jpg",
-   "orig": "61cb198260ae.jpg"
+   "title": "A close-up of Sugarcane load",
+   "author": "Thamizhpparithi Maari",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_close-up_of_Sugarcane_load.JPG",
+   "orig": "78e536c8d9b4.jpg"
   },
   "w-korea": {
    "file": "img/ph/c-w-korea.jpg",
-   "alt": "위스키 한 잔",
-   "pos": "50% 50%",
-   "title": "Day 295 Cy365 (87601047)",
-   "author": "Makia Minich",
-   "license": "CC BY-SA 3.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Day_295_Cy365_(87601047).jpeg",
-   "orig": "c71e759640de.jpg"
+   "alt": "글렌캐런 잔에 따른 위스키",
+   "pos": "100% 40% 90%",
+   "title": "Whiskey (Lagavulin 16) im Centrale in Tübingen",
+   "author": "Dktue",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Whiskey_(Lagavulin_16)_im_Centrale_in_T%C3%BCbingen.jpg",
+   "orig": "film-glencairn.jpg"
   },
   "w-others": {
    "file": "img/ph/c-w-others.jpg",
@@ -725,7 +725,8 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Banana_-_Flickr_-_ai3310X.jpg",
-    "orig": "c5539904ea5c.jpg"
+    "orig": "film-tokkuri.jpg",
+    "edit": "잔에 꽂힌 금속 장식을 지움"
    },
    {
     "file": "img/ph/sul-serve-2.jpg",
@@ -2949,6 +2950,102 @@
     "source": "https://commons.wikimedia.org/wiki/File:Vegas_Vickie%27s_Cocktail_Lounge_-_March_2022_-_Sarah_Stierch_01.jpg",
     "orig": "7b4f1e6d431c.jpg"
    }
+  ],
+  "jeontongju/index.html#nihon": [
+   {
+    "file": "img/ph/jeontongju-nihon-1.jpg",
+    "alt": "한국: 조선 백자 병과 잔",
+    "pos": "100% 45% 83.3%",
+    "title": "백자 병",
+    "author": "국립중앙박물관",
+    "license": "공공누리 제1유형",
+    "license_url": "https://www.kogl.or.kr/info/license.do",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%9E%90_%EB%B3%91.jpg",
+    "orig": "film-baekja.jpg",
+    "also": [
+     {
+      "title": "백자 두 귀 잔(MET DP295376)",
+      "author": "메트로폴리탄 미술관",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%9E%90_%EB%91%90_%EA%B7%80_(%EB%8B%AC%EB%A6%B0)_%EC%9E%94_%EC%A1%B0%EC%84%A0-%E7%99%BD%E7%A3%81%E5%85%A9%E8%80%B3%E7%9B%9E_%E6%9C%9D%E9%AE%AE-Wine_cup_with_ear_handles_MET_DP295376.jpg"
+     },
+     {
+      "title": "Banana - Flickr - ai3310X",
+      "author": "M's photography from Tokyo, Japan",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Banana_-_Flickr_-_ai3310X.jpg"
+     }
+    ],
+    "edit": "병과 잔을 오려 상 위에 올린 합성 사진. 잔의 양쪽 손잡이는 지움"
+   },
+   {
+    "file": "img/ph/jeontongju-nihon-2.jpg",
+    "alt": "일본: 도쿠리와 잔",
+    "pos": "100% 45% 83.3%",
+    "title": "Banana - Flickr - ai3310X",
+    "author": "M's photography from Tokyo, Japan",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana_-_Flickr_-_ai3310X.jpg",
+    "orig": "film-tokkuri.jpg",
+    "edit": "잔에 꽂힌 금속 장식을 지움"
+   }
   ]
+ },
+ "cut": {
+  "lager": {
+   "file": "img/ph/cut-lager.webp",
+   "w": 142,
+   "h": 300,
+   "alt": "라거 한 잔(헬레스)",
+   "title": "Helles im Glas-Helles (pale beer)",
+   "author": "Flo422",
+   "license": "퍼블릭 도메인",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Helles_im_Glas-Helles_(pale_beer).jpg",
+   "orig": "film-lager.png",
+   "edit": "잔만 오려 사용"
+  },
+  "dunkel": {
+   "file": "img/ph/cut-dunkel.webp",
+   "w": 186,
+   "h": 300,
+   "alt": "둔켈 한 잔",
+   "title": "Birra bavarese",
+   "author": "Kiban",
+   "license": "퍼블릭 도메인",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Birra_bavarese.jpg",
+   "orig": "film-dunkel.png",
+   "edit": "잔만 오려 사용"
+  },
+  "weizen": {
+   "file": "img/ph/cut-weizen.webp",
+   "w": 134,
+   "h": 300,
+   "alt": "바이젠 한 잔",
+   "title": "Erdinger 833",
+   "author": "Herr stahlhoefer",
+   "license": "퍼블릭 도메인",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Erdinger_833.jpg",
+   "orig": "film-weizen.png",
+   "edit": "잔만 오려 사용"
+  },
+  "stout": {
+   "file": "img/ph/cut-stout.webp",
+   "w": 151,
+   "h": 300,
+   "alt": "스타우트 한 잔",
+   "title": "Holy Guinness (3666377359)",
+   "author": "Kuba Bożanowski",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Holy_Guinness_(3666377359).jpg",
+   "orig": "film-stout.png",
+   "edit": "잔만 오려 사용"
+  }
  }
 }

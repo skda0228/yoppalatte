@@ -50,6 +50,8 @@ def put(rel, html):
     html = tab_title(evidence.add(rel, html))
     if rel == 'nihonshu/index.html':                                     # 이 쪽에만 쓰는 모양
         html = html.replace('</head>', f'<style>{nihonshu.names.CSS}</style>\n</head>', 1)
+    if rel == 'beer/index.html':
+        html = html.replace('</head>', f'<style>{beer_pages.MEANING_CSS}</style>\n</head>', 1)
     if rel == 'rum/index.html':
         html = html.replace('</head>', f'<style>{rum.WAY_CSS}</style>\n</head>', 1)
     with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:

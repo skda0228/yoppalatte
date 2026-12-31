@@ -132,6 +132,29 @@ def stages(rows):
     return f'<ol class="stages tap" style="--n:{len(rows)};--m:{len(rows)}">{li}</ol><ol class="st-l">' + ''.join(f'<li><b>{a}</b> {t}. {d}</li>' for a, _p, t, d in rows) + '</ol>'
 
 
+# 이름이 곧 만드는 법: 이름 → 뜻 → 사람이 한 일. 그림은 잔만 오린 사진(photos.json의 cut)
+MEANING = [('lager', '라거', '저장하다', '차가운 굴에 오래 두어 익힘'), ('dunkel', '둔켈', '어둡다', '짙은 맥아를 씀'),
+         ('weizen', '바이젠', '밀', '보리에 밀을 섞음'), ('stout', '스타우트', '세다', '진하게 빚던 센 맥주')]
+MEANING_CSS = ('.bnm{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.bnm li{padding:18px 12px 16px;border-radius:14px;background:var(--tint);text-align:center}'
+            '.bnm img{display:block;width:auto;height:112px;max-width:100%;margin:0 auto 12px;object-fit:contain}.bnm b{display:block;font:var(--tw) var(--t3)/1.4 var(--title)}.bnm em{display:block;font-style:normal;font-size:var(--t2);line-height:1.5;color:var(--pc)}'
+            '.bnm small{display:block;margin-top:2px;font-size:var(--t1);line-height:1.5;color:var(--ink3)}@media(max-width:560px){.bnm{gap:6px}.bnm li{padding:12px 4px 12px}.bnm img{height:78px;margin-bottom:8px}}@media(max-width:350px){.bnm li{padding:12px 2px}.bnm b{font-size:var(--t2)}}')
+
+
+def meaning():
+    import photos
+    return '<ul class="bnm">' + ''.join(f'<li>{photos.cut(k, "../")}<b>{n}</b><em>{m}</em><small>{d}</small></li>' for k, n, m, d in MEANING) + '</ul>'
+
+
+def birth():
+    """라거가 태어난 길: 금지 → 저장 → 어두운 라거 → 밝은 라거."""
+    pic = lambda s: s.replace('class="glass"', 'class="pic"')
+    cave = '<svg class="pic" viewBox="0 0 80 80" aria-hidden="true"><path d="M4,72V46Q4,12 40,12T76,46V72Z" fill="#B9A98F"/><path d="M14,72V48Q14,22 40,22T66,48V72Z" fill="#6E6152"/>' + art.casks(29, 70, 10, (2, 1), '#C08A4E') + '</svg>'
+    return stages([('여름 금지', art.picto('온도', '#C2653A'), '1553년 바이에른', '4월 23일부터 9월 29일까지 양조 금지'),
+                   ('굴에 저장', cave, '추울 때 빚음', '서늘한 굴에서 여름을 나며 천천히 익음'),
+                   ('둔켈', pic(glass('flute', srm(22))), '어두운 첫 라거', '불에 바로 말린 맥아가 짙은 색을 냄'),
+                   ('필스너', pic(glass('flute', srm(3.6))), '1842년 플젠의 황금빛', '옅게 말린 맥아와 넉넉한 홉')])
+
+
 ALE_WHY = [
     ('IPA에 홉을 더 넣은 까닭', '영국에서 인도로 가는 맥주는 덥고 먼 바닷길을 견뎌야 했음. 홉은 맥주가 상하는 것을 늦추니, 독하고 홉 많은 페일 에일이 그 길에 알맞은 술. 항해를 위해 새로 발명한 것은 아니고, 오래 묵히려고 홉을 많이 넣던 「10월 맥주」에서 이어짐. 오늘날의 IPA는 보존보다 자몽과 솔 같은 향을 즐기려고 홉을 듬뿍.'),
     ('호가든의 밀이 당이 되는 길', '바이젠의 밀은 싹을 틔운 맥아, 호가든 같은 위트비어의 밀은 싹을 틔우지 않은 날밀. 날밀은 녹말을 쪼갤 아밀라아제가 모자라, 함께 넣은 보리맥아의 아밀라아제가 밀의 녹말까지 당으로 바꿈. 위트비어에 보리맥아가 꼭 들어가는 까닭.'),
@@ -249,6 +272,7 @@ def index():
                     f'<p>{f["desc"]}</p><p class="src-n">{f["note"]}</p><div class="chips">{chips}</div>', f['id'])
         cs += f'<button type="button" class="card" data-pop="{pid}" style="--pc:{f["color"]}">{glass(kind[f["id"]][0], srm(kind[f["id"]][1]))}<div><h3>{f["name"]}</h3><p>{f["ferment"]}, {f["temp"]}</p></div></button>'
     b += f'<h3 class="sub">세 갈래</h3><div class="cards k3">{cs}</div>'
+    b += fig('이름에 담긴 사람의 일', '무엇을 넣고 어떻게 빚었는지가 이름이 된 맥주. 색글씨는 말뜻', meaning())
     body = sec('families', '큰 갈래: 효모가 결정', b, '맥주의 재료는 네 가지. 그 가운데 맛의 방향을 정하는 것은 효모.')
     # 지도
     its = sorted(STYLES, key=mid)
@@ -264,7 +288,7 @@ def index():
     for f in FAMILIES:
         ss = [s for s in STYLES if s['fam'] == f['id']]
         n = sum(len(s['brands']) for s in ss)
-        body += sec('fam-' + f['id'], f'{f["name"]}: {f["line"].rstrip(".")}', '<div class="bsts">' + ''.join(style(p, s) for s in ss) + '</div>' + (says(ALE_WHY) if f['id'] == 'ale' else ''), f'{len(ss)}개 스타일, {n}개 브랜드. 잔을 누르면 스타일 설명, 병뚜껑을 누르면 브랜드 이야기.')
+        body += sec('fam-' + f['id'], f'{f["name"]}: {f["line"].rstrip(".")}', (fig('라거가 태어난 길', '여름에 빚지 못하자 겨울에 빚어 저장', birth()) if f['id'] == 'lager' else '') + '<div class="bsts">' + ''.join(style(p, s) for s in ss) + '</div>' + (says(ALE_WHY) if f['id'] == 'ale' else ''), f'{len(ss)}개 스타일, {n}개 브랜드. 잔을 누르면 스타일 설명, 병뚜껑을 누르면 브랜드 이야기.')
     # 회사
     mx = GROUPS[0]['hl']
     li = ''.join(f'<li><button type="button" class="hb-b" data-pop="{company(p, g)}" data-g="grp">{cap(BG[g["name"]]["mono"], g["c"])}<span class="hb-l"><u>{g["ko"]}</u><small>{g["rank"]}위</small></span><span class="hb-t"><i style="width:{100 * g["hl"] / mx:.1f}%;background:{art.soften(g["c"])}"></i></span><span class="hb-v">{fmt(g["hl"])}</span></button></li>' for g in GROUPS)

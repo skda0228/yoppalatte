@@ -201,6 +201,7 @@ CUPS = {
     'champ':   (curve([(6, 2), (7.3, 12), (7.8, 24), (6.6, 36), (1.4, 48)]), 12, 10),
     'snifter': (curve([(9.4, 20), (13.6, 29), (17, 39), (17.2, 47), (13.6, 54.5), (2.4, 60)]), 43, 11.5),
     'martini': ([(24, 16), (1.3, 44)], 21, 12),
+    'glencairn': (curve([(9.2, 17), (9.8, 27), (12.2, 38), (15.2, 48), (15.4, 56), (11.6, 64), (4.6, 68.500)]), 53, 9.5),
     'rocks':   ([(18.6, 36), (18, 56), (17, 77.6)], 54, 0),
     'tall':    ([(14, 8), (13.2, 44), (12.2, 77.6)], 18, 0),
     'shot':    ([(11.4, 46), (10.4, 62), (9.2, 77.6)], 52, 0),
@@ -233,7 +234,10 @@ def cup(kind='rocks', liquid='#C9822F'):
         T = thin(P) if len(P) > 6 else P
         o.append(strip(T, cx, -.78, -.52, '#FFFFFF', .5) + strip(T, cx, -.72, -.62, '#FFFFFF', .5) + strip(T, cx, .8, .88, '#FFFFFF', .5))
         yb = P[-1][1]
-        if foot:
+        if kind == 'glencairn':                                     # 짧고 두꺼운 받침
+            o.append(f'<path d="M{cx - 4.6},{f(yb - .6)}Q{cx - 4},72 {f(cx - foot)},75.400L{f(cx - foot)},77H{f(cx + foot)}L{f(cx + foot)},75.400Q{cx + 4},72 {cx + 4.6},{f(yb - .6)}Z" fill="#E6EDEE" stroke="{e}" stroke-width=".7"/>'
+                     f'<path d="M{cx - 3},{f(yb + 1)}Q{cx - 3},73 {cx - 6},75.400" stroke="#fff" stroke-width="1.1" fill="none"/>')
+        elif foot:
             o.append(f'<path d="M{cx - 1.5},{f(yb - 1)}Q{cx - 1.1},{f(yb + 12)} {cx - 1.3},{72}Q{cx - 2},75 {f(cx - foot)},76.400H{f(cx + foot)}Q{cx + 2},75 {cx + 1.3},72Q{cx + 1.1},{f(yb + 12)} {cx + 1.5},{f(yb - 1)}Z" fill="#E6EDEE" stroke="{e}" stroke-width=".6"/>'
                      f'<ellipse cx="{cx}" cy="76.400" rx="{foot}" ry="1.700" fill="#EEF3F3" stroke="{e}" stroke-width=".7"/><path d="M{f(cx - foot * .6)},76.200q{f(foot * .3)},-.7 {f(foot * .7)},-.7" stroke="#fff" stroke-width=".9" fill="none"/><path d="M{cx - .4},{f(yb + 2)}V72" stroke="#fff" stroke-width=".8"/>')
         else:
