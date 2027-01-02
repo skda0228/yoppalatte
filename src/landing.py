@@ -23,8 +23,8 @@ TOP = '<div class="drinks" role="img" aria-label="보르도잔, 샴페인잔, �
 
 
 # 큰 제목 위의 한 줄: 영상 링크. 그 옆이 SK생각 단추
-YT = ('<a class="yt" href="https://youtu.be/nUkWMRwFXL0" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="#D98873"/><path d="M8,4l5,3l-5,3z" fill="#fff"/></svg>'
-      '유튜브 「술의 세계」 1편 보기</a>')
+YT = ('<a class="yt" href="https://youtube.com/shorts/kBuohmuHwgQ" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="#D98873"/><path d="M8,4l5,3l-5,3z" fill="#fff"/></svg>'
+      '유튜브 「술의 세계」 쇼츠 보기</a>')
 YT_CSS = ('.hero .crumb{margin-bottom:0}.crumb .yt{padding:0 6px;white-space:nowrap;font-size:var(--t1);line-height:1.6;color:var(--ink2)}'
           '.yt svg{display:inline-block;width:18px;height:13px;margin-right:6px;vertical-align:-2px}')
 
